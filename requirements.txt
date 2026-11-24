@@ -1,0 +1,9 @@
+# Versions below are the ones the test suite was run against (Python 3.12).
+# Lower bounds are tested versions; upper bounds are the next major release.
+streamlit>=1.67,<2
+pandas>=3.0,<4
+numpy>=2.5,<3
+scipy>=1.18,<2
+plotly>=7.1,<8
+reportlab>=5.0,<6
+openpyxl>=3.1,<4

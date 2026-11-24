@@ -6,7 +6,7 @@ import streamlit as st
 
 from config.settings import DATA_DIR
 
-from scripts.test_monthly_state_alignment_integration import (
+from src.data_pipeline import (
     load_datasets,
     build_monthly_states,
     build_specifications,
