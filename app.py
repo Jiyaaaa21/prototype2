@@ -35,6 +35,7 @@ from src.simulation.monthly_state_payload_builder import (
 from src.dashboard.overview_page import render_overview
 from src.dashboard.theme import apply_theme, brand
 from src.scenarios.scenario_page import render_scenario_page
+from src.dashboard.dynamic_twin_page import render_dynamic_page
 
 
 # --------------------------------------------------
@@ -196,7 +197,7 @@ st.sidebar.markdown(brand(), unsafe_allow_html=True)
 
 page = st.sidebar.radio(
     "Navigation",
-    ["Business Overview", "Scenario Analysis"],
+    ["Business Overview", "Scenario Analysis", "Dynamic Twin"],
     label_visibility="collapsed",
 )
 
@@ -208,5 +209,7 @@ page = st.sidebar.radio(
 
 if page == "Business Overview":
     render_overview(data, replay_report)
-else:
+elif page == "Scenario Analysis":
     render_scenario_page(data, REPORT_DIR)
+else:
+    render_dynamic_page(data)
