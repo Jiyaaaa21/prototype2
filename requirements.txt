@@ -1,9 +1,15 @@
-# Versions below are the ones the test suite was run against (Python 3.12).
-# Lower bounds are tested versions; upper bounds are the next major release.
-streamlit>=1.67,<2
-pandas>=3.0,<4
-numpy>=2.5,<3
-scipy>=1.18,<2
+# Lower bounds are versions the code was actually run with:
+#   Python 3.12: streamlit 1.67, pandas 3.0, numpy 2.5, scipy 1.18, plotly 7.1, reportlab 5.0, openpyxl 3.1 (full test suite)
+#   Python 3.10: streamlit 1.65, pandas 2.3, numpy 2.2, scipy 1.15, plotly 7.1, reportlab 5.1, openpyxl 3.1 (governance tests, app)
+#   API, tested at both ends (Python 3.12): fastapi 0.115 / 0.165, uvicorn 0.30 / 0.54, pydantic 2.7 / 2.14
+# Upper bounds are the next major release.
+streamlit>=1.65,<2
+pandas>=2.3,<4
+numpy>=2.2,<3
+scipy>=1.15,<2
 plotly>=7.1,<8
 reportlab>=5.0,<6
 openpyxl>=3.1,<4
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+pydantic>=2.7,<3

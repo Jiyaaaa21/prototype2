@@ -1,0 +1,4 @@
+# Development / test dependencies
+-r requirements.txt
+pytest>=9.0,<10
+httpx>=0.27,<1

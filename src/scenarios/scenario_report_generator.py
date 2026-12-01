@@ -25,6 +25,12 @@ from reportlab.platypus import (
 
 from config.settings import REPORT_DIR
 
+# Excel formatting limits. Per-cell styling of the transaction-level sheets
+# (>100k rows) took minutes; sheets above the limit get header styling and
+# column widths only. Number formats are still applied to every cell.
+LARGE_SHEET_ROWS = 5000
+WIDTH_SAMPLE_ROWS = 1000
+
 
 class ScenarioReportGenerator:
     """
@@ -487,29 +493,38 @@ class ScenarioReportGenerator:
             bottom=Side(style="thin", color="D9E2F3")
         )
 
+        header_alignment = Alignment(
+            horizontal="center",
+            vertical="center",
+            wrap_text=True,
+        )
+        body_alignment = Alignment(
+            vertical="center",
+            wrap_text=True,
+        )
+
         for sheet in workbook.worksheets:
             sheet.freeze_panes = "A2"
             sheet.sheet_view.showGridLines = False
+            is_large = sheet.max_row > LARGE_SHEET_ROWS
 
             if sheet.max_row:
                 for cell in sheet[1]:
                     cell.fill = header_fill
                     cell.font = header_font
-                    cell.alignment = Alignment(
-                        horizontal="center",
-                        vertical="center",
-                        wrap_text=True,
-                    )
+                    cell.alignment = header_alignment
 
-            for row in sheet.iter_rows():
-                for cell in row:
-                    cell.border = thin_border
-                    cell.alignment = Alignment(
-                        vertical="center",
-                        wrap_text=True,
-                    )
+            if not is_large:
+                for row in sheet.iter_rows():
+                    for cell in row:
+                        cell.border = thin_border
+                        cell.alignment = body_alignment
 
-            for column_cells in sheet.columns:
+            width_rows = WIDTH_SAMPLE_ROWS if is_large else sheet.max_row
+            for column_cells in sheet.iter_cols(
+                min_row=1,
+                max_row=width_rows,
+            ):
                 column_letter = get_column_letter(
                     column_cells[0].column
                 )

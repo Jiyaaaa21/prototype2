@@ -19,6 +19,9 @@ TAGS = {
     "external": ("External source", "ext"),
     "assumption": ("User assumption", "asm"),
     "counterfactual": ("What-if", "cf"),
+    "validated": ("Empirically validated", "obs"),
+    "estimate": ("Model-based estimate", "ext"),
+    "insufficient": ("Insufficient evidence", "asm"),
 }
 
 _ICONS = {  # 24x24 stroke icons
@@ -27,6 +30,8 @@ _ICONS = {  # 24x24 stroke icons
     "tag": '<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/>',
     "users": '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
     "store": '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+    "star": '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+    "ban": '<circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>',
     "truck": '<rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>',
     "percent": '<line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>',
     "pie": '<path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/>',
@@ -121,6 +126,57 @@ h1, h2, h3 {{ letter-spacing: -0.015em; color: {COLORS['text']}; }}
 .tag.ext {{ background: rgba(59,130,246,.15); color: {COLORS['blue']}; }}
 .tag.asm {{ background: rgba(251,191,36,.14); color: {COLORS['amber']}; }}
 .tag.cf  {{ background: rgba(156,163,175,.14); color: {COLORS['muted']}; }}
+
+/* ---------- driver cards ---------- */
+.drv {{ background: {COLORS['panel']}; border: 1px solid {COLORS['border']}; border-radius: 14px; padding: 16px 20px; }}
+.drv-head {{ display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }}
+.drv-rank {{ width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(59,130,246,.16); color: {COLORS['blue']}; font-weight: 700; font-size: .85rem; flex: none; }}
+.drv-name {{ font-weight: 600; font-size: 1.02rem; color: {COLORS['text']}; }}
+.drv-val {{ margin-left: auto; color: {COLORS['muted']}; font-size: .85rem; }}
+.impact {{ font-size: .72rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; }}
+.impact.hi {{ background: rgba(59,130,246,.22); color: #93C5FD; }}
+.impact.md {{ background: rgba(34,211,238,.14); color: {COLORS['cyan']}; }}
+.impact.lo {{ background: rgba(156,163,175,.14); color: {COLORS['muted']}; }}
+.impact.no {{ background: transparent; border: 1px dashed {COLORS['slate']}; color: {COLORS['dim']}; }}
+.drv-dir {{ color: {COLORS['muted']}; font-size: .85rem; margin: 8px 0 6px 40px; }}
+.drv-text {{ color: {COLORS['text']}; font-size: .9rem; line-height: 1.5; margin-left: 40px; }}
+.drv-meta {{ color: {COLORS['dim']}; font-size: .78rem; margin: 10px 0 0 40px; line-height: 1.6; }}
+.drv-meta b {{ color: {COLORS['muted']}; font-weight: 600; }}
+.drv-headline {{ color: {COLORS['text']}; font-size: .95rem; line-height: 1.6; margin: 0 0 4px 0; }}
+
+/* ---------- health banner, insights, actions ---------- */
+.health {{ background: {COLORS['panel']}; border: 1px solid {COLORS['border']}; border-left: 4px solid {COLORS['slate']};
+  border-radius: 14px; padding: 18px 22px; }}
+.health.pw {{ border-left-color: {COLORS['green']}; }}
+.health.na {{ border-left-color: {COLORS['amber']}; }}
+.health.ar {{ border-left-color: {COLORS['red']}; }}
+.health-head {{ display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }}
+.health-label {{ font-size: 1.3rem; font-weight: 700; color: {COLORS['text']}; }}
+.health-trend {{ font-size: .78rem; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+  background: rgba(156,163,175,.14); color: {COLORS['muted']}; }}
+.health-line {{ color: {COLORS['muted']}; font-size: .9rem; line-height: 1.55; margin-top: 8px; }}
+.health-line b {{ color: {COLORS['text']}; font-weight: 600; }}
+.ins, .act {{ background: {COLORS['panel']}; border: 1px solid {COLORS['border']}; border-left: 4px solid {COLORS['slate']};
+  border-radius: 14px; padding: 16px 20px; }}
+.ins.deteriorating {{ border-left-color: {COLORS['red']}; }}
+.ins.attention {{ border-left-color: {COLORS['amber']}; }}
+.ins.improving {{ border-left-color: {COLORS['green']}; }}
+.ins-head, .act-head {{ display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 8px; }}
+.ins-title, .act-title {{ font-weight: 600; font-size: 1rem; color: {COLORS['text']}; }}
+.kind, .status {{ font-size: .72rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: rgba(156,163,175,.14); color: {COLORS['muted']}; }}
+.kind.deteriorating {{ background: rgba(248,113,113,.16); color: {COLORS['red']}; }}
+.kind.attention {{ background: rgba(251,191,36,.16); color: {COLORS['amber']}; }}
+.kind.improving {{ background: rgba(52,211,153,.16); color: {COLORS['green']}; }}
+.status.rec {{ background: rgba(52,211,153,.16); color: {COLORS['green']}; }}
+.status.cond {{ background: rgba(34,211,238,.14); color: {COLORS['cyan']}; }}
+.status.test {{ background: rgba(59,130,246,.18); color: #93C5FD; }}
+.status.inc {{ background: transparent; border: 1px dashed {COLORS['slate']}; color: {COLORS['muted']}; }}
+.status.not {{ background: rgba(248,113,113,.16); color: {COLORS['red']}; }}
+.act-num {{ width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(59,130,246,.16); color: {COLORS['blue']}; font-weight: 700; font-size: .8rem; flex: none; }}
+.row {{ color: {COLORS['text']}; font-size: .88rem; line-height: 1.5; margin-top: 6px; }}
+.row b {{ color: {COLORS['muted']}; font-weight: 600; margin-right: 4px; }}
 
 /* ---------- containers, inputs, buttons ---------- */
 div[data-testid="stVerticalBlockBorderWrapper"] {{

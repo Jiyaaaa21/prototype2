@@ -22,3 +22,7 @@ data/outputs/reports/
 
 # IDE
 .vscode/
+# Generated validation output (regenerate with scripts/run_data_validation.py)
+data/outputs/validation_report.json
+data/outputs/driver_analysis.json
+data/outputs/api_cache/
