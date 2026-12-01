@@ -1,0 +1,9 @@
+/* Design tokens, carried over from src/dashboard/theme.py so both interfaces look the same. */
+:root {
+  --bg: #0a0f1c; --panel: #111827; --panel2: #0f172a; --border: #1f2937;
+  --text: #e5e7eb; --muted: #9ca3af; --dim: #6b7280;
+  --blue: #3b82f6; --cyan: #22d3ee; --green: #34d399; --amber: #fbbf24; --red: #f87171; --slate: #4b5563; --violet: #a78bfa;
+  --radius: 14px; --sidebar: 260px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: dark;
+}

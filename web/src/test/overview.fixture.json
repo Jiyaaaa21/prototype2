@@ -1,0 +1,1130 @@
+{
+  "meta": {
+    "api_version": "api-1.0",
+    "generated_at": "2026-11-29T14:29:41+00:00",
+    "window": {
+      "start": "2017-01",
+      "end": "2018-08"
+    },
+    "comparison_months": 3,
+    "formula_versions": {
+      "kpi": "kpi-1.0",
+      "health": "health-1.0",
+      "drivers": "drivers-1.0"
+    },
+    "dataset_fingerprint": "front-end-fixture"
+  },
+  "kpis": [
+    {
+      "key": "gmv",
+      "name": "Total sales (GMV)",
+      "value": 13541712.780000001,
+      "value_text": "R$ 13.54M",
+      "unit": "BRL",
+      "higher_is_better": true,
+      "definition": "Item prices of all orders placed in the period, before cancellations. Excludes freight.",
+      "limitation": "Merchandise value, not accounting revenue or profit.",
+      "sample_size": 99092,
+      "evidence": "Empirically validated",
+      "vs_previous": {
+        "valid": true,
+        "reason": null,
+        "period": "2018-06 to 2018-08",
+        "previous_period": "2018-03 to 2018-05",
+        "current": 2615317.86,
+        "previous": 2976378.87,
+        "change": -0.12130882047284532,
+        "change_kind": "relative",
+        "change_text": "-12.1%",
+        "status": "declining",
+        "direction": "bad"
+      },
+      "vs_last_year": {
+        "valid": true,
+        "reason": null,
+        "period": "2018-06 to 2018-08",
+        "previous_period": "2017-06 to 2017-08",
+        "current": 2615317.86,
+        "previous": 1505041.76,
+        "change": 0.7377045139265769,
+        "change_kind": "relative",
+        "change_text": "+73.8%",
+        "status": "improving",
+        "direction": "good"
+      },
+      "net_gmv": 13449529.68,
+      "net_gmv_text": "R$ 13.45M after removing canceled and unavailable orders"
+    },
+    {
+      "key": "orders",
+      "name": "Orders",
+      "value": 99092.0,
+      "value_text": "99,092",
+      "unit": "count",
+      "higher_is_better": true,
+      "definition": "Orders placed in the period, all statuses.",
+      "limitation": "Includes canceled and unavailable orders.",
+      "sample_size": 99092,
+      "evidence": "Empirically validated",
+      "vs_previous": {
+        "valid": true,
+        "reason": null,
+        "period": "2018-06 to 2018-08",
+        "previous_period": "2018-03 to 2018-05",
+        "current": 18971.0,
+        "previous": 21023.0,
+        "change": -0.09760738239071493,
+        "change_kind": "relative",
+        "change_text": "-9.8%",
+        "status": "declining",
+        "direction": "bad"
+      },
+      "vs_last_year": {
+        "valid": true,
+        "reason": null,
+        "period": "2018-06 to 2018-08",
+        "previous_period": "2017-06 to 2017-08",
+        "current": 18971.0,
+        "previous": 11602.0,
+        "change": 0.6351491122220306,
+        "change_kind": "relative",
+        "change_text": "+63.5%",
+        "status": "improving",
+        "direction": "good"
+      },
+      "net_gmv": null,
+      "net_gmv_text": null
+    },
+    {
+      "key": "aov",
+      "name": "Average order value",
+      "value": 137.37326673816455,
+      "value_text": "R$ 137.37",
+      "unit": "BRL",
+      "higher_is_better": true,
+      "definition": "Item value per order, excluding freight, canceled and unavailable orders.",
+      "limitation": "Orders are counted once whatever their number of items.",
+      "sample_size": 97905,
+      "evidence": "Empirically validated",
+      "vs_previous": {
+        "valid": true,
+        "reason": null,
+        "period": "2018-06 to 2018-08",
+        "previous_period": "2018-03 to 2018-05",
+        "current": 137.7823235278472,
+        "previous": 141.85065917782026,
+        "change": -0.0286804141309847,
+        "change_kind": "relative",
+        "change_text": "-2.9%",
+        "status": "stable",
+        "direction": "flat"
+      },
+      "vs_last_year": {
+        "valid": true,
+        "reason": null,
+        "period": "2018-06 to 2018-08",
+        "previous_period": "2017-06 to 2017-08",
+        "current": 137.7823235278472,
+        "previous": 130.47795675391754,
+        "change": 0.055981615252496376,
+        "change_kind": "relative",
+        "change_text": "+5.6%",
+        "status": "improving",
+        "direction": "good"
+      },
+      "net_gmv": null,
+      "net_gmv_text": null
+    },
+    {
+      "key": "cancellation_rate",
+      "name": "Cancellation rate",
+      "value": 0.00585314657086344,
+      "value_text": "0.59%",
+      "unit": "ratio",
+      "higher_is_better": false,
+      "definition": "Share of orders placed that were canceled.",
+      "limitation": "Unavailable orders are a separate status and not counted here. No cancellation reason is recorded.",
+      "sample_size": 99092,
+      "evidence": "Empirically validated",
+      "vs_previous": {
+        "valid": true,
+        "reason": null,
+        "period": "2018-06 to 2018-08",
+        "previous_period": "2018-03 to 2018-05",
+        "current": 0.007537820884507933,
+        "previous": 0.0030918517813822957,
+        "change": 0.0044459691031256375,
+        "change_kind": "absolute",
+        "change_text": "+0.4 pp",
+        "status": "declining",
+        "direction": "bad"
+      },
+      "vs_last_year": {
+        "valid": true,
+        "reason": null,
+        "period": "2018-06 to 2018-08",
+        "previous_period": "2017-06 to 2017-08",
+        "current": 0.007537820884507933,
+        "previous": 0.006119634545767971,
+        "change": 0.0014181863387399615,
+        "change_kind": "absolute",
+        "change_text": "+0.1 pp",
+        "status": "stable",
+        "direction": "flat"
+      },
+      "net_gmv": null,
+      "net_gmv_text": null
+    },
+    {
+      "key": "on_time_rate",
+      "name": "On-time delivery",
+      "value": 0.9186927642589109,
+      "value_text": "91.9%",
+      "unit": "ratio",
+      "higher_is_better": true,
+      "definition": "Share of delivered orders that arrived on or before the estimated date.",
+      "limitation": "Orders not yet delivered are not counted, which can flatter the most recent months. The estimate is set by the platform at purchase.",
+      "sample_size": 96203,
+      "evidence": "Empirically validated",
+      "vs_previous": {
+        "valid": true,
+        "reason": null,
+        "period": "2018-06 to 2018-08",
+        "previous_period": "2018-03 to 2018-05",
+        "current": 0.9452238886201151,
+        "previous": 0.8825790754257907,
+        "change": 0.06264481319432436,
+        "change_kind": "absolute",
+        "change_text": "+6.3 pp",
+        "status": "improving",
+        "direction": "good"
+      },
+      "vs_last_year": {
+        "valid": true,
+        "reason": null,
+        "period": "2018-06 to 2018-08",
+        "previous_period": "2017-06 to 2017-08",
+        "current": 0.9452238886201151,
+        "previous": 0.9649107142857143,
+        "change": -0.019686825665599206,
+        "change_kind": "absolute",
+        "change_text": "-2.0 pp",
+        "status": "declining",
+        "direction": "bad"
+      },
+      "net_gmv": null,
+      "net_gmv_text": null
+    },
+    {
+      "key": "satisfaction",
+      "name": "Customer satisfaction",
+      "value": 4.156607511579887,
+      "value_text": "4.16 / 5",
+      "unit": "score",
+      "higher_is_better": true,
+      "definition": "Average review score (1 to 5) of delivered orders, one score per order.",
+      "limitation": "Reviews are voluntary. Orders with several reviews use their average.",
+      "sample_size": 95568,
+      "evidence": "Empirically validated",
+      "vs_previous": {
+        "valid": true,
+        "reason": null,
+        "period": "2018-06 to 2018-08",
+        "previous_period": "2018-03 to 2018-05",
+        "current": 4.3118050307675695,
+        "previous": 4.082411125257075,
+        "change": 0.2293939055104941,
+        "change_kind": "absolute",
+        "change_text": "+0.23",
+        "status": "improving",
+        "direction": "good"
+      },
+      "vs_last_year": {
+        "valid": true,
+        "reason": null,
+        "period": "2018-06 to 2018-08",
+        "previous_period": "2017-06 to 2017-08",
+        "current": 4.3118050307675695,
+        "previous": 4.268378605264736,
+        "change": 0.043426425502833155,
+        "change_kind": "absolute",
+        "change_text": "+0.04",
+        "status": "stable",
+        "direction": "flat"
+      },
+      "net_gmv": null,
+      "net_gmv_text": null
+    }
+  ],
+  "monthly": [
+    {
+      "month": "2016-09",
+      "orders": 4,
+      "gmv": 267.36,
+      "net_gmv": 207.86,
+      "aov": 103.93,
+      "cancellation_rate": 0.5,
+      "on_time_rate": 0.0,
+      "satisfaction": 1.0,
+      "in_window": false,
+      "sparse": true
+    },
+    {
+      "month": "2016-10",
+      "orders": 324,
+      "gmv": 49507.66,
+      "net_gmv": 44507.3,
+      "aov": 153.47344827586207,
+      "cancellation_rate": 0.07407407407407407,
+      "on_time_rate": 0.9886792452830189,
+      "satisfaction": 4.011450381679389,
+      "in_window": false,
+      "sparse": false
+    },
+    {
+      "month": "2016-12",
+      "orders": 1,
+      "gmv": 10.9,
+      "net_gmv": 10.9,
+      "aov": 10.9,
+      "cancellation_rate": 0.0,
+      "on_time_rate": 1.0,
+      "satisfaction": 5.0,
+      "in_window": false,
+      "sparse": true
+    },
+    {
+      "month": "2017-01",
+      "orders": 800,
+      "gmv": 120312.87000000001,
+      "net_gmv": 120098.27000000002,
+      "aov": 152.60263024142316,
+      "cancellation_rate": 0.00375,
+      "on_time_rate": 0.9693333333333334,
+      "satisfaction": 4.199055330634278,
+      "in_window": true,
+      "sparse": false
+    },
+    {
+      "month": "2017-02",
+      "orders": 1780,
+      "gmv": 247303.02000000002,
+      "net_gmv": 244959.35,
+      "aov": 142.58402211874272,
+      "cancellation_rate": 0.009550561797752809,
+      "on_time_rate": 0.9679370840895342,
+      "satisfaction": 4.202678027997566,
+      "in_window": true,
+      "sparse": false
+    },
+    {
+      "month": "2017-03",
+      "orders": 2682,
+      "gmv": 374344.3,
+      "net_gmv": 368341.32,
+      "aov": 140.74945357279327,
+      "cancellation_rate": 0.012304250559284116,
+      "on_time_rate": 0.9442262372348782,
+      "satisfaction": 4.187376335575782,
+      "in_window": true,
+      "sparse": false
+    },
+    {
+      "month": "2017-04",
+      "orders": 2404,
+      "gmv": 359927.23000000004,
+      "net_gmv": 353842.98,
+      "aov": 148.8611611274716,
+      "cancellation_rate": 0.0074875207986688855,
+      "on_time_rate": 0.921406860616587,
+      "satisfaction": 4.137554585152839,
+      "in_window": true,
+      "sparse": false
+    },
+    {
+      "month": "2017-05",
+      "orders": 3700,
+      "gmv": 506071.14,
+      "net_gmv": 503159.19000000006,
+      "aov": 138.2305467032967,
+      "cancellation_rate": 0.007837837837837838,
+      "on_time_rate": 0.9638928067700987,
+      "satisfaction": 4.238487777146106,
+      "in_window": true,
+      "sparse": false
+    },
+    {
+      "month": "2017-06",
+      "orders": 3245,
+      "gmv": 433038.6000000001,
+      "net_gmv": 429916.61000000004,
+      "aov": 134.13934789391578,
+      "cancellation_rate": 0.004930662557781202,
+      "on_time_rate": 0.9614035087719298,
+      "satisfaction": 4.222918675666988,
+      "in_window": true,
+      "sparse": false
+    },
+    {
+      "month": "2017-07",
+      "orders": 4026,
+      "gmv": 498031.48,
+      "net_gmv": 492287.30000000005,
+      "aov": 124.75603142422707,
+      "cancellation_rate": 0.006954793840039742,
+      "on_time_rate": 0.965650826446281,
+      "satisfaction": 4.258415755682805,
+      "in_window": true,
+      "sparse": false
+    },
+    {
+      "month": "2017-08",
+      "orders": 4331,
+      "gmv": 573971.6799999999,
+      "net_gmv": 568245.79,
+      "aov": 133.0163366104869,
+      "cancellation_rate": 0.006234126067882706,
+      "on_time_rate": 0.9668495110899118,
+      "satisfaction": 4.3115246098439375,
+      "in_window": true,
+      "sparse": false
+    },
+    {
+      "month": "2017-09",
+      "orders": 4285,
+      "gmv": 624401.69,
+      "net_gmv": 621415.91,
+      "aov": 147.0110977052283,
+      "cancellation_rate": 0.004667444574095682,
+      "on_time_rate": 0.9479518072289157,
+      "satisfaction": 4.267484215638659,
+      "in_window": true,
+      "sparse": false
+    },
+    {
+      "month": "2017-10",
+      "orders": 4631,
+      "gmv": 664219.43,
+      "net_gmv": 660179.62,
+      "aov": 145.19015174840555,
+      "cancellation_rate": 0.0056143381559058516,
+      "on_time_rate": 0.947074586869138,
+      "satisfaction": 4.205240665766982,
+      "in_window": true,
+      "sparse": false
+    },
+    {
+      "month": "2017-11",
+      "orders": 7544,
+      "gmv": 1010271.37,
+      "net_gmv": 1003862.14,
+      "aov": 135.2731626465436,
+      "cancellation_rate": 0.004904559915164369,
+      "on_time_rate": 0.8568880351262349,
+      "satisfaction": 3.988878143133462,
+      "in_window": true,
+      "sparse": false
+    },
+    {
+      "month": "2017-12",
+      "orders": 5673,
+      "gmv": 743914.1699999999,
+      "net_gmv": 742183.79,
+      "aov": 132.10818618725526,
+      "cancellation_rate": 0.0019390093424995593,
+      "on_time_rate": 0.9161980772719027,
+      "satisfaction": 4.0895440395531955,
+      "in_window": true,
+      "sparse": false
+    },
+    {
+      "month": "2018-01",
+      "orders": 7269,
+      "gmv": 950030.36,
+      "net_gmv": 945456.29,
+      "aov": 131.55089606233477,
+      "cancellation_rate": 0.004677397166047599,
+      "on_time_rate": 0.9343612957985571,
+      "satisfaction": 4.108726650506203,
+      "in_window": true,
+      "sparse": false
+    },
+    {
+      "month": "2018-02",
+      "orders": 6728,
+      "gmv": 844178.71,
+      "net_gmv": 837895.43,
+      "aov": 126.49387530193238,
+      "cancellation_rate": 0.010850178359096314,
+      "on_time_rate": 0.8401220442410374,
+      "satisfaction": 3.8817171251472775,
+      "in_window": true,
+      "sparse": false
+    },
+    {
+      "month": "2018-03",
+      "orders": 7211,
+      "gmv": 983213.4400000001,
+      "net_gmv": 981051.06,
+      "aov": 136.8653822544643,
+      "cancellation_rate": 0.0036056025516571903,
+      "on_time_rate": 0.7863772668856205,
+      "satisfaction": 3.8132556131260795,
+      "in_window": true,
+      "sparse": false
+    },
+    {
+      "month": "2018-04",
+      "orders": 6939,
+      "gmv": 996647.7500000001,
+      "net_gmv": 993592.98,
+      "aov": 143.6035525364937,
+      "cancellation_rate": 0.00216169476869866,
+      "on_time_rate": 0.9468961459252722,
+      "satisfaction": 4.2062351895734595,
+      "in_window": true,
+      "sparse": false
+    },
+    {
+      "month": "2018-05",
+      "orders": 6873,
+      "gmv": 996517.68,
+      "net_gmv": 992871.75,
+      "aov": 145.30539294599737,
+      "cancellation_rate": 0.003491924923614142,
+      "on_time_rate": 0.9176174248036746,
+      "satisfaction": 4.236239214519488,
+      "in_window": true,
+      "sparse": false
+    },
+    {
+      "month": "2018-06",
+      "orders": 6167,
+      "gmv": 865124.31,
+      "net_gmv": 863265.53,
+      "aov": 140.4825923515053,
+      "cancellation_rate": 0.0029187611480460517,
+      "on_time_rate": 0.9863845144356955,
+      "satisfaction": 4.306995884773663,
+      "in_window": true,
+      "sparse": false
+    },
+    {
+      "month": "2018-07",
+      "orders": 6292,
+      "gmv": 895507.22,
+      "net_gmv": 878044.27,
+      "aov": 140.87025028076368,
+      "cancellation_rate": 0.006516211061665607,
+      "on_time_rate": 0.9551656920077972,
+      "satisfaction": 4.318085280182976,
+      "in_window": true,
+      "sparse": false
+    },
+    {
+      "month": "2018-08",
+      "orders": 6512,
+      "gmv": 854686.3300000001,
+      "net_gmv": 848860.1000000001,
+      "aov": 132.20060738202773,
+      "cancellation_rate": 0.012899262899262898,
+      "on_time_rate": 0.8960793575814833,
+      "satisfaction": 4.3103475513428124,
+      "in_window": true,
+      "sparse": false
+    },
+    {
+      "month": "2018-09",
+      "orders": 16,
+      "gmv": 145.0,
+      "net_gmv": 145.0,
+      "aov": 145.0,
+      "cancellation_rate": 0.9375,
+      "on_time_rate": null,
+      "satisfaction": null,
+      "in_window": false,
+      "sparse": true
+    },
+    {
+      "month": "2018-10",
+      "orders": 4,
+      "gmv": 0.0,
+      "net_gmv": 0.0,
+      "aov": null,
+      "cancellation_rate": 1.0,
+      "on_time_rate": null,
+      "satisfaction": null,
+      "in_window": false,
+      "sparse": true
+    }
+  ],
+  "top_kpis": {
+    "headline": [
+      "Sales movement follows order volume: it accounts for 106% of month-to-month movement. 98% of the movement in orders comes from first-time customers.",
+      "Delivery time is the strongest measured driver of customer satisfaction. Orders delivered more than 7 days late average 1.7 out of 5, against 4.3 for on-time orders.",
+      "No link was found between review scores and repeat purchase, so higher satisfaction should not be expected to lift sales on its own."
+    ],
+    "lenses": {
+      "overall": [
+        {
+          "rank": 1,
+          "key": "orders",
+          "name": "Order volume",
+          "current_value": "99,092 orders",
+          "impact_level": "High",
+          "direction": "Moves with net sales (exact identity)",
+          "explanation": "Order volume accounts for 106% of month-to-month movement in net sales. 98% of the movement in orders comes from first-time customers; repeat customers place only 3.4% of orders. Shares can exceed 100% because the other factors partly offset each other.",
+          "affected_components": [
+            "Order & Sales Management",
+            "Product Management",
+            "Customer Management"
+          ],
+          "related_kpis": [
+            "Discounts",
+            "Net sales (GMV)",
+            "First-time-customer orders",
+            "Product prices",
+            "Repeat-customer orders"
+          ],
+          "recommended_action": "Sales follow order volume, and nearly all of it is new-customer volume. This data cannot show which marketing, pricing or discount action would raise it.",
+          "evidence": "Empirically validated",
+          "measure": {
+            "quantity": "share of month-to-month variance in net GMV",
+            "estimate": 1.0625604180660535,
+            "ci": [
+              0.9210650240851009,
+              1.1422016359407172
+            ],
+            "n": 19
+          }
+        },
+        {
+          "rank": 2,
+          "key": "aov",
+          "name": "Average order value",
+          "current_value": "R$ 137.37",
+          "impact_level": "No measurable effect",
+          "direction": "No measurable direction",
+          "explanation": "Order value's share of month-to-month movement in net sales is -5% (95% interval -13% to +8%), which cannot be told apart from zero.",
+          "affected_components": [
+            "Order & Sales Management"
+          ],
+          "related_kpis": [
+            "Net sales (GMV)"
+          ],
+          "recommended_action": "Order value explains little of how sales move; treat it as secondary.",
+          "evidence": "Empirically validated",
+          "measure": {
+            "quantity": "share of month-to-month variance in net GMV",
+            "estimate": -0.05074141562030394,
+            "ci": [
+              -0.12715260039542856,
+              0.07958934461054935
+            ],
+            "n": 19
+          }
+        },
+        {
+          "rank": 3,
+          "key": "completion",
+          "name": "Order completion",
+          "current_value": "98.8% of orders kept",
+          "impact_level": "No measurable effect",
+          "direction": "No measurable direction",
+          "explanation": "Canceled or unavailable orders hold 0.7% of sales value. Order completion's share of monthly movement in net sales is -1% (95% interval -2% to +1%), which cannot be told apart from zero.",
+          "affected_components": [
+            "Order & Sales Management"
+          ],
+          "related_kpis": [
+            "Net sales (GMV)"
+          ],
+          "recommended_action": "Cancellations are a small part of sales value. Reduce them where it is cheap, but this is not a large lever.",
+          "evidence": "Empirically validated",
+          "measure": {
+            "quantity": "share of month-to-month variance in net GMV",
+            "estimate": -0.011819002445749585,
+            "ci": [
+              -0.024762567210679817,
+              0.012522113999756057
+            ],
+            "n": 19
+          }
+        },
+        {
+          "rank": 4,
+          "key": "on_time_rate",
+          "name": "On-time delivery",
+          "current_value": "92.0% of orders on time",
+          "impact_level": "No measurable effect",
+          "direction": "No measurable direction",
+          "explanation": "Late first deliveries are followed by repeat purchase within 180 days at 2.82% against 3.21% for on-time ones (difference -0.39 pp, interval -0.90 to +0.12 pp). This is an association in observed data, not a proven cause.",
+          "affected_components": [
+            "Delivery & Customer Experience",
+            "Customer Management"
+          ],
+          "related_kpis": [
+            "Repeat purchase",
+            "Customer satisfaction"
+          ],
+          "recommended_action": "No effect of late delivery on repeat purchase was detected. Keep delivery performance for its effect on satisfaction, not for an expected effect on sales.",
+          "evidence": "Model-based estimate",
+          "measure": {
+            "quantity": "difference in 180-day repeat rate",
+            "estimate": -0.00389378724502654,
+            "ci": [
+              -0.008951455595466673,
+              0.001163881105413593
+            ],
+            "n": 56123
+          }
+        },
+        {
+          "rank": 5,
+          "key": "satisfaction",
+          "name": "Customer satisfaction",
+          "current_value": "4.16 / 5",
+          "impact_level": "No measurable effect",
+          "direction": "No measurable direction",
+          "explanation": "Customers whose first order scored 2 or less repeat within 180 days at 3.13%, against 3.14% for those scoring 4 or more (difference -0.01 pp, interval -0.44 to +0.41 pp). This is an association in observed data, not a proven cause.",
+          "affected_components": [
+            "Delivery & Customer Experience",
+            "Payment & Revenue Management",
+            "Order & Sales Management",
+            "Customer Management"
+          ],
+          "related_kpis": [
+            "Delivery time",
+            "Freight cost relative to price",
+            "Late delivery",
+            "Items per order",
+            "Order value",
+            "Repeat purchase"
+          ],
+          "recommended_action": "Review scores did not predict repeat purchase, so higher scores alone should not be expected to lift sales.",
+          "evidence": "Model-based estimate",
+          "measure": {
+            "quantity": "difference in 180-day repeat rate",
+            "estimate": -0.00014089251985083956,
+            "ci": [
+              -0.0044311449024051555,
+              0.004149359862703476
+            ],
+            "n": 50801
+          }
+        }
+      ],
+      "satisfaction": [
+        {
+          "rank": 1,
+          "key": "delivery_days",
+          "name": "Delivery time",
+          "current_value": "12.5 days on average",
+          "impact_level": "High",
+          "direction": "Higher delivery time \u2192 lower satisfaction",
+          "explanation": "One standard deviation more delivery time goes with -0.29 standard deviations of review score (interval -0.31 to -0.28), holding the other four factors fixed (n=95,560). Observational association; delivery time and lateness overlap (correlation 0.71), so their separate effects are hard to split.",
+          "affected_components": [
+            "Delivery & Customer Experience"
+          ],
+          "related_kpis": [
+            "Customer satisfaction"
+          ],
+          "recommended_action": "Shortening delivery time shows the largest association with satisfaction. Avoiding deliveries more than 3 days past the estimate matters most: average scores are 2.3 and 1.7 for 3-7 and 7+ days late, against 4.3 on time.",
+          "evidence": "Model-based estimate",
+          "measure": {
+            "quantity": "standardised effect on review score",
+            "estimate": -0.29444256250430534,
+            "ci": [
+              -0.3068389222462773,
+              -0.28204620276233344
+            ],
+            "n": 95560
+          }
+        },
+        {
+          "rank": 2,
+          "key": "n_items",
+          "name": "Items per order",
+          "current_value": "1.14 items on average",
+          "impact_level": "Medium",
+          "direction": "Higher items per order \u2192 lower satisfaction",
+          "explanation": "One standard deviation more items per order goes with -0.14 standard deviations of review score (interval -0.15 to -0.13), holding the other four factors fixed (n=95,560). Observational association; delivery time and lateness overlap (correlation 0.71), so their separate effects are hard to split.",
+          "affected_components": [
+            "Order & Sales Management",
+            "Delivery & Customer Experience"
+          ],
+          "related_kpis": [
+            "Customer satisfaction"
+          ],
+          "recommended_action": "Orders with more items score lower. Investigate whether they ship in parts or arrive late; this data does not say why.",
+          "evidence": "Model-based estimate",
+          "measure": {
+            "quantity": "standardised effect on review score",
+            "estimate": -0.13700114346571976,
+            "ci": [
+              -0.1466571653035211,
+              -0.1273451216279184
+            ],
+            "n": 95560
+          }
+        },
+        {
+          "rank": 3,
+          "key": "late_days",
+          "name": "Late delivery",
+          "current_value": "8.0% of delivered orders late",
+          "impact_level": "Medium",
+          "direction": "Higher late delivery \u2192 lower satisfaction",
+          "explanation": "One standard deviation more late delivery goes with -0.07 standard deviations of review score (interval -0.10 to -0.04), holding the other four factors fixed (n=95,560). Observational association; delivery time and lateness overlap (correlation 0.71), so their separate effects are hard to split.",
+          "affected_components": [
+            "Delivery & Customer Experience",
+            "Customer Management"
+          ],
+          "related_kpis": [
+            "Repeat purchase",
+            "Customer satisfaction"
+          ],
+          "recommended_action": "Missing the delivery estimate is associated with lower scores, most strongly beyond 3 days late. Its separate effect is smaller here because it overlaps with delivery time.",
+          "evidence": "Model-based estimate",
+          "measure": {
+            "quantity": "standardised effect on review score",
+            "estimate": -0.06776858501374698,
+            "ci": [
+              -0.09867159267335364,
+              -0.03686557735414033
+            ],
+            "n": 95560
+          }
+        },
+        {
+          "rank": 4,
+          "key": "freight_ratio",
+          "name": "Freight relative to price",
+          "current_value": "16.6% of item value",
+          "impact_level": "Low",
+          "direction": "Higher freight relative to price \u2192 higher satisfaction",
+          "explanation": "One standard deviation more freight relative to price goes with +0.03 standard deviations of review score (interval +0.02 to +0.04), holding the other four factors fixed (n=95,560). Observational association; delivery time and lateness overlap (correlation 0.71), so their separate effects are hard to split.",
+          "affected_components": [
+            "Payment & Revenue Management",
+            "Delivery & Customer Experience"
+          ],
+          "related_kpis": [
+            "Customer satisfaction"
+          ],
+          "recommended_action": "The association is small and positive, probably reflecting what is in the order, not that higher freight pleases customers. Not an action lever.",
+          "evidence": "Model-based estimate",
+          "measure": {
+            "quantity": "standardised effect on review score",
+            "estimate": 0.028891267997598034,
+            "ci": [
+              0.019643245506106747,
+              0.038139290489089324
+            ],
+            "n": 95560
+          }
+        },
+        {
+          "rank": 5,
+          "key": "order_value",
+          "name": "Order value",
+          "current_value": "R$ 137.37 average",
+          "impact_level": "Low",
+          "direction": "Higher order value \u2192 higher satisfaction",
+          "explanation": "One standard deviation more order value goes with +0.03 standard deviations of review score (interval +0.02 to +0.04), holding the other four factors fixed (n=95,560). Observational association; delivery time and lateness overlap (correlation 0.71), so their separate effects are hard to split.",
+          "affected_components": [
+            "Order & Sales Management",
+            "Delivery & Customer Experience"
+          ],
+          "related_kpis": [
+            "Customer satisfaction"
+          ],
+          "recommended_action": "The association is small. Not a priority lever for satisfaction.",
+          "evidence": "Model-based estimate",
+          "measure": {
+            "quantity": "standardised effect on review score",
+            "estimate": 0.027507329129399842,
+            "ci": [
+              0.0183136652663224,
+              0.03670099299247729
+            ],
+            "n": 95560
+          }
+        }
+      ]
+    },
+    "deferred": {
+      "predictive_importance": "Phase 10 (needs validated predictive models and SHAP)",
+      "sensitivity_to_decisions": "Phase 11 (needs the simulator and Sobol analysis)"
+    }
+  },
+  "assessment": {
+    "health": {
+      "label": "Needs Attention",
+      "trend": "Declining",
+      "triggers": [
+        "Total sales (GMV): declining against the previous 3 months (-12.1%).",
+        "Orders: declining against the previous 3 months (-9.8%).",
+        "Cancellation rate: declining against the previous 3 months (+0.4 pp).",
+        "On-time delivery: declining against the same months last year (-2.0 pp)."
+      ],
+      "main_positive": {
+        "kpi": "on_time_rate",
+        "name": "On-time delivery",
+        "change": 0.06264481319432436,
+        "change_text": "+6.3 pp",
+        "multiple_of_threshold": 6.264481319432435,
+        "against": "the previous 3 months"
+      },
+      "main_concern": {
+        "kpi": "gmv",
+        "name": "Total sales (GMV)",
+        "change": -0.12130882047284532,
+        "change_text": "-12.1%",
+        "multiple_of_threshold": 2.426176409456906,
+        "against": "the previous 3 months"
+      },
+      "context": "Sales are +73.8% against the same months last year (Jun to Aug 2018 against Jun to Aug 2017).",
+      "statuses": {
+        "gmv": {
+          "qoq": {
+            "status": "declining",
+            "change": -0.12130882047284532,
+            "multiple": 2.426176409456906,
+            "reason": null
+          },
+          "yoy": {
+            "status": "improving",
+            "change": 0.7377045139265769,
+            "multiple": 14.754090278531537,
+            "reason": null
+          }
+        },
+        "orders": {
+          "qoq": {
+            "status": "declining",
+            "change": -0.09760738239071493,
+            "multiple": 1.9521476478142985,
+            "reason": null
+          },
+          "yoy": {
+            "status": "improving",
+            "change": 0.6351491122220306,
+            "multiple": 12.702982244440612,
+            "reason": null
+          }
+        },
+        "aov": {
+          "qoq": {
+            "status": "stable",
+            "change": -0.0286804141309847,
+            "multiple": 0.573608282619694,
+            "reason": null
+          },
+          "yoy": {
+            "status": "improving",
+            "change": 0.055981615252496376,
+            "multiple": 1.1196323050499275,
+            "reason": null
+          }
+        },
+        "cancellation_rate": {
+          "qoq": {
+            "status": "declining",
+            "change": 0.0044459691031256375,
+            "multiple": 1.778387641250255,
+            "reason": null
+          },
+          "yoy": {
+            "status": "stable",
+            "change": 0.0014181863387399615,
+            "multiple": 0.5672745354959846,
+            "reason": null
+          }
+        },
+        "on_time_rate": {
+          "qoq": {
+            "status": "improving",
+            "change": 0.06264481319432436,
+            "multiple": 6.264481319432435,
+            "reason": null
+          },
+          "yoy": {
+            "status": "declining",
+            "change": -0.019686825665599206,
+            "multiple": 1.9686825665599206,
+            "reason": null
+          }
+        },
+        "satisfaction": {
+          "qoq": {
+            "status": "improving",
+            "change": 0.2293939055104941,
+            "multiple": 2.293939055104941,
+            "reason": null
+          },
+          "yoy": {
+            "status": "stable",
+            "change": 0.043426425502833155,
+            "multiple": 0.43426425502833155,
+            "reason": null
+          }
+        }
+      },
+      "rules_version": "health-1.0",
+      "thresholds": {
+        "gmv": {
+          "kind": "relative",
+          "limit": 0.05
+        },
+        "orders": {
+          "kind": "relative",
+          "limit": 0.05
+        },
+        "aov": {
+          "kind": "relative",
+          "limit": 0.05
+        },
+        "cancellation_rate": {
+          "kind": "absolute",
+          "limit": 0.0025
+        },
+        "on_time_rate": {
+          "kind": "absolute",
+          "limit": 0.01
+        },
+        "satisfaction": {
+          "kind": "absolute",
+          "limit": 0.1
+        }
+      },
+      "at_risk_sales_drop": -0.2,
+      "rule_note": "The label follows fixed business rules, not a statistical model. At Risk: sales down 20% or more against the previous 3 months, or below the same months last year. Needs Attention: any KPI declining against the previous 3 months, or on-time delivery or satisfaction declining against last year. Otherwise Performing Well."
+    },
+    "insights": [
+      {
+        "id": "sales_and_orders_deteriorating",
+        "kind": "deteriorating",
+        "kpi": "gmv",
+        "title": "Sales and orders",
+        "happened": "Total sales (GMV): R$ 13.54M over the reliable period. Latest 3 months: R$ 2.62M, -12.1% against the previous 3 months (R$ 2.98M) and +73.8% against the same months last year. Orders: 99,092 over the reliable period. Latest 3 months: 18,971, -9.8% against the previous 3 months (21,023) and +63.5% against the same months last year.",
+        "matters": "Sales follow order volume, which accounts for 106% of month-to-month movement. 98% of the movement in orders comes from first-time customers.",
+        "component": "Order & Sales Management",
+        "investigate": "Check whether the movement is seasonal or tied to acquisition: this data holds one earlier year only, so compare first-time-customer orders by month.",
+        "evidence": "Empirically validated",
+        "matters_evidence": "Empirically validated"
+      },
+      {
+        "id": "cancellation_rate_deteriorating",
+        "kind": "deteriorating",
+        "kpi": "cancellation_rate",
+        "title": "Cancellation rate",
+        "happened": "Cancellation rate: 0.59% over the reliable period. Latest 3 months: 0.75%, +0.4 pp against the previous 3 months (0.31%) and +0.1 pp against the same months last year.",
+        "matters": "Canceled or unavailable orders hold 0.7% of sales value.",
+        "component": "Order & Sales Management",
+        "investigate": "Look at which product categories and sellers the extra canceled orders come from.",
+        "evidence": "Empirically validated",
+        "matters_evidence": "Empirically validated"
+      },
+      {
+        "id": "on_time_rate_attention",
+        "kind": "attention",
+        "kpi": "on_time_rate",
+        "title": "On-time delivery",
+        "happened": "On-time delivery: 91.9% over the reliable period. Latest 3 months: 94.5%, +6.3 pp against the previous 3 months (88.3%) and -2.0 pp against the same months last year. Orders delivered more than 3 days late were 2.4% of deliveries in the latest 3 months, against 8.2% in the 3 before.",
+        "matters": "Late deliveries are associated with lower review scores: 2.3 out of 5 for 3-7 days late and 1.7 beyond 7 days, against 4.3 on time.",
+        "component": "Delivery & Customer Experience",
+        "investigate": "Delivery is better than the previous 3 months but still below the same months last year; check whether the recovery holds.",
+        "evidence": "Empirically validated",
+        "matters_evidence": "Model-based estimate"
+      },
+      {
+        "id": "satisfaction_improving",
+        "kind": "improving",
+        "kpi": "satisfaction",
+        "title": "Customer satisfaction",
+        "happened": "Customer satisfaction: 4.16 over the reliable period. Latest 3 months: 4.31, +0.23 against the previous 3 months (4.08) and +0.04 against the same months last year.",
+        "matters": "Review scores did not predict repeat purchase in this data, so satisfaction alone should not be expected to lift sales.",
+        "component": "Delivery & Customer Experience",
+        "investigate": "Find what changed so the improvement is kept.",
+        "evidence": "Empirically validated",
+        "matters_evidence": "Model-based estimate"
+      },
+      {
+        "id": "first_time_dependence",
+        "kind": "structural",
+        "kpi": "orders",
+        "title": "Sales depend on first-time customers",
+        "happened": "Repeat customers place 3.4% of orders and account for 3.0% of sales value.",
+        "matters": "Order volume drives sales, and 98% of the movement in orders comes from first-time customers.",
+        "component": "Customer Management",
+        "investigate": "Check how first-time customers are being acquired. This data has no channel, campaign or traffic information.",
+        "evidence": "Empirically validated",
+        "matters_evidence": "Empirically validated"
+      }
+    ],
+    "actions": [
+      {
+        "id": "late_deliveries",
+        "title": "Hold the delivery improvement and check for shared causes of the remaining late orders",
+        "status": "Recommended with conditions",
+        "conditions": "The data shows how widespread lateness is, not why. Check shared causes (carriers, regions, product types) before seller-specific measures, which would reach few late orders.",
+        "reason": "447 orders (2.4% of deliveries) arrived more than 3 days late in the latest 3 months, against 8.2% in the previous 3. Late orders are spread widely: the 10 sellers with the highest late rate (among 625 with 30+ orders) account for only 2.5% of all such orders in the reliable period.",
+        "benefit": "Orders delivered 3-7 days late average 2.3 out of 5 and those 7+ days late 1.7, against 4.3 on time (an association in observed data). No effect on sales was measured.",
+        "trade_off": "The cost and any side effects (for example on seller supply) are not measurable from this data.",
+        "supporting": [
+          "On-time delivery rate",
+          "Customer satisfaction"
+        ],
+        "evidence": "Model-based estimate",
+        "priority": 1,
+        "next_step": null
+      },
+      {
+        "id": "price_and_discounts",
+        "title": "Test price or discount changes before rolling them out",
+        "status": "Requires further testing",
+        "conditions": "",
+        "reason": "The data holds no price experiments or discount records, so their effect on orders cannot be measured from history.",
+        "benefit": "Cannot be quantified from history. The What-if page can explore it using a literature-based elasticity (an assumption-based simulation).",
+        "trade_off": "Lower prices reduce value per order, and the demand response is uncertain.",
+        "supporting": [
+          "Average order value",
+          "Orders"
+        ],
+        "evidence": "Insufficient evidence",
+        "priority": 2,
+        "next_step": null
+      },
+      {
+        "id": "order_volume",
+        "title": "Find out why order volume slipped",
+        "status": "Inconclusive due to insufficient evidence",
+        "conditions": "",
+        "reason": "Orders are -9.8% against the previous 3 months (21,023 to 18,971) but +63.5% against the same months last year. 98% of the movement in orders comes from first-time customers.",
+        "benefit": "Cannot be quantified: the data has no traffic, campaign or price history that could explain the change.",
+        "trade_off": "None assessed.",
+        "supporting": [
+          "Orders",
+          "Total sales (GMV)"
+        ],
+        "evidence": "Insufficient evidence",
+        "priority": 3,
+        "next_step": "Track first-time customers by month and add acquisition-channel data if it exists."
+      },
+      {
+        "id": "satisfaction_as_sales_lever",
+        "title": "Do not rely on review scores to lift sales",
+        "status": "Not recommended",
+        "conditions": "",
+        "reason": "Customers whose first order scored 2 or less repeated within 180 days at 3.13%, against 3.14% for those scoring 4 or more (difference -0.01 pp, 95% interval -0.44 to +0.41 pp).",
+        "benefit": "No sales benefit was measured.",
+        "trade_off": "Review scores still reflect delivery experience, so this is not a reason to ignore them.",
+        "supporting": [
+          "Customer satisfaction"
+        ],
+        "evidence": "Model-based estimate",
+        "priority": 4,
+        "next_step": null
+      }
+    ]
+  }
+}

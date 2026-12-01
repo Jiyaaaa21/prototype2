@@ -1,0 +1,33 @@
+.app { display: flex; min-height: 100%; }
+.sidebar { width: var(--sidebar); flex: none; background: var(--panel2); border-right: 1px solid var(--border); padding: 20px 14px;
+  position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: 22px; }
+.brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px; }
+.brand-mark { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--blue), var(--cyan)); flex: none; }
+.brand-name { font-weight: 700; font-size: 1.05rem; }
+.brand-sub { color: var(--dim); font-size: .72rem; line-height: 1.2; }
+.nav { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.nav-link { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; color: var(--muted); text-decoration: none; font-size: .92rem; }
+.nav-link:hover { background: rgba(59, 130, 246, .08); color: var(--text); }
+.nav-link[aria-current="page"] { background: rgba(59, 130, 246, .16); color: var(--text); }
+.nav-link svg { flex: none; }
+main { flex: 1; min-width: 0; padding: 28px 36px 64px; max-width: 1280px; }
+main:focus { outline: none; }
+.menu-btn { display: none; position: fixed; top: 12px; left: 12px; z-index: 30; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 8px; cursor: pointer; }
+.scrim { display: none; }
+
+@media (max-width: 1023px) {
+  :root { --sidebar: 72px; }
+  .brand-text, .nav-link span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  .nav-link { justify-content: center; }
+  main { padding: 24px 20px 56px; }
+}
+@media (max-width: 639px) {
+  :root { --sidebar: 260px; }
+  .sidebar { position: fixed; left: 0; top: 0; z-index: 40; transform: translateX(-100%); transition: transform .2s; }
+  .sidebar.open { transform: none; }
+  .brand-text, .nav-link span { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+  .nav-link { justify-content: flex-start; }
+  .menu-btn { display: block; }
+  .scrim { display: block; position: fixed; inset: 0; background: rgba(0, 0, 0, .55); z-index: 35; }
+  main { padding: 60px 14px 48px; }
+}

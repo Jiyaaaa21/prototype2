@@ -1,0 +1,1012 @@
+{
+  "components": {
+    "schemas": {
+      "Action": {
+        "additionalProperties": false,
+        "properties": {
+          "benefit": {
+            "title": "Benefit",
+            "type": "string"
+          },
+          "conditions": {
+            "title": "Conditions",
+            "type": "string"
+          },
+          "evidence": {
+            "title": "Evidence",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "next_step": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Step"
+          },
+          "priority": {
+            "title": "Priority",
+            "type": "integer"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "Recommended",
+              "Recommended with conditions",
+              "Requires further testing",
+              "Inconclusive due to insufficient evidence",
+              "Not recommended"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "supporting": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Supporting",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "trade_off": {
+            "title": "Trade Off",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "status",
+          "conditions",
+          "reason",
+          "benefit",
+          "trade_off",
+          "supporting",
+          "evidence",
+          "priority"
+        ],
+        "title": "Action",
+        "type": "object"
+      },
+      "Assessment": {
+        "additionalProperties": false,
+        "properties": {
+          "actions": {
+            "items": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "title": "Actions",
+            "type": "array"
+          },
+          "health": {
+            "$ref": "#/components/schemas/Health"
+          },
+          "insights": {
+            "items": {
+              "$ref": "#/components/schemas/Insight"
+            },
+            "title": "Insights",
+            "type": "array"
+          }
+        },
+        "required": [
+          "health",
+          "insights",
+          "actions"
+        ],
+        "title": "Assessment",
+        "type": "object"
+      },
+      "Compare": {
+        "additionalProperties": false,
+        "description": "One comparison of a KPI (against the previous period, or against last year).",
+        "properties": {
+          "change": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change"
+          },
+          "change_kind": {
+            "enum": [
+              "relative",
+              "absolute"
+            ],
+            "title": "Change Kind",
+            "type": "string"
+          },
+          "change_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change Text"
+          },
+          "current": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current"
+          },
+          "direction": {
+            "enum": [
+              "good",
+              "bad",
+              "flat",
+              "none"
+            ],
+            "title": "Direction",
+            "type": "string"
+          },
+          "period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Period"
+          },
+          "previous": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous"
+          },
+          "previous_period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous Period"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "status": {
+            "enum": [
+              "improving",
+              "stable",
+              "declining",
+              "unavailable"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "valid": {
+            "title": "Valid",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "valid",
+          "reason",
+          "period",
+          "previous_period",
+          "current",
+          "previous",
+          "change",
+          "change_kind",
+          "change_text",
+          "status",
+          "direction"
+        ],
+        "title": "Compare",
+        "type": "object"
+      },
+      "Health": {
+        "additionalProperties": false,
+        "properties": {
+          "at_risk_sales_drop": {
+            "title": "At Risk Sales Drop",
+            "type": "number"
+          },
+          "context": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Context"
+          },
+          "label": {
+            "enum": [
+              "Performing Well",
+              "Needs Attention",
+              "At Risk",
+              "Not assessed"
+            ],
+            "title": "Label",
+            "type": "string"
+          },
+          "main_concern": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Mover"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "main_positive": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Mover"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rule_note": {
+            "title": "Rule Note",
+            "type": "string"
+          },
+          "rules_version": {
+            "title": "Rules Version",
+            "type": "string"
+          },
+          "statuses": {
+            "additionalProperties": true,
+            "title": "Statuses",
+            "type": "object"
+          },
+          "thresholds": {
+            "additionalProperties": true,
+            "title": "Thresholds",
+            "type": "object"
+          },
+          "trend": {
+            "title": "Trend",
+            "type": "string"
+          },
+          "triggers": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Triggers",
+            "type": "array"
+          }
+        },
+        "required": [
+          "label",
+          "trend",
+          "triggers",
+          "main_positive",
+          "main_concern",
+          "context",
+          "statuses",
+          "rules_version",
+          "thresholds",
+          "at_risk_sales_drop",
+          "rule_note"
+        ],
+        "title": "Health",
+        "type": "object"
+      },
+      "Insight": {
+        "additionalProperties": false,
+        "properties": {
+          "component": {
+            "title": "Component",
+            "type": "string"
+          },
+          "evidence": {
+            "title": "Evidence",
+            "type": "string"
+          },
+          "happened": {
+            "title": "Happened",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "investigate": {
+            "title": "Investigate",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "deteriorating",
+              "attention",
+              "improving",
+              "structural"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "kpi": {
+            "title": "Kpi",
+            "type": "string"
+          },
+          "matters": {
+            "title": "Matters",
+            "type": "string"
+          },
+          "matters_evidence": {
+            "title": "Matters Evidence",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "kpi",
+          "title",
+          "happened",
+          "matters",
+          "component",
+          "investigate",
+          "evidence",
+          "matters_evidence"
+        ],
+        "title": "Insight",
+        "type": "object"
+      },
+      "KPI": {
+        "additionalProperties": false,
+        "properties": {
+          "definition": {
+            "title": "Definition",
+            "type": "string"
+          },
+          "evidence": {
+            "title": "Evidence",
+            "type": "string"
+          },
+          "higher_is_better": {
+            "title": "Higher Is Better",
+            "type": "boolean"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "limitation": {
+            "title": "Limitation",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "net_gmv": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Net Gmv"
+          },
+          "net_gmv_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Net Gmv Text"
+          },
+          "sample_size": {
+            "title": "Sample Size",
+            "type": "integer"
+          },
+          "unit": {
+            "enum": [
+              "BRL",
+              "count",
+              "ratio",
+              "score"
+            ],
+            "title": "Unit",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          },
+          "value_text": {
+            "title": "Value Text",
+            "type": "string"
+          },
+          "vs_last_year": {
+            "$ref": "#/components/schemas/Compare"
+          },
+          "vs_previous": {
+            "$ref": "#/components/schemas/Compare"
+          }
+        },
+        "required": [
+          "key",
+          "name",
+          "value",
+          "value_text",
+          "unit",
+          "higher_is_better",
+          "definition",
+          "limitation",
+          "sample_size",
+          "evidence",
+          "vs_previous",
+          "vs_last_year"
+        ],
+        "title": "KPI",
+        "type": "object"
+      },
+      "Measure": {
+        "additionalProperties": false,
+        "properties": {
+          "ci": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Ci",
+            "type": "array"
+          },
+          "estimate": {
+            "title": "Estimate",
+            "type": "number"
+          },
+          "n": {
+            "title": "N",
+            "type": "integer"
+          },
+          "quantity": {
+            "title": "Quantity",
+            "type": "string"
+          }
+        },
+        "required": [
+          "quantity",
+          "estimate",
+          "ci",
+          "n"
+        ],
+        "title": "Measure",
+        "type": "object"
+      },
+      "Meta": {
+        "additionalProperties": false,
+        "properties": {
+          "api_version": {
+            "title": "Api Version",
+            "type": "string"
+          },
+          "comparison_months": {
+            "title": "Comparison Months",
+            "type": "integer"
+          },
+          "dataset_fingerprint": {
+            "title": "Dataset Fingerprint",
+            "type": "string"
+          },
+          "formula_versions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Formula Versions",
+            "type": "object"
+          },
+          "generated_at": {
+            "title": "Generated At",
+            "type": "string"
+          },
+          "window": {
+            "$ref": "#/components/schemas/Window"
+          }
+        },
+        "required": [
+          "api_version",
+          "generated_at",
+          "window",
+          "comparison_months",
+          "formula_versions",
+          "dataset_fingerprint"
+        ],
+        "title": "Meta",
+        "type": "object"
+      },
+      "MonthlyPoint": {
+        "additionalProperties": false,
+        "properties": {
+          "aov": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Aov"
+          },
+          "cancellation_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cancellation Rate"
+          },
+          "gmv": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gmv"
+          },
+          "in_window": {
+            "title": "In Window",
+            "type": "boolean"
+          },
+          "month": {
+            "title": "Month",
+            "type": "string"
+          },
+          "net_gmv": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Net Gmv"
+          },
+          "on_time_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "On Time Rate"
+          },
+          "orders": {
+            "title": "Orders",
+            "type": "integer"
+          },
+          "satisfaction": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Satisfaction"
+          },
+          "sparse": {
+            "title": "Sparse",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "month",
+          "orders",
+          "gmv",
+          "net_gmv",
+          "aov",
+          "cancellation_rate",
+          "on_time_rate",
+          "satisfaction",
+          "in_window",
+          "sparse"
+        ],
+        "title": "MonthlyPoint",
+        "type": "object"
+      },
+      "Mover": {
+        "additionalProperties": false,
+        "properties": {
+          "against": {
+            "title": "Against",
+            "type": "string"
+          },
+          "change": {
+            "title": "Change",
+            "type": "number"
+          },
+          "change_text": {
+            "title": "Change Text",
+            "type": "string"
+          },
+          "kpi": {
+            "title": "Kpi",
+            "type": "string"
+          },
+          "multiple_of_threshold": {
+            "title": "Multiple Of Threshold",
+            "type": "number"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kpi",
+          "name",
+          "change",
+          "change_text",
+          "multiple_of_threshold",
+          "against"
+        ],
+        "title": "Mover",
+        "type": "object"
+      },
+      "Overview": {
+        "additionalProperties": false,
+        "properties": {
+          "assessment": {
+            "$ref": "#/components/schemas/Assessment"
+          },
+          "kpis": {
+            "items": {
+              "$ref": "#/components/schemas/KPI"
+            },
+            "title": "Kpis",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          },
+          "monthly": {
+            "items": {
+              "$ref": "#/components/schemas/MonthlyPoint"
+            },
+            "title": "Monthly",
+            "type": "array"
+          },
+          "top_kpis": {
+            "$ref": "#/components/schemas/TopKPIs"
+          }
+        },
+        "required": [
+          "meta",
+          "kpis",
+          "monthly",
+          "top_kpis",
+          "assessment"
+        ],
+        "title": "Overview",
+        "type": "object"
+      },
+      "RankedKPI": {
+        "additionalProperties": false,
+        "properties": {
+          "affected_components": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Affected Components",
+            "type": "array"
+          },
+          "current_value": {
+            "title": "Current Value",
+            "type": "string"
+          },
+          "direction": {
+            "title": "Direction",
+            "type": "string"
+          },
+          "evidence": {
+            "title": "Evidence",
+            "type": "string"
+          },
+          "explanation": {
+            "title": "Explanation",
+            "type": "string"
+          },
+          "impact_level": {
+            "enum": [
+              "High",
+              "Medium",
+              "Low",
+              "No measurable effect"
+            ],
+            "title": "Impact Level",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "measure": {
+            "$ref": "#/components/schemas/Measure"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "rank": {
+            "title": "Rank",
+            "type": "integer"
+          },
+          "recommended_action": {
+            "title": "Recommended Action",
+            "type": "string"
+          },
+          "related_kpis": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Related Kpis",
+            "type": "array"
+          }
+        },
+        "required": [
+          "rank",
+          "key",
+          "name",
+          "current_value",
+          "impact_level",
+          "direction",
+          "explanation",
+          "affected_components",
+          "related_kpis",
+          "recommended_action",
+          "evidence",
+          "measure"
+        ],
+        "title": "RankedKPI",
+        "type": "object"
+      },
+      "Status": {
+        "additionalProperties": false,
+        "properties": {
+          "api_version": {
+            "title": "Api Version",
+            "type": "string"
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail"
+          },
+          "generated_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Generated At"
+          },
+          "state": {
+            "enum": [
+              "preparing",
+              "ready",
+              "failed"
+            ],
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "state",
+          "api_version"
+        ],
+        "title": "Status",
+        "type": "object"
+      },
+      "TopKPIs": {
+        "additionalProperties": false,
+        "properties": {
+          "deferred": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Deferred",
+            "type": "object"
+          },
+          "headline": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Headline",
+            "type": "array"
+          },
+          "lenses": {
+            "additionalProperties": {
+              "items": {
+                "$ref": "#/components/schemas/RankedKPI"
+              },
+              "type": "array"
+            },
+            "propertyNames": {
+              "enum": [
+                "overall",
+                "satisfaction"
+              ]
+            },
+            "title": "Lenses",
+            "type": "object"
+          }
+        },
+        "required": [
+          "headline",
+          "lenses",
+          "deferred"
+        ],
+        "title": "TopKPIs",
+        "type": "object"
+      },
+      "Window": {
+        "additionalProperties": false,
+        "properties": {
+          "end": {
+            "title": "End",
+            "type": "string"
+          },
+          "start": {
+            "title": "Start",
+            "type": "string"
+          }
+        },
+        "required": [
+          "start",
+          "end"
+        ],
+        "title": "Window",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "BizTwin API",
+    "version": "api-1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/overview": {
+      "get": {
+        "operationId": "overview_api_overview_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Overview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Preparation failed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Still preparing"
+          }
+        },
+        "summary": "Overview",
+        "tags": [
+          "overview"
+        ]
+      }
+    },
+    "/api/status": {
+      "get": {
+        "operationId": "status_api_status_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Status",
+        "tags": [
+          "system"
+        ]
+      }
+    }
+  }
+}
