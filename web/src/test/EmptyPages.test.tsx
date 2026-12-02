@@ -3,7 +3,6 @@ import { App } from "../App";
 import { fixture, jsonResponse, mockFetch, renderApp } from "./helpers";
 
 const PAGES: [string, string, string, RegExp][] = [
-  ["/performance", "Business Performance", "Not available in this version yet", /being moved/],
   ["/components", "Business Components", "Not available in this version yet", /being moved/],
   ["/what-if", "What-If Simulation", "Not available in this version yet", /being moved/],
   ["/predictive", "Predictive Insights", "Planned", /validated/],

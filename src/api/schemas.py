@@ -172,3 +172,162 @@ class Status(Strict):
     detail: str | None = None
     api_version: str
     generated_at: str | None = None
+
+
+# ---------------------------------------------------------------- performance
+class PerformanceMeta(Strict):
+    api_version: str
+    generated_at: str
+    window: Window
+    formula_versions: dict[str, str]
+    dataset_fingerprint: str
+
+
+class PerfKPI(Strict):
+    key: str
+    name: str
+    value: float | None
+    value_text: str
+    availability: str
+    definition: str
+    limitation: str
+    sample_size: int
+    evidence: str
+
+
+class CategoryRow(Strict):
+    category: str
+    gmv: float
+    share: float
+    orders: int
+
+
+class CategoryBlock(Strict):
+    top: list[CategoryRow]
+    other_share: float
+    uncategorised_share: float
+    named_categories: int
+    top5_share: float
+    total_gmv: float
+    summary: str
+    availability: str
+    limitation: str
+
+
+class SellerRow(Strict):
+    seller_id: str
+    gmv: float
+    share: float
+    orders: int
+
+
+class SellerBlock(Strict):
+    count: int
+    top_fraction: float
+    top_fraction_sellers: int
+    top_fraction_share: float
+    largest_share: float
+    top: list[SellerRow]
+    summary: str
+    availability: str
+    limitation: str
+
+
+class SalesMonth(Strict):
+    month: str
+    orders: int
+    gmv: float
+    net_gmv: float
+    aov: float | None
+    first_time_orders: int
+    repeat_orders: int
+
+
+class SalesCustomers(Strict):
+    kpis: list[PerfKPI]
+    category: CategoryBlock
+    sellers: SellerBlock
+    monthly: list[SalesMonth]
+
+
+class StatusMonth(Strict):
+    month: str
+    delivered: int
+    canceled: int
+    unavailable: int
+    in_progress: int
+    other: int
+
+
+class StatusBlock(Strict):
+    totals: dict[str, int]
+    monthly: list[StatusMonth]
+
+
+class Bucket(Strict):
+    label: str
+    orders: int
+    share: float | None
+
+
+class DeliveryMonth(Strict):
+    month: str
+    delivered: int
+    mean_days: float
+    median_days: float
+    p90_days: float
+    late_share: float
+    late_3d_share: float
+
+
+class DeliveryBlock(Strict):
+    n: int
+    late_days: float
+    buckets: list[Bucket]
+    monthly: list[DeliveryMonth]
+
+
+class LateBin(Strict):
+    label: str
+    sellers: int
+
+
+class SellerLateness(Strict):
+    eligible: int
+    min_orders: int
+    late_days: float
+    median_late_rate: float | None
+    p90_late_rate: float | None
+    bins: list[LateBin]
+    summary: str
+
+
+class PaymentMethod(Strict):
+    type: str
+    value: float
+    share: float | None
+    payments: int
+
+
+class Payments(Strict):
+    methods: list[PaymentMethod]
+    total_value: float
+    orders_with_payment: int
+    avg_card_installments: float | None
+    summary: str
+    availability: str
+    limitation: str
+
+
+class OrdersOperations(Strict):
+    kpis: list[PerfKPI]
+    status: StatusBlock
+    delivery: DeliveryBlock
+    sellers: SellerLateness
+    payments: Payments
+
+
+class Performance(Strict):
+    meta: PerformanceMeta
+    sales_customers: SalesCustomers
+    orders_operations: OrdersOperations

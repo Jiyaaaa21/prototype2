@@ -5,7 +5,7 @@ import type { MonthlyPoint } from "../api/types";
 const C = { blue: "#3B82F6", cyan: "#22D3EE", amber: "#FBBF24", grid: "#1F2937", axis: "#9CA3AF" };
 const pct = (v: number) => `${(v * 100).toFixed(1)}%`;
 
-function Chart({ title, caption, children }: { title: string; caption: string; children: React.ReactNode }) {
+export function Chart({ title, caption, children }: { title: string; caption: string; children: React.ReactNode }) {
   return (
     <figure className="card chart" role="group" aria-label={title}>
       <h3>{title}</h3>

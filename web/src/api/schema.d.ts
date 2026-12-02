@@ -21,6 +21,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/performance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Performance */
+        get: operations["performance_api_performance_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/status": {
         parameters: {
             query?: never;
@@ -78,6 +95,47 @@ export interface components {
             /** Insights */
             insights: components["schemas"]["Insight"][];
         };
+        /** Bucket */
+        Bucket: {
+            /** Label */
+            label: string;
+            /** Orders */
+            orders: number;
+            /** Share */
+            share: number | null;
+        };
+        /** CategoryBlock */
+        CategoryBlock: {
+            /** Availability */
+            availability: string;
+            /** Limitation */
+            limitation: string;
+            /** Named Categories */
+            named_categories: number;
+            /** Other Share */
+            other_share: number;
+            /** Summary */
+            summary: string;
+            /** Top */
+            top: components["schemas"]["CategoryRow"][];
+            /** Top5 Share */
+            top5_share: number;
+            /** Total Gmv */
+            total_gmv: number;
+            /** Uncategorised Share */
+            uncategorised_share: number;
+        };
+        /** CategoryRow */
+        CategoryRow: {
+            /** Category */
+            category: string;
+            /** Gmv */
+            gmv: number;
+            /** Orders */
+            orders: number;
+            /** Share */
+            share: number;
+        };
         /**
          * Compare
          * @description One comparison of a KPI (against the previous period, or against last year).
@@ -114,6 +172,34 @@ export interface components {
             status: "improving" | "stable" | "declining" | "unavailable";
             /** Valid */
             valid: boolean;
+        };
+        /** DeliveryBlock */
+        DeliveryBlock: {
+            /** Buckets */
+            buckets: components["schemas"]["Bucket"][];
+            /** Late Days */
+            late_days: number;
+            /** Monthly */
+            monthly: components["schemas"]["DeliveryMonth"][];
+            /** N */
+            n: number;
+        };
+        /** DeliveryMonth */
+        DeliveryMonth: {
+            /** Delivered */
+            delivered: number;
+            /** Late 3D Share */
+            late_3d_share: number;
+            /** Late Share */
+            late_share: number;
+            /** Mean Days */
+            mean_days: number;
+            /** Median Days */
+            median_days: number;
+            /** Month */
+            month: string;
+            /** P90 Days */
+            p90_days: number;
         };
         /** Health */
         Health: {
@@ -203,6 +289,13 @@ export interface components {
             vs_last_year: components["schemas"]["Compare"];
             vs_previous: components["schemas"]["Compare"];
         };
+        /** LateBin */
+        LateBin: {
+            /** Label */
+            label: string;
+            /** Sellers */
+            sellers: number;
+        };
         /** Measure */
         Measure: {
             /** Ci */
@@ -268,6 +361,15 @@ export interface components {
             /** Name */
             name: string;
         };
+        /** OrdersOperations */
+        OrdersOperations: {
+            delivery: components["schemas"]["DeliveryBlock"];
+            /** Kpis */
+            kpis: components["schemas"]["PerfKPI"][];
+            payments: components["schemas"]["Payments"];
+            sellers: components["schemas"]["SellerLateness"];
+            status: components["schemas"]["StatusBlock"];
+        };
         /** Overview */
         Overview: {
             assessment: components["schemas"]["Assessment"];
@@ -277,6 +379,75 @@ export interface components {
             /** Monthly */
             monthly: components["schemas"]["MonthlyPoint"][];
             top_kpis: components["schemas"]["TopKPIs"];
+        };
+        /** PaymentMethod */
+        PaymentMethod: {
+            /** Payments */
+            payments: number;
+            /** Share */
+            share: number | null;
+            /** Type */
+            type: string;
+            /** Value */
+            value: number;
+        };
+        /** Payments */
+        Payments: {
+            /** Availability */
+            availability: string;
+            /** Avg Card Installments */
+            avg_card_installments: number | null;
+            /** Limitation */
+            limitation: string;
+            /** Methods */
+            methods: components["schemas"]["PaymentMethod"][];
+            /** Orders With Payment */
+            orders_with_payment: number;
+            /** Summary */
+            summary: string;
+            /** Total Value */
+            total_value: number;
+        };
+        /** PerfKPI */
+        PerfKPI: {
+            /** Availability */
+            availability: string;
+            /** Definition */
+            definition: string;
+            /** Evidence */
+            evidence: string;
+            /** Key */
+            key: string;
+            /** Limitation */
+            limitation: string;
+            /** Name */
+            name: string;
+            /** Sample Size */
+            sample_size: number;
+            /** Value */
+            value: number | null;
+            /** Value Text */
+            value_text: string;
+        };
+        /** Performance */
+        Performance: {
+            meta: components["schemas"]["PerformanceMeta"];
+            orders_operations: components["schemas"]["OrdersOperations"];
+            sales_customers: components["schemas"]["SalesCustomers"];
+        };
+        /** PerformanceMeta */
+        PerformanceMeta: {
+            /** Api Version */
+            api_version: string;
+            /** Dataset Fingerprint */
+            dataset_fingerprint: string;
+            /** Formula Versions */
+            formula_versions: {
+                [key: string]: string;
+            };
+            /** Generated At */
+            generated_at: string;
+            window: components["schemas"]["Window"];
         };
         /** RankedKPI */
         RankedKPI: {
@@ -307,6 +478,81 @@ export interface components {
             /** Related Kpis */
             related_kpis: string[];
         };
+        /** SalesCustomers */
+        SalesCustomers: {
+            category: components["schemas"]["CategoryBlock"];
+            /** Kpis */
+            kpis: components["schemas"]["PerfKPI"][];
+            /** Monthly */
+            monthly: components["schemas"]["SalesMonth"][];
+            sellers: components["schemas"]["SellerBlock"];
+        };
+        /** SalesMonth */
+        SalesMonth: {
+            /** Aov */
+            aov: number | null;
+            /** First Time Orders */
+            first_time_orders: number;
+            /** Gmv */
+            gmv: number;
+            /** Month */
+            month: string;
+            /** Net Gmv */
+            net_gmv: number;
+            /** Orders */
+            orders: number;
+            /** Repeat Orders */
+            repeat_orders: number;
+        };
+        /** SellerBlock */
+        SellerBlock: {
+            /** Availability */
+            availability: string;
+            /** Count */
+            count: number;
+            /** Largest Share */
+            largest_share: number;
+            /** Limitation */
+            limitation: string;
+            /** Summary */
+            summary: string;
+            /** Top */
+            top: components["schemas"]["SellerRow"][];
+            /** Top Fraction */
+            top_fraction: number;
+            /** Top Fraction Sellers */
+            top_fraction_sellers: number;
+            /** Top Fraction Share */
+            top_fraction_share: number;
+        };
+        /** SellerLateness */
+        SellerLateness: {
+            /** Bins */
+            bins: components["schemas"]["LateBin"][];
+            /** Eligible */
+            eligible: number;
+            /** Late Days */
+            late_days: number;
+            /** Median Late Rate */
+            median_late_rate: number | null;
+            /** Min Orders */
+            min_orders: number;
+            /** P90 Late Rate */
+            p90_late_rate: number | null;
+            /** Summary */
+            summary: string;
+        };
+        /** SellerRow */
+        SellerRow: {
+            /** Gmv */
+            gmv: number;
+            /** Orders */
+            orders: number;
+            /** Seller Id */
+            seller_id: string;
+            /** Share */
+            share: number;
+        };
         /** Status */
         Status: {
             /** Api Version */
@@ -320,6 +566,30 @@ export interface components {
              * @enum {string}
              */
             state: "preparing" | "ready" | "failed";
+        };
+        /** StatusBlock */
+        StatusBlock: {
+            /** Monthly */
+            monthly: components["schemas"]["StatusMonth"][];
+            /** Totals */
+            totals: {
+                [key: string]: number;
+            };
+        };
+        /** StatusMonth */
+        StatusMonth: {
+            /** Canceled */
+            canceled: number;
+            /** Delivered */
+            delivered: number;
+            /** In Progress */
+            in_progress: number;
+            /** Month */
+            month: string;
+            /** Other */
+            other: number;
+            /** Unavailable */
+            unavailable: number;
         };
         /** TopKPIs */
         TopKPIs: {
@@ -366,6 +636,44 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Overview"];
+                };
+            };
+            /** @description Preparation failed */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+            /** @description Still preparing */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+        };
+    };
+    performance_api_performance_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Performance"];
                 };
             };
             /** @description Preparation failed */

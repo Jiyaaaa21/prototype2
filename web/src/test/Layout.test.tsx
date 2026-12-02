@@ -30,7 +30,7 @@ test("branding only: no profile, account or login control", () => {
 });
 
 test("keyboard users get a skip link and the menu button toggles the drawer", async () => {
-  renderApp(<App />, "/performance");
+  renderApp(<App />, "/what-if");
   expect(screen.getByRole("link", { name: "Skip to content" })).toHaveAttribute("href", "#main");
   const btn = screen.getByRole("button", { name: "Open navigation" });
   expect(btn).toHaveAttribute("aria-expanded", "false");

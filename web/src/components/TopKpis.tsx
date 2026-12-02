@@ -1,5 +1,5 @@
-import { useRef, useState } from "react";
-import type { KeyboardEvent } from "react";
+import { useState } from "react";
+import { Tabs } from "./Tabs";
 import { signed } from "../format";
 import type { Lens, RankedKPI, TopKPIs } from "../api/types";
 
@@ -39,30 +39,11 @@ export function RankedCard({ r }: { r: RankedKPI }) {
 
 export function TopKpis({ data }: { data: TopKPIs }) {
   const [lens, setLens] = useState<Lens>("overall");
-  const refs = useRef<Record<string, HTMLButtonElement | null>>({});
-
-  function onKeyDown(e: KeyboardEvent<HTMLButtonElement>, index: number) {
-    const move = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: TABS.length - 1 }[e.key];
-    if (move === undefined) return;
-    e.preventDefault();
-    const next = TABS[(move + TABS.length) % TABS.length];
-    setLens(next.id);
-    refs.current[next.id]?.focus();
-  }
-
   return (
     <section className="section" aria-labelledby="top-title">
       <h2 id="top-title">What impacts your business the most?</h2>
       {data.headline.map((h) => <p key={h} className="headline">{h}</p>)}
-      <div role="tablist" aria-label="Ranking view" className="tabs">
-        {TABS.map((t, i) => (
-          <button key={t.id} id={`tab-${t.id}`} role="tab" type="button" className="tab" aria-selected={lens === t.id}
-            aria-controls="top-panel" tabIndex={lens === t.id ? 0 : -1} ref={(el) => { refs.current[t.id] = el; }}
-            onClick={() => setLens(t.id)} onKeyDown={(e) => onKeyDown(e, i)}>
-            {t.label}
-          </button>
-        ))}
-      </div>
+      <Tabs tabs={TABS} value={lens} onChange={setLens} label="Ranking view" idPrefix="tab" panelId="top-panel" />
       <div id="top-panel" role="tabpanel" aria-labelledby={`tab-${lens}`} className="stack">
         {data.lenses[lens].map((r) => <RankedCard key={r.key} r={r} />)}
       </div>

@@ -13,7 +13,9 @@ Definitions (approved in P4a):
                       (mean of that order's review scores), then the mean over orders.
 
 Window: reliable window from src.data_governance.schema (2017-01 to 2018-08).
-Comparison: last COMPARISON_MONTHS months of the window vs the same number before.
+Comparison: last COMPARISON_MONTHS months of the window vs the same number before
+(quarter-over-quarter) and vs the same calendar months one year earlier (year-over-year).
+The two comparisons are independent: one can be unavailable while the other is valid.
 No frontend code calculates KPIs; pages only format what this module returns.
 """
 from __future__ import annotations
@@ -55,7 +57,8 @@ class KPIResult:
     limitation: str
     sample_size: int
     window: dict
-    comparison: Comparison
+    comparison: Comparison            # current period vs the period just before it
+    year_over_year: Comparison        # current period vs the same months one year earlier
     secondary: dict = field(default_factory=dict)
 
     def to_dict(self) -> dict:
@@ -148,6 +151,23 @@ class KPIEngine:
                           f"{', '.join(thin)}.")
         return cur, prev, reason
 
+    def _yoy_periods(self, cur: tuple[pd.Period, pd.Period]
+                     ) -> tuple[tuple[pd.Period, pd.Period], str | None]:
+        """The same calendar months one year earlier, and why they cannot be used (if so)."""
+        yago = (cur[0] - 12, cur[1] - 12)
+        w0, w1 = self.window
+        if yago[0] < w0:
+            return yago, (f"The reliable window ({w0} to {w1}) does not reach the same months "
+                          f"a year earlier ({yago[0]} to {yago[1]}).")
+        counts = self._base.groupby("month").size()
+        thin = [str(m) for m in list(pd.period_range(yago[0], yago[1], freq="M"))
+                + list(pd.period_range(cur[0], cur[1], freq="M"))
+                if counts.get(m, 0) < self.min_month_orders]
+        if thin:
+            return yago, (f"Months with fewer than {self.min_month_orders} orders "
+                          f"(needed for the year earlier comparison): {', '.join(thin)}.")
+        return yago, None
+
     def _compare(self, key: str, kind: str, cur_m: dict, prev_m: dict,
                  cur: tuple, prev: tuple, reason: str | None) -> Comparison:
         label = lambda p: f"{p[0]} to {p[1]}"
@@ -175,9 +195,12 @@ class KPIEngine:
         cur, prev, reason = self._periods()
         cm = self._metrics(self._in(*cur))
         pm = self._metrics(self._in(*prev))
+        yago, yoy_reason = self._yoy_periods(cur)
+        ym = self._metrics(self._in(*yago))
         window = {"start": str(w0), "end": str(w1)}
         mk = lambda **kw: KPIResult(evidence=EVIDENCE, window=window, **kw)
         cmp_ = lambda key, kind: self._compare(key, kind, cm, pm, cur, prev, reason)
+        yoy_ = lambda key, kind: self._compare(key, kind, cm, ym, cur, yago, yoy_reason)
 
         return {
             "gmv": mk(
@@ -187,6 +210,7 @@ class KPIEngine:
                            "cancellations. Excludes freight.",
                 limitation="Merchandise value, not accounting revenue or profit.",
                 comparison=cmp_("gmv", "relative"),
+                year_over_year=yoy_("gmv", "relative"),
                 secondary={"net_gmv": win["net_gmv"],
                            "net_label": "After removing canceled and unavailable orders"}),
             "orders": mk(
@@ -194,13 +218,15 @@ class KPIEngine:
                 higher_is_better=True, sample_size=win["orders"],
                 definition="Orders placed in the period, all statuses.",
                 limitation="Includes canceled and unavailable orders.",
-                comparison=cmp_("orders", "relative")),
+                comparison=cmp_("orders", "relative"),
+                year_over_year=yoy_("orders", "relative")),
             "aov": mk(
                 key="aov", name="Average order value", value=win["aov"], unit="BRL",
                 higher_is_better=True, sample_size=win["aov_orders"],
                 definition="Item value per order, excluding freight, canceled and unavailable orders.",
                 limitation="Orders are counted once whatever their number of items.",
-                comparison=cmp_("aov", "relative")),
+                comparison=cmp_("aov", "relative"),
+                year_over_year=yoy_("aov", "relative")),
             "cancellation_rate": mk(
                 key="cancellation_rate", name="Cancellation rate", value=win["cancellation_rate"],
                 unit="ratio", higher_is_better=False, sample_size=win["orders"],
@@ -208,6 +234,7 @@ class KPIEngine:
                 limitation="Unavailable orders are a separate status and not counted here. "
                            "No cancellation reason is recorded.",
                 comparison=cmp_("cancellation_rate", "absolute"),
+                year_over_year=yoy_("cancellation_rate", "absolute"),
                 secondary={"canceled": win["canceled"]}),
             "on_time_rate": mk(
                 key="on_time_rate", name="On-time delivery", value=win["on_time_rate"],
@@ -215,13 +242,15 @@ class KPIEngine:
                 definition="Share of delivered orders that arrived on or before the estimated date.",
                 limitation="Orders not yet delivered are not counted, which can flatter the most "
                            "recent months. The estimate is set by the platform at purchase.",
-                comparison=cmp_("on_time_rate", "absolute")),
+                comparison=cmp_("on_time_rate", "absolute"),
+                year_over_year=yoy_("on_time_rate", "absolute")),
             "satisfaction": mk(
                 key="satisfaction", name="Customer satisfaction", value=win["satisfaction"],
                 unit="score", higher_is_better=True, sample_size=win["satisfaction_n"],
                 definition="Average review score (1 to 5) of delivered orders, one score per order.",
                 limitation="Reviews are voluntary. Orders with several reviews use their average.",
-                comparison=cmp_("satisfaction", "absolute")),
+                comparison=cmp_("satisfaction", "absolute"),
+                year_over_year=yoy_("satisfaction", "absolute")),
         }
 
     def monthly(self) -> pd.DataFrame:

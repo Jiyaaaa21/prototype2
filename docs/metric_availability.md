@@ -4,16 +4,17 @@
 
 How well the Olist data supports each business metric. Formulas are implemented in the KPI engine; this page records what the data can and cannot support.
 
-## Directly measurable (4)
+## Directly measurable (5)
 
 | Metric | Category | Definition | Sources | Limitation |
 |---|---|---|---|---|
+| Payment Method Mix | Financial | Share of payment value by payment type, and the average number of installments on credit-card payments. | payments: payment_type, payment_value, payment_installments | Payment value includes freight and installment interest, and covers all orders placed in the period, including canceled ones. |
 | Payment Value | Financial | Sum of payment_value. | payments: payment_value | Includes freight and installment interest; does not equal GMV. Voucher splits mean several rows per order. |
 | Total Orders | Sales | Count of distinct order_id. | orders: order_id | Status scope must be stated when quoted. |
 | Review Score | Customer | Mean review_score of delivered orders, one score per order (mean of that order's reviews). | reviews: review_score, order_id | 99.2% of orders have a review row and scores are never missing, but answering is voluntary. Some orders have several reviews; they are collapsed per order. |
 | Customer Satisfaction Distribution | Customer | Share of orders per score 1 to 5. | reviews | Same caveat: voluntary responses, one score per order. |
 
-## Calculated from available fields (18)
+## Calculated from available fields (20)
 
 | Metric | Category | Definition | Sources | Limitation |
 |---|---|---|---|---|
@@ -21,17 +22,19 @@ How well the Olist data supports each business metric. Formulas are implemented 
 | Net Merchandise Value | Financial | GMV excluding orders with status canceled or unavailable. | order_items: price; orders: order_status | Still includes orders in progress (shipped, invoiced, processing). Not net of returns, refunds or discounts: none are recorded. |
 | Revenue Growth Rate | Financial | (GMV in period - GMV in previous period) / GMV in previous period. | order_items: price; orders: order_purchase_timestamp | Valid only inside the reliable window (2017-01 to 2018-08); growth off months with 1 to 16 orders is meaningless. |
 | Average Order Value (AOV) | Financial | Net GMV / orders that are not canceled or unavailable and have items. | order_items: price; orders: order_id | Excludes freight. Orders without items are left out of the denominator. |
-| Revenue per Customer | Financial | GMV / distinct customer_unique_id. | order_items: price; customers: customer_unique_id | About 97% of customers order once, so this is close to AOV. |
+| Revenue per Customer | Financial | Net GMV / distinct customers (customer_unique_id) with at least one order that was not canceled or unavailable. | order_items: price; orders: order_status; customers: customer_unique_id | About 97% of customers order once, so this is close to AOV. Shown as 'net sales per customer'; customers whose only orders were canceled are not counted. |
 | Freight-to-Order-Value Ratio | Financial | Sum of freight_value / sum of price. | order_items: freight_value, price | Freight is what the customer paid, not what logistics cost the seller or platform. |
 | Completed Orders | Sales | Orders with order_status = delivered. | orders: order_status | 'Delivered' is the only terminal success status; shipped and invoiced orders are still in progress. |
 | Cancellation Rate | Sales | Orders with status canceled / total orders. | orders: order_status | 'Unavailable' orders are a separate status and are reported separately. No cancellation reason is recorded. |
 | Sales Growth / Order Growth Rate | Sales | Period-over-period change in GMV or order count. | orders, order_items | Reliable window only. |
 | Average Selling Price | Sales | Sum of price / number of item rows. | order_items: price | There is no quantity column: each row is one unit. |
-| Product Category Contribution | Sales | Category GMV / total GMV. | order_items: price; products: product_category_name; category_translation | Products without a category are reported as 'unknown'. |
+| Product Category Contribution | Sales | Category GMV / total GMV, using the English category name where a translation exists and the original name otherwise. | order_items: price; products: product_category_name; category_translation | Products with no category are shown as 'Uncategorised' and kept out of the named-category ranking. |
 | Seller-wise Sales Contribution | Sales | Seller GMV / total GMV. | order_items: seller_id, price | Concentrated: the top 10% of sellers account for about 67% of GMV, and about 59% of sellers have fewer than 10 orders. |
-| Repeat Purchase Rate | Customer | Customers with 2 or more orders / all customers (by customer_unique_id). | customers: customer_unique_id; orders: order_id | Only about 3% of customers repeat, and recent customers have had less time to repeat (right-censoring). |
-| Customer Purchase Frequency | Customer | Orders / distinct customer_unique_id. | customers, orders | Close to 1.0 in this dataset. |
-| Average Delivery Time | Operational | Mean days from order_purchase_timestamp to order_delivered_customer_date. | orders: order_purchase_timestamp, order_delivered_customer_date | Delivered orders with a delivery date only; a few delivered orders have none. |
+| Repeat Purchase Rate | Customer | Among customers whose first order was delivered and placed early enough for 180 days to be observed inside the reliable period, the share who placed another order within 180 days. | customers: customer_unique_id; orders: order_purchase_timestamp, order_status | Only about 3% of customers repeat. The cohort excludes recent customers so they are not mislabelled as non-repeaters. |
+| Customer Purchase Frequency | Customer | Orders / distinct customers who placed an order in the period (customer_unique_id). | customers, orders | Close to 1.0 in this dataset. |
+| Average Delivery Time | Operational | Mean days from order_purchase_timestamp to order_delivered_customer_date. | orders: order_purchase_timestamp, order_delivered_customer_date | Delivered orders with a delivery date only; a few delivered orders have none. The distribution is skewed, so the median and 90th percentile are shown too. |
+| Delivery Time Distribution | Operational | Median and 90th percentile of days from purchase to delivery, and the share of delivered orders by lateness band. | orders: order_purchase_timestamp, order_delivered_customer_date, order_estimated_delivery_date | Delivered orders with both dates only. Lateness is measured against the platform's estimate, not against an absolute standard. |
+| Orders Delivered More Than 3 Days Late | Operational | Share of delivered orders delivered more than 3 days after the estimated date. | orders: order_delivered_customer_date, order_estimated_delivery_date | The 3-day line is a reporting choice: review scores fall steeply beyond it, but it is not a measured threshold. |
 | On-Time / Late Delivery Rate | Operational | On time: delivered_customer_date <= estimated_delivery_date. | orders: order_delivered_customer_date, order_estimated_delivery_date | The estimate is set by the platform at purchase, so lateness measures promise-keeping, not absolute speed. |
 | Estimated vs Actual Delivery Difference | Operational | Days between estimated and actual delivery. | orders | Delivered orders only. |
 | Cancellation Distribution | Operational | Canceled orders by month, category, seller or state. | orders, order_items, customers | Counts only: the data holds no cancellation reason or initiator. |
@@ -40,8 +43,8 @@ How well the Olist data supports each business metric. Formulas are implemented 
 
 | Metric | Category | Definition | Sources | Limitation |
 |---|---|---|---|---|
-| Customer Retention Rate | Customer | Share of customers in a cohort month who order again within a defined window. | customers: customer_unique_id; orders: order_purchase_timestamp | No account or subscription data: retention is inferred from repeat orders and needs an explicit window (e.g. 6 months). |
-| Customer Churn Proxy | Customer | Customers with no purchase for N months after their last order. | customers, orders: order_purchase_timestamp | A proxy only: a one-time buyer is not necessarily churned, and the data ends in 2018. |
+| Customer Retention Rate | Customer | Same measure as repeat purchase within 180 days: with no account data, retention can only be inferred from repeat orders. | customers: customer_unique_id; orders: order_purchase_timestamp | Not shown separately: in this data it equals the repeat purchase rate, so a second card would repeat the same number. |
+| Customer Churn Proxy | Customer | The mirror image of repeat purchase: customers with no further order within 180 days. | customers, orders: order_purchase_timestamp | Withheld: about 97% of customers buy once, so a churn figure would be about 97% for a marketplace that is not subscription-based. It would alarm without informing. Use the repeat purchase rate. |
 | Seller Fulfillment Performance | Operational | Share of items handed to the carrier by shipping_limit_date. | order_items: shipping_limit_date; orders: order_delivered_carrier_date | Proxy: no seller processing times or operating data. |
 
 ## Requires additional assumptions (5)

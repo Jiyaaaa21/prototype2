@@ -110,6 +110,123 @@
         "title": "Assessment",
         "type": "object"
       },
+      "Bucket": {
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "orders": {
+            "title": "Orders",
+            "type": "integer"
+          },
+          "share": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Share"
+          }
+        },
+        "required": [
+          "label",
+          "orders",
+          "share"
+        ],
+        "title": "Bucket",
+        "type": "object"
+      },
+      "CategoryBlock": {
+        "additionalProperties": false,
+        "properties": {
+          "availability": {
+            "title": "Availability",
+            "type": "string"
+          },
+          "limitation": {
+            "title": "Limitation",
+            "type": "string"
+          },
+          "named_categories": {
+            "title": "Named Categories",
+            "type": "integer"
+          },
+          "other_share": {
+            "title": "Other Share",
+            "type": "number"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "top": {
+            "items": {
+              "$ref": "#/components/schemas/CategoryRow"
+            },
+            "title": "Top",
+            "type": "array"
+          },
+          "top5_share": {
+            "title": "Top5 Share",
+            "type": "number"
+          },
+          "total_gmv": {
+            "title": "Total Gmv",
+            "type": "number"
+          },
+          "uncategorised_share": {
+            "title": "Uncategorised Share",
+            "type": "number"
+          }
+        },
+        "required": [
+          "top",
+          "other_share",
+          "uncategorised_share",
+          "named_categories",
+          "top5_share",
+          "total_gmv",
+          "summary",
+          "availability",
+          "limitation"
+        ],
+        "title": "CategoryBlock",
+        "type": "object"
+      },
+      "CategoryRow": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "gmv": {
+            "title": "Gmv",
+            "type": "number"
+          },
+          "orders": {
+            "title": "Orders",
+            "type": "integer"
+          },
+          "share": {
+            "title": "Share",
+            "type": "number"
+          }
+        },
+        "required": [
+          "category",
+          "gmv",
+          "share",
+          "orders"
+        ],
+        "title": "CategoryRow",
+        "type": "object"
+      },
       "Compare": {
         "additionalProperties": false,
         "description": "One comparison of a KPI (against the previous period, or against last year).",
@@ -238,6 +355,85 @@
           "direction"
         ],
         "title": "Compare",
+        "type": "object"
+      },
+      "DeliveryBlock": {
+        "additionalProperties": false,
+        "properties": {
+          "buckets": {
+            "items": {
+              "$ref": "#/components/schemas/Bucket"
+            },
+            "title": "Buckets",
+            "type": "array"
+          },
+          "late_days": {
+            "title": "Late Days",
+            "type": "number"
+          },
+          "monthly": {
+            "items": {
+              "$ref": "#/components/schemas/DeliveryMonth"
+            },
+            "title": "Monthly",
+            "type": "array"
+          },
+          "n": {
+            "title": "N",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "n",
+          "late_days",
+          "buckets",
+          "monthly"
+        ],
+        "title": "DeliveryBlock",
+        "type": "object"
+      },
+      "DeliveryMonth": {
+        "additionalProperties": false,
+        "properties": {
+          "delivered": {
+            "title": "Delivered",
+            "type": "integer"
+          },
+          "late_3d_share": {
+            "title": "Late 3D Share",
+            "type": "number"
+          },
+          "late_share": {
+            "title": "Late Share",
+            "type": "number"
+          },
+          "mean_days": {
+            "title": "Mean Days",
+            "type": "number"
+          },
+          "median_days": {
+            "title": "Median Days",
+            "type": "number"
+          },
+          "month": {
+            "title": "Month",
+            "type": "string"
+          },
+          "p90_days": {
+            "title": "P90 Days",
+            "type": "number"
+          }
+        },
+        "required": [
+          "month",
+          "delivered",
+          "mean_days",
+          "median_days",
+          "p90_days",
+          "late_share",
+          "late_3d_share"
+        ],
+        "title": "DeliveryMonth",
         "type": "object"
       },
       "Health": {
@@ -501,6 +697,25 @@
         "title": "KPI",
         "type": "object"
       },
+      "LateBin": {
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "sellers": {
+            "title": "Sellers",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "label",
+          "sellers"
+        ],
+        "title": "LateBin",
+        "type": "object"
+      },
       "Measure": {
         "additionalProperties": false,
         "properties": {
@@ -714,6 +929,39 @@
         "title": "Mover",
         "type": "object"
       },
+      "OrdersOperations": {
+        "additionalProperties": false,
+        "properties": {
+          "delivery": {
+            "$ref": "#/components/schemas/DeliveryBlock"
+          },
+          "kpis": {
+            "items": {
+              "$ref": "#/components/schemas/PerfKPI"
+            },
+            "title": "Kpis",
+            "type": "array"
+          },
+          "payments": {
+            "$ref": "#/components/schemas/Payments"
+          },
+          "sellers": {
+            "$ref": "#/components/schemas/SellerLateness"
+          },
+          "status": {
+            "$ref": "#/components/schemas/StatusBlock"
+          }
+        },
+        "required": [
+          "kpis",
+          "status",
+          "delivery",
+          "sellers",
+          "payments"
+        ],
+        "title": "OrdersOperations",
+        "type": "object"
+      },
       "Overview": {
         "additionalProperties": false,
         "properties": {
@@ -749,6 +997,214 @@
           "assessment"
         ],
         "title": "Overview",
+        "type": "object"
+      },
+      "PaymentMethod": {
+        "additionalProperties": false,
+        "properties": {
+          "payments": {
+            "title": "Payments",
+            "type": "integer"
+          },
+          "share": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Share"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "number"
+          }
+        },
+        "required": [
+          "type",
+          "value",
+          "share",
+          "payments"
+        ],
+        "title": "PaymentMethod",
+        "type": "object"
+      },
+      "Payments": {
+        "additionalProperties": false,
+        "properties": {
+          "availability": {
+            "title": "Availability",
+            "type": "string"
+          },
+          "avg_card_installments": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Card Installments"
+          },
+          "limitation": {
+            "title": "Limitation",
+            "type": "string"
+          },
+          "methods": {
+            "items": {
+              "$ref": "#/components/schemas/PaymentMethod"
+            },
+            "title": "Methods",
+            "type": "array"
+          },
+          "orders_with_payment": {
+            "title": "Orders With Payment",
+            "type": "integer"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "total_value": {
+            "title": "Total Value",
+            "type": "number"
+          }
+        },
+        "required": [
+          "methods",
+          "total_value",
+          "orders_with_payment",
+          "avg_card_installments",
+          "summary",
+          "availability",
+          "limitation"
+        ],
+        "title": "Payments",
+        "type": "object"
+      },
+      "PerfKPI": {
+        "additionalProperties": false,
+        "properties": {
+          "availability": {
+            "title": "Availability",
+            "type": "string"
+          },
+          "definition": {
+            "title": "Definition",
+            "type": "string"
+          },
+          "evidence": {
+            "title": "Evidence",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "limitation": {
+            "title": "Limitation",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "sample_size": {
+            "title": "Sample Size",
+            "type": "integer"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          },
+          "value_text": {
+            "title": "Value Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "name",
+          "value",
+          "value_text",
+          "availability",
+          "definition",
+          "limitation",
+          "sample_size",
+          "evidence"
+        ],
+        "title": "PerfKPI",
+        "type": "object"
+      },
+      "Performance": {
+        "additionalProperties": false,
+        "properties": {
+          "meta": {
+            "$ref": "#/components/schemas/PerformanceMeta"
+          },
+          "orders_operations": {
+            "$ref": "#/components/schemas/OrdersOperations"
+          },
+          "sales_customers": {
+            "$ref": "#/components/schemas/SalesCustomers"
+          }
+        },
+        "required": [
+          "meta",
+          "sales_customers",
+          "orders_operations"
+        ],
+        "title": "Performance",
+        "type": "object"
+      },
+      "PerformanceMeta": {
+        "additionalProperties": false,
+        "properties": {
+          "api_version": {
+            "title": "Api Version",
+            "type": "string"
+          },
+          "dataset_fingerprint": {
+            "title": "Dataset Fingerprint",
+            "type": "string"
+          },
+          "formula_versions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Formula Versions",
+            "type": "object"
+          },
+          "generated_at": {
+            "title": "Generated At",
+            "type": "string"
+          },
+          "window": {
+            "$ref": "#/components/schemas/Window"
+          }
+        },
+        "required": [
+          "api_version",
+          "generated_at",
+          "window",
+          "formula_versions",
+          "dataset_fingerprint"
+        ],
+        "title": "PerformanceMeta",
         "type": "object"
       },
       "RankedKPI": {
@@ -831,6 +1287,237 @@
         "title": "RankedKPI",
         "type": "object"
       },
+      "SalesCustomers": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "$ref": "#/components/schemas/CategoryBlock"
+          },
+          "kpis": {
+            "items": {
+              "$ref": "#/components/schemas/PerfKPI"
+            },
+            "title": "Kpis",
+            "type": "array"
+          },
+          "monthly": {
+            "items": {
+              "$ref": "#/components/schemas/SalesMonth"
+            },
+            "title": "Monthly",
+            "type": "array"
+          },
+          "sellers": {
+            "$ref": "#/components/schemas/SellerBlock"
+          }
+        },
+        "required": [
+          "kpis",
+          "category",
+          "sellers",
+          "monthly"
+        ],
+        "title": "SalesCustomers",
+        "type": "object"
+      },
+      "SalesMonth": {
+        "additionalProperties": false,
+        "properties": {
+          "aov": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Aov"
+          },
+          "first_time_orders": {
+            "title": "First Time Orders",
+            "type": "integer"
+          },
+          "gmv": {
+            "title": "Gmv",
+            "type": "number"
+          },
+          "month": {
+            "title": "Month",
+            "type": "string"
+          },
+          "net_gmv": {
+            "title": "Net Gmv",
+            "type": "number"
+          },
+          "orders": {
+            "title": "Orders",
+            "type": "integer"
+          },
+          "repeat_orders": {
+            "title": "Repeat Orders",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "month",
+          "orders",
+          "gmv",
+          "net_gmv",
+          "aov",
+          "first_time_orders",
+          "repeat_orders"
+        ],
+        "title": "SalesMonth",
+        "type": "object"
+      },
+      "SellerBlock": {
+        "additionalProperties": false,
+        "properties": {
+          "availability": {
+            "title": "Availability",
+            "type": "string"
+          },
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "largest_share": {
+            "title": "Largest Share",
+            "type": "number"
+          },
+          "limitation": {
+            "title": "Limitation",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "top": {
+            "items": {
+              "$ref": "#/components/schemas/SellerRow"
+            },
+            "title": "Top",
+            "type": "array"
+          },
+          "top_fraction": {
+            "title": "Top Fraction",
+            "type": "number"
+          },
+          "top_fraction_sellers": {
+            "title": "Top Fraction Sellers",
+            "type": "integer"
+          },
+          "top_fraction_share": {
+            "title": "Top Fraction Share",
+            "type": "number"
+          }
+        },
+        "required": [
+          "count",
+          "top_fraction",
+          "top_fraction_sellers",
+          "top_fraction_share",
+          "largest_share",
+          "top",
+          "summary",
+          "availability",
+          "limitation"
+        ],
+        "title": "SellerBlock",
+        "type": "object"
+      },
+      "SellerLateness": {
+        "additionalProperties": false,
+        "properties": {
+          "bins": {
+            "items": {
+              "$ref": "#/components/schemas/LateBin"
+            },
+            "title": "Bins",
+            "type": "array"
+          },
+          "eligible": {
+            "title": "Eligible",
+            "type": "integer"
+          },
+          "late_days": {
+            "title": "Late Days",
+            "type": "number"
+          },
+          "median_late_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Median Late Rate"
+          },
+          "min_orders": {
+            "title": "Min Orders",
+            "type": "integer"
+          },
+          "p90_late_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P90 Late Rate"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "eligible",
+          "min_orders",
+          "late_days",
+          "median_late_rate",
+          "p90_late_rate",
+          "bins",
+          "summary"
+        ],
+        "title": "SellerLateness",
+        "type": "object"
+      },
+      "SellerRow": {
+        "additionalProperties": false,
+        "properties": {
+          "gmv": {
+            "title": "Gmv",
+            "type": "number"
+          },
+          "orders": {
+            "title": "Orders",
+            "type": "integer"
+          },
+          "seller_id": {
+            "title": "Seller Id",
+            "type": "string"
+          },
+          "share": {
+            "title": "Share",
+            "type": "number"
+          }
+        },
+        "required": [
+          "seller_id",
+          "gmv",
+          "share",
+          "orders"
+        ],
+        "title": "SellerRow",
+        "type": "object"
+      },
       "Status": {
         "additionalProperties": false,
         "properties": {
@@ -875,6 +1562,70 @@
           "api_version"
         ],
         "title": "Status",
+        "type": "object"
+      },
+      "StatusBlock": {
+        "additionalProperties": false,
+        "properties": {
+          "monthly": {
+            "items": {
+              "$ref": "#/components/schemas/StatusMonth"
+            },
+            "title": "Monthly",
+            "type": "array"
+          },
+          "totals": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Totals",
+            "type": "object"
+          }
+        },
+        "required": [
+          "totals",
+          "monthly"
+        ],
+        "title": "StatusBlock",
+        "type": "object"
+      },
+      "StatusMonth": {
+        "additionalProperties": false,
+        "properties": {
+          "canceled": {
+            "title": "Canceled",
+            "type": "integer"
+          },
+          "delivered": {
+            "title": "Delivered",
+            "type": "integer"
+          },
+          "in_progress": {
+            "title": "In Progress",
+            "type": "integer"
+          },
+          "month": {
+            "title": "Month",
+            "type": "string"
+          },
+          "other": {
+            "title": "Other",
+            "type": "integer"
+          },
+          "unavailable": {
+            "title": "Unavailable",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "month",
+          "delivered",
+          "canceled",
+          "unavailable",
+          "in_progress",
+          "other"
+        ],
+        "title": "StatusMonth",
         "type": "object"
       },
       "TopKPIs": {
@@ -942,7 +1693,7 @@
   },
   "info": {
     "title": "BizTwin API",
-    "version": "api-1.0"
+    "version": "api-1.1"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -984,6 +1735,47 @@
         "summary": "Overview",
         "tags": [
           "overview"
+        ]
+      }
+    },
+    "/api/performance": {
+      "get": {
+        "operationId": "performance_api_performance_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Performance"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Preparation failed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Still preparing"
+          }
+        },
+        "summary": "Performance",
+        "tags": [
+          "performance"
         ]
       }
     },

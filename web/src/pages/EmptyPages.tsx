@@ -2,10 +2,6 @@ import { EmptyState } from "../components/EmptyState";
 
 const CLASSIC = "Until it is moved, use the classic app: python -m streamlit run app.py.";
 
-export const PerformancePage = () => (
-  <EmptyState title="Business Performance" kind="moving"
-    reason="Sales, customer and order performance pages are being moved to this interface." next={CLASSIC} />
-);
 export const ComponentsPage = () => (
   <EmptyState title="Business Components" kind="moving"
     reason="The six business components and how they depend on each other are being moved to this interface." next={CLASSIC} />

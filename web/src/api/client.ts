@@ -1,4 +1,4 @@
-import type { Overview, Status } from "./types";
+import type { Overview, Performance, Status } from "./types";
 
 export type ApiErrorKind = "network" | "preparing" | "failed" | "http";
 
@@ -29,8 +29,8 @@ async function getJson<T>(url: string): Promise<T> {
     // The API answers 503 "preparing" or 500 "failed" with a Status body. Anything else
     // (for example the dev proxy failing because the API is not running) means it is unreachable.
     const status = await readStatus(res);
-    if (status?.state === "preparing") throw new ApiError("preparing", "The overview is still being prepared.");
-    if (status?.state === "failed") throw new ApiError("failed", status.detail ?? "The API could not prepare the overview.");
+    if (status?.state === "preparing") throw new ApiError("preparing", "The data is still being prepared.");
+    if (status?.state === "failed") throw new ApiError("failed", status.detail ?? "The API could not prepare the data.");
     throw new ApiError("network", "Cannot reach the BizTwin API.");
   }
   if (!res.ok) throw new ApiError("http", `Unexpected response from the API (HTTP ${res.status}).`);
@@ -38,3 +38,4 @@ async function getJson<T>(url: string): Promise<T> {
 }
 
 export const fetchOverview = () => getJson<Overview>("/api/overview");
+export const fetchPerformance = () => getJson<Performance>("/api/performance");

@@ -1,10 +1,10 @@
 import type { ApiError } from "../api/client";
 
-export function LoadingState({ preparing }: { preparing: boolean }) {
+export function LoadingState({ preparing, subject = "business overview" }: { preparing: boolean; subject?: string }) {
   return (
     <div role="status" aria-live="polite">
       <div className="state">
-        <h2>{preparing ? "Preparing your business overview" : "Loading your business overview"}</h2>
+        <h2>{preparing ? `Preparing your ${subject}` : `Loading your ${subject}`}</h2>
         <p>
           {preparing
             ? "Analysing your data. This can take a minute the first time; the next start is much faster."
@@ -18,11 +18,11 @@ export function LoadingState({ preparing }: { preparing: boolean }) {
   );
 }
 
-export function ErrorState({ error, onRetry }: { error: ApiError; onRetry: () => void }) {
+export function ErrorState({ error, onRetry, short = "overview" }: { error: ApiError; onRetry: () => void; short?: string }) {
   const unreachable = error.kind === "network";
   return (
     <div className="state" role="alert">
-      <h2>{unreachable ? "Cannot reach the BizTwin API" : "The overview could not be prepared"}</h2>
+      <h2>{unreachable ? "Cannot reach the BizTwin API" : `The ${short} could not be prepared`}</h2>
       <p>
         {unreachable ? (
           <>Start it with <code>python scripts/run_api.py</code>, then try again.</>

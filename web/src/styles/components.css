@@ -90,3 +90,10 @@
 @keyframes shimmer { to { background-position: -200% 0; } }
 .empty { max-width: 640px; }
 .empty .badge { margin-bottom: 12px; }
+
+/* data tables and screen-reader-only text */
+.data-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: .88rem; }
+.data-table th, .data-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); font-weight: 400; }
+.data-table thead th { color: var(--muted); font-weight: 600; font-size: .78rem; }
+.data-table td { font-variant-numeric: tabular-nums; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

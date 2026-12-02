@@ -73,7 +73,10 @@ The first start runs the full historical replay and takes about two minutes
 python scripts/run_api.py        # http://127.0.0.1:8000  (interactive docs at /docs)
 ```
 
-The Overview is computed in the background after start-up (a few seconds on a fast machine, longer on a slow one)
+Endpoints: `GET /api/overview`, `GET /api/performance` (Business Performance: customers, categories, sellers, delivery, payments) and
+`GET /api/status`. Each page's data is computed and cached separately, so a problem in one cannot break the other.
+
+The data is computed in the background after start-up (a few seconds on a fast machine, longer on a slow one)
 and cached in `data/outputs/api_cache/`, so later starts take about a second. `GET /api/status` reports
 `preparing`, `ready` or `failed`; `GET /api/overview` returns 503 while preparing and 500 with a message if it fails.
 The cache is keyed by the data files' sizes and modification times plus code versions, not by a content hash.

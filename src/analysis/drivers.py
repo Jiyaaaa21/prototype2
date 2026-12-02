@@ -239,6 +239,8 @@ def delivery_to_satisfaction(frame: pd.DataFrame, window=None) -> dict:
 # --------------------------------------------------------------------------
 
 def _rate_diff(a: pd.Series, b: pd.Series) -> dict:
+    if len(a) == 0 or len(b) == 0:
+        raise ValueError("Not enough customers in one of the two comparison groups.")
     p1, p2 = float(a.mean()), float(b.mean())
     se = np.sqrt(p1 * (1 - p1) / len(a) + p2 * (1 - p2) / len(b))
     d = p1 - p2
@@ -246,11 +248,12 @@ def _rate_diff(a: pd.Series, b: pd.Series) -> dict:
             "ci": [d - Z95 * se, d + Z95 * se], "distinguishable": bool(d - Z95 * se > 0 or d + Z95 * se < 0)}
 
 
-def repeat_purchase_gaps(frame: pd.DataFrame, window=None, follow_up_days: int = 180) -> dict:
+def repeat_cohort(frame: pd.DataFrame, window=None, follow_up_days: int = 180) -> pd.DataFrame:
     """
     Repeat = the customer places another order within follow_up_days of their first.
     Cohort: first orders (delivered) placed early enough that the full follow-up lies
     inside the window, so recent customers are not mislabelled as non-repeaters.
+    One row per customer with a boolean `repeat` column.
     """
     a, b = _window(window)
     start, end = a.start_time, b.end_time
@@ -261,6 +264,12 @@ def repeat_purchase_gaps(frame: pd.DataFrame, window=None, follow_up_days: int =
     cohort = first[(first["order_purchase_timestamp"] >= start)
                    & (first["order_purchase_timestamp"] <= end - pd.Timedelta(days=follow_up_days))
                    & first["delivered"] & first["delay_days"].notna()]
+    return cohort
+
+
+def repeat_purchase_gaps(frame: pd.DataFrame, window=None, follow_up_days: int = 180) -> dict:
+    """Repeat-rate differences between customers with a late vs on-time first delivery, and a low vs high first review."""
+    cohort = repeat_cohort(frame, window, follow_up_days)
     late = cohort["delay_days"] > 0
     rated = cohort[cohort["score"].notna()]
     out = {

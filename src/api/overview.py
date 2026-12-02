@@ -20,7 +20,7 @@ from src.assessment.rules import RULES_VERSION, fmt_change, fmt_value, kpi_statu
 from src.kpi.engine import FORMULA_VERSION, KPIEngine
 from src.api.schemas import Overview
 
-API_VERSION = "api-1.0"
+API_VERSION = "api-1.1"
 DRIVERS_VERSION = "drivers-1.0"
 N_BOOT = 1000
 DIRECTION = {"improving": "good", "declining": "bad", "stable": "flat", "unavailable": "none"}
