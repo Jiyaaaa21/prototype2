@@ -4,6 +4,228 @@
  */
 
 export interface paths {
+    "/api/ask": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ask Catalog */
+        get: operations["ask_catalog_api_ask_get"];
+        put?: never;
+        /** Ask Question */
+        post: operations["ask_question_api_ask_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/components": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Components */
+        get: operations["components_api_components_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/dynamic/advice": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Dynamic Advice */
+        post: operations["dynamic_advice_api_dynamic_advice_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/dynamic/compare": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Dynamic Compare */
+        post: operations["dynamic_compare_api_dynamic_compare_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/dynamic/experts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Dynamic Experts */
+        post: operations["dynamic_experts_api_dynamic_experts_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/dynamic/impact": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Dynamic Impact */
+        post: operations["dynamic_impact_api_dynamic_impact_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/dynamic/robust": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Dynamic Robust */
+        post: operations["dynamic_robust_api_dynamic_robust_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/dynamic/run": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Dynamic Run */
+        post: operations["dynamic_run_api_dynamic_run_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/dynamic/setup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Dynamic Setup */
+        get: operations["dynamic_setup_api_dynamic_setup_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/optimization/late": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Optimization Late */
+        get: operations["optimization_late_api_optimization_late_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/optimization/late-scenario": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Optimization Late Scenario */
+        post: operations["optimization_late_scenario_api_optimization_late_scenario_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/optimization/pricing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Optimization Pricing */
+        get: operations["optimization_pricing_api_optimization_pricing_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/optimization/pricing-check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Optimization Pricing Check */
+        post: operations["optimization_pricing_check_api_optimization_pricing_check_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/overview": {
         parameters: {
             query?: never;
@@ -38,6 +260,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/predictive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Predictive */
+        get: operations["predictive_api_predictive_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/predictive/late": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Predictive Late */
+        get: operations["predictive_late_api_predictive_late_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/predictive/late-check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Predictive Late Check */
+        post: operations["predictive_late_check_api_predictive_late_check_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/status": {
         parameters: {
             query?: never;
@@ -47,6 +320,108 @@ export interface paths {
         };
         /** Status */
         get: operations["status_api_status_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/whatif/portfolio": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Whatif Portfolio */
+        post: operations["whatif_portfolio_api_whatif_portfolio_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/whatif/product/{product_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Whatif Product */
+        get: operations["whatif_product_api_whatif_product__product_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/whatif/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Whatif Report */
+        post: operations["whatif_report_api_whatif_report_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/whatif/report/{name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Whatif Report File */
+        get: operations["whatif_report_file_api_whatif_report__name__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/whatif/run": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Whatif Run */
+        post: operations["whatif_run_api_whatif_run_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/whatif/setup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Whatif Setup */
+        get: operations["whatif_setup_api_whatif_setup_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -87,6 +462,270 @@ export interface components {
             /** Trade Off */
             trade_off: string;
         };
+        /** ActionGroup */
+        ActionGroup: {
+            /** Caption */
+            caption: string;
+            /** Clear Count */
+            clear_count: number;
+            /**
+             * Id
+             * @enum {string}
+             */
+            id: "routes" | "sellers";
+            /** Rows */
+            rows: components["schemas"]["ActionRow"][];
+            /** Summary */
+            summary: string;
+            /** Title */
+            title: string;
+        };
+        /** ActionRow */
+        ActionRow: {
+            /** Detail */
+            detail: string | null;
+            /** Excess */
+            excess: number;
+            /** Excess Text */
+            excess_text: string;
+            /** Label */
+            label: string;
+            /** Late */
+            late: number;
+            /** Orders */
+            orders: number;
+            /** Range Text */
+            range_text: string;
+            /** Rate */
+            rate: number;
+            /** Rate Text */
+            rate_text: string;
+            /** Whole Text */
+            whole_text: string;
+        };
+        /** ActionStep */
+        ActionStep: {
+            /** Avoided */
+            avoided: number;
+            /** Avoided Text */
+            avoided_text: string;
+            /** Cumulative */
+            cumulative: number;
+            /** Cumulative Text */
+            cumulative_text: string;
+            /** Label */
+            label: string;
+            /** Rank */
+            rank: number;
+        };
+        /** ActionsRequest */
+        ActionsRequest: {
+            /** Effect */
+            effect: number;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "routes" | "sellers";
+        };
+        /** ActionsResult */
+        ActionsResult: {
+            /** Evidence */
+            evidence: string;
+            /** Headline */
+            headline: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "routes" | "sellers";
+            /** Note */
+            note: string;
+            /** Steps */
+            steps: components["schemas"]["ActionStep"][];
+        };
+        /** ActionsSetup */
+        ActionsSetup: {
+            /** Caveats */
+            caveats: string[];
+            /** Effect Options */
+            effect_options: components["schemas"]["LateChoice"][];
+            /** Evidence Assumption */
+            evidence_assumption: string;
+            /** Evidence Observed */
+            evidence_observed: string;
+            /** Groups */
+            groups: components["schemas"]["ActionGroup"][];
+            guide: components["schemas"]["Guide"];
+            /** Headline */
+            headline: string[];
+            meta: components["schemas"]["PredictiveMeta"];
+        };
+        /** AdviceFinding */
+        AdviceFinding: {
+            /** Action */
+            action: string;
+            /** Basis */
+            basis: string;
+            /** Evidence */
+            evidence: string;
+            /**
+             * Severity
+             * @enum {string}
+             */
+            severity: "act" | "look" | "info";
+            /** Severity Label */
+            severity_label: string;
+            /** Title */
+            title: string;
+        };
+        /** AdviceRequest */
+        AdviceRequest: {
+            /**
+             * Assumed Elasticity
+             * @default -2.19
+             */
+            assumed_elasticity: number;
+            /**
+             * Controller
+             * @default PI-AW
+             */
+            controller: string;
+            /**
+             * Dead Time Months
+             * @default 0.5
+             */
+            dead_time_months: number;
+            /** Experts */
+            experts?: components["schemas"]["ExpertIn"][];
+            /**
+             * Lag Months
+             * @default 1.5
+             */
+            lag_months: number;
+            /**
+             * Name
+             * @default My dynamic scenario
+             */
+            name: string;
+            /**
+             * Noise Pct
+             * @default 2
+             */
+            noise_pct: number;
+            /**
+             * Orders Target Pct
+             * @default 10
+             */
+            orders_target_pct: number;
+            /**
+             * Rule
+             * @default SIMC
+             */
+            rule: string;
+            /**
+             * Shock Announced
+             * @default false
+             */
+            shock_announced: boolean;
+            /**
+             * Shock Month
+             * @default 10
+             */
+            shock_month: number;
+            /**
+             * Shock Pct
+             * @default -10
+             */
+            shock_pct: number;
+            /**
+             * Spread
+             * @default 0.5
+             */
+            spread: number;
+            /**
+             * Target Month
+             * @default 3
+             */
+            target_month: number;
+            /**
+             * True Elasticity
+             * @default -2.19
+             */
+            true_elasticity: number;
+        };
+        /** AdviceResult */
+        AdviceResult: {
+            /** Caveats */
+            caveats: string[];
+            /** Findings */
+            findings: components["schemas"]["AdviceFinding"][];
+            meta: components["schemas"]["WhatIfMeta"];
+            /** Timing Sentence */
+            timing_sentence: string;
+            /** Tuning */
+            tuning: components["schemas"]["TuningRow"][];
+        };
+        /** AskAnswer */
+        AskAnswer: {
+            /** Answer */
+            answer: string[];
+            /** Asked */
+            asked: string;
+            /** Evidence */
+            evidence: string | null;
+            /** Note */
+            note: string | null;
+            /** Question */
+            question: string | null;
+            /** Question Id */
+            question_id: string | null;
+            /** Source Label */
+            source_label: string | null;
+            /** Source Path */
+            source_path: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "answered" | "not_sure";
+            /** Suggestions */
+            suggestions: components["schemas"]["AskQuestion"][];
+        };
+        /** AskCatalog */
+        AskCatalog: {
+            /** Explain */
+            explain: {
+                [key: string]: string;
+            };
+            /** Groups */
+            groups: components["schemas"]["AskGroup"][];
+            /** Intro */
+            intro: string;
+            /** Limits */
+            limits: string[];
+        };
+        /** AskGroup */
+        AskGroup: {
+            /** Questions */
+            questions: components["schemas"]["AskQuestion"][];
+            /** Title */
+            title: string;
+        };
+        /** AskQuestion */
+        AskQuestion: {
+            /** Id */
+            id: string;
+            /** Text */
+            text: string;
+        };
+        /** AskRequest */
+        AskRequest: {
+            /** Question */
+            question?: string | null;
+            /** Question Id */
+            question_id?: string | null;
+        };
         /** Assessment */
         Assessment: {
             /** Actions */
@@ -103,6 +742,25 @@ export interface components {
             orders: number;
             /** Share */
             share: number | null;
+        };
+        /** BusinessComponent */
+        BusinessComponent: {
+            /** Covers */
+            covers: string;
+            /** Influenced By */
+            influenced_by: string[];
+            /** Influences */
+            influences: string[];
+            /** Issues */
+            issues: components["schemas"]["ComponentIssue"][];
+            /** Key */
+            key: string;
+            /** Kpis */
+            kpis: components["schemas"]["ComponentKPI"][];
+            /** Name */
+            name: string;
+            /** Not Measured */
+            not_measured: components["schemas"]["NotMeasured"][];
         };
         /** CategoryBlock */
         CategoryBlock: {
@@ -136,6 +794,15 @@ export interface components {
             /** Share */
             share: number;
         };
+        /** ChartSeries */
+        ChartSeries: {
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+            /** Values */
+            values: number[];
+        };
         /**
          * Compare
          * @description One comparison of a KPI (against the previous period, or against last year).
@@ -152,6 +819,8 @@ export interface components {
             change_text: string | null;
             /** Current */
             current: number | null;
+            /** Current Text */
+            current_text?: string | null;
             /**
              * Direction
              * @enum {string}
@@ -163,6 +832,8 @@ export interface components {
             previous: number | null;
             /** Previous Period */
             previous_period: string | null;
+            /** Previous Text */
+            previous_text?: string | null;
             /** Reason */
             reason: string | null;
             /**
@@ -172,6 +843,217 @@ export interface components {
             status: "improving" | "stable" | "declining" | "unavailable";
             /** Valid */
             valid: boolean;
+        };
+        /** CompareChart */
+        CompareChart: {
+            /** Months */
+            months: string[];
+            /** Series */
+            series: components["schemas"]["ChartSeries"][];
+            /** Target */
+            target: number[];
+            /** Uncontrolled */
+            uncontrolled: number[];
+        };
+        /** CompareColumn */
+        CompareColumn: {
+            /** Help */
+            help: string;
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+        };
+        /** CompareRequest */
+        CompareRequest: {
+            /**
+             * Assumed Elasticity
+             * @default -2.19
+             */
+            assumed_elasticity: number;
+            /**
+             * Controller
+             * @default PI-AW
+             */
+            controller: string;
+            /**
+             * Dead Time Months
+             * @default 0.5
+             */
+            dead_time_months: number;
+            /**
+             * Lag Months
+             * @default 1.5
+             */
+            lag_months: number;
+            /**
+             * Name
+             * @default My dynamic scenario
+             */
+            name: string;
+            /**
+             * Noise Pct
+             * @default 2
+             */
+            noise_pct: number;
+            /**
+             * Orders Target Pct
+             * @default 10
+             */
+            orders_target_pct: number;
+            /**
+             * Rule
+             * @default SIMC
+             */
+            rule: string;
+            /**
+             * Shock Announced
+             * @default false
+             */
+            shock_announced: boolean;
+            /**
+             * Shock Month
+             * @default 10
+             */
+            shock_month: number;
+            /**
+             * Shock Pct
+             * @default -10
+             */
+            shock_pct: number;
+            /**
+             * Show All
+             * @default false
+             */
+            show_all: boolean;
+            /**
+             * Target Month
+             * @default 3
+             */
+            target_month: number;
+            /**
+             * True Elasticity
+             * @default -2.19
+             */
+            true_elasticity: number;
+        };
+        /** CompareResult */
+        CompareResult: {
+            /** Adjusters */
+            adjusters: components["schemas"]["CompareRow"][];
+            /** Adjusters Title */
+            adjusters_title: string;
+            /** Caveats */
+            caveats: string[];
+            chart: components["schemas"]["CompareChart"];
+            /** Columns */
+            columns: components["schemas"]["CompareColumn"][];
+            /** Headline */
+            headline: string[];
+            meta: components["schemas"]["WhatIfMeta"];
+            /** More Adjusters */
+            more_adjusters: number;
+            /** More Styles */
+            more_styles: number;
+            /** Styles */
+            styles: components["schemas"]["CompareRow"][];
+            /** Styles Title */
+            styles_title: string;
+        };
+        /** CompareRow */
+        CompareRow: {
+            /** Cells */
+            cells: {
+                [key: string]: string;
+            };
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+            /** Plain */
+            plain: string;
+            /** Stable */
+            stable: boolean;
+            /** Tags */
+            tags: string[];
+        };
+        /** ComponentIssue */
+        ComponentIssue: {
+            /** Evidence */
+            evidence: string;
+            /** Happened */
+            happened: string;
+            /** Id */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "deteriorating" | "attention" | "improving" | "structural";
+            /** Title */
+            title: string;
+        };
+        /** ComponentKPI */
+        ComponentKPI: {
+            /** Availability */
+            availability: string;
+            /** Change Text */
+            change_text?: string | null;
+            /** Definition */
+            definition: string;
+            /** Direction */
+            direction?: ("good" | "bad" | "flat" | "none") | null;
+            /** Evidence */
+            evidence: string;
+            /** Key */
+            key: string;
+            /** Limitation */
+            limitation: string;
+            /** Name */
+            name: string;
+            /** Plain */
+            plain: string;
+            /** Sample Size */
+            sample_size: number;
+            /** Value Text */
+            value_text: string;
+        };
+        /** ComponentMap */
+        ComponentMap: {
+            /** Caption */
+            caption: string;
+            /** Edges */
+            edges: components["schemas"]["MapEdge"][];
+            /** Legend */
+            legend: components["schemas"]["MapLegend"][];
+            /** Nodes */
+            nodes: components["schemas"]["MapNode"][];
+        };
+        /** Components */
+        Components: {
+            /** Components */
+            components: components["schemas"]["BusinessComponent"][];
+            guide: components["schemas"]["Guide"];
+            map: components["schemas"]["ComponentMap"];
+            meta: components["schemas"]["ComponentsMeta"];
+            /** Note */
+            note: string;
+            /** Relationships */
+            relationships: components["schemas"]["Relationship"][];
+        };
+        /** ComponentsMeta */
+        ComponentsMeta: {
+            /** Api Version */
+            api_version: string;
+            /** Dataset Fingerprint */
+            dataset_fingerprint: string;
+            /** Formula Versions */
+            formula_versions: {
+                [key: string]: string;
+            };
+            /** Generated At */
+            generated_at: string;
+            window: components["schemas"]["Window"];
         };
         /** DeliveryBlock */
         DeliveryBlock: {
@@ -200,6 +1082,303 @@ export interface components {
             month: string;
             /** P90 Days */
             p90_days: number;
+            /** Sparse */
+            sparse: boolean;
+        };
+        /** DynCard */
+        DynCard: {
+            /** Help */
+            help: string;
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Sub */
+            sub: string;
+            /** Value Text */
+            value_text: string;
+        };
+        /** DynChoice */
+        DynChoice: {
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+            /** Plain */
+            plain: string;
+            /** Technical */
+            technical: string;
+        };
+        /** DynMonth */
+        DynMonth: {
+            /** Commission Pct */
+            commission_pct: number;
+            /** Commission Pinned */
+            commission_pinned: boolean;
+            /** Commission Revenue */
+            commission_revenue: number;
+            /** Discount Pct */
+            discount_pct: number;
+            /** Discount Pinned */
+            discount_pinned: boolean;
+            /** Index */
+            index: number;
+            /** Margin Pct */
+            margin_pct: number;
+            /** Margin Target Pct */
+            margin_target_pct: number;
+            /** Month */
+            month: string;
+            /** Orders */
+            orders: number;
+            /** Orders Index */
+            orders_index: number;
+            /** Sales Value */
+            sales_value: number;
+            /** Seller Margin */
+            seller_margin: number;
+            /** Target */
+            target: number;
+            /** Uncontrolled Commission Revenue */
+            uncontrolled_commission_revenue: number;
+            /** Uncontrolled Index */
+            uncontrolled_index: number;
+        };
+        /** DynSetup */
+        DynSetup: {
+            /** Commission High Pct */
+            commission_high_pct: number;
+            /** Commission Low Pct */
+            commission_low_pct: number;
+            /** Controllers */
+            controllers: components["schemas"]["DynChoice"][];
+            /** Default Controller */
+            default_controller: string;
+            /** Default Rule */
+            default_rule: string;
+            /** Discount Limit Pct */
+            discount_limit_pct: number;
+            /** Glossary */
+            glossary: components["schemas"]["WhatIfGlossaryEntry"][];
+            /** Limits */
+            limits: string[];
+            meta: components["schemas"]["WhatIfMeta"];
+            /** Rules */
+            rules: components["schemas"]["DynChoice"][];
+            /** Sliders */
+            sliders: components["schemas"]["DynSlider"][];
+            /** Sources */
+            sources: components["schemas"]["DynSourceRow"][];
+            window: components["schemas"]["DynWindow"];
+        };
+        /** DynSlider */
+        DynSlider: {
+            /** Default */
+            default: number;
+            /**
+             * Group
+             * @enum {string}
+             */
+            group: "target" | "market" | "controller";
+            /** Help */
+            help: string;
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Max */
+            max: number;
+            /** Min */
+            min: number;
+            /** Step */
+            step: number;
+            /** Unit */
+            unit: string;
+        };
+        /** DynSourceRow */
+        DynSourceRow: {
+            /** Item */
+            item: string;
+            /** Note */
+            note: string;
+            /** Status */
+            status: string;
+        };
+        /** DynWindow */
+        DynWindow: {
+            /** End */
+            end: string;
+            /** Month Labels */
+            month_labels: string[];
+            /** Months */
+            months: number;
+            /** Note */
+            note: string;
+            /** Start */
+            start: string;
+        };
+        /**
+         * DynamicRequest
+         * @description Anything outside the slider ranges is rejected, not clipped.
+         */
+        DynamicRequest: {
+            /**
+             * Assumed Elasticity
+             * @default -2.19
+             */
+            assumed_elasticity: number;
+            /**
+             * Controller
+             * @default PI-AW
+             */
+            controller: string;
+            /**
+             * Dead Time Months
+             * @default 0.5
+             */
+            dead_time_months: number;
+            /**
+             * Lag Months
+             * @default 1.5
+             */
+            lag_months: number;
+            /**
+             * Name
+             * @default My dynamic scenario
+             */
+            name: string;
+            /**
+             * Noise Pct
+             * @default 2
+             */
+            noise_pct: number;
+            /**
+             * Orders Target Pct
+             * @default 10
+             */
+            orders_target_pct: number;
+            /**
+             * Rule
+             * @default SIMC
+             */
+            rule: string;
+            /**
+             * Shock Announced
+             * @default false
+             */
+            shock_announced: boolean;
+            /**
+             * Shock Month
+             * @default 10
+             */
+            shock_month: number;
+            /**
+             * Shock Pct
+             * @default -10
+             */
+            shock_pct: number;
+            /**
+             * Target Month
+             * @default 3
+             */
+            target_month: number;
+            /**
+             * True Elasticity
+             * @default -2.19
+             */
+            true_elasticity: number;
+        };
+        /** DynamicResult */
+        DynamicResult: {
+            /** Cards */
+            cards: components["schemas"]["DynCard"][];
+            /** Caveats */
+            caveats: string[];
+            /** Controller Text */
+            controller_text: string;
+            /** Headline */
+            headline: string[];
+            meta: components["schemas"]["WhatIfMeta"];
+            /** Months */
+            months: components["schemas"]["DynMonth"][];
+            /** Name */
+            name: string;
+            /** Rule Text */
+            rule_text: string;
+            /** Warnings */
+            warnings: string[];
+        };
+        /** ExpertIn */
+        ExpertIn: {
+            /** Confidence */
+            confidence: number;
+            /** Elasticity */
+            elasticity: number;
+            /** Name */
+            name: string;
+        };
+        /** ExpertRow */
+        ExpertRow: {
+            /** Basis */
+            basis: string;
+            /** Confidence */
+            confidence: number;
+            /** Elasticity */
+            elasticity: number;
+            /** Name */
+            name: string;
+            /** Weight Text */
+            weight_text: string;
+        };
+        /** ExpertsRequest */
+        ExpertsRequest: {
+            /** Experts */
+            experts?: components["schemas"]["ExpertIn"][];
+            /**
+             * Spread
+             * @default 0.5
+             */
+            spread: number;
+        };
+        /** ExpertsResult */
+        ExpertsResult: {
+            /** Cards */
+            cards: components["schemas"]["DynCard"][];
+            /** Caveats */
+            caveats: string[];
+            meta: components["schemas"]["WhatIfMeta"];
+            /** Rows */
+            rows: components["schemas"]["ExpertRow"][];
+            /** Sentence */
+            sentence: string;
+            /** Suggested Value */
+            suggested_value: number;
+        };
+        /** GlossaryItem */
+        GlossaryItem: {
+            /** Meaning */
+            meaning: string;
+            /** Term */
+            term: string;
+        };
+        /**
+         * Guide
+         * @description Plain-language help for a page: what it is for, the words it uses and what each label means.
+         */
+        Guide: {
+            /** Explain */
+            explain: {
+                [key: string]: string;
+            };
+            /** Glossary */
+            glossary: components["schemas"]["GlossaryItem"][];
+            /** Intro */
+            intro: string;
+        };
+        /** HTTPValidationError */
+        HTTPValidationError: {
+            /** Detail */
+            detail?: components["schemas"]["ValidationError"][];
         };
         /** Health */
         Health: {
@@ -231,6 +1410,100 @@ export interface components {
             /** Triggers */
             triggers: string[];
         };
+        /** HistoryRow */
+        HistoryRow: {
+            /** Distinguishable */
+            distinguishable: boolean;
+            /** High */
+            high: number;
+            /** Label */
+            label: string;
+            /** Low */
+            low: number;
+            /** N Months */
+            n_months: number;
+            /** Rank */
+            rank: number;
+            /** Rho */
+            rho: number;
+            /** Text */
+            text: string;
+        };
+        /** ImpactOutcome */
+        ImpactOutcome: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+        };
+        /** ImpactRequest */
+        ImpactRequest: {
+            /**
+             * Assumed Elasticity
+             * @default -2.19
+             */
+            assumed_elasticity: number;
+            /**
+             * Rank By
+             * @default combined
+             * @enum {string}
+             */
+            rank_by: "combined" | "commission_revenue" | "seller_margin" | "orders" | "customer_outlay";
+        };
+        /** ImpactResult */
+        ImpactResult: {
+            /** Caveats */
+            caveats: string[];
+            /** Headline */
+            headline: string[];
+            /** History */
+            history: components["schemas"]["HistoryRow"][];
+            /** History Summary */
+            history_summary: string;
+            /** History Title */
+            history_title: string;
+            /** Levers */
+            levers: string[];
+            meta: components["schemas"]["WhatIfMeta"];
+            /** Outcomes */
+            outcomes: components["schemas"]["ImpactOutcome"][];
+            /** Rank Label */
+            rank_label: string;
+            /** Results */
+            results: string[];
+            /** Rows */
+            rows: components["schemas"]["ImpactRow"][];
+            /** Safe */
+            safe: components["schemas"]["SafeCell"][];
+            /** Safe Explanation */
+            safe_explanation: string;
+            /** Safe Title */
+            safe_title: string;
+        };
+        /** ImpactRow */
+        ImpactRow: {
+            /** Bar Pct */
+            bar_pct: number;
+            /** Basis */
+            basis: string;
+            /**
+             * Basis Kind
+             * @enum {string}
+             */
+            basis_kind: "tested" | "research" | "statistics" | "rates" | "limits";
+            /** Driver */
+            driver: string;
+            /** Rank */
+            rank: number;
+            /** Score */
+            score: number;
+            /** Score Text */
+            score_text: string;
+            /** Swings */
+            swings: {
+                [key: string]: number;
+            };
+        };
         /** Insight */
         Insight: {
             /** Component */
@@ -250,10 +1523,14 @@ export interface components {
             kind: "deteriorating" | "attention" | "improving" | "structural";
             /** Kpi */
             kpi: string;
+            /** Kpis */
+            kpis: string[];
             /** Matters */
             matters: string;
             /** Matters Evidence */
             matters_evidence: string;
+            /** Summary */
+            summary: string;
             /** Title */
             title: string;
         };
@@ -275,6 +1552,8 @@ export interface components {
             net_gmv?: number | null;
             /** Net Gmv Text */
             net_gmv_text?: string | null;
+            /** Plain */
+            plain: string;
             /** Sample Size */
             sample_size: number;
             /**
@@ -289,12 +1568,228 @@ export interface components {
             vs_last_year: components["schemas"]["Compare"];
             vs_previous: components["schemas"]["Compare"];
         };
+        /** Late */
+        Late: {
+            /** Bands */
+            bands: components["schemas"]["LateBand"][];
+            calculator: components["schemas"]["LateCalc"] | null;
+            /** Caveats */
+            caveats: string[];
+            /** Definition */
+            definition: string;
+            /** Evidence Model */
+            evidence_model: string;
+            /** Evidence Observed */
+            evidence_observed: string;
+            /** Headline */
+            headline: string[];
+            /** How */
+            how: string;
+            meta: components["schemas"]["PredictiveMeta"];
+            /** Periods */
+            periods: components["schemas"]["LatePeriod"][];
+            /** Probability Note */
+            probability_note: string | null;
+            /** Rankings */
+            rankings: components["schemas"]["LateRanking"][];
+            scores: components["schemas"]["LateScores"] | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "validated" | "not_better_than_baseline" | "insufficient_evidence";
+        };
+        /** LateBand */
+        LateBand: {
+            /** Label */
+            label: string;
+            /** Late */
+            late: number;
+            /** Orders */
+            orders: number;
+            /** Range Text */
+            range_text: string;
+            /** Rate */
+            rate: number;
+            /** Rate Text */
+            rate_text: string;
+        };
         /** LateBin */
         LateBin: {
             /** Label */
             label: string;
             /** Sellers */
             sellers: number;
+        };
+        /** LateCalc */
+        LateCalc: {
+            /** Categories */
+            categories: components["schemas"]["LateChoice"][];
+            /** Customer States */
+            customer_states: components["schemas"]["LateChoice"][];
+            /** Default Days */
+            default_days: number;
+            /** Max Days */
+            max_days: number;
+            /** Min Days */
+            min_days: number;
+            /** Seller States */
+            seller_states: components["schemas"]["LateChoice"][];
+            /** Shows Probability */
+            shows_probability: boolean;
+            /** Typical Text */
+            typical_text: string;
+        };
+        /** LateCheckRequest */
+        LateCheckRequest: {
+            /** Category */
+            category: string;
+            /** Customer State */
+            customer_state: string;
+            /** Promised Days */
+            promised_days: number;
+            /** Seller State */
+            seller_state: string;
+        };
+        /** LateCheckResult */
+        LateCheckResult: {
+            /** Band */
+            band: string;
+            /** Band Index */
+            band_index: number;
+            /** Evidence Model */
+            evidence_model: string;
+            /** Evidence Observed */
+            evidence_observed: string;
+            /** Headline */
+            headline: string;
+            /** Notes */
+            notes: string[];
+            /** Observed */
+            observed: string;
+            /** Probability */
+            probability: string | null;
+            /** Reasons */
+            reasons: components["schemas"]["LateReason"][];
+        };
+        /** LateChoice */
+        LateChoice: {
+            /** Label */
+            label: string;
+            /** Value */
+            value: string;
+        };
+        /** LateChoiceRange */
+        LateChoiceRange: {
+            /** Label */
+            label: string;
+            /** Max */
+            max: number;
+            /** Min */
+            min: number;
+            /** Step */
+            step: number;
+        };
+        /** LatePeriod */
+        LatePeriod: {
+            /** Late Rate */
+            late_rate: string;
+            /** Name */
+            name: string;
+            /** Orders */
+            orders: number;
+            /** Span */
+            span: string;
+        };
+        /** LateRankRow */
+        LateRankRow: {
+            /** Detail */
+            detail: string | null;
+            /** Label */
+            label: string;
+            /** Late */
+            late: number;
+            /** Orders */
+            orders: number;
+            /** Range Text */
+            range_text: string;
+            /** Rate */
+            rate: number;
+            /** Rate Text */
+            rate_text: string;
+            /** Recent Text */
+            recent_text: string;
+        };
+        /** LateRanking */
+        LateRanking: {
+            /** Caption */
+            caption: string;
+            /**
+             * Id
+             * @enum {string}
+             */
+            id: "routes" | "sellers" | "categories";
+            /** Rows */
+            rows: components["schemas"]["LateRankRow"][];
+            /** Title */
+            title: string;
+        };
+        /** LateReason */
+        LateReason: {
+            /**
+             * Effect
+             * @enum {string}
+             */
+            effect: "raises" | "lowers" | "little";
+            /** Group */
+            group: string;
+            /** Text */
+            text: string;
+        };
+        /** LateScores */
+        LateScores: {
+            /** Baseline */
+            baseline: string;
+            /** Gain */
+            gain: string;
+            /** Model */
+            model: string;
+        };
+        /** MapEdge */
+        MapEdge: {
+            /** Count */
+            count: number;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "identity" | "association" | "association_ns" | "assumption" | "untestable";
+            /** Kind Label */
+            kind_label: string;
+            /** Source */
+            source: string;
+            /** Target */
+            target: string;
+        };
+        /** MapLegend */
+        MapLegend: {
+            /** Kind */
+            kind: string;
+            /** Label */
+            label: string;
+            /** Meaning */
+            meaning: string;
+        };
+        /** MapNode */
+        MapNode: {
+            /** Attention */
+            attention: boolean;
+            /** Key */
+            key: string;
+            /** Name */
+            name: string;
+            /** Note */
+            note: string;
         };
         /** Measure */
         Measure: {
@@ -341,6 +1836,8 @@ export interface components {
             on_time_rate: number | null;
             /** Orders */
             orders: number;
+            /** Removed Gmv */
+            removed_gmv: number | null;
             /** Satisfaction */
             satisfaction: number | null;
             /** Sparse */
@@ -361,6 +1858,15 @@ export interface components {
             /** Name */
             name: string;
         };
+        /** NotMeasured */
+        NotMeasured: {
+            /** Availability */
+            availability: string;
+            /** Limitation */
+            limitation: string;
+            /** Name */
+            name: string;
+        };
         /** OrdersOperations */
         OrdersOperations: {
             delivery: components["schemas"]["DeliveryBlock"];
@@ -370,15 +1876,85 @@ export interface components {
             sellers: components["schemas"]["SellerLateness"];
             status: components["schemas"]["StatusBlock"];
         };
+        /** OrdersOutlook */
+        OrdersOutlook: {
+            /** Caveats */
+            caveats: string[];
+            /** Evidence */
+            evidence: string;
+            /** Headline */
+            headline: string[];
+            /** How */
+            how: string;
+            /** Methods */
+            methods: components["schemas"]["OutlookMethod"][];
+            /** Recent Note */
+            recent_note: string | null;
+            /** Rows */
+            rows: components["schemas"]["OutlookRow"][];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "beats_naive" | "no_better_than_naive" | "insufficient_history" | "insufficient_evidence";
+        };
+        /** OutlookMethod */
+        OutlookMethod: {
+            /** Avg Miss */
+            avg_miss: string;
+            /** Avg Miss Orders */
+            avg_miss_orders: string;
+            /** Avg Miss Value */
+            avg_miss_value: number;
+            /** Chosen */
+            chosen: boolean;
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+            /** Lean */
+            lean: string;
+            /** Plain */
+            plain: string;
+            /** Recent Miss */
+            recent_miss: string | null;
+            /** Recent Miss Value */
+            recent_miss_value: number | null;
+            /** Worst */
+            worst: string;
+        };
+        /**
+         * OutlookRow
+         * @description One month on the chart: what happened, what a forecast made a month earlier said, and the range around it.
+         */
+        OutlookRow: {
+            /** Actual */
+            actual: number | null;
+            /** Forecast */
+            forecast: number | null;
+            /** High */
+            high: number | null;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "history" | "test" | "outlook";
+            /** Low */
+            low: number | null;
+            /** Month */
+            month: string;
+        };
         /** Overview */
         Overview: {
             assessment: components["schemas"]["Assessment"];
+            guide: components["schemas"]["Guide"];
             /** Kpis */
             kpis: components["schemas"]["KPI"][];
             meta: components["schemas"]["Meta"];
             /** Monthly */
             monthly: components["schemas"]["MonthlyPoint"][];
             top_kpis: components["schemas"]["TopKPIs"];
+            years?: components["schemas"]["Years"] | null;
         };
         /** PaymentMethod */
         PaymentMethod: {
@@ -422,6 +1998,8 @@ export interface components {
             limitation: string;
             /** Name */
             name: string;
+            /** Plain */
+            plain: string;
             /** Sample Size */
             sample_size: number;
             /** Value */
@@ -431,6 +2009,7 @@ export interface components {
         };
         /** Performance */
         Performance: {
+            guide: components["schemas"]["Guide"];
             meta: components["schemas"]["PerformanceMeta"];
             orders_operations: components["schemas"]["OrdersOperations"];
             sales_customers: components["schemas"]["SalesCustomers"];
@@ -448,6 +2027,95 @@ export interface components {
             /** Generated At */
             generated_at: string;
             window: components["schemas"]["Window"];
+        };
+        /** Predictive */
+        Predictive: {
+            guide: components["schemas"]["Guide"];
+            meta: components["schemas"]["PredictiveMeta"];
+            orders: components["schemas"]["OrdersOutlook"];
+        };
+        /** PredictiveMeta */
+        PredictiveMeta: {
+            /** Api Version */
+            api_version: string;
+            /** Dataset Fingerprint */
+            dataset_fingerprint: string;
+            /** Formula Versions */
+            formula_versions: {
+                [key: string]: string;
+            };
+            /** Generated At */
+            generated_at: string;
+            window: components["schemas"]["Window"];
+        };
+        /** PricingIdea */
+        PricingIdea: {
+            /** Break Even Sentence */
+            break_even_sentence: string;
+            /** Break Even Text */
+            break_even_text: string;
+            /** Changes */
+            changes: string;
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+            /** Notes */
+            notes: string[];
+            /** References */
+            references: components["schemas"]["PricingReference"][];
+            /**
+             * Verdict
+             * @enum {string}
+             */
+            verdict: "pays_off" | "depends" | "loses";
+            /** Verdict Text */
+            verdict_text: string;
+        };
+        /** PricingReference */
+        PricingReference: {
+            /** Commission */
+            commission: string;
+            /** Orders */
+            orders: string;
+            /** Reference */
+            reference: string;
+            /** Sellers */
+            sellers: string;
+        };
+        /** PricingRequest */
+        PricingRequest: {
+            /**
+             * Discount Pct
+             * @default 0
+             */
+            discount_pct: number;
+            /**
+             * Freight Change Pct
+             * @default 0
+             */
+            freight_change_pct: number;
+            /**
+             * Price Change Pct
+             * @default 0
+             */
+            price_change_pct: number;
+        };
+        /** PricingSetup */
+        PricingSetup: {
+            /** Bounds */
+            bounds: {
+                [key: string]: components["schemas"]["LateChoiceRange"];
+            };
+            /** Caveats */
+            caveats: string[];
+            /** Evidence */
+            evidence: string;
+            /** Headline */
+            headline: string[];
+            /** Ideas */
+            ideas: components["schemas"]["PricingIdea"][];
+            meta: components["schemas"]["PredictiveMeta"];
         };
         /** RankedKPI */
         RankedKPI: {
@@ -469,6 +2137,8 @@ export interface components {
             /** Key */
             key: string;
             measure: components["schemas"]["Measure"];
+            /** Measure Plain */
+            measure_plain?: string | null;
             /** Name */
             name: string;
             /** Rank */
@@ -477,6 +2147,85 @@ export interface components {
             recommended_action: string;
             /** Related Kpis */
             related_kpis: string[];
+        };
+        /** RelationLink */
+        RelationLink: {
+            /** Cause */
+            cause: string;
+            /**
+             * Direction
+             * @enum {string}
+             */
+            direction: "positive" | "negative" | "none";
+            /** Effect */
+            effect: string;
+            /** Evidence */
+            evidence: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "identity" | "association" | "association_ns" | "assumption" | "untestable";
+            /** Kind Label */
+            kind_label: string;
+            /** Summary */
+            summary: string;
+        };
+        /** Relationship */
+        Relationship: {
+            /** From Component */
+            from_component: string;
+            /** Links */
+            links: components["schemas"]["RelationLink"][];
+            /** To Component */
+            to_component: string;
+        };
+        /** RobustResult */
+        RobustResult: {
+            /** Caveats */
+            caveats: string[];
+            /** Headline */
+            headline: string[];
+            /** How */
+            how: string;
+            meta: components["schemas"]["WhatIfMeta"];
+            /** Rows */
+            rows: components["schemas"]["RobustRow"][];
+        };
+        /** RobustRow */
+        RobustRow: {
+            /** Adjuster */
+            adjuster: string;
+            /** Adjuster Id */
+            adjuster_id: string;
+            /** Failures */
+            failures: string;
+            /** Rank */
+            rank: number;
+            /** Sellers */
+            sellers: string;
+            /** Style */
+            style: string;
+            /** Style Id */
+            style_id: string;
+            /** Tracking */
+            tracking: string;
+            /** Worst Case */
+            worst_case: string;
+        };
+        /** SafeCell */
+        SafeCell: {
+            /** Lever */
+            lever: string;
+            /** Result */
+            result: string;
+            /** Text */
+            text: string;
+            /**
+             * Verdict
+             * @enum {string}
+             */
+            verdict: "safe" | "unsafe" | "none";
         };
         /** SalesCustomers */
         SalesCustomers: {
@@ -503,6 +2252,8 @@ export interface components {
             orders: number;
             /** Repeat Orders */
             repeat_orders: number;
+            /** Sparse */
+            sparse: boolean;
         };
         /** SellerBlock */
         SellerBlock: {
@@ -604,12 +2355,609 @@ export interface components {
                 [key: string]: components["schemas"]["RankedKPI"][];
             };
         };
+        /** TuningRow */
+        TuningRow: {
+            /** Ki */
+            ki: number;
+            /** Kp */
+            kp: number;
+            /** Plain */
+            plain: string;
+            /** Reference */
+            reference: string;
+            /** Rule */
+            rule: string;
+        };
+        /** ValidationError */
+        ValidationError: {
+            /** Context */
+            ctx?: Record<string, never>;
+            /** Input */
+            input?: unknown;
+            /** Location */
+            loc: (string | number)[];
+            /** Message */
+            msg: string;
+            /** Error Type */
+            type: string;
+        };
+        /** VerdictLine */
+        VerdictLine: {
+            /** Text */
+            text: string;
+            /**
+             * Tone
+             * @enum {string}
+             */
+            tone: "good" | "bad" | "flat";
+        };
+        /** WhatIfAssumption */
+        WhatIfAssumption: {
+            /** Basis */
+            basis: string;
+            /** Label */
+            label: string;
+            /** Source */
+            source: string;
+            /** Value Text */
+            value_text: string;
+        };
+        /** WhatIfBasis */
+        WhatIfBasis: {
+            /** Elasticity */
+            elasticity: number;
+            /** Explanation */
+            explanation: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "historical" | "assumption";
+            /** Label */
+            label: string;
+            /** Volume Multiplier */
+            volume_multiplier: number;
+        };
+        /** WhatIfBreakEven */
+        WhatIfBreakEven: {
+            /** Explanation */
+            explanation: string;
+            /** Rows */
+            rows: components["schemas"]["WhatIfBreakEvenRow"][];
+            sensitivity: components["schemas"]["WhatIfSensitivity"] | null;
+            /** Title */
+            title: string;
+        };
+        /** WhatIfBreakEvenChange */
+        WhatIfBreakEvenChange: {
+            /** Change Pct */
+            change_pct: number;
+            /** Change Text */
+            change_text: string;
+            /** Elasticity */
+            elasticity: number;
+            /** Reference */
+            reference: string;
+        };
+        /** WhatIfBreakEvenRow */
+        WhatIfBreakEvenRow: {
+            /** Break Even */
+            break_even: number | null;
+            /** Break Even Text */
+            break_even_text: string;
+            /** Changes */
+            changes: components["schemas"]["WhatIfBreakEvenChange"][];
+            /** Metric */
+            metric: string;
+            /** No Reaction Pct */
+            no_reaction_pct: number;
+            /** Sentence */
+            sentence: string;
+        };
+        /** WhatIfCard */
+        WhatIfCard: {
+            /** Baseline */
+            baseline: number;
+            /** Baseline Text */
+            baseline_text: string;
+            /** Change */
+            change: number;
+            /** Change Pct */
+            change_pct: number | null;
+            /** Change Text */
+            change_text: string;
+            /**
+             * Direction
+             * @enum {string}
+             */
+            direction: "up" | "down" | "flat";
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Scenario */
+            scenario: number;
+            /** Sentence */
+            sentence: string;
+            /** Technical Name */
+            technical_name: string;
+            /** Value Text */
+            value_text: string;
+        };
+        /** WhatIfCompareRow */
+        WhatIfCompareRow: {
+            /** Baseline */
+            baseline: number;
+            /** Change Pct */
+            change_pct: number | null;
+            /** Is Count */
+            is_count: boolean;
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Scenario */
+            scenario: number;
+        };
+        /** WhatIfEvidence */
+        WhatIfEvidence: {
+            /** Finding */
+            finding: string;
+            /** Limit */
+            limit: string;
+            /** Source */
+            source: string;
+            /** Used For */
+            used_for: string;
+        };
+        /** WhatIfFlowEdge */
+        WhatIfFlowEdge: {
+            /** Active */
+            active: boolean;
+            /** Source */
+            source: string;
+            /** Target */
+            target: string;
+        };
+        /** WhatIfFlowNode */
+        WhatIfFlowNode: {
+            /** Active */
+            active: boolean;
+            /** Key */
+            key: string;
+            /** Name */
+            name: string;
+            /** Note */
+            note: string;
+        };
+        /** WhatIfGlossaryEntry */
+        WhatIfGlossaryEntry: {
+            /** Meaning */
+            meaning: string;
+            /** Term */
+            term: string;
+        };
+        /** WhatIfMeta */
+        WhatIfMeta: {
+            /** Api Version */
+            api_version: string;
+            /** Formula Versions */
+            formula_versions: {
+                [key: string]: string;
+            };
+            /** Generated At */
+            generated_at: string;
+        };
+        /** WhatIfMonthPoint */
+        WhatIfMonthPoint: {
+            /** Baseline */
+            baseline: number;
+            /** Month */
+            month: string;
+            /** Scenario */
+            scenario: number;
+        };
+        /** WhatIfPortfolio */
+        WhatIfPortfolio: {
+            /** Explanation */
+            explanation: string;
+            meta: components["schemas"]["WhatIfMeta"];
+            /** Rows */
+            rows: components["schemas"]["WhatIfPortfolioRow"][];
+            /** Title */
+            title: string;
+        };
+        /** WhatIfPortfolioRow */
+        WhatIfPortfolioRow: {
+            /** Base Order Value */
+            base_order_value: number;
+            /** Category */
+            category: string;
+            /** Change */
+            change: number;
+            /** Change Pct */
+            change_pct: number | null;
+            /** Commission Break Even Text */
+            commission_break_even_text: string;
+            /** Commission Change */
+            commission_change: number;
+            /** Label */
+            label: string;
+            /** Orders */
+            orders: number;
+            /** Product Id */
+            product_id: string;
+            /** Scen Order Value */
+            scen_order_value: number;
+            /** Sellers */
+            sellers: number;
+        };
+        /** WhatIfPreset */
+        WhatIfPreset: {
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+            /** Values */
+            values: {
+                [key: string]: number;
+            };
+        };
+        /** WhatIfProduct */
+        WhatIfProduct: {
+            /** Price Hint */
+            price_hint: string;
+            /** Price Max Pct */
+            price_max_pct: number;
+            /** Price Min Pct */
+            price_min_pct: number;
+            profile: components["schemas"]["WhatIfProfile"];
+            scope: components["schemas"]["WhatIfScope"];
+        };
+        /** WhatIfProductChoice */
+        WhatIfProductChoice: {
+            /** Category */
+            category: string;
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+            /** Orders */
+            orders: number;
+            /** Sellers */
+            sellers: number;
+        };
+        /** WhatIfProfile */
+        WhatIfProfile: {
+            /** Avg Price */
+            avg_price: number;
+            /** Avg Price Text */
+            avg_price_text: string;
+            /** First Month */
+            first_month: string;
+            /** Freight Share Text */
+            freight_share_text: string;
+            /** History */
+            history: components["schemas"]["WhatIfProfileHistory"][];
+            /** Last Month */
+            last_month: string;
+            /** Order Value Text */
+            order_value_text: string;
+            /** Orders */
+            orders: number;
+            /** Price Max */
+            price_max: number;
+            /** Price Min */
+            price_min: number;
+            /** Price Range Text */
+            price_range_text: string;
+            /** Sellers */
+            sellers: number;
+        };
+        /** WhatIfProfileHistory */
+        WhatIfProfileHistory: {
+            /** Avg Price */
+            avg_price: number | null;
+            /** Month */
+            month: string;
+            /** Orders */
+            orders: number;
+        };
+        /** WhatIfReconciliation */
+        WhatIfReconciliation: {
+            /** Failed */
+            failed: string[];
+            /** Passed */
+            passed: number;
+            /** Text */
+            text: string;
+            /** Total */
+            total: number;
+        };
+        /** WhatIfReference */
+        WhatIfReference: {
+            /** Name */
+            name: string;
+            /** Plain */
+            plain: string;
+            /** Value */
+            value: number;
+        };
+        /** WhatIfReport */
+        WhatIfReport: {
+            /** Files */
+            files: components["schemas"]["WhatIfReportFile"][];
+            meta: components["schemas"]["WhatIfMeta"];
+            /** Note */
+            note: string;
+        };
+        /** WhatIfReportFile */
+        WhatIfReportFile: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "excel" | "pdf";
+            /** Label */
+            label: string;
+            /** Name */
+            name: string;
+            /** Url */
+            url: string;
+        };
+        /**
+         * WhatIfRequest
+         * @description What the owner chose. Ranges match the sliders; anything outside is rejected, not clipped.
+         */
+        WhatIfRequest: {
+            /**
+             * Commission Pct
+             * @default 20
+             */
+            commission_pct: number;
+            /**
+             * Discount Pct
+             * @default 0
+             */
+            discount_pct: number;
+            /**
+             * Elasticity
+             * @default 0
+             */
+            elasticity: number;
+            /**
+             * Focus
+             * @default business
+             * @enum {string}
+             */
+            focus: "business" | "product";
+            /**
+             * Freight Change Pct
+             * @default 0
+             */
+            freight_change_pct: number;
+            /**
+             * Name
+             * @default Scenario
+             */
+            name: string;
+            /**
+             * Price Change Pct
+             * @default 0
+             */
+            price_change_pct: number;
+            /** Product Id */
+            product_id?: string | null;
+            /**
+             * Seller Cost Pct
+             * @default 72.67
+             */
+            seller_cost_pct: number;
+        };
+        /** WhatIfResult */
+        WhatIfResult: {
+            basis: components["schemas"]["WhatIfBasis"];
+            break_even: components["schemas"]["WhatIfBreakEven"] | null;
+            /** Cards */
+            cards: components["schemas"]["WhatIfCard"][];
+            /** Caveats */
+            caveats: string[];
+            /** Changes */
+            changes: string[];
+            /** Compare */
+            compare: components["schemas"]["WhatIfCompareRow"][];
+            /** Flow Edges */
+            flow_edges: components["schemas"]["WhatIfFlowEdge"][];
+            /** Flow Nodes */
+            flow_nodes: components["schemas"]["WhatIfFlowNode"][];
+            /** Headline */
+            headline: string[];
+            meta: components["schemas"]["WhatIfMeta"];
+            /** Months */
+            months: components["schemas"]["WhatIfMonthPoint"][];
+            /** Name */
+            name: string;
+            /** Period */
+            period: string;
+            reconciliation: components["schemas"]["WhatIfReconciliation"];
+            scope: components["schemas"]["WhatIfScope"];
+            /** Sellers */
+            sellers: components["schemas"]["WhatIfSellerBar"][];
+            /** Trace */
+            trace: components["schemas"]["WhatIfTraceStage"][];
+        };
+        /** WhatIfScope */
+        WhatIfScope: {
+            /**
+             * Focus
+             * @enum {string}
+             */
+            focus: "business" | "product";
+            /** Label */
+            label: string;
+            /** Orders In Scope */
+            orders_in_scope: number;
+            /** Orders Total */
+            orders_total: number;
+            /** Scope Text */
+            scope_text: string;
+        };
+        /** WhatIfSellerBar */
+        WhatIfSellerBar: {
+            /** Base Payout */
+            base_payout: number;
+            /** Label */
+            label: string;
+            /** Scen Payout */
+            scen_payout: number;
+        };
+        /** WhatIfSensitivity */
+        WhatIfSensitivity: {
+            /** Assumed */
+            assumed: number | null;
+            /** Grid */
+            grid: number[];
+            /** Series */
+            series: components["schemas"]["WhatIfSeries"][];
+        };
+        /** WhatIfSeries */
+        WhatIfSeries: {
+            /** Name */
+            name: string;
+            /** Values */
+            values: number[];
+        };
+        /** WhatIfSetup */
+        WhatIfSetup: {
+            /** Assumptions */
+            assumptions: components["schemas"]["WhatIfAssumption"][];
+            /** Default Product Id */
+            default_product_id: string | null;
+            /** Evidence */
+            evidence: components["schemas"]["WhatIfEvidence"][];
+            /** Glossary */
+            glossary: components["schemas"]["WhatIfGlossaryEntry"][];
+            meta: components["schemas"]["WhatIfMeta"];
+            /** Presets */
+            presets: components["schemas"]["WhatIfPreset"][];
+            /** Products */
+            products: components["schemas"]["WhatIfProductChoice"][];
+            /** References */
+            references: components["schemas"]["WhatIfReference"][];
+            /** Sliders */
+            sliders: components["schemas"]["WhatIfSlider"][];
+        };
+        /** WhatIfSlider */
+        WhatIfSlider: {
+            /** Default */
+            default: number;
+            /**
+             * Group
+             * @enum {string}
+             */
+            group: "decision" | "assumption";
+            /** Help */
+            help: string;
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Max */
+            max: number;
+            /** Min */
+            min: number;
+            /** Step */
+            step: number;
+            /** Unit */
+            unit: string;
+        };
+        /** WhatIfTraceStage */
+        WhatIfTraceStage: {
+            /** Stage */
+            stage: string;
+            /** Steps */
+            steps: components["schemas"]["WhatIfTraceStep"][];
+        };
+        /** WhatIfTraceStep */
+        WhatIfTraceStep: {
+            /** Baseline */
+            baseline: number | null;
+            /** Change */
+            change: number | null;
+            /** Fields */
+            fields: string;
+            /** Formula */
+            formula: string;
+            /** Item */
+            item: string;
+            /** Scenario */
+            scenario: number | null;
+        };
         /** Window */
         Window: {
             /** End */
             end: string;
             /** Start */
             start: string;
+        };
+        /**
+         * YearRow
+         * @description One month or quarter of the later year set against the same one a year earlier.
+         */
+        YearRow: {
+            /** Cells */
+            cells: {
+                [key: string]: components["schemas"]["Compare"];
+            };
+            /** Label */
+            label: string;
+        };
+        /**
+         * YearTotal
+         * @description One calendar year of the reliable window, every KPI over the months the window holds for it.
+         */
+        YearTotal: {
+            /** Label */
+            label: string;
+            /** Values */
+            values: {
+                [key: string]: components["schemas"]["YearValue"];
+            };
+            /** Year */
+            year: number;
+        };
+        /** YearValue */
+        YearValue: {
+            /** Text */
+            text: string;
+            /** Value */
+            value: number | null;
+        };
+        /**
+         * Years
+         * @description The business year on year, on the months both years have. Evidence: Empirically validated.
+         */
+        Years: {
+            /** Basis */
+            basis: string;
+            /** Early */
+            early: number;
+            /** Evidence */
+            evidence: string;
+            /** Kpis */
+            kpis: {
+                [key: string]: components["schemas"]["Compare"];
+            };
+            /** Late */
+            late: number;
+            /** Months */
+            months: components["schemas"]["YearRow"][];
+            /** Quarters */
+            quarters: components["schemas"]["YearRow"][];
+            /** Totals */
+            totals: components["schemas"]["YearTotal"][];
+            /** Verdict */
+            verdict: components["schemas"]["VerdictLine"][];
         };
     };
     responses: never;
@@ -620,6 +2968,644 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    ask_catalog_api_ask_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AskCatalog"];
+                };
+            };
+        };
+    };
+    ask_question_api_ask_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AskRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AskAnswer"];
+                };
+            };
+            /** @description Unknown question */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Failed */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+            /** @description Still preparing */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+        };
+    };
+    components_api_components_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Components"];
+                };
+            };
+            /** @description Preparation failed */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+            /** @description Still preparing */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+        };
+    };
+    dynamic_advice_api_dynamic_advice_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdviceRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdviceResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Failed */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+            /** @description Still preparing */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+        };
+    };
+    dynamic_compare_api_dynamic_compare_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CompareRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompareResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Failed */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+            /** @description Still preparing */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+        };
+    };
+    dynamic_experts_api_dynamic_experts_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExpertsRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExpertsResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Failed */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+            /** @description Still preparing */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+        };
+    };
+    dynamic_impact_api_dynamic_impact_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImpactRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImpactResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Failed */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+            /** @description Still preparing */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+        };
+    };
+    dynamic_robust_api_dynamic_robust_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdviceRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RobustResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Failed */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+            /** @description Still preparing */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+        };
+    };
+    dynamic_run_api_dynamic_run_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DynamicRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DynamicResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Failed */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+            /** @description Still preparing */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+        };
+    };
+    dynamic_setup_api_dynamic_setup_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DynSetup"];
+                };
+            };
+            /** @description Failed */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+            /** @description Still preparing */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+        };
+    };
+    optimization_late_api_optimization_late_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ActionsSetup"];
+                };
+            };
+            /** @description Failed */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+            /** @description Still preparing */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+        };
+    };
+    optimization_late_scenario_api_optimization_late_scenario_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ActionsRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ActionsResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Failed */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+            /** @description Still preparing */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+        };
+    };
+    optimization_pricing_api_optimization_pricing_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PricingSetup"];
+                };
+            };
+            /** @description Failed */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+            /** @description Still preparing */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+        };
+    };
+    optimization_pricing_check_api_optimization_pricing_check_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PricingRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PricingIdea"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Failed */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+            /** @description Still preparing */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+        };
+    };
     overview_api_overview_get: {
         parameters: {
             query?: never;
@@ -696,6 +3682,133 @@ export interface operations {
             };
         };
     };
+    predictive_api_predictive_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Predictive"];
+                };
+            };
+            /** @description Preparation failed */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+            /** @description Still preparing */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+        };
+    };
+    predictive_late_api_predictive_late_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Late"];
+                };
+            };
+            /** @description Failed */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+            /** @description Still preparing */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+        };
+    };
+    predictive_late_check_api_predictive_late_check_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LateCheckRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LateCheckResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Failed */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+            /** @description Still preparing */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+        };
+    };
     status_api_status_get: {
         parameters: {
             query?: never;
@@ -707,6 +3820,277 @@ export interface operations {
         responses: {
             /** @description Successful Response */
             200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+        };
+    };
+    whatif_portfolio_api_whatif_portfolio_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WhatIfRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WhatIfPortfolio"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Failed */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+            /** @description Still preparing */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+        };
+    };
+    whatif_product_api_whatif_product__product_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                product_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WhatIfProduct"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Failed */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+            /** @description Still preparing */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+        };
+    };
+    whatif_report_api_whatif_report_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WhatIfRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WhatIfReport"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Failed */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+            /** @description Still preparing */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+        };
+    };
+    whatif_report_file_api_whatif_report__name__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    whatif_run_api_whatif_run_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WhatIfRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WhatIfResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Failed */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+            /** @description Still preparing */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+        };
+    };
+    whatif_setup_api_whatif_setup_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WhatIfSetup"];
+                };
+            };
+            /** @description Failed */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+            /** @description Still preparing */
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };

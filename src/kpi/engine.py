@@ -27,7 +27,7 @@ import pandas as pd
 from src.data_governance import schema as sc
 from src.data_governance.validator import SPARSE_ORDERS_THRESHOLD
 
-FORMULA_VERSION = "kpi-1.0"
+FORMULA_VERSION = "kpi-1.3"
 COMPARISON_MONTHS = 3
 EXCLUDED_STATUSES = ("canceled", "unavailable")
 EVIDENCE = "Empirically validated"   # observed historical data, no model involved
@@ -260,9 +260,38 @@ class KPIEngine:
             m = self._metrics(g)
             rows.append({"month": str(month), **{k: m[k] for k in (
                 "orders", "gmv", "net_gmv", "aov", "cancellation_rate", "on_time_rate", "satisfaction")},
+                "removed_gmv": m["gmv"] - m["net_gmv"],
                 "in_window": bool(self.window[0] <= month <= self.window[1]),
                 "sparse": bool(len(g) < self.min_month_orders)})
         return pd.DataFrame(rows)
+
+    def years_view(self) -> dict | None:
+        """The latest calendar year of the window against the one before it, on the months both have.
+
+        Only months that fall inside the reliable window in BOTH years and are not sparse are used, so a part
+        year is never set against a full one. Returns None when no month qualifies. Quarters are included only
+        when all three of their months qualify. Every figure is a KPI computed by `_metrics`.
+        """
+        w0, w1 = self.window
+        late, early = w1.year, w1.year - 1
+        counts = self._base.groupby("month").size()
+        ok = lambda p: w0 <= p <= w1 and counts.get(p, 0) >= self.min_month_orders
+        months = [m for m in range(1, 13) if ok(pd.Period(year=early, month=m, freq="M"))
+                  and ok(pd.Period(year=late, month=m, freq="M"))]
+        if not months:
+            return None
+        pick = lambda y, ms: self._base[self._base["month"].isin([pd.Period(year=y, month=m, freq="M") for m in ms])]
+        both = lambda ms: (self._metrics(pick(early, ms)), self._metrics(pick(late, ms)))
+        by_year = {}
+        for y in sorted({p.year for p in counts.index}):
+            span = [m for m in range(1, 13) if counts.get(pd.Period(year=y, month=m, freq="M"), 0) > 0]
+            if span:
+                by_year[y] = (span, self._metrics(pick(y, span)))
+        return {"early": early, "late": late, "months": months, "matched": both(months),
+                "by_month": [(m, *both([m])) for m in months],
+                "by_quarter": [(q, *both(list(range(3 * q - 2, 3 * q + 1)))) for q in range(1, 5)
+                               if all(m in months for m in range(3 * q - 2, 3 * q + 1))],
+                "by_year": by_year}
 
     def to_dict(self) -> dict:
         return {

@@ -1,0 +1,144 @@
+{
+  "intro": "Ask a question about your business in plain words, or pick one below. Every answer comes from the twin's own validated calculations, shows how strong its evidence is, and points to the page that holds the details.",
+  "groups": [
+    {
+      "title": "How the business is doing",
+      "questions": [
+        {
+          "id": "health",
+          "text": "How is my business doing overall?"
+        },
+        {
+          "id": "sales",
+          "text": "How are my sales and orders doing?"
+        }
+      ]
+    },
+    {
+      "title": "Key numbers",
+      "questions": [
+        {
+          "id": "gmv",
+          "text": "What are my total sales (GMV)?"
+        },
+        {
+          "id": "orders",
+          "text": "How many orders do I have?"
+        },
+        {
+          "id": "aov",
+          "text": "What is my average order value?"
+        },
+        {
+          "id": "cancellation_rate",
+          "text": "What is my cancellation rate?"
+        },
+        {
+          "id": "on_time_rate",
+          "text": "What share of deliveries arrive on time?"
+        },
+        {
+          "id": "satisfaction",
+          "text": "How satisfied are my customers?"
+        }
+      ]
+    },
+    {
+      "title": "What moves the numbers",
+      "questions": [
+        {
+          "id": "drivers",
+          "text": "What drives my sales?"
+        },
+        {
+          "id": "satisfaction_drivers",
+          "text": "What affects customer satisfaction?"
+        }
+      ]
+    },
+    {
+      "title": "What to do",
+      "questions": [
+        {
+          "id": "actions",
+          "text": "What should I do next?"
+        },
+        {
+          "id": "late_where",
+          "text": "Where should I act on late deliveries?"
+        }
+      ]
+    },
+    {
+      "title": "Products and sellers",
+      "questions": [
+        {
+          "id": "categories",
+          "text": "Which product categories sell the most?"
+        }
+      ]
+    },
+    {
+      "title": "Business areas",
+      "questions": [
+        {
+          "id": "issues",
+          "text": "Which parts of the business have problems?"
+        },
+        {
+          "id": "not_measured",
+          "text": "What can't the twin measure?"
+        }
+      ]
+    },
+    {
+      "title": "Looking ahead",
+      "questions": [
+        {
+          "id": "orders_next",
+          "text": "How many orders should I expect next month?"
+        },
+        {
+          "id": "late_risk",
+          "text": "Can the twin predict which orders will be late?"
+        }
+      ]
+    },
+    {
+      "title": "Pricing ideas",
+      "questions": [
+        {
+          "id": "pricing",
+          "text": "Which pricing ideas are worth testing?"
+        },
+        {
+          "id": "price_up",
+          "text": "Should I raise prices?"
+        },
+        {
+          "id": "discount",
+          "text": "Should I run a discount?"
+        },
+        {
+          "id": "delivery_charge",
+          "text": "Should I cut delivery charges?"
+        },
+        {
+          "id": "combined",
+          "text": "What if I change price, discount and delivery charge together?"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Answers are taken from calculations the other pages already show; nothing new is estimated here.",
+    "If your question is not matched clearly, the twin says so and shows the closest questions instead of guessing.",
+    "The twin shows what moved together in past data. It does not prove causes, and it does not make decisions for you."
+  ],
+  "explain": {
+    "Empirically validated": "Counted directly from your real orders, so it is a fact about the past, not an estimate.",
+    "Model-based estimate": "Worked out with a statistical method from your real orders. It is a careful estimate, so treat it as a guide rather than an exact fact.",
+    "Assumption-based simulation": "Not measured. It depends on a guess about how customers react, so use it to explore, not to predict.",
+    "Insufficient evidence": "The data does not hold enough to say. The page tells you so instead of guessing."
+  }
+}

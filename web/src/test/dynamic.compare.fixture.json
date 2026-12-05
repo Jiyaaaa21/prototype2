@@ -1,0 +1,384 @@
+{
+  "meta": {
+    "api_version": "api-1.2",
+    "generated_at": "2026-12-05T09:50:52+00:00",
+    "formula_versions": {
+      "dynamic": "dynamic-1.0"
+    }
+  },
+  "headline": [
+    "On this scenario, \"Looks ahead\" came out best: it got closest to your goal (settling in 3 months) and made the calmest changes.",
+    "Never settled on the goal: \"Simple reaction only\". They keep leaving a gap.",
+    "Among the adjusters that reach the goal, orders ended +14.6% to +14.7% compared with doing nothing, and marketplace commission income -31.1% to -25.9%."
+  ],
+  "columns": [
+    {
+      "key": "gap",
+      "label": "Gap to the goal at the end",
+      "help": "How far orders are from the goal in the last 3 months, in index points. Smaller is better."
+    },
+    {
+      "key": "overshoot",
+      "label": "Overshoot",
+      "help": "How far orders went past the goal after the target changed. None is best."
+    },
+    {
+      "key": "settle",
+      "label": "Months to settle",
+      "help": "Months after the target changed until orders stayed close to the goal."
+    },
+    {
+      "key": "recover",
+      "label": "Months to recover",
+      "help": "Months after the demand change until orders were back close to the goal."
+    },
+    {
+      "key": "moves",
+      "label": "Discount movement",
+      "help": "Total points the discount moved over the period, with everyday randomness. Lower means calmer, with fewer price changes."
+    },
+    {
+      "key": "limit",
+      "label": "Time at the limit",
+      "help": "Share of months the discount was stuck at your limit."
+    },
+    {
+      "key": "sellers",
+      "label": "Months sellers' margin dipped",
+      "help": "Months sellers kept less than 90% of what they keep today."
+    },
+    {
+      "key": "orders",
+      "label": "Orders vs doing nothing",
+      "help": "Total orders over the period compared with changing nothing."
+    },
+    {
+      "key": "income",
+      "label": "Commission income vs doing nothing",
+      "help": "Marketplace commission income over the period compared with changing nothing."
+    }
+  ],
+  "adjusters_title": "Adjusters compared, all tuned the same way (SIMC)",
+  "adjusters": [
+    {
+      "id": "P",
+      "label": "Simple reaction only",
+      "plain": "Reacts to the gap but never fully closes it. Shown as the baseline for comparison.",
+      "stable": true,
+      "tags": [],
+      "cells": {
+        "gap": "13.7 points",
+        "overshoot": "None",
+        "settle": "Never settled",
+        "recover": "Never settled",
+        "moves": "16 points",
+        "limit": "0% of months",
+        "sellers": "17 of 20",
+        "orders": "+5.0%",
+        "income": "+0.7%"
+      }
+    },
+    {
+      "id": "PI",
+      "label": "Steady corrector",
+      "plain": "Keeps correcting until the gap closes, but can overshoot after hitting a limit.",
+      "stable": true,
+      "tags": [],
+      "cells": {
+        "gap": "0.4 points",
+        "overshoot": "None",
+        "settle": "2 months",
+        "recover": "3 months",
+        "moves": "26 points",
+        "limit": "0% of months",
+        "sellers": "6 of 20",
+        "orders": "+14.6%",
+        "income": "-25.9%"
+      }
+    },
+    {
+      "id": "PI-AW",
+      "label": "Steady corrector that recovers quickly",
+      "plain": "Closes the gap and bounces back fast after a limit is hit. A sensible default.",
+      "stable": true,
+      "tags": [],
+      "cells": {
+        "gap": "0.4 points",
+        "overshoot": "None",
+        "settle": "2 months",
+        "recover": "3 months",
+        "moves": "27 points",
+        "limit": "0% of months",
+        "sellers": "6 of 20",
+        "orders": "+14.6%",
+        "income": "-25.9%"
+      }
+    },
+    {
+      "id": "PI-FF",
+      "label": "Looks ahead",
+      "plain": "Uses what it knows about coming targets and announced events to act before the gap appears.",
+      "stable": true,
+      "tags": [
+        "Closest to the goal",
+        "Calmest",
+        "Kindest to sellers"
+      ],
+      "cells": {
+        "gap": "0.3 points",
+        "overshoot": "4%",
+        "settle": "3 months",
+        "recover": "3 months",
+        "moves": "25 points",
+        "limit": "0% of months",
+        "sellers": "3 of 20",
+        "orders": "+14.7%",
+        "income": "-31.1%"
+      }
+    }
+  ],
+  "styles_title": "Tuning styles compared, for \"Steady corrector that recovers quickly\"",
+  "styles": [
+    {
+      "id": "SIMC",
+      "label": "SIMC",
+      "plain": "Tight but robust. A sensible default.",
+      "stable": true,
+      "tags": [
+        "Closest to the goal",
+        "Kindest to sellers"
+      ],
+      "cells": {
+        "gap": "0.4 points",
+        "overshoot": "None",
+        "settle": "2 months",
+        "recover": "3 months",
+        "moves": "27 points",
+        "limit": "0% of months",
+        "sellers": "6 of 20",
+        "orders": "+14.6%",
+        "income": "-25.9%"
+      }
+    },
+    {
+      "id": "SIMC (detuned)",
+      "label": "SIMC (detuned)",
+      "plain": "Slower and safer.",
+      "stable": true,
+      "tags": [
+        "Calmest"
+      ],
+      "cells": {
+        "gap": "1.1 points",
+        "overshoot": "None",
+        "settle": "4 months",
+        "recover": "5 months",
+        "moves": "17 points",
+        "limit": "0% of months",
+        "sellers": "13 of 20",
+        "orders": "+12.9%",
+        "income": "-20.4%"
+      }
+    },
+    {
+      "id": "Ziegler-Nichols",
+      "label": "Ziegler-Nichols",
+      "plain": "Aggressive: acts fast, may swing.",
+      "stable": true,
+      "tags": [],
+      "cells": {
+        "gap": "3.0 points",
+        "overshoot": "None",
+        "settle": "2 months",
+        "recover": "8 months",
+        "moves": "37 points",
+        "limit": "0% of months",
+        "sellers": "17 of 20",
+        "orders": "+12.6%",
+        "income": "-8.3%"
+      }
+    }
+  ],
+  "chart": {
+    "months": [
+      "2017-01",
+      "2017-02",
+      "2017-03",
+      "2017-04",
+      "2017-05",
+      "2017-06",
+      "2017-07",
+      "2017-08",
+      "2017-09",
+      "2017-10",
+      "2017-11",
+      "2017-12",
+      "2018-01",
+      "2018-02",
+      "2018-03",
+      "2018-04",
+      "2018-05",
+      "2018-06",
+      "2018-07",
+      "2018-08"
+    ],
+    "target": [
+      1.0,
+      1.0,
+      1.0,
+      1.1,
+      1.1,
+      1.1,
+      1.1,
+      1.1,
+      1.1,
+      1.1,
+      1.1,
+      1.1,
+      1.1,
+      1.1,
+      1.1,
+      1.1,
+      1.1,
+      1.1,
+      1.1,
+      1.1
+    ],
+    "uncontrolled": [
+      1.0000246033698077,
+      1.005992796132851,
+      0.9945322457739298,
+      0.9823458563334679,
+      0.9909478043627877,
+      0.9803624477013785,
+      1.0012035957926955,
+      1.0271667716010322,
+      0.9902041644768438,
+      0.9876671823080939,
+      0.9088604884339156,
+      0.9064469470922687,
+      0.9018994580778603,
+      0.8834064517302637,
+      0.8994736211860708,
+      0.9126028826525838,
+      0.8761264872743705,
+      0.8918004957607919,
+      0.8664204584074264,
+      0.8770850872965421
+    ],
+    "series": [
+      {
+        "id": "P",
+        "label": "Simple reaction only",
+        "values": [
+          1.0000246033698077,
+          1.005992796132851,
+          0.99453224577393,
+          0.9881736518775295,
+          1.019196770950518,
+          1.0201129303241572,
+          1.0421323435635892,
+          1.0673751463736534,
+          1.0228765315809099,
+          1.0149337857002632,
+          0.9388271843342456,
+          0.9445762302733022,
+          0.9568508654755732,
+          0.944869311067696,
+          0.9643751219150292,
+          0.980500199692077,
+          0.9386422838388591,
+          0.9532996909179532,
+          0.9305394988469164,
+          0.943479423786469
+        ]
+      },
+      {
+        "id": "PI",
+        "label": "Steady corrector",
+        "values": [
+          1.0000246033698077,
+          1.005992796132851,
+          0.99453224577393,
+          0.9920744523361753,
+          1.0420912252485528,
+          1.0676478873671713,
+          1.1076319008813005,
+          1.1411722781155267,
+          1.0903188192163704,
+          1.0738898260450636,
+          0.9928992312220218,
+          1.0083941823859006,
+          1.045543160195731,
+          1.0560859903194164,
+          1.0932517825570534,
+          1.1202065637689307,
+          1.0728870026251096,
+          1.086258807711883,
+          1.0628235239061026,
+          1.0829581709192204
+        ]
+      },
+      {
+        "id": "PI-AW",
+        "label": "Steady corrector that recovers quickly",
+        "values": [
+          1.0000246033698077,
+          1.005992796132851,
+          0.99453224577393,
+          0.9926801678237077,
+          1.044958761430641,
+          1.0713723654452116,
+          1.1107941402443733,
+          1.1432087910391366,
+          1.0913167186890518,
+          1.0743492796693501,
+          0.9931447089324101,
+          1.0086006256057813,
+          1.0457437241390921,
+          1.0562547334640742,
+          1.0933755943123311,
+          1.1202857762336607,
+          1.0729307771101695,
+          1.0862846549698728,
+          1.0628405255659588,
+          1.0829712693808613
+        ]
+      },
+      {
+        "id": "PI-FF",
+        "label": "Looks ahead",
+        "values": [
+          1.0000246033698077,
+          1.005992796132851,
+          0.99453224577393,
+          0.988080431479737,
+          1.0242045516468428,
+          1.0485271974469221,
+          1.0970865456414742,
+          1.1410272137997044,
+          1.0964663446855556,
+          1.0817809082344105,
+          0.9996790685734682,
+          1.0141941274859,
+          1.050703610883285,
+          1.0605870360594754,
+          1.097204276583408,
+          1.1235742213347986,
+          1.07536826672287,
+          1.0880555339954652,
+          1.0642984801439772,
+          1.0843793679725422
+        ]
+      }
+    ]
+  },
+  "more_adjusters": 4,
+  "more_styles": 2,
+  "caveats": [
+    "Everything here is a design study on a past period, not a forecast.",
+    "How customers react and how fast are assumptions: your data cannot measure them.",
+    "A calm adjuster is not always a better one: compare how close to the goal it gets as well.",
+    "\"Steady corrector\" and \"Steady corrector that recovers quickly\" give the same result until the discount hits your limit; after that they can differ."
+  ]
+}

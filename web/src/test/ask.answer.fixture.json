@@ -1,0 +1,15 @@
+{
+  "status": "answered",
+  "asked": "Why did sales drop?",
+  "question_id": "sales",
+  "question": "How are my sales and orders doing?",
+  "answer": [
+    "Total sales (GMV): R$ 13.54M over the reliable period. Latest 3 months: R$ 2.62M, -12.1% against the previous 3 months (R$ 2.98M) and +73.8% against the same months last year. Orders: 99,092 over the reliable period. Latest 3 months: 18,971, -9.8% against the previous 3 months (21,023) and +63.5% against the same months last year.",
+    "Sales follow order volume, which accounts for 106% of month-to-month movement. 98% of the movement in orders comes from first-time customers."
+  ],
+  "evidence": "Empirically validated",
+  "source_label": "Overview",
+  "source_path": "/",
+  "note": "These figures show what moved together in past data. They do not prove what caused it.",
+  "suggestions": []
+}

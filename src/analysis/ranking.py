@@ -126,7 +126,7 @@ def rank_top_kpis(results: dict, graph: DependencyGraph) -> dict:
         g2.append((abs(e.estimate), RankedKPI(
             0, k, name, cur, level,
             "No measurable direction" if level == NO_EFFECT else f"{_word(e.estimate, 'Higher', 'Lower')} repeat purchase",
-            base.format(a=v["rate_a"], b=v["rate_b"]) + f" (difference {e.estimate * 100:+.2f} pp, interval {e.ci_low * 100:+.2f} to {e.ci_high * 100:+.2f} pp). "
+            base.format(a=v["rate_a"], b=v["rate_b"]) + f" (difference {e.estimate * 100:+.2f} points, interval {e.ci_low * 100:+.2f} to {e.ci_high * 100:+.2f} points). "
             "This is an association in observed data, not a proven cause.",
             _components(graph, node_of.get(k, k)), _related(graph, node_of.get(k, k)), act, e.evidence,
             {"quantity": "difference in 180-day repeat rate", "estimate": e.estimate, "ci": [e.ci_low, e.ci_high], "n": e.n})))

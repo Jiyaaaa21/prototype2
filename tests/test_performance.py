@@ -83,7 +83,10 @@ def test_seller_concentration(out):
 
 def test_monthly_sales_and_first_time_versus_repeat(out):
     m = {r["month"]: r for r in out["sales_customers"]["monthly"]}
-    assert sorted(m) == ["2017-03", "2017-04"]
+    assert sorted(m) == ["2016-12", "2017-03", "2017-04", "2018-01"]               # the charts cover every month, inside the window or not
+    assert (m["2016-12"]["orders"], m["2016-12"]["gmv"], m["2016-12"]["net_gmv"], m["2016-12"]["aov"]) == (1, 1000.0, 1000.0, 1000.0)
+    assert all(r["sparse"] for r in m.values())                                    # every month here has fewer than 100 orders
+    assert (m["2018-01"]["orders"], m["2018-01"]["gmv"], m["2018-01"]["first_time_orders"], m["2018-01"]["repeat_orders"]) == (1, 5000.0, 1, 0)
     assert (m["2017-03"]["orders"], m["2017-03"]["gmv"], m["2017-03"]["net_gmv"]) == (3, 300.0, 250.0)
     assert m["2017-03"]["aov"] == pytest.approx(250 / 2)                          # o1 and o5 are kept; canceled o3 is not
     assert (m["2017-03"]["first_time_orders"], m["2017-03"]["repeat_orders"]) == (3, 0)
@@ -148,8 +151,17 @@ def test_top_seller_group_rounds_up():
 
 
 # ----------------------------------------------------------------------- edges
-def test_outside_window_orders_change_nothing():
-    assert engine(scenario(extra=False)).compute() == engine(scenario(extra=True)).compute()
+def test_outside_window_orders_change_every_figure_except_the_monthly_charts():
+    def without_charts(o):
+        o = json.loads(json.dumps(o))
+        o["sales_customers"].pop("monthly"); o["orders_operations"]["status"].pop("monthly"); o["orders_operations"]["delivery"].pop("monthly")
+        return o
+    a, b = engine(scenario(extra=False)).compute(), engine(scenario(extra=True)).compute()
+    assert without_charts(a) == without_charts(b)                                  # totals, rates and rankings stay on the window
+    assert [r["month"] for r in a["sales_customers"]["monthly"]] == ["2017-03", "2017-04"]
+    assert [r["month"] for r in b["sales_customers"]["monthly"]] == ["2016-12", "2017-03", "2017-04", "2018-01"]
+    assert [r["month"] for r in b["orders_operations"]["status"]["monthly"]] == ["2016-12", "2017-03", "2017-04", "2018-01"]
+    assert [r["month"] for r in b["orders_operations"]["delivery"]["monthly"]] == ["2016-12", "2017-03", "2017-04", "2018-01"]
 
 
 def test_no_orders_in_the_window_is_an_error():
@@ -206,6 +218,14 @@ def real():
                    FROM orders o JOIN customers c USING(customer_id)""")
     con.execute("""CREATE TABLE win AS SELECT o.order_id, o.order_status st, substr(o.order_purchase_timestamp,1,7) m, c.customer_unique_id u
                    FROM orders o JOIN customers c USING(customer_id) WHERE """ + WIN)
+    con.execute("""CREATE TABLE every AS SELECT o.order_id, o.order_status st, substr(o.order_purchase_timestamp,1,7) m
+                   FROM orders o JOIN customers c USING(customer_id)""")
+    con.execute("""CREATE TABLE delivered_all AS
+                   SELECT o.order_id, substr(o.order_purchase_timestamp,1,7) m,
+                          ({s_d} - {s_p}) / 86400.0 AS days, ({s_d} - {s_e}) AS dsec
+                   FROM orders o WHERE o.order_status='delivered' AND o.order_delivered_customer_date IS NOT NULL
+                     AND o.order_estimated_delivery_date IS NOT NULL""".format(
+        s_d=SEC("o.order_delivered_customer_date"), s_p=SEC("o.order_purchase_timestamp"), s_e=SEC("o.order_estimated_delivery_date")))
     con.execute("""CREATE TABLE item_agg AS SELECT order_id, SUM(price) p, SUM(freight_value) fr FROM items GROUP BY order_id""")
     con.execute("""CREATE TABLE delivered AS
                    SELECT o.order_id, substr(o.order_purchase_timestamp,1,7) m,
@@ -287,21 +307,24 @@ def test_real_monthly_sales_and_status_match_independent_sql(real):
                                SUM(r.rn = 1) first_time,
                                SUM(w.st='delivered') delivered, SUM(w.st='canceled') canceled, SUM(w.st='unavailable') unavailable,
                                SUM(w.st IN ('shipped','invoiced','processing','created','approved')) in_progress
-                        FROM win w LEFT JOIN item_agg a USING(order_id) JOIN ranked r ON r.order_id = w.order_id
+                        FROM every w LEFT JOIN item_agg a USING(order_id) JOIN ranked r ON r.order_id = w.order_id
                         GROUP BY w.m ORDER BY w.m""", con)
     out = real["out"]
     mo = out["sales_customers"]["monthly"]
-    assert [m["month"] for m in mo] == list(df.m) and len(mo) == 20
+    assert [m["month"] for m in mo] == list(df.m) and len(mo) == 25 and df.orders.sum() == 99441      # every record, Sep 2016 to Oct 2018
+    assert [m["month"] for m in mo if m["sparse"]] == ["2016-09", "2016-12", "2018-09", "2018-10"]   # fewer than 100 orders; Oct 2016 (324) is not
     assert [m["orders"] for m in mo] == list(df.orders) and [m["gmv"] for m in mo] == pytest.approx(list(df.gmv))
     assert [m["net_gmv"] for m in mo] == pytest.approx(list(df.net))
-    assert [m["aov"] for m in mo] == pytest.approx(list(df.net / df.kept))
+    has = df.kept > 0                                                                 # Oct 2018 has no kept order, so no order value
+    assert [m["aov"] for m in mo if m["aov"] is not None] == pytest.approx(list((df.net / df.kept)[has])) and sum(m["aov"] is None for m in mo) == int((~has).sum()) == 1
     assert [m["first_time_orders"] for m in mo] == list(df.first_time)
     assert [m["repeat_orders"] for m in mo] == list(df.orders - df.first_time)
     st = out["orders_operations"]["status"]
     assert [r["delivered"] for r in st["monthly"]] == list(df.delivered) and [r["canceled"] for r in st["monthly"]] == list(df.canceled)
     assert [r["in_progress"] for r in st["monthly"]] == list(df.in_progress)
-    assert st["totals"]["delivered"] == int(df.delivered.sum()) and st["totals"]["unavailable"] == int(df.unavailable.sum())
-    assert sum(st["totals"].values()) == int(df.orders.sum())
+    inside = df[(df.m >= "2017-01") & (df.m <= "2018-08")]                          # the totals stay on the reliable window
+    assert st["totals"]["delivered"] == int(inside.delivered.sum()) and st["totals"]["unavailable"] == int(inside.unavailable.sum())
+    assert sum(st["totals"].values()) == int(inside.orders.sum()) == 99092
 
 
 @pytest.mark.needs_data
@@ -315,7 +338,9 @@ def test_real_delivery_and_freight_match_independent_sql(real):
     assert got["late_share"] == pytest.approx((d.dsec > 0).mean()) and got["late_3d_share"] == pytest.approx((d.dsec > 3 * 86400).mean())
     cuts = [d.dsec <= 0, (d.dsec > 0) & (d.dsec <= 3 * 86400), (d.dsec > 3 * 86400) & (d.dsec <= 7 * 86400), d.dsec > 7 * 86400]
     assert [b["orders"] for b in got["buckets"]] == [int(c.sum()) for c in cuts]
+    d = pd.read_sql("SELECT m, days, dsec FROM delivered_all", con)                 # the monthly chart covers every month
     g = d.groupby("m")
+    assert [r["sparse"] for r in got["monthly"]] == list(g.size() < 100)             # thin months are flagged so a chart can say so
     assert [r["mean_days"] for r in got["monthly"]] == pytest.approx(list(g.days.mean()))
     assert [r["median_days"] for r in got["monthly"]] == pytest.approx(list(g.days.median()))
     assert [r["p90_days"] for r in got["monthly"]] == pytest.approx(list(g.days.quantile(0.9)))

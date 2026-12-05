@@ -20,7 +20,7 @@ Overall label, checked in order:
 """
 from __future__ import annotations
 
-RULES_VERSION = "health-1.0"
+RULES_VERSION = "health-1.1"
 
 # kind matches the KPI engine's comparison: relative (fraction) or absolute (same unit as the KPI)
 THRESHOLDS = {
@@ -61,7 +61,7 @@ def pretty_span(span: str) -> str:
 
 def fmt_change(unit: str, change: float) -> str:
     if unit == "ratio":
-        return f"{change * 100:+.1f} pp"
+        return f"{change * 100:+.1f} points"
     if unit == "score":
         return f"{change:+.2f}"
     return f"{change * 100:+.1f}%"

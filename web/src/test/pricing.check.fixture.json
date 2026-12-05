@@ -1,0 +1,24 @@
+{
+  "id": "custom",
+  "label": "Your own change",
+  "changes": "lower prices by 5%",
+  "verdict": "pays_off",
+  "verdict_text": "The marketplace keeps at least as much commission as today at both published average reactions (-1.76 and -2.62).",
+  "break_even_text": "-1.17",
+  "break_even_sentence": "Commission the marketplace keeps rises above today's level only if customers react more strongly than -1.17.",
+  "references": [
+    {
+      "reference": "Tellis 1988 average (-1.76)",
+      "commission": "+2.6%",
+      "orders": "+8.0%",
+      "sellers": "+2.6%"
+    },
+    {
+      "reference": "Bijmolt et al. 2005 average (-2.62)",
+      "commission": "+6.6%",
+      "orders": "+12.2%",
+      "sellers": "+6.6%"
+    }
+  ],
+  "notes": []
+}

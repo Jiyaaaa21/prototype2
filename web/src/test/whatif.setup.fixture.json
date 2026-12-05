@@ -1,0 +1,646 @@
+{
+  "meta": {
+    "api_version": "api-1.2",
+    "generated_at": "2026-12-05T10:32:39+00:00",
+    "formula_versions": {
+      "whatif": "whatif-1.1"
+    }
+  },
+  "sliders": [
+    {
+      "key": "price_change_pct",
+      "label": "Change the price",
+      "help": "Raise or lower the selling price of the products. Delivery charges are not included.",
+      "unit": "%",
+      "min": -30.0,
+      "max": 30.0,
+      "step": 0.5,
+      "default": 0.0,
+      "group": "decision"
+    },
+    {
+      "key": "discount_pct",
+      "label": "Give a discount",
+      "help": "A discount on the selling price, on top of any price change.",
+      "unit": "%",
+      "min": 0.0,
+      "max": 30.0,
+      "step": 0.5,
+      "default": 0.0,
+      "group": "decision"
+    },
+    {
+      "key": "freight_change_pct",
+      "label": "Change the delivery charge",
+      "help": "Raise or lower what customers pay for delivery. -100% means free delivery.",
+      "unit": "%",
+      "min": -100.0,
+      "max": 50.0,
+      "step": 1.0,
+      "default": 0.0,
+      "group": "decision"
+    },
+    {
+      "key": "commission_pct",
+      "label": "Marketplace commission",
+      "help": "The share of each sale the marketplace keeps. Published rates are 19% to 21%, depending on the seller's plan. It is charged on the product price, not on delivery.",
+      "unit": "%",
+      "min": 10.0,
+      "max": 30.0,
+      "step": 0.5,
+      "default": 20.0,
+      "group": "decision"
+    },
+    {
+      "key": "seller_cost_pct",
+      "label": "Sellers' costs, as a share of sales",
+      "help": "Used only to estimate seller profit. This is a general retail figure from published statistics, not something measured on your sellers.",
+      "unit": "%",
+      "min": 60.0,
+      "max": 85.0,
+      "step": 0.1,
+      "default": 72.67,
+      "group": "assumption"
+    },
+    {
+      "key": "elasticity",
+      "label": "How strongly customers react to price",
+      "help": "How much customers cut back when the total they pay goes up (and buy more when it goes down). 0 means they do not react at all. -1.76 and -2.62 are averages from published studies of many brands. They are not measured on your customers.",
+      "unit": "",
+      "min": -4.0,
+      "max": 0.0,
+      "step": 0.01,
+      "default": 0.0,
+      "group": "assumption"
+    }
+  ],
+  "presets": [
+    {
+      "id": "custom",
+      "label": "Custom: set the levers yourself",
+      "values": {
+        "price_change_pct": 0.0,
+        "discount_pct": 0.0,
+        "freight_change_pct": 0.0,
+        "elasticity": 0.0,
+        "commission_pct": 20.0,
+        "seller_cost_pct": 72.67
+      }
+    },
+    {
+      "id": "price_up_10",
+      "label": "Raise prices by 10%",
+      "values": {
+        "price_change_pct": 10.0,
+        "discount_pct": 0.0,
+        "freight_change_pct": 0.0,
+        "elasticity": 0.0,
+        "commission_pct": 20.0,
+        "seller_cost_pct": 72.67
+      }
+    },
+    {
+      "id": "price_up_10_tellis",
+      "label": "Raise prices by 10%, customers react like the average brand (-1.76)",
+      "values": {
+        "price_change_pct": 10.0,
+        "discount_pct": 0.0,
+        "freight_change_pct": 0.0,
+        "elasticity": -1.76,
+        "commission_pct": 20.0,
+        "seller_cost_pct": 72.67
+      }
+    },
+    {
+      "id": "price_up_10_bijmolt",
+      "label": "Raise prices by 10%, customers react strongly (-2.62)",
+      "values": {
+        "price_change_pct": 10.0,
+        "discount_pct": 0.0,
+        "freight_change_pct": 0.0,
+        "elasticity": -2.62,
+        "commission_pct": 20.0,
+        "seller_cost_pct": 72.67
+      }
+    },
+    {
+      "id": "promo_15",
+      "label": "Run a 15% discount",
+      "values": {
+        "price_change_pct": 0.0,
+        "discount_pct": 15.0,
+        "freight_change_pct": 0.0,
+        "elasticity": 0.0,
+        "commission_pct": 20.0,
+        "seller_cost_pct": 72.67
+      }
+    },
+    {
+      "id": "promo_15_bijmolt",
+      "label": "Run a 15% discount, customers react strongly (-2.62)",
+      "values": {
+        "price_change_pct": 0.0,
+        "discount_pct": 15.0,
+        "freight_change_pct": 0.0,
+        "elasticity": -2.62,
+        "commission_pct": 20.0,
+        "seller_cost_pct": 72.67
+      }
+    },
+    {
+      "id": "freight_half",
+      "label": "Cut delivery charges by half",
+      "values": {
+        "price_change_pct": 0.0,
+        "discount_pct": 0.0,
+        "freight_change_pct": -50.0,
+        "elasticity": 0.0,
+        "commission_pct": 20.0,
+        "seller_cost_pct": 72.67
+      }
+    },
+    {
+      "id": "freight_half_tellis",
+      "label": "Cut delivery charges by half, customers react like the average brand (-1.76)",
+      "values": {
+        "price_change_pct": 0.0,
+        "discount_pct": 0.0,
+        "freight_change_pct": -50.0,
+        "elasticity": -1.76,
+        "commission_pct": 20.0,
+        "seller_cost_pct": 72.67
+      }
+    },
+    {
+      "id": "lite_plan",
+      "label": "A seller moves to the Lite plan (21% commission)",
+      "values": {
+        "price_change_pct": 0.0,
+        "discount_pct": 0.0,
+        "freight_change_pct": 0.0,
+        "elasticity": 0.0,
+        "commission_pct": 21.0,
+        "seller_cost_pct": 72.67
+      }
+    },
+    {
+      "id": "combined",
+      "label": "Combined: prices +5%, discount 5%, delivery charge -10%",
+      "values": {
+        "price_change_pct": 5.0,
+        "discount_pct": 5.0,
+        "freight_change_pct": -10.0,
+        "elasticity": 0.0,
+        "commission_pct": 20.0,
+        "seller_cost_pct": 72.67
+      }
+    }
+  ],
+  "products": [
+    {
+      "id": "aca2eb7d00ea1a7b8ebd4e68314663af",
+      "label": "Furniture Decor, product aca2eb7d: 429 orders, 1 seller",
+      "category": "furniture_decor",
+      "orders": 429,
+      "sellers": 1
+    },
+    {
+      "id": "99a4788cb24856965c36a24e339b6058",
+      "label": "Bed Bath Table, product 99a4788c: 415 orders, 2 sellers",
+      "category": "bed_bath_table",
+      "orders": 415,
+      "sellers": 2
+    },
+    {
+      "id": "422879e10f46682990de24d770e7f83d",
+      "label": "Garden Tools, product 422879e1: 320 orders, 1 seller",
+      "category": "garden_tools",
+      "orders": 320,
+      "sellers": 1
+    },
+    {
+      "id": "d1c427060a0f73f6b889a5c7c61f2ac4",
+      "label": "Computers Accessories, product d1c42706: 310 orders, 1 seller",
+      "category": "computers_accessories",
+      "orders": 310,
+      "sellers": 1
+    },
+    {
+      "id": "53b36df67ebb7c41585e8d54d6772e08",
+      "label": "Watches Gifts, product 53b36df6: 299 orders, 3 sellers",
+      "category": "watches_gifts",
+      "orders": 299,
+      "sellers": 3
+    },
+    {
+      "id": "389d119b48cf3043d311335e499d9c6b",
+      "label": "Garden Tools, product 389d119b: 283 orders, 1 seller",
+      "category": "garden_tools",
+      "orders": 283,
+      "sellers": 1
+    },
+    {
+      "id": "154e7e31ebfa092203795c972e5804a6",
+      "label": "Health Beauty, product 154e7e31: 264 orders, 1 seller",
+      "category": "health_beauty",
+      "orders": 264,
+      "sellers": 1
+    },
+    {
+      "id": "368c6c730842d78016ad823897a372db",
+      "label": "Garden Tools, product 368c6c73: 264 orders, 1 seller",
+      "category": "garden_tools",
+      "orders": 264,
+      "sellers": 1
+    },
+    {
+      "id": "53759a2ecddad2bb87a079a1f1519f73",
+      "label": "Garden Tools, product 53759a2e: 258 orders, 1 seller",
+      "category": "garden_tools",
+      "orders": 258,
+      "sellers": 1
+    },
+    {
+      "id": "2b4609f8948be18874494203496bc318",
+      "label": "Health Beauty, product 2b4609f8: 255 orders, 1 seller",
+      "category": "health_beauty",
+      "orders": 255,
+      "sellers": 1
+    },
+    {
+      "id": "3dd2a17168ec895c781a9191c1e95ad7",
+      "label": "Computers Accessories, product 3dd2a171: 253 orders, 1 seller",
+      "category": "computers_accessories",
+      "orders": 253,
+      "sellers": 1
+    },
+    {
+      "id": "7c1bd920dbdf22470b68bde975dd3ccf",
+      "label": "Health Beauty, product 7c1bd920: 221 orders, 1 seller",
+      "category": "health_beauty",
+      "orders": 221,
+      "sellers": 1
+    },
+    {
+      "id": "5a848e4ab52fd5445cdc07aab1c40e48",
+      "label": "Uncategorised, product 5a848e4a: 192 orders, 1 seller",
+      "category": "uncategorised",
+      "orders": 192,
+      "sellers": 1
+    },
+    {
+      "id": "e0d64dcfaa3b6db5c54ca298ae101d05",
+      "label": "Watches Gifts, product e0d64dcf: 189 orders, 5 sellers",
+      "category": "watches_gifts",
+      "orders": 189,
+      "sellers": 5
+    },
+    {
+      "id": "bb50f2e236e5eea0100680137654686c",
+      "label": "Health Beauty, product bb50f2e2: 184 orders, 1 seller",
+      "category": "health_beauty",
+      "orders": 184,
+      "sellers": 1
+    },
+    {
+      "id": "a62e25e09e05e6faf31d90c6ec1aa3d1",
+      "label": "Watches Gifts, product a62e25e0: 169 orders, 1 seller",
+      "category": "watches_gifts",
+      "orders": 169,
+      "sellers": 1
+    },
+    {
+      "id": "42a2c92a0979a949ca4ea89ec5c7b934",
+      "label": "Housewares, product 42a2c92a: 158 orders, 1 seller",
+      "category": "housewares",
+      "orders": 158,
+      "sellers": 1
+    },
+    {
+      "id": "19c91ef95d509ea33eda93495c4d3481",
+      "label": "Health Beauty, product 19c91ef9: 154 orders, 1 seller",
+      "category": "health_beauty",
+      "orders": 154,
+      "sellers": 1
+    },
+    {
+      "id": "a92930c327948861c015c919a0bcb4a8",
+      "label": "Watches Gifts, product a92930c3: 153 orders, 1 seller",
+      "category": "watches_gifts",
+      "orders": 153,
+      "sellers": 1
+    },
+    {
+      "id": "f1c7f353075ce59d8a6f3cf58f419c9c",
+      "label": "Bed Bath Table, product f1c7f353: 149 orders, 1 seller",
+      "category": "bed_bath_table",
+      "orders": 149,
+      "sellers": 1
+    },
+    {
+      "id": "6cdd53843498f92890544667809f1595",
+      "label": "Health Beauty, product 6cdd5384: 148 orders, 1 seller",
+      "category": "health_beauty",
+      "orders": 148,
+      "sellers": 1
+    },
+    {
+      "id": "461f43be3bdf8844e65b62d9ac2c7a5a",
+      "label": "Watches Gifts, product 461f43be: 142 orders, 5 sellers",
+      "category": "watches_gifts",
+      "orders": 142,
+      "sellers": 5
+    },
+    {
+      "id": "3fbc0ef745950c7932d5f2a446189725",
+      "label": "Health Beauty, product 3fbc0ef7: 142 orders, 1 seller",
+      "category": "health_beauty",
+      "orders": 142,
+      "sellers": 1
+    },
+    {
+      "id": "437c05a395e9e47f9762e677a7068ce7",
+      "label": "Health Beauty, product 437c05a3: 140 orders, 3 sellers",
+      "category": "health_beauty",
+      "orders": 140,
+      "sellers": 3
+    },
+    {
+      "id": "7a10781637204d8d10485c71a6108a2e",
+      "label": "Watches Gifts, product 7a107816: 139 orders, 3 sellers",
+      "category": "watches_gifts",
+      "orders": 139,
+      "sellers": 3
+    },
+    {
+      "id": "c4baedd846ed09b85f78a781b522f126",
+      "label": "Garden Tools, product c4baedd8: 138 orders, 1 seller",
+      "category": "garden_tools",
+      "orders": 138,
+      "sellers": 1
+    },
+    {
+      "id": "d017a2151d543a9885604dc62a3d9dcc",
+      "label": "Fashion Bags Accessories, product d017a215: 132 orders, 1 seller",
+      "category": "fashion_bags_accessories",
+      "orders": 132,
+      "sellers": 1
+    },
+    {
+      "id": "2028bf1b01cafb2d2b1901fca4083222",
+      "label": "Perfumery, product 2028bf1b: 132 orders, 1 seller",
+      "category": "perfumery",
+      "orders": 132,
+      "sellers": 1
+    },
+    {
+      "id": "0aabfb375647d9738ad0f7b4ea3653b1",
+      "label": "Consoles Games, product 0aabfb37: 128 orders, 1 seller",
+      "category": "consoles_games",
+      "orders": 128,
+      "sellers": 1
+    },
+    {
+      "id": "8c591ab0ca519558779df02023177f44",
+      "label": "Garden Tools, product 8c591ab0: 127 orders, 1 seller",
+      "category": "garden_tools",
+      "orders": 127,
+      "sellers": 1
+    },
+    {
+      "id": "06edb72f1e0c64b14c5b79353f7abea3",
+      "label": "Bed Bath Table, product 06edb72f: 123 orders, 1 seller",
+      "category": "bed_bath_table",
+      "orders": 123,
+      "sellers": 1
+    },
+    {
+      "id": "d285360f29ac7fd97640bf0baef03de0",
+      "label": "Watches Gifts, product d285360f: 121 orders, 8 sellers",
+      "category": "watches_gifts",
+      "orders": 121,
+      "sellers": 8
+    },
+    {
+      "id": "e0cf79767c5b016251fe139915c59a26",
+      "label": "Health Beauty, product e0cf7976: 120 orders, 1 seller",
+      "category": "health_beauty",
+      "orders": 120,
+      "sellers": 1
+    },
+    {
+      "id": "4c2394abfbac7ff59ec7a420918562fa",
+      "label": "Health Beauty, product 4c2394ab: 120 orders, 1 seller",
+      "category": "health_beauty",
+      "orders": 120,
+      "sellers": 1
+    },
+    {
+      "id": "35afc973633aaeb6b877ff57b2793310",
+      "label": "Home Confort, product 35afc973: 120 orders, 2 sellers",
+      "category": "home_confort",
+      "orders": 120,
+      "sellers": 2
+    },
+    {
+      "id": "c6dd917a0be2a704582055949915ab32",
+      "label": "Cool Stuff, product c6dd917a: 119 orders, 1 seller",
+      "category": "cool_stuff",
+      "orders": 119,
+      "sellers": 1
+    },
+    {
+      "id": "e53e557d5a159f5aa2c5e995dfdf244b",
+      "label": "Computers Accessories, product e53e557d: 118 orders, 5 sellers",
+      "category": "computers_accessories",
+      "orders": 118,
+      "sellers": 5
+    },
+    {
+      "id": "6f3b5b605d91b7439c5e3f5a8dffeea7",
+      "label": "Watches Gifts, product 6f3b5b60: 116 orders, 4 sellers",
+      "category": "watches_gifts",
+      "orders": 116,
+      "sellers": 4
+    },
+    {
+      "id": "601a360bd2a916ecef0e88de72a6531a",
+      "label": "Cool Stuff, product 601a360b: 116 orders, 1 seller",
+      "category": "cool_stuff",
+      "orders": 116,
+      "sellers": 1
+    },
+    {
+      "id": "54d9ac713e253fa1fae9c8003b011c2a",
+      "label": "Cool Stuff, product 54d9ac71: 114 orders, 1 seller",
+      "category": "cool_stuff",
+      "orders": 114,
+      "sellers": 1
+    },
+    {
+      "id": "656e0eca68dcecf6a31b8ececfabe3e8",
+      "label": "Computers Accessories, product 656e0eca: 114 orders, 7 sellers",
+      "category": "computers_accessories",
+      "orders": 114,
+      "sellers": 7
+    },
+    {
+      "id": "89321f94e35fc6d7903d36f74e351d40",
+      "label": "Food, product 89321f94: 114 orders, 2 sellers",
+      "category": "food",
+      "orders": 114,
+      "sellers": 2
+    },
+    {
+      "id": "52c80cedd4e90108bf4fa6a206ef6b03",
+      "label": "Garden Tools, product 52c80ced: 110 orders, 1 seller",
+      "category": "garden_tools",
+      "orders": 110,
+      "sellers": 1
+    },
+    {
+      "id": "165f86fe8b799a708a20ee4ba125c289",
+      "label": "Cool Stuff, product 165f86fe: 108 orders, 2 sellers",
+      "category": "cool_stuff",
+      "orders": 108,
+      "sellers": 2
+    },
+    {
+      "id": "ec2d43cc59763ec91694573b31f1c29a",
+      "label": "Bed Bath Table, product ec2d43cc: 106 orders, 1 seller",
+      "category": "bed_bath_table",
+      "orders": 106,
+      "sellers": 1
+    },
+    {
+      "id": "7ce94ab189134e2d3c05f496d635419c",
+      "label": "Electronics, product 7ce94ab1: 104 orders, 1 seller",
+      "category": "electronics",
+      "orders": 104,
+      "sellers": 1
+    },
+    {
+      "id": "4fe644d766c7566dbc46fb851363cb3b",
+      "label": "Art, product 4fe644d7: 103 orders, 1 seller",
+      "category": "art",
+      "orders": 103,
+      "sellers": 1
+    },
+    {
+      "id": "0a57f7d2c983bcf8188589a5fea4a8da",
+      "label": "Watches Gifts, product 0a57f7d2: 100 orders, 2 sellers",
+      "category": "watches_gifts",
+      "orders": 100,
+      "sellers": 2
+    }
+  ],
+  "default_product_id": "53b36df67ebb7c41585e8d54d6772e08",
+  "assumptions": [
+    {
+      "label": "Product price adjustment",
+      "value_text": "0.0%",
+      "basis": "Based on your sales data",
+      "source": "Olist order_items.price"
+    },
+    {
+      "label": "Discount rate",
+      "value_text": "0.0%",
+      "basis": "Based on your sales data",
+      "source": "Olist order_payments vs order_items (verified by scripts/verify_assumptions.py)"
+    },
+    {
+      "label": "Seller cost rate (cost of goods / sales)",
+      "value_text": "72.7%",
+      "basis": "From published sources, not your data",
+      "source": "IBGE, Pesquisa Anual de Comercio (PAC) 2016, 2017, 2018 - taxa de margem de comercializacao, comercio varejista"
+    },
+    {
+      "label": "Platform commission rate",
+      "value_text": "20.0%",
+      "basis": "From published sources, not your data",
+      "source": "Exame, 'Olist, marketplace de marketplaces, recebe R$ 190 mi do SoftBank' (20%); Exame, 'Olist ... recebe novos R$ 310 mi do SoftBank' (19-21% by plan); Olist blog 'Vender com o Olist: quanto custa, preco e comissao' (Lite 21%)."
+    },
+    {
+      "label": "Freight adjustment",
+      "value_text": "0.0%",
+      "basis": "Based on your sales data",
+      "source": "Olist order_items.freight_value"
+    }
+  ],
+  "evidence": [
+    {
+      "used_for": "Elasticity reference value -1.76",
+      "source": "Tellis (1988), Journal of Marketing Research 25(4), 331-341",
+      "finding": "Mean price elasticity of selective demand -1.76 across 367 estimates from about 220 brands or markets.",
+      "limit": "Brand-level, mostly packaged goods. Estimates are biased when distribution or quality is omitted, data are cross-sectional only or time-aggregated."
+    },
+    {
+      "used_for": "Elasticity reference value -2.62",
+      "source": "Bijmolt, van Heerde and Pieters (2005), Journal of Marketing Research 42(2), 141-156",
+      "finding": "Mean price elasticity -2.62 across 1,851 estimates from 81 studies. Accounting for price endogeneity increases the magnitude of estimates.",
+      "limit": "Average over many categories and countries. Elasticity varies widely by category."
+    },
+    {
+      "used_for": "Demand responds to price plus freight",
+      "source": "Lewis, Singh and Fay (2006), Marketing Science 25(1), 51-64",
+      "finding": "In experiments at an online retailer, consumers were very sensitive to shipping charges. Free-shipping promotions raised sales but the lost shipping revenue made them unprofitable.",
+      "limit": "One US online retailer. The model weights freight only through its share of the total outlay, which is a simplification."
+    },
+    {
+      "used_for": "Discount response is understated by a single elasticity",
+      "source": "Fok, Horvath, Paap and Franses (2006), Journal of Marketing Research 43(3), 443-461; Fibich, Gavious and Lowengart (2005), Journal of the Academy of Marketing Science",
+      "finding": "Immediate response to promotional prices differs from the response to regular prices, and immediate elasticity exceeds long-term regular-price elasticity.",
+      "limit": "The model uses one elasticity for price and discount, so temporary-promotion response is likely understated."
+    }
+  ],
+  "references": [
+    {
+      "name": "Tellis 1988",
+      "value": -1.76,
+      "plain": "Average of 367 estimates for about 220 brands or markets"
+    },
+    {
+      "name": "Bijmolt et al. 2005",
+      "value": -2.62,
+      "plain": "Average of 1,851 estimates from 81 studies"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "What-if",
+      "meaning": "An estimate of what would have happened over the past period if you had made a different decision. It is not a forecast of the future."
+    },
+    {
+      "term": "Baseline",
+      "meaning": "What actually happened, without your changes."
+    },
+    {
+      "term": "Order value",
+      "meaning": "What customers pay in total for the items and their delivery."
+    },
+    {
+      "term": "Commission",
+      "meaning": "The share of each sale that the marketplace keeps."
+    },
+    {
+      "term": "Seller payout",
+      "meaning": "What sellers receive after the commission is taken."
+    },
+    {
+      "term": "Seller profit (estimate)",
+      "meaning": "Seller payout minus an estimate of sellers' costs. The costs are a general retail figure, not measured on your sellers."
+    },
+    {
+      "term": "Price reaction (elasticity)",
+      "meaning": "How strongly customers buy less when the price rises. -2 means a 10% price rise makes them buy about 20% less. It cannot be measured from this data, so you choose it."
+    },
+    {
+      "term": "Internal checks",
+      "meaning": "The model adds up the same totals in different ways. If they all agree, the arithmetic is consistent. This does not prove the assumptions are right."
+    },
+    {
+      "term": "Break-even",
+      "meaning": "The customer reaction at which a result ends up exactly where it is today."
+    }
+  ]
+}

@@ -1,0 +1,683 @@
+{
+  "meta": {
+    "api_version": "api-1.2",
+    "generated_at": "2026-12-05T10:32:39+00:00",
+    "formula_versions": {
+      "whatif": "whatif-1.1"
+    }
+  },
+  "name": "Price +10%",
+  "scope": {
+    "focus": "product",
+    "label": "Product 53b36df6",
+    "orders_in_scope": 299,
+    "orders_total": 306,
+    "scope_text": "299 orders for this one product"
+  },
+  "period": "Jun 2017 to Aug 2018",
+  "changes": [
+    "raise prices by 10%"
+  ],
+  "headline": [
+    "You tested what would have happened from Jun 2017 to Aug 2018 if you were to raise prices by 10%.",
+    "Result: Customers would spend R$ 2,580 less, going from R$ 38,984 to R$ 36,404; the marketplace would keep R$ 451 less in commission; sellers would receive R$ 1,803 less in total.",
+    "This assumes customers react to the new total price: orders would go from 299 to 255 (-14.7%). That reaction is an assumption, not measured from your data."
+  ],
+  "basis": {
+    "kind": "assumption",
+    "label": "Assumption-based simulation",
+    "explanation": "You assumed customers react to the new total price with a strength of -1.76, so order volumes change by -14.7%. That reaction is an assumption, not measured from your data.",
+    "elasticity": -1.76,
+    "volume_multiplier": 0.8533600280593551
+  },
+  "reconciliation": {
+    "passed": 8,
+    "total": 8,
+    "failed": [],
+    "text": "All 8 internal checks agree."
+  },
+  "cards": [
+    {
+      "key": "order_value",
+      "label": "What customers spend",
+      "technical_name": "Order value (all orders with items)",
+      "baseline": 38983.9,
+      "scenario": 36403.81995411503,
+      "change": -2580.08004588497,
+      "change_pct": -6.618322040342218,
+      "value_text": "R$ 36,404",
+      "baseline_text": "Today: R$ 38,984",
+      "change_text": "-R$ 2,580 (-6.6%)",
+      "direction": "down",
+      "sentence": "Customers would spend R$ 2,580 less, going from R$ 38,984 to R$ 36,404."
+    },
+    {
+      "key": "commission",
+      "label": "Commission the marketplace keeps",
+      "technical_name": "Platform commission",
+      "baseline": 7350.984000000001,
+      "scenario": 6900.339503754258,
+      "change": -450.64449624574354,
+      "change_pct": -6.1303969134709515,
+      "value_text": "R$ 6,900",
+      "baseline_text": "Today: R$ 7,351",
+      "change_text": "-R$ 451 (-6.1%)",
+      "direction": "down",
+      "sentence": "The marketplace would keep R$ 451 less in commission."
+    },
+    {
+      "key": "seller_payout",
+      "label": "What sellers receive",
+      "technical_name": "Seller payout",
+      "baseline": 29403.935999999998,
+      "scenario": 27601.35801501703,
+      "change": -1802.5779849829669,
+      "change_pct": -6.1303969134709275,
+      "value_text": "R$ 27,601",
+      "baseline_text": "Today: R$ 29,404",
+      "change_text": "-R$ 1,803 (-6.1%)",
+      "direction": "down",
+      "sentence": "Sellers would receive R$ 1,803 less in total."
+    },
+    {
+      "key": "seller_margin",
+      "label": "Seller profit (estimate)",
+      "technical_name": "Seller margin (proxy)",
+      "baseline": 2692.511581395347,
+      "scenario": 4806.896123651221,
+      "change": 2114.3845422558743,
+      "change_pct": null,
+      "value_text": "R$ 4,807",
+      "baseline_text": "Today: R$ 2,693 (7.3% of product sales, becoming 13.9%)",
+      "change_text": "+R$ 2,114",
+      "direction": "up",
+      "sentence": "Sellers' estimated profit would be R$ 2,114 higher."
+    }
+  ],
+  "compare": [
+    {
+      "key": "order_value",
+      "label": "What customers spend (items and delivery)",
+      "is_count": false,
+      "baseline": 38983.9,
+      "scenario": 36403.81995411503,
+      "change_pct": -6.618322040342218
+    },
+    {
+      "key": "customer_payments",
+      "label": "Payments received from customers",
+      "is_count": false,
+      "baseline": 38983.9,
+      "scenario": 36403.81995411503,
+      "change_pct": -6.618322040342218
+    },
+    {
+      "key": "commission",
+      "label": "Commission the marketplace keeps",
+      "is_count": false,
+      "baseline": 7350.984000000001,
+      "scenario": 6900.339503754258,
+      "change_pct": -6.1303969134709515
+    },
+    {
+      "key": "seller_payout",
+      "label": "What sellers receive",
+      "is_count": false,
+      "baseline": 29403.935999999998,
+      "scenario": 27601.35801501703,
+      "change_pct": -6.1303969134709275
+    },
+    {
+      "key": "seller_margin",
+      "label": "Seller profit (estimate)",
+      "is_count": false,
+      "baseline": 2692.511581395347,
+      "scenario": 4806.896123651221,
+      "change_pct": null
+    },
+    {
+      "key": "orders",
+      "label": "Orders",
+      "is_count": true,
+      "baseline": 299.0,
+      "scenario": 255.15464838974717,
+      "change_pct": -14.663997194064493
+    },
+    {
+      "key": "customers",
+      "label": "Customers",
+      "is_count": true,
+      "baseline": 296.0,
+      "scenario": 252.5945683055691,
+      "change_pct": -14.66399719406449
+    }
+  ],
+  "flow_nodes": [
+    {
+      "key": "product_management",
+      "name": "Products",
+      "note": "Product sales -6.1%",
+      "active": true
+    },
+    {
+      "key": "seller_management",
+      "name": "Sellers",
+      "note": "Seller payout -6.1%",
+      "active": true
+    },
+    {
+      "key": "order_sales_management",
+      "name": "Orders and sales",
+      "note": "Order value -6.6%",
+      "active": true
+    },
+    {
+      "key": "payment_revenue_management",
+      "name": "Payments and commission",
+      "note": "Payments -6.6%; Commission -6.1%",
+      "active": true
+    },
+    {
+      "key": "customer_management",
+      "name": "Customers",
+      "note": "Customer spend -6.6%",
+      "active": true
+    },
+    {
+      "key": "delivery_customer_experience",
+      "name": "Delivery and reviews",
+      "note": "Not affected in this model",
+      "active": false
+    }
+  ],
+  "flow_edges": [
+    {
+      "source": "product_management",
+      "target": "order_sales_management",
+      "active": true
+    },
+    {
+      "source": "order_sales_management",
+      "target": "payment_revenue_management",
+      "active": true
+    },
+    {
+      "source": "seller_management",
+      "target": "payment_revenue_management",
+      "active": true
+    },
+    {
+      "source": "order_sales_management",
+      "target": "customer_management",
+      "active": true
+    },
+    {
+      "source": "order_sales_management",
+      "target": "delivery_customer_experience",
+      "active": false
+    }
+  ],
+  "sellers": [
+    {
+      "label": "7d13fca1",
+      "base_payout": 18059.376,
+      "scen_payout": 16952.26457110389
+    },
+    {
+      "label": "4869f7a5",
+      "base_payout": 11058.960000000001,
+      "scen_payout": 10381.001857498015
+    },
+    {
+      "label": "58f1a619",
+      "base_payout": 285.6,
+      "scen_payout": 268.091586415127
+    }
+  ],
+  "months": [
+    {
+      "month": "2017-06",
+      "baseline": 709.06,
+      "scenario": 660.7225353252363
+    },
+    {
+      "month": "2017-07",
+      "baseline": 1777.2,
+      "scenario": 1654.6309600059672
+    },
+    {
+      "month": "2017-08",
+      "baseline": 2286.11,
+      "scenario": 2129.11620280753
+    },
+    {
+      "month": "2017-09",
+      "baseline": 2839.52,
+      "scenario": 2644.3749877497685
+    },
+    {
+      "month": "2017-11",
+      "baseline": 2293.75,
+      "scenario": 2127.639889958987
+    },
+    {
+      "month": "2017-12",
+      "baseline": 672.4000000000001,
+      "scenario": 624.6595405394479
+    },
+    {
+      "month": "2018-02",
+      "baseline": 865.01,
+      "scenario": 803.8267452306499
+    },
+    {
+      "month": "2018-03",
+      "baseline": 4206.78,
+      "scenario": 3900.578977535047
+    },
+    {
+      "month": "2018-04",
+      "baseline": 8902.19,
+      "scenario": 8342.0627689356
+    },
+    {
+      "month": "2018-05",
+      "baseline": 11711.41,
+      "scenario": 10992.762007853318
+    },
+    {
+      "month": "2018-06",
+      "baseline": 1243.8600000000001,
+      "scenario": 1152.8552635070664
+    },
+    {
+      "month": "2018-07",
+      "baseline": 1351.17,
+      "scenario": 1253.9869604323806
+    },
+    {
+      "month": "2018-08",
+      "baseline": 125.44,
+      "scenario": 116.60311423403029
+    }
+  ],
+  "break_even": {
+    "title": "What if customers react differently?",
+    "explanation": "The size of the customer reaction is the biggest unknown in this what-if. The table shows the result at two published average reactions, and the break-even is the reaction at which the result lands exactly where it is today.",
+    "rows": [
+      {
+        "metric": "Commission the marketplace keeps",
+        "break_even": -1.0578416591643605,
+        "break_even_text": "-1.06",
+        "sentence": "Commission the marketplace keeps stays at or above today's level if customers react less strongly than -1.06; a stronger reaction pushes it below.",
+        "no_reaction_pct": 9.999999999999986,
+        "changes": [
+          {
+            "reference": "Tellis 1988 average (-1.76)",
+            "elasticity": -1.76,
+            "change_text": "-6.1%",
+            "change_pct": -6.130396913470948
+          },
+          {
+            "reference": "Bijmolt et al. 2005 average (-2.62)",
+            "elasticity": -2.62,
+            "change_text": "-13.1%",
+            "change_pct": -13.129220750765802
+          }
+        ]
+      },
+      {
+        "metric": "What sellers receive",
+        "break_even": -1.057841659164365,
+        "break_even_text": "-1.06",
+        "sentence": "What sellers receive stays at or above today's level if customers react less strongly than -1.06; a stronger reaction pushes it below.",
+        "no_reaction_pct": 10.000000000000032,
+        "changes": [
+          {
+            "reference": "Tellis 1988 average (-1.76)",
+            "elasticity": -1.76,
+            "change_text": "-6.1%",
+            "change_pct": -6.130396913470926
+          },
+          {
+            "reference": "Bijmolt et al. 2005 average (-2.62)",
+            "elasticity": -2.62,
+            "change_text": "-13.1%",
+            "change_pct": -13.12922075076578
+          }
+        ]
+      }
+    ],
+    "sensitivity": {
+      "grid": [
+        0.0,
+        -0.1,
+        -0.2,
+        -0.3,
+        -0.4,
+        -0.5,
+        -0.6,
+        -0.7,
+        -0.8,
+        -0.9,
+        -1.0,
+        -1.1,
+        -1.2,
+        -1.3,
+        -1.4,
+        -1.5,
+        -1.6,
+        -1.7,
+        -1.8,
+        -1.9,
+        -2.0,
+        -2.1,
+        -2.2,
+        -2.3,
+        -2.4,
+        -2.5,
+        -2.6,
+        -2.7,
+        -2.8,
+        -2.9,
+        -3.0,
+        -3.1,
+        -3.2,
+        -3.3,
+        -3.4,
+        -3.5,
+        -3.6,
+        -3.7,
+        -3.8,
+        -3.9,
+        -4.0
+      ],
+      "series": [
+        {
+          "name": "What customers spend",
+          "values": [
+            9.428230628541545,
+            8.446724535609462,
+            7.474021968101585,
+            6.510043963635037,
+            5.554712268072515,
+            4.6079493291697915,
+            3.6696782902800207,
+            2.739822984114837,
+            1.818307926561058,
+            0.9050583105530086,
+            -2.220446049250313e-14,
+            -0.8969404762321664,
+            -1.7858359302853066,
+            -2.6667585212196365,
+            -3.5397797608715975,
+            -4.404970519659046,
+            -5.262401032334296,
+            -6.112140903685781,
+            -6.954259114188444,
+            -7.788824025603391,
+            -8.615903386527425,
+            -9.435564337892776,
+            -10.247873418417452,
+            -11.052896570006776,
+            -11.85069914310647,
+            -12.641345902007616,
+            -13.424901030104175,
+            -14.201428135103223,
+            -14.97099025418862,
+            -15.733649859138177,
+            -16.489468861395096,
+            -17.238508617093718,
+            -17.980829932040386,
+            -18.71649306664962,
+            -19.445557740835817,
+            -20.168083138861313,
+            -20.884127914140883,
+            -21.593750194003025,
+            -22.2970075844087,
+            -22.993957174627756,
+            -23.68465554187319
+          ]
+        },
+        {
+          "name": "Commission the marketplace keeps",
+          "values": [
+            9.999999999999986,
+            9.01336547614462,
+            8.035580476686178,
+            7.0665656266584165,
+            6.106242263041217,
+            5.154532428375069,
+            4.211358864432291,
+            3.2766450059456442,
+            2.3503149743927088,
+            1.432293571836274,
+            0.522506274819845,
+            -0.37912077168203995,
+            -1.272660760259181,
+            -2.1581862270074526,
+            -3.035769057417115,
+            -3.9054804922083797,
+            -4.7673911331145735,
+            -5.621570948613542,
+            -6.46808927960747,
+            -7.307014845051995,
+            -8.13841574753461,
+            -8.962359478803073,
+            -9.778912925244432,
+            -10.588142373314568,
+            -11.390113514919387,
+            -12.184891452747449,
+            -12.97254070555497,
+            -13.753125213403328,
+            -14.526708342849581,
+            -15.293352892090518,
+            -16.053121096060508,
+            -16.806074631483547,
+            -17.552274621880137,
+            -18.291781642529237,
+            -19.024655725385553,
+            -19.7509563639529,
+            -20.470742518113838,
+            -21.18407261891576,
+            -21.891004573314454,
+            -22.59159576887473,
+            -23.285903078429094
+          ]
+        },
+        {
+          "name": "What sellers receive",
+          "values": [
+            10.000000000000032,
+            9.013365476144642,
+            8.0355804766862,
+            7.066565626658439,
+            6.106242263041239,
+            5.1545324283750915,
+            4.211358864432313,
+            3.2766450059456664,
+            2.350314974392731,
+            1.4322935718362961,
+            0.5225062748198672,
+            -0.37912077168201774,
+            -1.2726607602591589,
+            -2.1581862270074303,
+            -3.0357690574170926,
+            -3.9054804922083575,
+            -4.767391133114551,
+            -5.621570948613508,
+            -6.468089279607447,
+            -7.307014845051974,
+            -8.138415747534589,
+            -8.96235947880305,
+            -9.77891292524441,
+            -10.588142373314547,
+            -11.390113514919364,
+            -12.184891452747426,
+            -12.972540705554946,
+            -13.753125213403305,
+            -14.52670834284956,
+            -15.293352892090507,
+            -16.053121096060487,
+            -16.806074631483526,
+            -17.552274621880127,
+            -18.291781642529216,
+            -19.024655725385532,
+            -19.750956363952888,
+            -20.470742518113816,
+            -21.18407261891574,
+            -21.891004573314433,
+            -22.591595768874704,
+            -23.285903078429083
+          ]
+        }
+      ],
+      "assumed": -1.76
+    }
+  },
+  "trace": [
+    {
+      "stage": "1. Product & Seller (direct)",
+      "steps": [
+        {
+          "item": "Net merchandise value",
+          "baseline": 36754.92,
+          "scenario": 34501.69751877129,
+          "change": -2253.2224812287095,
+          "formula": "price x (1+price_adj) x (1-discount)",
+          "fields": "order_items.price"
+        },
+        {
+          "item": "Freight",
+          "baseline": 2228.98,
+          "scenario": 1902.1224353437412,
+          "change": -326.8575646562588,
+          "formula": "freight x (1+freight_adj)",
+          "fields": "order_items.freight_value"
+        },
+        {
+          "item": "Platform commission",
+          "baseline": 7350.984000000001,
+          "scenario": 6900.339503754258,
+          "change": -450.64449624574354,
+          "formula": "NMV x commission_rate (freight excluded)",
+          "fields": "net merchandise value"
+        },
+        {
+          "item": "Seller payout",
+          "baseline": 29403.935999999998,
+          "scenario": 27601.35801501703,
+          "change": -1802.5779849829669,
+          "formula": "NMV - commission",
+          "fields": "NMV, commission"
+        },
+        {
+          "item": "Seller margin (proxy)",
+          "baseline": 2692.511581395347,
+          "scenario": 4806.896123651221,
+          "change": 2114.3845422558743,
+          "formula": "payout - price x seller_cost_rate (proxy)",
+          "fields": "payout, historical price"
+        }
+      ]
+    },
+    {
+      "stage": "2. Order & Sales (direct, via order_id)",
+      "steps": [
+        {
+          "item": "Order value (all orders with items)",
+          "baseline": 38983.9,
+          "scenario": 36403.81995411503,
+          "change": -2580.08004588497,
+          "formula": "sum(NMV) + sum(freight) per order",
+          "fields": "order_items by order_id"
+        },
+        {
+          "item": "Orders",
+          "baseline": 299.0,
+          "scenario": 255.15464838974717,
+          "change": -43.845351610252834,
+          "formula": "base x volume multiplier (1 = no demand model)",
+          "fields": "orders.order_id"
+        },
+        {
+          "item": "Item lines",
+          "baseline": 316.0,
+          "scenario": 269.6617688667562,
+          "change": -46.33823113324382,
+          "formula": "base x volume multiplier (1 = no demand model)",
+          "fields": "order_items rows"
+        }
+      ]
+    },
+    {
+      "stage": "3. Payment & Revenue (direct, via order_id)",
+      "steps": [
+        {
+          "item": "Customer payments, orders with a payment record",
+          "baseline": 38983.9,
+          "scenario": 36403.81995411503,
+          "change": -2580.08004588497,
+          "formula": "volume x (recorded payment + unit order-value change)",
+          "fields": "order_payments.payment_value"
+        },
+        {
+          "item": "Order-value change on orders with NO payment record",
+          "baseline": 0.0,
+          "scenario": 0.0,
+          "change": 0.0,
+          "formula": "reported separately, not added to payments",
+          "fields": "orders without payments"
+        },
+        {
+          "item": "Platform revenue (commission)",
+          "baseline": 7350.984,
+          "scenario": 6900.339503754259,
+          "change": -450.6444962457417,
+          "formula": "same as Stage 1",
+          "fields": "commission"
+        }
+      ]
+    },
+    {
+      "stage": "4. Customer (indirect, via order_id)",
+      "steps": [
+        {
+          "item": "Customer spend (order value)",
+          "baseline": 38983.9,
+          "scenario": 36403.81995411503,
+          "change": -2580.08004588497,
+          "formula": "sum of order value per customer",
+          "fields": "orders.customer_id -> customer_unique_id"
+        },
+        {
+          "item": "Customers",
+          "baseline": 296.0,
+          "scenario": 252.5945683055691,
+          "change": -43.40543169443089,
+          "formula": "base x volume multiplier (1 = no behavioural link)",
+          "fields": "customer_unique_id"
+        }
+      ]
+    },
+    {
+      "stage": "5. Delivery & Experience",
+      "steps": [
+        {
+          "item": "Delivery time and reviews",
+          "baseline": null,
+          "scenario": null,
+          "change": null,
+          "formula": "NO EFFECT: no behavioural link in design A",
+          "fields": "-"
+        }
+      ]
+    }
+  ],
+  "caveats": [
+    "This is a what-if estimate for a past period, not a forecast.",
+    "Delivery times and customer reviews are not changed by this model.",
+    "Seller profit is an estimate: sellers' real costs are not in the data.",
+    "One assumed reaction is used for price, discount and delivery charge together, so the response to a short-term promotion is probably understated."
+  ]
+}

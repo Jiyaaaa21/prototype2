@@ -1,0 +1,913 @@
+{
+  "meta": {
+    "api_version": "api-1.2",
+    "generated_at": "2026-12-05T09:48:10+00:00",
+    "window": {
+      "start": "2017-01",
+      "end": "2018-08"
+    },
+    "formula_versions": {
+      "late": "late-1.0"
+    },
+    "dataset_fingerprint": "live"
+  },
+  "status": "validated",
+  "evidence_model": "Model-based estimate",
+  "evidence_observed": "Empirically validated",
+  "definition": "Late means delivered more than 3 days after the date promised to the customer. Only delivered orders are counted, so orders that were canceled or are still on the way are left out.",
+  "headline": [
+    "The model sorts orders into four risk groups. From Jun 2018 to Aug 2018, months it had never seen, 3.8% of orders in the highest-risk group arrived late, against 0.7% in the lowest-risk group.",
+    "Pick one late and one on-time order at random: the model rated the late one riskier 67% of the time. A simple route table did so 51% of the time (50% is no better than guessing)."
+  ],
+  "how": "The model was built on 64,053 orders placed from Jan 2017 to Mar 2018. The next two months (Apr 2018 to May 2018) set where the risk groups start and stop, so they reflect recent conditions. Everything shown was then measured on orders from Jun 2018 to Aug 2018: 18,603 orders, 447 of them late, none seen before. It uses only what is known when an order is placed: the seller's state, the customer's state, the product category and the days promised for delivery.",
+  "periods": [
+    {
+      "name": "Used to build the model",
+      "span": "Jan 2017 to Mar 2018",
+      "orders": 64053,
+      "late_rate": "6.4%"
+    },
+    {
+      "name": "Used to set the risk groups",
+      "span": "Apr 2018 to May 2018",
+      "orders": 13547,
+      "late_rate": "4.3%"
+    },
+    {
+      "name": "Used to test it (never seen before)",
+      "span": "Jun 2018 to Aug 2018",
+      "orders": 18603,
+      "late_rate": "2.4%"
+    }
+  ],
+  "scores": {
+    "model": "67%",
+    "baseline": "51%",
+    "gain": "between 14 and 19 points better"
+  },
+  "bands": [
+    {
+      "label": "Lowest",
+      "orders": 3776,
+      "late": 27,
+      "rate": 0.007150423728813559,
+      "rate_text": "0.7%",
+      "range_text": "between 0.5% and 1.0%"
+    },
+    {
+      "label": "Lower",
+      "orders": 3352,
+      "late": 38,
+      "rate": 0.011336515513126491,
+      "rate_text": "1.1%",
+      "range_text": "between 0.8% and 1.6%"
+    },
+    {
+      "label": "Higher",
+      "orders": 5333,
+      "late": 147,
+      "rate": 0.027564222763922744,
+      "rate_text": "2.8%",
+      "range_text": "between 2.3% and 3.2%"
+    },
+    {
+      "label": "Highest",
+      "orders": 6142,
+      "late": 235,
+      "rate": 0.038261152718984046,
+      "rate_text": "3.8%",
+      "range_text": "between 3.4% and 4.3%"
+    }
+  ],
+  "probability_note": "It does not give an exact chance of lateness. The share of late orders moved from 6.4% (Jan 2017 to Mar 2018) to 4.3% (Apr 2018 to May 2018) to 2.4% (Jun 2018 to Aug 2018), so a quoted percentage would have been wrong. Instead each order is placed in a risk group, and you see what happened to orders in that group in the test months.",
+  "caveats": [
+    "Only four facts known at purchase are used. It cannot see weather, carrier problems, stock or a seller's workload, and it shows which orders are riskier, not why they are late.",
+    "Late deliveries are rare in the test months (447 of 18,603 orders), so each group's rate has a margin: see the ranges.",
+    "The share of late orders changed a lot between periods (6.4% to 2.4%). If conditions change again, the risk groups may be less reliable.",
+    "The data ends in Aug 2018, so how well this holds afterwards cannot be checked."
+  ],
+  "rankings": [
+    {
+      "id": "routes",
+      "title": "Routes with the most late deliveries",
+      "caption": "Seller state to customer state, at least 100 delivered orders. These are rates that actually happened, not predictions. Ordered by the lower end of the range, so a group with few orders cannot rank high by chance. The last column covers the latest three months, Jun 2018 to Aug 2018.",
+      "rows": [
+        {
+          "label": "SP \u2192 AL",
+          "detail": null,
+          "orders": 255,
+          "late": 57,
+          "rate": 0.2235294117647059,
+          "rate_text": "22.4%",
+          "range_text": "between 17.7% and 27.9%",
+          "recent_text": "2.9% of 35 orders"
+        },
+        {
+          "label": "MA \u2192 SP",
+          "detail": null,
+          "orders": 123,
+          "late": 23,
+          "rate": 0.18699186991869918,
+          "rate_text": "18.7%",
+          "range_text": "between 12.8% and 26.5%",
+          "recent_text": "11.6% of 69 orders"
+        },
+        {
+          "label": "SP \u2192 MA",
+          "detail": null,
+          "orders": 488,
+          "late": 76,
+          "rate": 0.1557377049180328,
+          "rate_text": "15.6%",
+          "range_text": "between 12.6% and 19.1%",
+          "recent_text": "13.2% of 68 orders"
+        },
+        {
+          "label": "SP \u2192 RJ",
+          "detail": null,
+          "orders": 8141,
+          "late": 1000,
+          "rate": 0.12283503255128363,
+          "rate_text": "12.3%",
+          "range_text": "between 11.6% and 13.0%",
+          "recent_text": "2.1% of 1,296 orders"
+        },
+        {
+          "label": "SP \u2192 PI",
+          "detail": null,
+          "orders": 328,
+          "late": 45,
+          "rate": 0.13719512195121952,
+          "rate_text": "13.7%",
+          "range_text": "between 10.4% and 17.9%",
+          "recent_text": "10.6% of 47 orders"
+        },
+        {
+          "label": "SP \u2192 SE",
+          "detail": null,
+          "orders": 207,
+          "late": 29,
+          "rate": 0.14009661835748793,
+          "rate_text": "14.0%",
+          "range_text": "between 9.9% and 19.4%",
+          "recent_text": "0.0% of 49 orders"
+        },
+        {
+          "label": "SP \u2192 CE",
+          "detail": null,
+          "orders": 966,
+          "late": 111,
+          "rate": 0.11490683229813664,
+          "rate_text": "11.5%",
+          "range_text": "between 9.6% and 13.7%",
+          "recent_text": "0.6% of 155 orders"
+        },
+        {
+          "label": "SP \u2192 BA",
+          "detail": null,
+          "orders": 2304,
+          "late": 243,
+          "rate": 0.10546875,
+          "rate_text": "10.5%",
+          "range_text": "between 9.4% and 11.9%",
+          "recent_text": "3.1% of 426 orders"
+        },
+        {
+          "label": "PR \u2192 BA",
+          "detail": null,
+          "orders": 143,
+          "late": 20,
+          "rate": 0.13986013986013987,
+          "rate_text": "14.0%",
+          "range_text": "between 9.2% and 20.6%",
+          "recent_text": "5.0% of 20 orders"
+        },
+        {
+          "label": "SP \u2192 PA",
+          "detail": null,
+          "orders": 678,
+          "late": 75,
+          "rate": 0.11061946902654868,
+          "rate_text": "11.1%",
+          "range_text": "between 8.9% and 13.6%",
+          "recent_text": "2.8% of 109 orders"
+        }
+      ]
+    },
+    {
+      "id": "sellers",
+      "title": "Sellers with the most late deliveries",
+      "caption": "At least 30 delivered orders. An order with several sellers counts for each. These are rates that actually happened, not predictions. Ordered by the lower end of the range, so a group with few orders cannot rank high by chance. The last column covers the latest three months, Jun 2018 to Aug 2018.",
+      "rows": [
+        {
+          "label": "54965bbe\u2026",
+          "detail": "PR",
+          "orders": 73,
+          "late": 22,
+          "rate": 0.3013698630136986,
+          "rate_text": "30.1%",
+          "range_text": "between 20.8% and 41.4%",
+          "recent_text": "0.0% of 20 orders"
+        },
+        {
+          "label": "ede0c036\u2026",
+          "detail": "SP",
+          "orders": 43,
+          "late": 13,
+          "rate": 0.3023255813953488,
+          "rate_text": "30.2%",
+          "range_text": "between 18.6% and 45.1%",
+          "recent_text": "too few orders"
+        },
+        {
+          "label": "ad781527\u2026",
+          "detail": "SP",
+          "orders": 38,
+          "late": 11,
+          "rate": 0.2894736842105263,
+          "rate_text": "28.9%",
+          "range_text": "between 17.0% and 44.8%",
+          "recent_text": "too few orders"
+        },
+        {
+          "label": "2a1348e9\u2026",
+          "detail": "MG",
+          "orders": 48,
+          "late": 11,
+          "rate": 0.22916666666666666,
+          "rate_text": "22.9%",
+          "range_text": "between 13.3% and 36.5%",
+          "recent_text": "too few orders"
+        },
+        {
+          "label": "712e6ed8\u2026",
+          "detail": "SC",
+          "orders": 77,
+          "late": 16,
+          "rate": 0.2077922077922078,
+          "rate_text": "20.8%",
+          "range_text": "between 13.2% and 31.1%",
+          "recent_text": "too few orders"
+        },
+        {
+          "label": "a49928bc\u2026",
+          "detail": "SP",
+          "orders": 96,
+          "late": 19,
+          "rate": 0.19791666666666666,
+          "rate_text": "19.8%",
+          "range_text": "between 13.1% and 28.9%",
+          "recent_text": "too few orders"
+        },
+        {
+          "label": "06a2c3af\u2026",
+          "detail": "MA",
+          "orders": 389,
+          "late": 63,
+          "rate": 0.16195372750642673,
+          "rate_text": "16.2%",
+          "range_text": "between 12.9% and 20.2%",
+          "recent_text": "8.5% of 223 orders"
+        },
+        {
+          "label": "beadbee3\u2026",
+          "detail": "SP",
+          "orders": 64,
+          "late": 13,
+          "rate": 0.203125,
+          "rate_text": "20.3%",
+          "range_text": "between 12.3% and 31.7%",
+          "recent_text": "20.6% of 63 orders"
+        },
+        {
+          "label": "835f0f78\u2026",
+          "detail": "SP",
+          "orders": 42,
+          "late": 9,
+          "rate": 0.21428571428571427,
+          "rate_text": "21.4%",
+          "range_text": "between 11.7% and 35.9%",
+          "recent_text": "too few orders"
+        },
+        {
+          "label": "88460e8e\u2026",
+          "detail": "PR",
+          "orders": 246,
+          "late": 35,
+          "rate": 0.14227642276422764,
+          "rate_text": "14.2%",
+          "range_text": "between 10.4% and 19.1%",
+          "recent_text": "4.8% of 83 orders"
+        }
+      ]
+    },
+    {
+      "id": "categories",
+      "title": "Product categories with the most late deliveries",
+      "caption": "By the first item in the order, at least 100 delivered orders. These are rates that actually happened, not predictions. Ordered by the lower end of the range, so a group with few orders cannot rank high by chance. The last column covers the latest three months, Jun 2018 to Aug 2018.",
+      "rows": [
+        {
+          "label": "audio",
+          "detail": null,
+          "orders": 342,
+          "late": 38,
+          "rate": 0.1111111111111111,
+          "rate_text": "11.1%",
+          "range_text": "between 8.2% and 14.9%",
+          "recent_text": "0.0% of 63 orders"
+        },
+        {
+          "label": "baby",
+          "detail": null,
+          "orders": 2754,
+          "late": 184,
+          "rate": 0.06681190994916485,
+          "rate_text": "6.7%",
+          "range_text": "between 5.8% and 7.7%",
+          "recent_text": "3.8% of 604 orders"
+        },
+        {
+          "label": "home confort",
+          "detail": null,
+          "orders": 370,
+          "late": 30,
+          "rate": 0.08108108108108109,
+          "rate_text": "8.1%",
+          "range_text": "between 5.7% and 11.3%",
+          "recent_text": "1.9% of 54 orders"
+        },
+        {
+          "label": "health beauty",
+          "detail": null,
+          "orders": 8571,
+          "late": 526,
+          "rate": 0.06136973515342434,
+          "rate_text": "6.1%",
+          "range_text": "between 5.6% and 6.7%",
+          "recent_text": "3.7% of 2,236 orders"
+        },
+        {
+          "label": "bed bath table",
+          "detail": null,
+          "orders": 9162,
+          "late": 548,
+          "rate": 0.05981226806374154,
+          "rate_text": "6.0%",
+          "range_text": "between 5.5% and 6.5%",
+          "recent_text": "1.6% of 1,689 orders"
+        },
+        {
+          "label": "fashion underwear beach",
+          "detail": null,
+          "orders": 117,
+          "late": 11,
+          "rate": 0.09401709401709402,
+          "rate_text": "9.4%",
+          "range_text": "between 5.3% and 16.1%",
+          "recent_text": "too few orders"
+        },
+        {
+          "label": "office furniture",
+          "detail": null,
+          "orders": 1240,
+          "late": 81,
+          "rate": 0.06532258064516129,
+          "rate_text": "6.5%",
+          "range_text": "between 5.3% and 8.0%",
+          "recent_text": "3.4% of 145 orders"
+        },
+        {
+          "label": "watches gifts",
+          "detail": null,
+          "orders": 5466,
+          "late": 321,
+          "rate": 0.05872667398463227,
+          "rate_text": "5.9%",
+          "range_text": "between 5.3% and 6.5%",
+          "recent_text": "2.3% of 1,332 orders"
+        },
+        {
+          "label": "auto",
+          "detail": null,
+          "orders": 3784,
+          "late": 222,
+          "rate": 0.05866807610993657,
+          "rate_text": "5.9%",
+          "range_text": "between 5.2% and 6.7%",
+          "recent_text": "2.2% of 930 orders"
+        },
+        {
+          "label": "furniture decor",
+          "detail": null,
+          "orders": 6166,
+          "late": 342,
+          "rate": 0.055465455724943234,
+          "rate_text": "5.5%",
+          "range_text": "between 5.0% and 6.1%",
+          "recent_text": "2.3% of 980 orders"
+        }
+      ]
+    }
+  ],
+  "calculator": {
+    "seller_states": [
+      {
+        "value": "AM",
+        "label": "AM"
+      },
+      {
+        "value": "BA",
+        "label": "BA"
+      },
+      {
+        "value": "CE",
+        "label": "CE"
+      },
+      {
+        "value": "DF",
+        "label": "DF"
+      },
+      {
+        "value": "ES",
+        "label": "ES"
+      },
+      {
+        "value": "GO",
+        "label": "GO"
+      },
+      {
+        "value": "MA",
+        "label": "MA"
+      },
+      {
+        "value": "MG",
+        "label": "MG"
+      },
+      {
+        "value": "MS",
+        "label": "MS"
+      },
+      {
+        "value": "MT",
+        "label": "MT"
+      },
+      {
+        "value": "PA",
+        "label": "PA"
+      },
+      {
+        "value": "PB",
+        "label": "PB"
+      },
+      {
+        "value": "PE",
+        "label": "PE"
+      },
+      {
+        "value": "PI",
+        "label": "PI"
+      },
+      {
+        "value": "PR",
+        "label": "PR"
+      },
+      {
+        "value": "RJ",
+        "label": "RJ"
+      },
+      {
+        "value": "RN",
+        "label": "RN"
+      },
+      {
+        "value": "RO",
+        "label": "RO"
+      },
+      {
+        "value": "RS",
+        "label": "RS"
+      },
+      {
+        "value": "SC",
+        "label": "SC"
+      },
+      {
+        "value": "SE",
+        "label": "SE"
+      },
+      {
+        "value": "SP",
+        "label": "SP"
+      }
+    ],
+    "customer_states": [
+      {
+        "value": "AC",
+        "label": "AC"
+      },
+      {
+        "value": "AL",
+        "label": "AL"
+      },
+      {
+        "value": "AM",
+        "label": "AM"
+      },
+      {
+        "value": "AP",
+        "label": "AP"
+      },
+      {
+        "value": "BA",
+        "label": "BA"
+      },
+      {
+        "value": "CE",
+        "label": "CE"
+      },
+      {
+        "value": "DF",
+        "label": "DF"
+      },
+      {
+        "value": "ES",
+        "label": "ES"
+      },
+      {
+        "value": "GO",
+        "label": "GO"
+      },
+      {
+        "value": "MA",
+        "label": "MA"
+      },
+      {
+        "value": "MG",
+        "label": "MG"
+      },
+      {
+        "value": "MS",
+        "label": "MS"
+      },
+      {
+        "value": "MT",
+        "label": "MT"
+      },
+      {
+        "value": "PA",
+        "label": "PA"
+      },
+      {
+        "value": "PB",
+        "label": "PB"
+      },
+      {
+        "value": "PE",
+        "label": "PE"
+      },
+      {
+        "value": "PI",
+        "label": "PI"
+      },
+      {
+        "value": "PR",
+        "label": "PR"
+      },
+      {
+        "value": "RJ",
+        "label": "RJ"
+      },
+      {
+        "value": "RN",
+        "label": "RN"
+      },
+      {
+        "value": "RO",
+        "label": "RO"
+      },
+      {
+        "value": "RR",
+        "label": "RR"
+      },
+      {
+        "value": "RS",
+        "label": "RS"
+      },
+      {
+        "value": "SC",
+        "label": "SC"
+      },
+      {
+        "value": "SE",
+        "label": "SE"
+      },
+      {
+        "value": "SP",
+        "label": "SP"
+      },
+      {
+        "value": "TO",
+        "label": "TO"
+      }
+    ],
+    "categories": [
+      {
+        "value": "agro_industry_and_commerce",
+        "label": "agro industry and commerce"
+      },
+      {
+        "value": "air_conditioning",
+        "label": "air conditioning"
+      },
+      {
+        "value": "art",
+        "label": "art"
+      },
+      {
+        "value": "arts_and_craftmanship",
+        "label": "arts and craftmanship"
+      },
+      {
+        "value": "audio",
+        "label": "audio"
+      },
+      {
+        "value": "auto",
+        "label": "auto"
+      },
+      {
+        "value": "baby",
+        "label": "baby"
+      },
+      {
+        "value": "bed_bath_table",
+        "label": "bed bath table"
+      },
+      {
+        "value": "books_general_interest",
+        "label": "books general interest"
+      },
+      {
+        "value": "books_imported",
+        "label": "books imported"
+      },
+      {
+        "value": "books_technical",
+        "label": "books technical"
+      },
+      {
+        "value": "cds_dvds_musicals",
+        "label": "cds dvds musicals"
+      },
+      {
+        "value": "christmas_supplies",
+        "label": "christmas supplies"
+      },
+      {
+        "value": "cine_photo",
+        "label": "cine photo"
+      },
+      {
+        "value": "computers",
+        "label": "computers"
+      },
+      {
+        "value": "computers_accessories",
+        "label": "computers accessories"
+      },
+      {
+        "value": "consoles_games",
+        "label": "consoles games"
+      },
+      {
+        "value": "construction_tools_construction",
+        "label": "construction tools construction"
+      },
+      {
+        "value": "construction_tools_lights",
+        "label": "construction tools lights"
+      },
+      {
+        "value": "construction_tools_safety",
+        "label": "construction tools safety"
+      },
+      {
+        "value": "cool_stuff",
+        "label": "cool stuff"
+      },
+      {
+        "value": "costruction_tools_garden",
+        "label": "costruction tools garden"
+      },
+      {
+        "value": "costruction_tools_tools",
+        "label": "costruction tools tools"
+      },
+      {
+        "value": "diapers_and_hygiene",
+        "label": "diapers and hygiene"
+      },
+      {
+        "value": "drinks",
+        "label": "drinks"
+      },
+      {
+        "value": "dvds_blu_ray",
+        "label": "dvds blu ray"
+      },
+      {
+        "value": "electronics",
+        "label": "electronics"
+      },
+      {
+        "value": "fashio_female_clothing",
+        "label": "fashio female clothing"
+      },
+      {
+        "value": "fashion_bags_accessories",
+        "label": "fashion bags accessories"
+      },
+      {
+        "value": "fashion_childrens_clothes",
+        "label": "fashion childrens clothes"
+      },
+      {
+        "value": "fashion_male_clothing",
+        "label": "fashion male clothing"
+      },
+      {
+        "value": "fashion_shoes",
+        "label": "fashion shoes"
+      },
+      {
+        "value": "fashion_sport",
+        "label": "fashion sport"
+      },
+      {
+        "value": "fashion_underwear_beach",
+        "label": "fashion underwear beach"
+      },
+      {
+        "value": "fixed_telephony",
+        "label": "fixed telephony"
+      },
+      {
+        "value": "flowers",
+        "label": "flowers"
+      },
+      {
+        "value": "food",
+        "label": "food"
+      },
+      {
+        "value": "food_drink",
+        "label": "food drink"
+      },
+      {
+        "value": "furniture_bedroom",
+        "label": "furniture bedroom"
+      },
+      {
+        "value": "furniture_decor",
+        "label": "furniture decor"
+      },
+      {
+        "value": "furniture_living_room",
+        "label": "furniture living room"
+      },
+      {
+        "value": "furniture_mattress_and_upholstery",
+        "label": "furniture mattress and upholstery"
+      },
+      {
+        "value": "garden_tools",
+        "label": "garden tools"
+      },
+      {
+        "value": "health_beauty",
+        "label": "health beauty"
+      },
+      {
+        "value": "home_appliances",
+        "label": "home appliances"
+      },
+      {
+        "value": "home_appliances_2",
+        "label": "home appliances 2"
+      },
+      {
+        "value": "home_comfort_2",
+        "label": "home comfort 2"
+      },
+      {
+        "value": "home_confort",
+        "label": "home confort"
+      },
+      {
+        "value": "home_construction",
+        "label": "home construction"
+      },
+      {
+        "value": "housewares",
+        "label": "housewares"
+      },
+      {
+        "value": "industry_commerce_and_business",
+        "label": "industry commerce and business"
+      },
+      {
+        "value": "kitchen_dining_laundry_garden_furniture",
+        "label": "kitchen dining laundry garden furniture"
+      },
+      {
+        "value": "la_cuisine",
+        "label": "la cuisine"
+      },
+      {
+        "value": "luggage_accessories",
+        "label": "luggage accessories"
+      },
+      {
+        "value": "market_place",
+        "label": "market place"
+      },
+      {
+        "value": "music",
+        "label": "music"
+      },
+      {
+        "value": "musical_instruments",
+        "label": "musical instruments"
+      },
+      {
+        "value": "office_furniture",
+        "label": "office furniture"
+      },
+      {
+        "value": "party_supplies",
+        "label": "party supplies"
+      },
+      {
+        "value": "pc_gamer",
+        "label": "pc gamer"
+      },
+      {
+        "value": "perfumery",
+        "label": "perfumery"
+      },
+      {
+        "value": "pet_shop",
+        "label": "pet shop"
+      },
+      {
+        "value": "security_and_services",
+        "label": "security and services"
+      },
+      {
+        "value": "signaling_and_security",
+        "label": "signaling and security"
+      },
+      {
+        "value": "small_appliances",
+        "label": "small appliances"
+      },
+      {
+        "value": "small_appliances_home_oven_and_coffee",
+        "label": "small appliances home oven and coffee"
+      },
+      {
+        "value": "sports_leisure",
+        "label": "sports leisure"
+      },
+      {
+        "value": "stationery",
+        "label": "stationery"
+      },
+      {
+        "value": "tablets_printing_image",
+        "label": "tablets printing image"
+      },
+      {
+        "value": "telephony",
+        "label": "telephony"
+      },
+      {
+        "value": "toys",
+        "label": "toys"
+      },
+      {
+        "value": "uncategorised",
+        "label": "uncategorised"
+      },
+      {
+        "value": "watches_gifts",
+        "label": "watches gifts"
+      }
+    ],
+    "min_days": 8,
+    "max_days": 155,
+    "default_days": 25,
+    "typical_text": "2.4% of all orders from Jun 2018 to Aug 2018 were late",
+    "shows_probability": false
+  }
+}

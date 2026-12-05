@@ -1,0 +1,335 @@
+{
+  "meta": {
+    "api_version": "api-1.2",
+    "generated_at": "2026-12-05T09:50:50+00:00",
+    "formula_versions": {
+      "dynamic": "dynamic-1.0"
+    }
+  },
+  "headline": [
+    "Looking at commission income, what sellers keep and orders together, the biggest driver is \"Marketplace commission, between 10% and 25% (your limits)\", followed by \"Product price, from 10% lower to 10% higher\" and \"Discount, from none to 10%\".",
+    "The ranking depends on the ranges tested, so each driver shows where its range comes from."
+  ],
+  "rank_label": "Combined effect on commission income, what sellers keep and orders (0 to 100)",
+  "outcomes": [
+    {
+      "key": "commission_revenue",
+      "label": "Marketplace commission income"
+    },
+    {
+      "key": "seller_margin",
+      "label": "What sellers keep (estimate)"
+    },
+    {
+      "key": "orders",
+      "label": "Orders"
+    },
+    {
+      "key": "customer_outlay",
+      "label": "What customers pay"
+    }
+  ],
+  "rows": [
+    {
+      "rank": 1,
+      "driver": "Marketplace commission, between 10% and 25% (your limits)",
+      "basis": "Your own limits",
+      "basis_kind": "limits",
+      "score": 70.0,
+      "bar_pct": 100.0,
+      "score_text": "70 out of 100",
+      "swings": {
+        "commission_revenue": 75.0,
+        "seller_margin": 204.761904761905,
+        "orders": 0.0,
+        "customer_outlay": 0.0
+      }
+    },
+    {
+      "rank": 2,
+      "driver": "Product price, from 10% lower to 10% higher",
+      "basis": "A range we chose to test",
+      "basis_kind": "tested",
+      "score": 66.66525471207291,
+      "bar_pct": 95.23607816010416,
+      "score_text": "67 out of 100",
+      "swings": {
+        "commission_revenue": 17.67751907054723,
+        "seller_margin": 185.90500242347935,
+        "orders": 38.192043965307036,
+        "customer_outlay": 20.592474994039467
+      }
+    },
+    {
+      "rank": 3,
+      "driver": "Discount, from none to 10%",
+      "basis": "A range we chose to test",
+      "basis_kind": "tested",
+      "score": 38.423791192567805,
+      "bar_pct": 54.89113027509686,
+      "score_text": "38 out of 100",
+      "swings": {
+        "commission_revenue": 9.534418506405622,
+        "seller_margin": 111.204578965382,
+        "orders": 21.70072459331284,
+        "customer_outlay": 11.263083913434604
+      }
+    },
+    {
+      "rank": 4,
+      "driver": "Sudden change in demand, from 10% lower to 10% higher",
+      "basis": "A range we chose to test",
+      "basis_kind": "tested",
+      "score": 29.3069774951661,
+      "bar_pct": 41.86711070738014,
+      "score_text": "29 out of 100",
+      "swings": {
+        "commission_revenue": 20.0,
+        "seller_margin": 20.000000000000014,
+        "orders": 20.000000000000004,
+        "customer_outlay": 19.999999999999996
+      }
+    },
+    {
+      "rank": 5,
+      "driver": "Delivery charge, from 20% lower to 20% higher",
+      "basis": "A range we chose to test",
+      "basis_kind": "tested",
+      "score": 18.28630755818482,
+      "bar_pct": 26.123296511692597,
+      "score_text": "18 out of 100",
+      "swings": {
+        "commission_revenue": 12.472389582738447,
+        "seller_margin": 12.472389582738431,
+        "orders": 12.484999981491868,
+        "customer_outlay": 6.774219355040824
+      }
+    },
+    {
+      "rank": 6,
+      "driver": "How strongly customers react to price (-2.62 to -0.80), judged with a 5% discount",
+      "basis": "Published research",
+      "basis_kind": "research",
+      "score": 11.450747167718205,
+      "bar_pct": 16.358210239597437,
+      "score_text": "11 out of 100",
+      "swings": {
+        "commission_revenue": 7.8150501290014684,
+        "seller_margin": 7.815050129001482,
+        "orders": 7.813741739601804,
+        "customer_outlay": 7.814480877491201
+      }
+    },
+    {
+      "rank": 7,
+      "driver": "Marketplace commission, between 19% and 21% (published rates)",
+      "basis": "Published marketplace rates",
+      "basis_kind": "rates",
+      "score": 9.333333333333334,
+      "bar_pct": 13.333333333333334,
+      "score_text": "9 out of 100",
+      "swings": {
+        "commission_revenue": 9.999999999999991,
+        "seller_margin": 27.301587301587364,
+        "orders": 0.0,
+        "customer_outlay": 0.0
+      }
+    },
+    {
+      "rank": 8,
+      "driver": "Sellers' costs, within the range seen in 2016 to 2018",
+      "basis": "Published statistics",
+      "basis_kind": "statistics",
+      "score": 1.5673850166352028,
+      "bar_pct": 2.239121452336004,
+      "score_text": "2 out of 100",
+      "swings": {
+        "commission_revenue": 0.0,
+        "seller_margin": 10.698024716716475,
+        "orders": 0.0,
+        "customer_outlay": 0.0
+      }
+    }
+  ],
+  "safe_title": "Which results can an automatic adjuster safely steer?",
+  "safe_explanation": "An adjuster needs a lever whose effect always points the same way, whatever the customer reaction. Where the effect can reverse, the adjuster could make things worse instead of better. That is why the twin steers orders with the discount and what sellers keep with the commission, and only watches commission income.",
+  "levers": [
+    "Discount",
+    "Price",
+    "Delivery charge",
+    "Marketplace commission"
+  ],
+  "results": [
+    "Marketplace commission income",
+    "What sellers keep (estimate)",
+    "Orders",
+    "What customers pay"
+  ],
+  "safe": [
+    {
+      "result": "Marketplace commission income",
+      "lever": "Discount",
+      "verdict": "unsafe",
+      "text": "Unsafe to automate: the effect reverses at a customer reaction of -1.17"
+    },
+    {
+      "result": "What sellers keep (estimate)",
+      "lever": "Discount",
+      "verdict": "safe",
+      "text": "Safe to automate: each extra point moves it by -10.54% to -8.89%"
+    },
+    {
+      "result": "Orders",
+      "lever": "Discount",
+      "verdict": "safe",
+      "text": "Safe to automate: each extra point moves it by +0.43% to +2.28%"
+    },
+    {
+      "result": "What customers pay",
+      "lever": "Discount",
+      "verdict": "unsafe",
+      "text": "Unsafe to automate: the effect reverses at a customer reaction of -1.00"
+    },
+    {
+      "result": "Marketplace commission income",
+      "lever": "Price",
+      "verdict": "unsafe",
+      "text": "Unsafe to automate: the effect reverses at a customer reaction of -1.16"
+    },
+    {
+      "result": "What sellers keep (estimate)",
+      "lever": "Price",
+      "verdict": "safe",
+      "text": "Safe to automate: each extra point moves it by +8.47% to +10.45%"
+    },
+    {
+      "result": "Orders",
+      "lever": "Price",
+      "verdict": "safe",
+      "text": "Safe to automate: each extra point moves it by -2.21% to -0.43%"
+    },
+    {
+      "result": "What customers pay",
+      "lever": "Price",
+      "verdict": "unsafe",
+      "text": "Unsafe to automate: the effect reverses at a customer reaction of -1.00"
+    },
+    {
+      "result": "Marketplace commission income",
+      "lever": "Delivery charge",
+      "verdict": "safe",
+      "text": "Safe to automate: each extra point moves it by -0.37% to -0.07%"
+    },
+    {
+      "result": "What sellers keep (estimate)",
+      "lever": "Delivery charge",
+      "verdict": "safe",
+      "text": "Safe to automate: each extra point moves it by -0.37% to -0.07%"
+    },
+    {
+      "result": "Orders",
+      "lever": "Delivery charge",
+      "verdict": "safe",
+      "text": "Safe to automate: each extra point moves it by -0.37% to -0.07%"
+    },
+    {
+      "result": "What customers pay",
+      "lever": "Delivery charge",
+      "verdict": "unsafe",
+      "text": "Unsafe to automate: the effect reverses at a customer reaction of -1.00"
+    },
+    {
+      "result": "Marketplace commission income",
+      "lever": "Marketplace commission",
+      "verdict": "safe",
+      "text": "Safe to automate: each extra point moves it by +5.00% to +5.00%"
+    },
+    {
+      "result": "What sellers keep (estimate)",
+      "lever": "Marketplace commission",
+      "verdict": "safe",
+      "text": "Safe to automate: each extra point moves it by -13.65% to -13.65%"
+    },
+    {
+      "result": "Orders",
+      "lever": "Marketplace commission",
+      "verdict": "none",
+      "text": "No effect in this model"
+    },
+    {
+      "result": "What customers pay",
+      "lever": "Marketplace commission",
+      "verdict": "none",
+      "text": "No effect in this model"
+    }
+  ],
+  "history_title": "What your own history says about delivery, reviews and customers",
+  "history_summary": "Over these 18 months, none of these shows a clear link to next month's orders, so the twin does not treat them as levers. Delivery times may look linked to orders because busy months slow deliveries, not the other way round. They are watched, not steered.",
+  "history": [
+    {
+      "rank": 1,
+      "label": "Delivery time",
+      "rho": 0.3869969040247678,
+      "low": -0.06152241918665276,
+      "high": 0.7357823881373567,
+      "n_months": 18,
+      "distinguishable": false,
+      "text": "No clear link to next month's order growth (+0.39, 90% range -0.06 to +0.74)."
+    },
+    {
+      "rank": 2,
+      "label": "Share of new customers",
+      "rho": -0.35810113519091846,
+      "low": -0.681912681912682,
+      "high": 0.0772761269259035,
+      "n_months": 18,
+      "distinguishable": false,
+      "text": "No clear link to next month's order growth (-0.36, 90% range -0.68 to +0.08)."
+    },
+    {
+      "rank": 3,
+      "label": "Review score",
+      "rho": -0.17234262125902994,
+      "low": -0.6178655124794863,
+      "high": 0.28670845644891485,
+      "n_months": 18,
+      "distinguishable": false,
+      "text": "No clear link to next month's order growth (-0.17, 90% range -0.62 to +0.29)."
+    },
+    {
+      "rank": 4,
+      "label": "Share of late deliveries",
+      "rho": -0.1413828689370485,
+      "low": -0.5336866998108144,
+      "high": 0.2819569209712488,
+      "n_months": 18,
+      "distinguishable": false,
+      "text": "No clear link to next month's order growth (-0.14, 90% range -0.53 to +0.28)."
+    },
+    {
+      "rank": 5,
+      "label": "Average order value",
+      "rho": 0.07739938080495357,
+      "low": -0.4049026921485784,
+      "high": 0.489526731608356,
+      "n_months": 18,
+      "distinguishable": false,
+      "text": "No clear link to next month's order growth (+0.08, 90% range -0.40 to +0.49)."
+    },
+    {
+      "rank": 6,
+      "label": "Delivery charge as a share of price",
+      "rho": -0.034055727554179564,
+      "low": -0.4284993623228918,
+      "high": 0.3653494955677732,
+      "n_months": 18,
+      "distinguishable": false,
+      "text": "No clear link to next month's order growth (-0.03, 90% range -0.43 to +0.37)."
+    }
+  ],
+  "caveats": [
+    "The ranking depends on the ranges tested. Each driver shows where its range comes from.",
+    "These are what-if swings on a past period, not forecasts.",
+    "Seller costs are a general retail figure, so anything about what sellers keep is an estimate."
+  ]
+}

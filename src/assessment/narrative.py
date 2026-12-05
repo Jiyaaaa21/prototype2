@@ -106,6 +106,11 @@ def _below_last_year(key: str, y: dict) -> bool:
     return key == "gmv" and y["change"] is not None and y["change"] < 0
 
 
+def _summary(kpi, q: dict) -> str:
+    """One line for the card face: the measure and its change against the previous months, formatted like the longer text."""
+    return f"{kpi.name} {fmt_change(kpi.unit, q['change'])} against the previous 3 months" if q["change"] is not None else kpi.name
+
+
 def build_insights(kpis: dict, health: dict, drivers: dict, lateness: dict | None) -> list[dict]:
     f = _facts(drivers)
     out = []
@@ -123,18 +128,20 @@ def build_insights(kpis: dict, health: dict, drivers: dict, lateness: dict | Non
         else:
             continue
         matters, matters_ev = _matters(key, f)
-        out.append({"id": f"{key}_{kind}", "kind": kind, "kpi": key, "title": kpis[key].name,
-                    "happened": _happened(kpis[key], st, lateness), "matters": matters,
+        out.append({"id": f"{key}_{kind}", "kind": kind, "kpi": key, "kpis": [key], "title": kpis[key].name,
+                    "summary": _summary(kpis[key], q), "happened": _happened(kpis[key], st, lateness), "matters": matters,
                     "component": COMPONENT[key], "investigate": _investigate(key, kind),
                     "evidence": EV_OBSERVED, "matters_evidence": matters_ev, "_sort": (GROUP_ORDER[kind], -(mult or 0), i)})
     by_kpi = {r["kpi"]: r for r in out if r["kind"] != "structural"}
     if "gmv" in by_kpi and "orders" in by_kpi and by_kpi["gmv"]["kind"] == by_kpi["orders"]["kind"]:
         g, o = by_kpi["gmv"], by_kpi["orders"]
-        g["id"], g["title"] = f"sales_and_orders_{g['kind']}", "Sales and orders"
+        g["id"], g["title"], g["kpis"] = f"sales_and_orders_{g['kind']}", "Sales and orders", ["gmv", "orders"]
         g["happened"] = g["happened"] + " " + o["happened"]
+        g["summary"] = g["summary"] + " · " + o["summary"].replace(" against the previous 3 months", "")
         out.remove(o)
-    out.append({"id": "first_time_dependence", "kind": "structural", "kpi": "orders",
+    out.append({"id": "first_time_dependence", "kind": "structural", "kpi": "orders", "kpis": ["orders"],
                 "title": "Sales depend on first-time customers",
+                "summary": f"Repeat customers place {f['repeat_order_share']:.1%} of orders",
                 "happened": (f"Repeat customers place {f['repeat_order_share']:.1%} of orders and account for "
                              f"{f['repeat_gmv_share']:.1%} of sales value."),
                 "matters": ("Order volume drives sales" + (f", and {f['new_share']:.0%} of the movement in orders comes from first-time "
@@ -194,8 +201,8 @@ def build_actions(kpis: dict, health: dict, drivers: dict, lateness: dict | None
             "id": "satisfaction_as_sales_lever", "title": "Do not rely on review scores to lift sales", "status": "Not recommended",
             "conditions": "",
             "reason": (f"Customers whose first order scored 2 or less repeated within {f['repeat']['follow_up_days']} days at "
-                       f"{v['rate_a']:.2%}, against {v['rate_b']:.2%} for those scoring 4 or more (difference {v['diff'] * 100:+.2f} pp, "
-                       f"95% interval {v['ci'][0] * 100:+.2f} to {v['ci'][1] * 100:+.2f} pp)."),
+                       f"{v['rate_a']:.2%}, against {v['rate_b']:.2%} for those scoring 4 or more (difference {v['diff'] * 100:+.2f} points, "
+                       f"95% interval {v['ci'][0] * 100:+.2f} to {v['ci'][1] * 100:+.2f} points)."),
             "benefit": "No sales benefit was measured.",
             "trade_off": "Review scores still reflect delivery experience, so this is not a reason to ignore them.",
             "supporting": ["Customer satisfaction"], "evidence": EV_MODEL})

@@ -1,0 +1,36 @@
+/* Light theme. Loaded last: it swaps the colour tokens and the translucent-white overlays that only made sense on dark. */
+:root {
+  --bg: #f6f7fb; --panel: #ffffff; --panel2: #f1f3f9; --raised: #ffffff; --border: rgba(15, 23, 42, .10); --border-strong: rgba(15, 23, 42, .22);
+  --text: #111827; --muted: #4b5563; --dim: #6b7280; --accent: #0f9d76;
+  --blue: #2f62e8; --cyan: #0c9fbd; --green: #0f9d76; --amber: #b7791f; --red: #d64545; --slate: #9ca3af; --violet: #7c5cdb;
+  color-scheme: light;
+}
+body::before { background: radial-gradient(900px 520px at 88% -8%, rgba(91, 140, 255, .10), transparent 62%), radial-gradient(760px 520px at -6% 28%, rgba(90, 209, 230, .08), transparent 62%); }
+.card, .kpi, .chart { background: var(--panel); border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 6px 20px rgba(15, 23, 42, .05); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.health { background: var(--panel); }
+.health-fact, .takeaways .headline { background: var(--panel2); border-color: var(--border); }
+.sidebar { background: #ffffff; border-right: 1px solid var(--border); }
+.topbar { background: linear-gradient(var(--bg) 60%, transparent); }
+.tabs, .seg, .cmd, .vline, .qchip, .ghost-btn, input[type="text"], input[type="number"], select { background: var(--panel); }
+.tabs, .seg { background: var(--panel2); }
+.tab[aria-selected="true"], .seg button[aria-pressed="true"] { background: #ffffff; box-shadow: 0 1px 2px rgba(15, 23, 42, .12); }
+.nav-link:hover, .ghost-btn:hover, .row-btn:hover, .bl-row:hover:not(:disabled), .legend-list button:hover, .icon-btn:hover, .section-nav a:hover { background: rgba(15, 23, 42, .05); }
+.nav-link[aria-current="page"] { background: rgba(15, 157, 118, .12); color: var(--text); }
+.section-nav { background: rgba(255, 255, 255, .85); border-color: var(--border); }
+.section-nav a[aria-current="location"] { background: rgba(15, 23, 42, .07); }
+.drawer { background: #ffffff; box-shadow: -20px 0 60px rgba(15, 23, 42, .18); }
+@supports (backdrop-filter: blur(1px)) { .drawer { background: rgba(255, 255, 255, .96); } }
+.drawer-scrim, .scrim { background: rgba(15, 23, 42, .35); }
+.tile:hover, .tile-more:hover { border-color: rgba(15, 23, 42, .3); }
+.gtrack::before, .saxis::before { background: rgba(15, 23, 42, .3); }
+.saxis, .bl-track, .rank-bar, .minibars .mb { background: rgba(15, 23, 42, .07); }
+.chip.evidence, .health-dot { background: rgba(15, 23, 42, .06); box-shadow: none; }
+.chip.good { background: rgba(15, 157, 118, .12); color: #0b7a5b; } .chip.bad { background: rgba(214, 69, 69, .12); color: #b02a2a; }
+.badge.hi, .badge.test, .tag.ext, .move.up { color: #1d4ed8; background: rgba(47, 98, 232, .10); }
+.num { background: rgba(47, 98, 232, .10); color: #2f62e8; }
+.link-button { color: var(--blue); }
+.sentences li::before { background: rgba(15, 23, 42, .35); }
+.safe-safe, .tag.good { color: #0b7a5b; } .safe-unsafe, .tag.bad, .sev-tag-act { color: #b02a2a; } .sev-tag-look { color: #92600f; }
+.ytip-change.bad { color: #b02a2a; }
+.minibars .base { background: #9ca3af; }
+.skeleton div { background: linear-gradient(90deg, var(--panel2), #e5e7eb, var(--panel2)); background-size: 200% 100%; }

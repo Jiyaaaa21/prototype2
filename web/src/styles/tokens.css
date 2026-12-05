@@ -1,9 +1,10 @@
-/* Design tokens, carried over from src/dashboard/theme.py so both interfaces look the same. */
+/* Design tokens. A calmer dark theme: soft surfaces, hairline borders, one accent, generous spacing. */
 :root {
-  --bg: #0a0f1c; --panel: #111827; --panel2: #0f172a; --border: #1f2937;
-  --text: #e5e7eb; --muted: #9ca3af; --dim: #6b7280;
-  --blue: #3b82f6; --cyan: #22d3ee; --green: #34d399; --amber: #fbbf24; --red: #f87171; --slate: #4b5563; --violet: #a78bfa;
-  --radius: 14px; --sidebar: 260px;
-  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --bg: #0b0e17; --panel: #121724; --panel2: #0e1220; --raised: #171d2d; --border: rgba(255, 255, 255, .08);
+  --text: #eef0f5; --muted: #a6acbb; --dim: #7d8496;
+  --blue: #5b8cff; --cyan: #5ad1e6; --green: #4fd1a1; --amber: #f2c14e; --red: #f28b8b; --slate: #4b5263; --violet: #a78bfa;
+  --radius: 16px; --radius-sm: 10px; --sidebar: 252px; --measure: 68ch;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+  --font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   color-scheme: dark;
 }

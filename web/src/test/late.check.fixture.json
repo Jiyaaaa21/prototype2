@@ -1,0 +1,27 @@
+{
+  "band": "Highest",
+  "band_index": 3,
+  "headline": "This order is in the highest-risk group.",
+  "observed": "Among 6,142 orders in that group from Jun 2018 to Aug 2018, 3.8% were late (likely between 3.4% and 4.3%). Across all orders in that period, 2.4% were late.",
+  "probability": null,
+  "reasons": [
+    {
+      "group": "Route (SP to BA)",
+      "effect": "raises",
+      "text": "Route (SP to BA) raises the odds of a late delivery to about 3.3 times those of an average order."
+    },
+    {
+      "group": "Promised delivery time (12 days)",
+      "effect": "raises",
+      "text": "Promised delivery time (12 days) raises the odds of a late delivery to about 2.3 times those of an average order."
+    },
+    {
+      "group": "Product category (bed bath table)",
+      "effect": "raises",
+      "text": "Product category (bed bath table) raises the odds of a late delivery by about 20% compared with an average order."
+    }
+  ],
+  "notes": [],
+  "evidence_model": "Model-based estimate",
+  "evidence_observed": "Empirically validated"
+}

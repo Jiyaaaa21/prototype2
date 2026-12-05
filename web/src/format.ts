@@ -43,3 +43,7 @@ export function formatDateTime(iso: string): string {
   const d = new Date(iso);
   return Number.isNaN(d.getTime()) ? iso : d.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
 }
+
+export const percent = (v: number, digits = 1) => `${(v * 100).toFixed(digits)}%`;
+export const shortId = (id: string) => `${id.slice(0, 8)}\u2026`;
+export const money = (v: number) => `R$ ${v.toLocaleString("en-US", { maximumFractionDigits: 0 })}`;

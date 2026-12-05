@@ -8,6 +8,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 
 from src.api.overview import API_VERSION, clean
+from src.api.plain import KPI_PLAIN, guide
 from src.api.schemas import Performance
 from src.data_governance.metrics_catalog import METRICS
 from src.kpi.engine import EVIDENCE, FORMULA_VERSION
@@ -29,7 +30,7 @@ def _days(v): return "n/a" if v is None else f"{v:.1f} days"
 def _kpi(key: str, name: str, value, text: str, catalog_name: str, sample: int) -> dict:
     m = _catalog(catalog_name)
     return {"key": key, "name": name, "value": value, "value_text": text, "availability": m.availability.value,
-            "definition": m.definition, "limitation": m.limitation, "sample_size": sample, "evidence": EVIDENCE}
+            "definition": m.definition, "limitation": m.limitation, "sample_size": sample, "evidence": EVIDENCE, "plain": KPI_PLAIN[key]}
 
 
 def build_performance_payload(data: dict, fingerprint: str) -> dict:
@@ -87,6 +88,7 @@ def build_performance_payload(data: dict, fingerprint: str) -> dict:
                                      if card else "No payments in the period.")},
         },
     }
+    payload["guide"] = guide("performance")
     payload = clean(payload)
     Performance.model_validate(payload)      # the contract is checked before anything is cached or served
     return payload

@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "api_version": "api-1.2",
+    "generated_at": "2026-12-05T09:50:50+00:00",
+    "formula_versions": {
+      "dynamic": "dynamic-1.0"
+    }
+  },
+  "sentence": "Putting all 3 views together, the central estimate is -1.93, with an 80% range of -2.94 to -0.95. Your own sales data cannot measure this, which is why expert views are used.",
+  "cards": [
+    {
+      "key": "central",
+      "label": "Central estimate",
+      "value_text": "-1.93",
+      "sub": "how strongly customers react to price",
+      "help": "All the views combined, each weighted by its confidence."
+    },
+    {
+      "key": "range",
+      "label": "80% range",
+      "value_text": "-2.94 to -0.95",
+      "sub": "of the combined views",
+      "help": "The range that covers 80% of the combined opinion, given the spread you set."
+    },
+    {
+      "key": "count",
+      "label": "Views included",
+      "value_text": "3",
+      "sub": "published studies and your own",
+      "help": "Two published averages, plus any you add."
+    },
+    {
+      "key": "gap",
+      "label": "Disagreement",
+      "value_text": "1.42",
+      "sub": "gap between the highest and lowest view",
+      "help": "A large gap means the answer is uncertain: test designs across the whole range."
+    }
+  ],
+  "rows": [
+    {
+      "name": "Tellis 1988",
+      "elasticity": -1.76,
+      "confidence": 1.0,
+      "weight_text": "37%",
+      "basis": "Published research"
+    },
+    {
+      "name": "Bijmolt et al. 2005",
+      "elasticity": -2.62,
+      "confidence": 1.0,
+      "weight_text": "37%",
+      "basis": "Published research"
+    },
+    {
+      "name": "Our category buyer",
+      "elasticity": -1.2,
+      "confidence": 0.7,
+      "weight_text": "26%",
+      "basis": "Your own judgement"
+    }
+  ],
+  "suggested_value": -1.93,
+  "caveats": [
+    "Published averages come from other markets, not from your customers.",
+    "The spread of each view is your own setting: nothing in the data fixes it.",
+    "Views you add are labelled as your own judgement and are kept in your browser only."
+  ]
+}

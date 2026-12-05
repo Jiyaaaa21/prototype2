@@ -1,0 +1,92 @@
+{
+  "scope": {
+    "focus": "product",
+    "label": "Product 53b36df6",
+    "orders_in_scope": 299,
+    "orders_total": 306,
+    "scope_text": "299 of this product's 306 orders are used (98%); the rest also contain other products and are left out so the result is about this product alone."
+  },
+  "profile": {
+    "orders": 299,
+    "sellers": 3,
+    "first_month": "2017-06",
+    "last_month": "2018-08",
+    "avg_price": 116.31303797468354,
+    "price_min": 99.9,
+    "price_max": 179.9,
+    "order_value_text": "R$ 38,984",
+    "avg_price_text": "R$ 116.31",
+    "price_range_text": "R$ 99.90 to R$ 179.90",
+    "freight_share_text": "5.7% of order value",
+    "history": [
+      {
+        "month": "2017-06",
+        "orders": 4,
+        "avg_price": 163.0
+      },
+      {
+        "month": "2017-07",
+        "orders": 10,
+        "avg_price": 161.76
+      },
+      {
+        "month": "2017-08",
+        "orders": 13,
+        "avg_price": 160.66923076923078
+      },
+      {
+        "month": "2017-09",
+        "orders": 13,
+        "avg_price": 152.50588235294117
+      },
+      {
+        "month": "2017-11",
+        "orders": 14,
+        "avg_price": 133.0
+      },
+      {
+        "month": "2017-12",
+        "orders": 4,
+        "avg_price": 149.0
+      },
+      {
+        "month": "2018-02",
+        "orders": 6,
+        "avg_price": 128.24166666666665
+      },
+      {
+        "month": "2018-03",
+        "orders": 31,
+        "avg_price": 117.44129032258064
+      },
+      {
+        "month": "2018-04",
+        "orders": 78,
+        "avg_price": 105.22397590361446
+      },
+      {
+        "month": "2018-05",
+        "orders": 106,
+        "avg_price": 103.56902654867258
+      },
+      {
+        "month": "2018-06",
+        "orders": 9,
+        "avg_price": 119.0
+      },
+      {
+        "month": "2018-07",
+        "orders": 10,
+        "avg_price": 118.3
+      },
+      {
+        "month": "2018-08",
+        "orders": 1,
+        "avg_price": 112.0
+      }
+    ]
+  },
+  "price_min_pct": -15.0,
+  "price_max_pct": 50.0,
+  "price_hint": "This product has sold at prices from R$ 99.90 to R$ 179.90 (average R$ 116.31), so the range is kept close to what has been observed."
+}

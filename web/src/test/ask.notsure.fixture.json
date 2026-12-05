@@ -1,0 +1,29 @@
+{
+  "status": "not_sure",
+  "asked": "What is the weather like?",
+  "question_id": null,
+  "question": null,
+  "answer": [],
+  "evidence": null,
+  "source_label": null,
+  "source_path": null,
+  "note": "The twin has no validated answer to that as worded. Try one of these.",
+  "suggestions": [
+    {
+      "id": "health",
+      "text": "How is my business doing overall?"
+    },
+    {
+      "id": "orders_next",
+      "text": "How many orders should I expect next month?"
+    },
+    {
+      "id": "actions",
+      "text": "What should I do next?"
+    },
+    {
+      "id": "price_up",
+      "text": "Should I raise prices?"
+    }
+  ]
+}

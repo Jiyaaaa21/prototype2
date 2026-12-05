@@ -1,0 +1,720 @@
+{
+  "meta": {
+    "api_version": "api-1.2",
+    "generated_at": "2026-12-05T09:52:59+00:00",
+    "window": {
+      "start": "2017-01",
+      "end": "2018-08"
+    },
+    "formula_versions": {
+      "kpi": "kpi-1.3",
+      "performance": "perf-1.1",
+      "drivers": "drivers-1.1"
+    },
+    "dataset_fingerprint": "front-end-fixture"
+  },
+  "components": [
+    {
+      "key": "customer",
+      "name": "Customer Management",
+      "covers": "Who buys, how often, and whether they come back.",
+      "kpis": [
+        {
+          "key": "repeat_180",
+          "name": "Repeat purchase within 180 days",
+          "value_text": "3.2%",
+          "availability": "Calculated from available fields",
+          "definition": "Among customers whose first order was delivered and placed early enough for 180 days to be observed inside the reliable period, the share who placed another order within 180 days.",
+          "limitation": "Only about 3% of customers repeat. The cohort excludes recent customers so they are not mislabelled as non-repeaters.",
+          "evidence": "Empirically validated",
+          "sample_size": 56123,
+          "plain": "Out of customers who bought once, how many came back and bought again within about six months. Higher means more loyal customers.",
+          "change_text": null,
+          "direction": null
+        },
+        {
+          "key": "sales_per_customer",
+          "name": "Net sales per customer",
+          "value_text": "R$ 142.02",
+          "availability": "Calculated from available fields",
+          "definition": "Net GMV / distinct customers (customer_unique_id) with at least one order that was not canceled or unavailable.",
+          "limitation": "About 97% of customers order once, so this is close to AOV. Shown as 'net sales per customer'; customers whose only orders were canceled are not counted.",
+          "evidence": "Empirically validated",
+          "sample_size": 94703,
+          "plain": "On average, how much each buying customer spent with you in total.",
+          "change_text": null,
+          "direction": null
+        },
+        {
+          "key": "orders_per_customer",
+          "name": "Orders per customer",
+          "value_text": "1.03",
+          "availability": "Calculated from available fields",
+          "definition": "Orders / distinct customers who placed an order in the period (customer_unique_id).",
+          "limitation": "Close to 1.0 in this dataset.",
+          "evidence": "Empirically validated",
+          "sample_size": 95774,
+          "plain": "On average, how many orders each customer placed. A number close to 1 means most customers buy only once.",
+          "change_text": null,
+          "direction": null
+        }
+      ],
+      "not_measured": [
+        {
+          "name": "Customer Churn Proxy",
+          "availability": "Proxy-based",
+          "limitation": "Withheld: about 97% of customers buy once, so a churn figure would be about 97% for a marketplace that is not subscription-based. It would alarm without informing. Use the repeat purchase rate."
+        },
+        {
+          "name": "Customer Acquisition Cost / Lifetime Value",
+          "availability": "Unavailable",
+          "limitation": "No acquisition spend; lifetime value needs margin data and a longer horizon."
+        }
+      ],
+      "issues": [
+        {
+          "id": "first_time_dependence",
+          "kind": "structural",
+          "title": "Sales depend on first-time customers",
+          "happened": "Repeat customers place 3.4% of orders and account for 3.0% of sales value.",
+          "evidence": "Empirically validated"
+        }
+      ],
+      "influences": [
+        "Order & Sales Management"
+      ],
+      "influenced_by": [
+        "Delivery & Customer Experience"
+      ]
+    },
+    {
+      "key": "product",
+      "name": "Product Management",
+      "covers": "What is sold and how sales are spread across product categories.",
+      "kpis": [
+        {
+          "key": "top5_category_share",
+          "name": "Top 5 categories' share of sales",
+          "value_text": "39.8%",
+          "availability": "Calculated from available fields",
+          "definition": "Category GMV / total GMV, using the English category name where a translation exists and the original name otherwise.",
+          "limitation": "Products with no category are shown as 'Uncategorised' and kept out of the named-category ranking.",
+          "evidence": "Empirically validated",
+          "sample_size": 73,
+          "plain": "How much of your sales come from just your five biggest product categories. A high share means you depend on a few product types.",
+          "change_text": null,
+          "direction": null
+        },
+        {
+          "key": "uncategorised_share",
+          "name": "Sales with no product category",
+          "value_text": "1.3%",
+          "availability": "Calculated from available fields",
+          "definition": "Category GMV / total GMV, using the English category name where a translation exists and the original name otherwise.",
+          "limitation": "Products with no category are shown as 'Uncategorised' and kept out of the named-category ranking.",
+          "evidence": "Empirically validated",
+          "sample_size": 73,
+          "plain": "How much of your sales are for products that have no category in the data, so they cannot be grouped.",
+          "change_text": null,
+          "direction": null
+        }
+      ],
+      "not_measured": [
+        {
+          "name": "Historical Discount Interventions",
+          "availability": "Unavailable",
+          "limitation": "Prices are final prices; no discount or promotion records. Discount effects can only be simulated from stated assumptions."
+        },
+        {
+          "name": "Inventory Quantities",
+          "availability": "Unavailable",
+          "limitation": "No stock data."
+        },
+        {
+          "name": "Cost of Goods Sold / Net Profit",
+          "availability": "Unavailable",
+          "limitation": "No cost or margin fields."
+        }
+      ],
+      "issues": [],
+      "influences": [
+        "Order & Sales Management"
+      ],
+      "influenced_by": []
+    },
+    {
+      "key": "seller",
+      "name": "Seller Management",
+      "covers": "Who fulfils orders and how concentrated sales are among sellers.",
+      "kpis": [
+        {
+          "key": "largest_seller_share",
+          "name": "Largest seller's share of sales",
+          "value_text": "1.7%",
+          "availability": "Calculated from available fields",
+          "definition": "Seller GMV / total GMV.",
+          "limitation": "Concentrated: the top 10% of sellers account for about 67% of GMV, and about 59% of sellers have fewer than 10 orders.",
+          "evidence": "Empirically validated",
+          "sample_size": 3068,
+          "plain": "How much of your sales come from your single biggest seller. A high share means you depend on one seller.",
+          "change_text": null,
+          "direction": null
+        },
+        {
+          "key": "top_seller_group_share",
+          "name": "Top 10% of sellers' share of sales",
+          "value_text": "67.4%",
+          "availability": "Calculated from available fields",
+          "definition": "Seller GMV / total GMV.",
+          "limitation": "Concentrated: the top 10% of sellers account for about 67% of GMV, and about 59% of sellers have fewer than 10 orders.",
+          "evidence": "Empirically validated",
+          "sample_size": 3068,
+          "plain": "How much of your sales come from your biggest sellers. A high share means a small group of sellers carries the business.",
+          "change_text": null,
+          "direction": null
+        },
+        {
+          "key": "seller_late_median",
+          "name": "Median seller's orders delivered more than 3 days late",
+          "value_text": "4.2%",
+          "availability": "Calculated from available fields",
+          "definition": "Share of delivered orders delivered more than 3 days after the estimated date.",
+          "limitation": "The 3-day line is a reporting choice: review scores fall steeply beyond it, but it is not a measured threshold.",
+          "evidence": "Empirically validated",
+          "sample_size": 625,
+          "plain": "For a typical seller, how many out of every 100 of their orders arrived more than 3 days late.",
+          "change_text": null,
+          "direction": null
+        }
+      ],
+      "not_measured": [
+        {
+          "name": "Seller Operating Costs",
+          "availability": "Unavailable",
+          "limitation": "Not recorded."
+        }
+      ],
+      "issues": [],
+      "influences": [],
+      "influenced_by": []
+    },
+    {
+      "key": "order_sales",
+      "name": "Order & Sales Management",
+      "covers": "Order volume, order value and sales, including canceled orders.",
+      "kpis": [
+        {
+          "key": "gmv",
+          "name": "Total sales (GMV)",
+          "value_text": "R$ 13.54M",
+          "availability": "Calculated from available fields",
+          "definition": "Item prices of all orders placed in the period, before cancellations. Excludes freight.",
+          "limitation": "Merchandise value, not accounting revenue or profit.",
+          "evidence": "Empirically validated",
+          "sample_size": 99092,
+          "plain": "The total value of everything customers ordered, before cancellations. It is a measure of how much business came in, not money earned.",
+          "change_text": "-12.1%",
+          "direction": "bad"
+        },
+        {
+          "key": "orders",
+          "name": "Orders",
+          "value_text": "99,092",
+          "availability": "Directly measurable",
+          "definition": "Orders placed in the period, all statuses.",
+          "limitation": "Includes canceled and unavailable orders.",
+          "evidence": "Empirically validated",
+          "sample_size": 99092,
+          "plain": "How many orders customers placed. It is the main thing that moves your sales up or down.",
+          "change_text": "-9.8%",
+          "direction": "bad"
+        },
+        {
+          "key": "aov",
+          "name": "Average order value",
+          "value_text": "R$ 137.37",
+          "availability": "Calculated from available fields",
+          "definition": "Item value per order, excluding freight, canceled and unavailable orders.",
+          "limitation": "Orders are counted once whatever their number of items.",
+          "evidence": "Empirically validated",
+          "sample_size": 97905,
+          "plain": "The typical amount a customer spends in one order, not counting shipping.",
+          "change_text": "-2.9%",
+          "direction": "flat"
+        },
+        {
+          "key": "cancellation_rate",
+          "name": "Cancellation rate",
+          "value_text": "0.59%",
+          "availability": "Calculated from available fields",
+          "definition": "Share of orders placed that were canceled.",
+          "limitation": "Unavailable orders are a separate status and not counted here. No cancellation reason is recorded.",
+          "evidence": "Empirically validated",
+          "sample_size": 99092,
+          "plain": "Out of every 100 orders placed, how many were canceled. Lower is better.",
+          "change_text": "+0.4 points",
+          "direction": "bad"
+        }
+      ],
+      "not_measured": [
+        {
+          "name": "Marketing Expenditure",
+          "availability": "Unavailable",
+          "limitation": "Not recorded. Must not be estimated."
+        }
+      ],
+      "issues": [
+        {
+          "id": "sales_and_orders_deteriorating",
+          "kind": "deteriorating",
+          "title": "Sales and orders",
+          "happened": "Total sales (GMV): R$ 13.54M over the reliable period. Latest 3 months: R$ 2.62M, -12.1% against the previous 3 months (R$ 2.98M) and +73.8% against the same months last year. Orders: 99,092 over the reliable period. Latest 3 months: 18,971, -9.8% against the previous 3 months (21,023) and +63.5% against the same months last year.",
+          "evidence": "Empirically validated"
+        },
+        {
+          "id": "cancellation_rate_deteriorating",
+          "kind": "deteriorating",
+          "title": "Cancellation rate",
+          "happened": "Cancellation rate: 0.59% over the reliable period. Latest 3 months: 0.75%, +0.4 points against the previous 3 months (0.31%) and +0.1 points against the same months last year.",
+          "evidence": "Empirically validated"
+        }
+      ],
+      "influences": [
+        "Delivery & Customer Experience"
+      ],
+      "influenced_by": [
+        "Customer Management",
+        "Product Management"
+      ]
+    },
+    {
+      "key": "payment_revenue",
+      "name": "Payment & Revenue Management",
+      "covers": "How customers pay and what freight adds to the order.",
+      "kpis": [
+        {
+          "key": "freight_ratio",
+          "name": "Freight relative to item value",
+          "value_text": "16.6%",
+          "availability": "Calculated from available fields",
+          "definition": "Sum of freight_value / sum of price.",
+          "limitation": "Freight is what the customer paid, not what logistics cost the seller or platform.",
+          "evidence": "Empirically validated",
+          "sample_size": 99092,
+          "plain": "How much customers pay for shipping compared with what they pay for the items.",
+          "change_text": null,
+          "direction": null
+        },
+        {
+          "key": "top_payment_share",
+          "name": "Share of payment value by credit card",
+          "value_text": "78.4%",
+          "availability": "Directly measurable",
+          "definition": "Share of payment value by payment type, and the average number of installments on credit-card payments.",
+          "limitation": "Payment value includes freight and installment interest, and covers all orders placed in the period, including canceled ones.",
+          "evidence": "Empirically validated",
+          "sample_size": 99092,
+          "plain": "How much of the money paid by customers goes through the most popular payment method.",
+          "change_text": null,
+          "direction": null
+        }
+      ],
+      "not_measured": [
+        {
+          "name": "Contribution Margin",
+          "availability": "Requires additional assumptions",
+          "limitation": "No cost, commission or margin fields exist. Any figure needs external assumptions (the existing twin uses documented ones in docs/method_and_assumptions.md) and must be labelled assumption-based."
+        },
+        {
+          "name": "Cost of Goods Sold / Net Profit",
+          "availability": "Unavailable",
+          "limitation": "No cost or margin fields."
+        }
+      ],
+      "issues": [],
+      "influences": [
+        "Delivery & Customer Experience"
+      ],
+      "influenced_by": []
+    },
+    {
+      "key": "delivery_experience",
+      "name": "Delivery & Customer Experience",
+      "covers": "How fast and how reliably orders arrive, and how customers rate them.",
+      "kpis": [
+        {
+          "key": "on_time_rate",
+          "name": "On-time delivery",
+          "value_text": "91.9%",
+          "availability": "Calculated from available fields",
+          "definition": "Share of delivered orders that arrived on or before the estimated date.",
+          "limitation": "Orders not yet delivered are not counted, which can flatter the most recent months. The estimate is set by the platform at purchase.",
+          "evidence": "Empirically validated",
+          "sample_size": 96203,
+          "plain": "Out of every 100 delivered orders, how many arrived by the date promised to the customer. Higher is better.",
+          "change_text": "+6.3 points",
+          "direction": "good"
+        },
+        {
+          "key": "satisfaction",
+          "name": "Customer satisfaction",
+          "value_text": "4.16 / 5",
+          "availability": "Directly measurable",
+          "definition": "Average review score (1 to 5) of delivered orders, one score per order.",
+          "limitation": "Reviews are voluntary. Orders with several reviews use their average.",
+          "evidence": "Empirically validated",
+          "sample_size": 95568,
+          "plain": "How happy customers say they are, on a scale of 1 (very unhappy) to 5 (very happy). Only customers who left a review are counted.",
+          "change_text": "+0.23",
+          "direction": "good"
+        },
+        {
+          "key": "delivery_mean",
+          "name": "Delivery time (average)",
+          "value_text": "12.5 days",
+          "availability": "Calculated from available fields",
+          "definition": "Mean days from order_purchase_timestamp to order_delivered_customer_date.",
+          "limitation": "Delivered orders with a delivery date only; a few delivered orders have none. The distribution is skewed, so the median and 90th percentile are shown too.",
+          "evidence": "Empirically validated",
+          "sample_size": 96203,
+          "plain": "How many days an order typically takes from purchase to the customer's door. A few very slow orders pull this average up.",
+          "change_text": null,
+          "direction": null
+        },
+        {
+          "key": "delivery_median",
+          "name": "Delivery time (median)",
+          "value_text": "10.2 days",
+          "availability": "Calculated from available fields",
+          "definition": "Median and 90th percentile of days from purchase to delivery, and the share of delivered orders by lateness band.",
+          "limitation": "Delivered orders with both dates only. Lateness is measured against the platform's estimate, not against an absolute standard.",
+          "evidence": "Empirically validated",
+          "sample_size": 96203,
+          "plain": "The delivery time of the middle order: half arrive faster than this, half slower. Less affected by a few very slow orders.",
+          "change_text": null,
+          "direction": null
+        },
+        {
+          "key": "delivery_p90",
+          "name": "Delivery time (90th percentile)",
+          "value_text": "23.1 days",
+          "availability": "Calculated from available fields",
+          "definition": "Median and 90th percentile of days from purchase to delivery, and the share of delivered orders by lateness band.",
+          "limitation": "Delivered orders with both dates only. Lateness is measured against the platform's estimate, not against an absolute standard.",
+          "evidence": "Empirically validated",
+          "sample_size": 96203,
+          "plain": "Nine out of ten orders arrive within this many days. It shows how slow your slower orders are.",
+          "change_text": null,
+          "direction": null
+        },
+        {
+          "key": "late_3d",
+          "name": "Delivered more than 3 days late",
+          "value_text": "5.4%",
+          "availability": "Calculated from available fields",
+          "definition": "Share of delivered orders delivered more than 3 days after the estimated date.",
+          "limitation": "The 3-day line is a reporting choice: review scores fall steeply beyond it, but it is not a measured threshold.",
+          "evidence": "Empirically validated",
+          "sample_size": 96203,
+          "plain": "Out of every 100 delivered orders, how many arrived more than 3 days after the promised date. Lower is better.",
+          "change_text": null,
+          "direction": null
+        }
+      ],
+      "not_measured": [],
+      "issues": [
+        {
+          "id": "on_time_rate_attention",
+          "kind": "attention",
+          "title": "On-time delivery",
+          "happened": "On-time delivery: 91.9% over the reliable period. Latest 3 months: 94.5%, +6.3 points against the previous 3 months (88.3%) and -2.0 points against the same months last year. Orders delivered more than 3 days late were 2.4% of deliveries in the latest 3 months, against 8.2% in the 3 before.",
+          "evidence": "Empirically validated"
+        },
+        {
+          "id": "satisfaction_improving",
+          "kind": "improving",
+          "title": "Customer satisfaction",
+          "happened": "Customer satisfaction: 4.16 over the reliable period. Latest 3 months: 4.31, +0.23 against the previous 3 months (4.08) and +0.04 against the same months last year.",
+          "evidence": "Empirically validated"
+        }
+      ],
+      "influences": [
+        "Customer Management"
+      ],
+      "influenced_by": [
+        "Order & Sales Management",
+        "Payment & Revenue Management"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from_component": "Customer Management",
+      "to_component": "Order & Sales Management",
+      "links": [
+        {
+          "cause": "First-time-customer orders",
+          "effect": "Order volume",
+          "kind": "identity",
+          "kind_label": "Identity (true by definition)",
+          "direction": "positive",
+          "evidence": "Empirically validated",
+          "summary": "Orders = first-time + repeat orders. Share of monthly movement +97.6%"
+        },
+        {
+          "cause": "Repeat-customer orders",
+          "effect": "Order volume",
+          "kind": "identity",
+          "kind_label": "Identity (true by definition)",
+          "direction": "positive",
+          "evidence": "Empirically validated",
+          "summary": "Orders = first-time + repeat orders. Share of monthly movement +2.4%"
+        }
+      ]
+    },
+    {
+      "from_component": "Product Management",
+      "to_component": "Order & Sales Management",
+      "links": [
+        {
+          "cause": "Product prices",
+          "effect": "Order volume",
+          "kind": "untestable",
+          "kind_label": "Not testable with this data",
+          "direction": "none",
+          "evidence": "Insufficient evidence",
+          "summary": "No price experiments or discount history in the data. The simulator uses a literature elasticity, which is assumption-based."
+        },
+        {
+          "cause": "Discounts",
+          "effect": "Order volume",
+          "kind": "untestable",
+          "kind_label": "Not testable with this data",
+          "direction": "none",
+          "evidence": "Insufficient evidence",
+          "summary": "No discount data. Effects can only be simulated from stated assumptions."
+        }
+      ]
+    },
+    {
+      "from_component": "Order & Sales Management",
+      "to_component": "Delivery & Customer Experience",
+      "links": [
+        {
+          "cause": "Order value",
+          "effect": "Customer satisfaction",
+          "kind": "association",
+          "kind_label": "Association in observed history",
+          "direction": "positive",
+          "evidence": "Model-based estimate",
+          "summary": "Standardised effect +0.028 (95% interval +0.018 to +0.037), n=95,560"
+        },
+        {
+          "cause": "Items per order",
+          "effect": "Customer satisfaction",
+          "kind": "association",
+          "kind_label": "Association in observed history",
+          "direction": "negative",
+          "evidence": "Model-based estimate",
+          "summary": "Standardised effect -0.137 (95% interval -0.147 to -0.127), n=95,560"
+        }
+      ]
+    },
+    {
+      "from_component": "Payment & Revenue Management",
+      "to_component": "Delivery & Customer Experience",
+      "links": [
+        {
+          "cause": "Freight cost relative to price",
+          "effect": "Customer satisfaction",
+          "kind": "association",
+          "kind_label": "Association in observed history",
+          "direction": "positive",
+          "evidence": "Model-based estimate",
+          "summary": "Standardised effect +0.029 (95% interval +0.020 to +0.038), n=95,560"
+        }
+      ]
+    },
+    {
+      "from_component": "Delivery & Customer Experience",
+      "to_component": "Customer Management",
+      "links": [
+        {
+          "cause": "Customer satisfaction",
+          "effect": "Repeat purchase",
+          "kind": "association_ns",
+          "kind_label": "No measurable effect",
+          "direction": "none",
+          "evidence": "Model-based estimate",
+          "summary": "Repeat-rate difference -0.01% (95% interval -0.44% to +0.41%), n=50,801"
+        },
+        {
+          "cause": "Late delivery",
+          "effect": "Repeat purchase",
+          "kind": "association_ns",
+          "kind_label": "No measurable effect",
+          "direction": "none",
+          "evidence": "Model-based estimate",
+          "summary": "Repeat-rate difference -0.39% (95% interval -0.90% to +0.12%), n=56,123"
+        }
+      ]
+    }
+  ],
+  "map": {
+    "nodes": [
+      {
+        "key": "customer",
+        "name": "Customer Management",
+        "note": "1 issue found",
+        "attention": false
+      },
+      {
+        "key": "product",
+        "name": "Product Management",
+        "note": "No issue found",
+        "attention": false
+      },
+      {
+        "key": "seller",
+        "name": "Seller Management",
+        "note": "No issue found",
+        "attention": false
+      },
+      {
+        "key": "order_sales",
+        "name": "Order & Sales Management",
+        "note": "2 issues found",
+        "attention": true
+      },
+      {
+        "key": "payment_revenue",
+        "name": "Payment & Revenue Management",
+        "note": "No issue found",
+        "attention": false
+      },
+      {
+        "key": "delivery_experience",
+        "name": "Delivery & Customer Experience",
+        "note": "2 issues found",
+        "attention": true
+      }
+    ],
+    "edges": [
+      {
+        "source": "customer",
+        "target": "order_sales",
+        "kind": "identity",
+        "kind_label": "Identity (true by definition)",
+        "count": 2
+      },
+      {
+        "source": "product",
+        "target": "order_sales",
+        "kind": "untestable",
+        "kind_label": "Not testable with this data",
+        "count": 2
+      },
+      {
+        "source": "order_sales",
+        "target": "delivery_experience",
+        "kind": "association",
+        "kind_label": "Association in observed history",
+        "count": 2
+      },
+      {
+        "source": "payment_revenue",
+        "target": "delivery_experience",
+        "kind": "association",
+        "kind_label": "Association in observed history",
+        "count": 1
+      },
+      {
+        "source": "delivery_experience",
+        "target": "customer",
+        "kind": "association_ns",
+        "kind_label": "No measurable effect",
+        "count": 2
+      }
+    ],
+    "legend": [
+      {
+        "kind": "identity",
+        "label": "Identity (true by definition)",
+        "meaning": "Always true, because one is built from the other (for example sales are orders times order value)."
+      },
+      {
+        "kind": "association",
+        "label": "Association in observed history",
+        "meaning": "The two moved together in the past. That does not prove one causes the other."
+      },
+      {
+        "kind": "untestable",
+        "label": "Not testable with this data",
+        "meaning": "A link that makes sense, but your data cannot confirm or deny it."
+      },
+      {
+        "kind": "association_ns",
+        "label": "No measurable effect",
+        "meaning": "Your data cannot tell its effect apart from no effect at all, so do not count on it."
+      }
+    ],
+    "caption": "Each arrow points from the part that influences to the part that is influenced. When two parts are joined by several links, the arrow shows the strongest one. Order & Sales Management and Delivery & Customer Experience are joined to the most other parts (3). Seller Management has no measured link to another part."
+  },
+  "note": "Relationships are associations seen in past data, not proven causes. Components have no health score because no validated rule exists for one; each component shows its measured KPIs and the issues found for it.",
+  "guide": {
+    "intro": "A business is more than one number. This page splits it into six parts and shows, for each, what is measured, what problems were found, and which other parts it affects.",
+    "glossary": [
+      {
+        "term": "Component",
+        "meaning": "One part of the business, such as customers, products or delivery."
+      },
+      {
+        "term": "Influences / Influenced by",
+        "meaning": "If this part changes, which other parts tend to change with it, and the other way around."
+      },
+      {
+        "term": "Not measured",
+        "meaning": "Things the data does not contain, such as costs. The page lists them so nothing looks complete when it is not."
+      },
+      {
+        "term": "Percentage points (shown as points)",
+        "meaning": "The gap between two percentages. If cancellations go from 2% to 3%, that is 1 point, not 1%."
+      },
+      {
+        "term": "Previous months",
+        "meaning": "The months just before the latest ones, used to see whether things are getting better or worse."
+      }
+    ],
+    "explain": {
+      "Empirically validated": "Counted directly from your real orders, so it is a fact about the past, not an estimate.",
+      "Model-based estimate": "Worked out with a statistical method from your real orders. It is a careful estimate, so treat it as a guide rather than an exact fact.",
+      "Assumption-based simulation": "Not measured. It depends on a guess about how customers react, so use it to explore, not to predict.",
+      "Insufficient evidence": "The data does not hold enough to say. The page tells you so instead of guessing.",
+      "High": "Accounts for a large part of the movement. Worth your attention first.",
+      "Medium": "Accounts for a moderate part of the movement.",
+      "Low": "Accounts for only a small part of the movement.",
+      "No measurable effect": "Your data cannot tell its effect apart from no effect at all, so do not count on it.",
+      "Deteriorating": "Getting worse than before, by more than normal ups and downs.",
+      "Needs attention": "Worth a closer look, but not clearly getting worse.",
+      "Improving": "Getting better than before, by more than normal ups and downs.",
+      "Structural": "A lasting feature of how the business is built, not a recent change.",
+      "Recommended": "The data supports doing this.",
+      "Recommended with conditions": "The data supports this only if the stated condition holds. Check it first.",
+      "Requires further testing": "Try this on a small scale first. The data cannot say how it would turn out.",
+      "Inconclusive due to insufficient evidence": "The data is not enough to recommend for or against.",
+      "Not recommended": "The data points against doing this.",
+      "Directly measurable": "Taken straight from a field in your data.",
+      "Calculated from available fields": "Worked out by combining fields that are in your data.",
+      "Proxy-based": "Your data has no exact figure, so a close stand-in is used.",
+      "Requires additional assumptions": "Can only be worked out by adding assumptions that the data does not support.",
+      "Unavailable": "Your data does not contain what is needed to measure this.",
+      "Identity (true by definition)": "Always true, because one is built from the other (for example sales are orders times order value).",
+      "Association in observed history": "The two moved together in the past. That does not prove one causes the other.",
+      "Not testable with this data": "A link that makes sense, but your data cannot confirm or deny it.",
+      "Assumption": "A link we assume, with no measurement behind it.",
+      "Performing Well": "Nothing is falling by more than normal ups and downs.",
+      "Needs Attention": "At least one important number has dropped by more than normal ups and downs. See the reasons below.",
+      "At Risk": "Sales have fallen sharply. Look at the reasons below first."
+    }
+  }
+}

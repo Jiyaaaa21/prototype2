@@ -1,0 +1,109 @@
+{
+  "meta": {
+    "api_version": "api-1.2",
+    "generated_at": "2026-12-05T09:51:00+00:00",
+    "formula_versions": {
+      "dynamic": "dynamic-1.0"
+    }
+  },
+  "headline": [
+    "Under stress, \"Looks ahead\" with the \"SIMC\" tuning style came out best.",
+    "Its worst case was a tracking score of 6.5 (lower is better), and 0% of the stress tests failed."
+  ],
+  "how": "All 40 combinations of adjuster and tuning style were scored on how closely they follow the goal, how much they overshoot, how calmly they move the discount and how long sellers' margin dips. The best 8 were then stress-tested in 12 different markets: the customer reaction at the lowest, central and highest expert views, with customers responding faster or slower, and with extra delay. A test fails if the design becomes unstable or overshoots by more than 50%.",
+  "rows": [
+    {
+      "rank": 1,
+      "adjuster_id": "PI-FF",
+      "adjuster": "Looks ahead",
+      "style_id": "SIMC",
+      "style": "SIMC",
+      "tracking": "4.1",
+      "worst_case": "6.5",
+      "failures": "0%",
+      "sellers": "3 of 20"
+    },
+    {
+      "rank": 2,
+      "adjuster_id": "PI",
+      "adjuster": "Steady corrector",
+      "style_id": "SIMC",
+      "style": "SIMC",
+      "tracking": "4.2",
+      "worst_case": "6.9",
+      "failures": "0%",
+      "sellers": "6 of 20"
+    },
+    {
+      "rank": 3,
+      "adjuster_id": "PI-AW",
+      "adjuster": "Steady corrector that recovers quickly",
+      "style_id": "SIMC",
+      "style": "SIMC",
+      "tracking": "4.2",
+      "worst_case": "6.9",
+      "failures": "0%",
+      "sellers": "6 of 20"
+    },
+    {
+      "rank": 4,
+      "adjuster_id": "PI-2DOF",
+      "adjuster": "Gentle on new targets",
+      "style_id": "SIMC",
+      "style": "SIMC",
+      "tracking": "4.7",
+      "worst_case": "7.0",
+      "failures": "0%",
+      "sellers": "7 of 20"
+    },
+    {
+      "rank": 5,
+      "adjuster_id": "PI-GS",
+      "adjuster": "Self-adjusting",
+      "style_id": "SIMC",
+      "style": "SIMC",
+      "tracking": "5.3",
+      "worst_case": "7.3",
+      "failures": "0%",
+      "sellers": "7 of 20"
+    },
+    {
+      "rank": 6,
+      "adjuster_id": "PI-FF",
+      "adjuster": "Looks ahead",
+      "style_id": "SIMC (detuned)",
+      "style": "SIMC (detuned)",
+      "tracking": "5.8",
+      "worst_case": "7.9",
+      "failures": "0%",
+      "sellers": "3 of 20"
+    },
+    {
+      "rank": 7,
+      "adjuster_id": "PI-FF",
+      "adjuster": "Looks ahead",
+      "style_id": "Ziegler-Nichols",
+      "style": "Ziegler-Nichols",
+      "tracking": "6.0",
+      "worst_case": "8.1",
+      "failures": "0%",
+      "sellers": "4 of 20"
+    },
+    {
+      "rank": 8,
+      "adjuster_id": "PI-FF",
+      "adjuster": "Looks ahead",
+      "style_id": "IMC",
+      "style": "IMC",
+      "tracking": "4.7",
+      "worst_case": "13.7",
+      "failures": "0%",
+      "sellers": "4 of 20"
+    }
+  ],
+  "caveats": [
+    "This is design guidance under assumed conditions, not a forecast.",
+    "Nominal and stress-test results depend on the customer reaction and timing you set and on the expert views.",
+    "Several designs often score close together: treat the first place as a good choice, not the only one."
+  ]
+}

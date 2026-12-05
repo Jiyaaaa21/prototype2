@@ -17,11 +17,13 @@ import math
 import numpy as np
 import pandas as pd
 
+from src.data_governance.validator import SPARSE_ORDERS_THRESHOLD
+
 from src.analysis.drivers import DELAY_BUCKETS, build_order_frame, repeat_cohort
 from src.assessment.lateness import LATE_DAYS, MIN_SELLER_ORDERS
 from src.data_governance import schema as sc
 
-PERFORMANCE_VERSION = "perf-1.0"
+PERFORMANCE_VERSION = "perf-1.1"
 EXCLUDED = ("canceled", "unavailable")
 IN_PROGRESS = ("shipped", "invoiced", "processing", "created", "approved")
 TOP_CATEGORIES = 10
@@ -107,13 +109,13 @@ class PerformanceEngine:
                         for s, r in by.head(TOP_SELLERS).iterrows()]}
 
     def _monthly_sales(self) -> list[dict]:
-        w = self.w
+        w = self.frame                      # every month in the data, so years can be compared; totals above stay on the window
         kept = ~w["order_status"].isin(EXCLUDED) & w["has_items"]
         m = pd.DataFrame({"orders": w.groupby("month").size(), "gmv": w.groupby("month")["price"].sum(),
                           "net_gmv": w[kept].groupby("month")["price"].sum(), "kept": w[kept].groupby("month").size(),
                           "first_time_orders": w[w["order_idx"] == 0].groupby("month").size()}).fillna(0)
         m["repeat_orders"] = m["orders"] - m["first_time_orders"]
-        return [{"month": str(i), "orders": int(r.orders), "gmv": float(r.gmv), "net_gmv": float(r.net_gmv),
+        return [{"month": str(i), "orders": int(r.orders), "sparse": bool(r.orders < SPARSE_ORDERS_THRESHOLD), "gmv": float(r.gmv), "net_gmv": float(r.net_gmv),
                  "aov": float(r.net_gmv) / r.kept if r.kept else None,
                  "first_time_orders": int(r.first_time_orders), "repeat_orders": int(r.repeat_orders)} for i, r in m.iterrows()]
 
@@ -122,7 +124,8 @@ class PerformanceEngine:
         b = self.w["order_status"].map(_status_bucket)
         order = ["delivered", "canceled", "unavailable", "in_progress", "other"]
         totals = {k: int((b == k).sum()) for k in order}
-        monthly = pd.crosstab(self.w["month"], b).reindex(columns=order, fill_value=0)
+        every = self.frame["order_status"].map(_status_bucket)
+        monthly = pd.crosstab(self.frame["month"], every).reindex(columns=order, fill_value=0)
         return {"totals": totals, "monthly": [{"month": str(i), **{k: int(r[k]) for k in order}} for i, r in monthly.iterrows()]}
 
     def _delivery(self) -> tuple[dict, pd.DataFrame]:
@@ -134,8 +137,9 @@ class PerformanceEngine:
             c = int(((dd["delay_days"] <= hi) if lo == -math.inf else ((dd["delay_days"] > lo) & (dd["delay_days"] <= hi))).sum())
             buckets.append({"label": label, "orders": c, "share": c / n if n else None})
         monthly = []
-        for month, g in dd.groupby("month"):
-            monthly.append({"month": str(month), "delivered": int(len(g)), "mean_days": float(g["delivery_days"].mean()),
+        every = self.frame[self.frame["delivered"] & self.frame["delay_days"].notna()]
+        for month, g in every.groupby("month"):
+            monthly.append({"month": str(month), "delivered": int(len(g)), "sparse": bool(len(g) < SPARSE_ORDERS_THRESHOLD), "mean_days": float(g["delivery_days"].mean()),
                             "median_days": float(g["delivery_days"].median()), "p90_days": float(g["delivery_days"].quantile(0.9)),
                             "late_share": float((g["delay_days"] > 0).mean()), "late_3d_share": float((g["delay_days"] > LATE_DAYS).mean())})
         out = {"n": n, "mean_days": _num(days.mean()), "median_days": _num(days.median()), "p90_days": _num(days.quantile(0.9)),

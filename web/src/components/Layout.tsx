@@ -2,6 +2,7 @@ import { BarChart3, Boxes, FlaskConical, LayoutDashboard, Menu, MessageSquare, S
 import type { LucideIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
+import { CommandBar } from "./CommandBar";
 
 export const NAV: { path: string; label: string; icon: LucideIcon }[] = [
   { path: "/", label: "Overview", icon: LayoutDashboard },
@@ -29,7 +30,7 @@ export function Layout() {
           <div className="brand-mark" aria-hidden="true" />
           <div className="brand-text">
             <div className="brand-name">BizTwin</div>
-            <div className="brand-sub">Commercial &amp; Sales Digital Twin</div>
+            <div className="brand-sub">Commercial &amp; Sales</div>
           </div>
         </div>
         <ul className="nav">
@@ -44,9 +45,12 @@ export function Layout() {
         </ul>
       </nav>
       {open && <div className="scrim" onClick={() => setOpen(false)} />}
-      <main id="main" tabIndex={-1}>
-        <Outlet />
-      </main>
+      <div className="shell">
+        <header className="topbar"><CommandBar /></header>
+        <main id="main" tabIndex={-1}>
+          <Outlet />
+        </main>
+      </div>
     </div>
   );
 }

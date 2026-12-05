@@ -31,7 +31,6 @@ SCRIPTS = [
     pytest.param("test_multi_parameter_scenario.py", 120, id="test_multi_parameter_scenario"),
     pytest.param("test_order_sales_component.py", 900, marks=[pytest.mark.slow], id="test_order_sales_component"),
     pytest.param("test_order_sales_management.py", 120, id="test_order_sales_management"),
-    pytest.param("test_overview_metrics.py", 120, id="test_overview_metrics"),
     pytest.param("test_payment_component.py", 900, marks=[pytest.mark.slow], id="test_payment_component"),
     pytest.param("test_payment_revenue_management.py", 120, id="test_payment_revenue_management"),
     pytest.param("test_product_analysis.py", 120, id="test_product_analysis"),

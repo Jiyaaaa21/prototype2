@@ -1,0 +1,295 @@
+{
+  "meta": {
+    "api_version": "api-1.2",
+    "generated_at": "2026-12-05T09:50:50+00:00",
+    "formula_versions": {
+      "dynamic": "dynamic-1.0"
+    }
+  },
+  "window": {
+    "start": "2017-01",
+    "end": "2018-08",
+    "months": 20,
+    "month_labels": [
+      "January 2017",
+      "February 2017",
+      "March 2017",
+      "April 2017",
+      "May 2017",
+      "June 2017",
+      "July 2017",
+      "August 2017",
+      "September 2017",
+      "October 2017",
+      "November 2017",
+      "December 2017",
+      "January 2018",
+      "February 2018",
+      "March 2018",
+      "April 2018",
+      "May 2018",
+      "June 2018",
+      "July 2018",
+      "August 2018"
+    ],
+    "note": "Orders are compared with plan, so the strong growth of the business over these months does not distort the picture."
+  },
+  "sliders": [
+    {
+      "key": "orders_target_pct",
+      "label": "Sales target compared with plan",
+      "help": "How many more (or fewer) orders you want each month than the plan, which is what actually happened. 10 means ten percent more orders.",
+      "unit": "%",
+      "min": -20.0,
+      "max": 30.0,
+      "step": 1.0,
+      "default": 10.0,
+      "group": "target"
+    },
+    {
+      "key": "target_month",
+      "label": "Target starts in month number",
+      "help": "Month 0 is the first month, January 2017.",
+      "unit": "",
+      "min": 0.0,
+      "max": 15.0,
+      "step": 1.0,
+      "default": 3.0,
+      "group": "target"
+    },
+    {
+      "key": "shock_pct",
+      "label": "Sudden change in demand",
+      "help": "A one-off jump or drop in what customers want, from outside your control. Negative means demand falls.",
+      "unit": "%",
+      "min": -30.0,
+      "max": 30.0,
+      "step": 1.0,
+      "default": -10.0,
+      "group": "target"
+    },
+    {
+      "key": "shock_month",
+      "label": "Demand change arrives in month number",
+      "help": "Month 0 is the first month, January 2017.",
+      "unit": "",
+      "min": 1.0,
+      "max": 19.0,
+      "step": 1.0,
+      "default": 10.0,
+      "group": "target"
+    },
+    {
+      "key": "true_elasticity",
+      "label": "How strongly customers really react to price",
+      "help": "Pre-filled with the average of two published studies. Your sales data cannot measure this, so treat it as an assumption.",
+      "unit": "",
+      "min": -4.0,
+      "max": -0.3,
+      "step": 0.05,
+      "default": -2.19,
+      "group": "market"
+    },
+    {
+      "key": "lag_months",
+      "label": "How slowly customers respond (months)",
+      "help": "After a price move, customers take time to change what they buy. This is an assumption: monthly data cannot measure it.",
+      "unit": "",
+      "min": 0.5,
+      "max": 4.0,
+      "step": 0.1,
+      "default": 1.5,
+      "group": "market"
+    },
+    {
+      "key": "dead_time_months",
+      "label": "Delay before anything happens (months)",
+      "help": "Time between a price move and the first visible effect. This is an assumption.",
+      "unit": "",
+      "min": 0.0,
+      "max": 2.0,
+      "step": 0.25,
+      "default": 0.5,
+      "group": "market"
+    },
+    {
+      "key": "noise_pct",
+      "label": "Random ups and downs in demand",
+      "help": "Everyday randomness in monthly orders. Higher means a noisier month-to-month picture.",
+      "unit": "%",
+      "min": 0.0,
+      "max": 6.0,
+      "step": 0.5,
+      "default": 2.0,
+      "group": "market"
+    },
+    {
+      "key": "assumed_elasticity",
+      "label": "How strongly the controller thinks customers react",
+      "help": "Set it different from the real value to see what happens when the controller is wrong about customers.",
+      "unit": "",
+      "min": -4.0,
+      "max": -0.3,
+      "step": 0.05,
+      "default": -2.19,
+      "group": "controller"
+    }
+  ],
+  "controllers": [
+    {
+      "id": "P",
+      "label": "Simple reaction only",
+      "plain": "Reacts to the gap but never fully closes it. Shown as the baseline for comparison.",
+      "technical": "P: Proportional only. Leaves a permanent offset; the baseline for comparison."
+    },
+    {
+      "id": "PI",
+      "label": "Steady corrector",
+      "plain": "Keeps correcting until the gap closes, but can overshoot after hitting a limit.",
+      "technical": "PI: Classic PI. Removes the offset but winds up when the lever hits its bounds."
+    },
+    {
+      "id": "PI-AW",
+      "label": "Steady corrector that recovers quickly",
+      "plain": "Closes the gap and bounces back fast after a limit is hit. A sensible default.",
+      "technical": "PI-AW: PI with back-calculation anti-windup: recovers quickly after saturation."
+    },
+    {
+      "id": "PI-Velocity",
+      "label": "Small-steps corrector",
+      "plain": "Changes the lever in small steps. Smooth, never jumps.",
+      "technical": "PI-Velocity: Incremental PI with rate limit: bumpless, no integrator to wind up."
+    },
+    {
+      "id": "PI-2DOF",
+      "label": "Gentle on new targets",
+      "plain": "Overshoots less when the target changes, and still handles sudden shocks.",
+      "technical": "PI-2DOF: Setpoint-weighted PI: less overshoot on target changes, same disturbance rejection."
+    },
+    {
+      "id": "PI-FF",
+      "label": "Looks ahead",
+      "plain": "Uses what it knows about coming targets and announced events to act before the gap appears.",
+      "technical": "PI-FF: PI plus model feedforward: acts before the error appears (targets, known events, decoupling)."
+    },
+    {
+      "id": "PI-GS",
+      "label": "Self-adjusting",
+      "plain": "Re-scales how hard it pushes as delivery charges and discount depth change.",
+      "technical": "PI-GS: Gain-scheduled PI: re-scales gains as freight share and discount depth change the plant gain."
+    },
+    {
+      "id": "PI-Deadband",
+      "label": "Ignores small wobbles",
+      "plain": "Leaves prices alone for small gaps: fewer, bigger moves and less chasing of noise.",
+      "technical": "PI-Deadband: PI that ignores small errors and limits move size: fewer price moves, less noise chasing."
+    }
+  ],
+  "rules": [
+    {
+      "id": "Ziegler-Nichols",
+      "label": "Ziegler-Nichols",
+      "plain": "Aggressive: acts fast, may swing.",
+      "technical": "Ziegler & Nichols (1942). Aggressive: designed for quarter-amplitude decay."
+    },
+    {
+      "id": "Cohen-Coon",
+      "label": "Cohen-Coon",
+      "plain": "Strong against shocks, but fragile when the delay is long.",
+      "technical": "Cohen & Coon (1953). Strong disturbance rejection; low margin when dead time is large."
+    },
+    {
+      "id": "SIMC",
+      "label": "SIMC",
+      "plain": "Tight but robust. A sensible default.",
+      "technical": "Skogestad (2003). Tight but robust (tau_c = effective dead time)."
+    },
+    {
+      "id": "SIMC (detuned)",
+      "label": "SIMC (detuned)",
+      "plain": "Slower and safer.",
+      "technical": "Skogestad (2003) with tau_c = 2 x dead time: slower, more robust."
+    },
+    {
+      "id": "IMC",
+      "label": "IMC",
+      "plain": "Smooth and steady.",
+      "technical": "Rivera, Morari & Skogestad (1986). Smooth, lambda-tuned."
+    }
+  ],
+  "default_controller": "PI-AW",
+  "default_rule": "SIMC",
+  "discount_limit_pct": 20.0,
+  "commission_low_pct": 10.0,
+  "commission_high_pct": 25.0,
+  "sources": [
+    {
+      "item": "Prices, delivery charges, orders",
+      "status": "From your sales data",
+      "note": "Olist tables, 2017-01 to 2018-08"
+    },
+    {
+      "item": "Commission 20%, seller costs 72.67%",
+      "status": "From published sources, not your data",
+      "note": "Published press and IBGE statistics (see the What-If page)"
+    },
+    {
+      "item": "Price elasticity",
+      "status": "Assumption",
+      "note": "Average of two published studies (Tellis 1988, Bijmolt et al. 2005). Your data cannot measure it."
+    },
+    {
+      "item": "Customer response speed and delay",
+      "status": "Assumption",
+      "note": "Monthly data with no price tests cannot show timing."
+    },
+    {
+      "item": "Limits on the controllers",
+      "status": "Your own limits",
+      "note": "Discount 0% to 20%, commission 10% to 25%."
+    },
+    {
+      "item": "Delivery times and reviews",
+      "status": "From your sales data",
+      "note": "Only watched: the data does not support a link to sales."
+    }
+  ],
+  "limits": [
+    "Customer response speed and delay are assumptions. Treat controller timing as a design study and confirm it with a live price test.",
+    "Price elasticity is not measured on your customers. One value stands for both price changes and promotions, though research finds promotions behave differently.",
+    "Seller costs are a general retail figure. At a 20% commission, seller margin reaches zero at roughly a 9% discount.",
+    "A commission change does not change demand in this model.",
+    "Results are a design study on a past period, not a forecast.",
+    "Only January 2017 to August 2018 is used. Earlier and later months have too few orders."
+  ],
+  "glossary": [
+    {
+      "term": "Controller",
+      "meaning": "A rule that checks the result each month and adjusts a lever (discount or commission) to bring it back to the target."
+    },
+    {
+      "term": "Orders index",
+      "meaning": "Orders compared with plan. 1.00 means exactly as planned, 1.10 means ten percent more."
+    },
+    {
+      "term": "Uncontrolled",
+      "meaning": "What would have happened if you had changed nothing and left prices as they were."
+    },
+    {
+      "term": "Lever pinned at its limit",
+      "meaning": "The controller wanted to go further, but your limit stopped it. Often a sign the target is hard to reach."
+    },
+    {
+      "term": "Seller margin",
+      "meaning": "What sellers keep after the commission and their estimated costs, as a share of sales."
+    },
+    {
+      "term": "Demand change (shock)",
+      "meaning": "A sudden shift in what customers want that you did not cause, such as a competitor or a holiday."
+    },
+    {
+      "term": "Tracking error",
+      "meaning": "How far orders are from the target at the end, in index points."
+    }
+  ]
+}

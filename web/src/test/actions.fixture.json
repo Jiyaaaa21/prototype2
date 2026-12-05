@@ -1,0 +1,340 @@
+{
+  "meta": {
+    "api_version": "api-1.2",
+    "generated_at": "2026-12-05T09:48:13+00:00",
+    "window": {
+      "start": "2017-01",
+      "end": "2018-08"
+    },
+    "formula_versions": {
+      "actions": "actions-1.0"
+    },
+    "dataset_fingerprint": "live"
+  },
+  "evidence_observed": "Empirically validated",
+  "evidence_assumption": "Assumption-based simulation",
+  "headline": [
+    "From Jun 2018 to Aug 2018, 447 of 18,603 delivered orders were late (2.4%). Each route and seller is compared with that typical rate.",
+    "8 routes and 11 sellers are clearly above it. Even if every one of them were brought down to the typical rate, that would avoid at most 19% (routes) or 13% (sellers) of the late orders. So most late orders do not come from a few clearly worse routes or sellers."
+  ],
+  "groups": [
+    {
+      "id": "routes",
+      "title": "Routes above the typical late rate",
+      "caption": "At least 30 delivered orders from Jun 2018 to Aug 2018. Listed only if even the low end of the likely range is above the typical rate (2.4%). Largest number of extra late orders first. These are rates that actually happened.",
+      "summary": "8 routes are clearly above the typical rate. Their extra late orders total about 86 of the 447 late orders.",
+      "rows": [
+        {
+          "label": "SP \u2192 SP",
+          "detail": null,
+          "orders": 6602,
+          "late": 211,
+          "rate": 0.03196001211754014,
+          "rate_text": "3.2%",
+          "range_text": "between 2.8% and 3.6%",
+          "excess": 52.36461860990164,
+          "excess_text": "52 more late orders than typical",
+          "whole_text": "3.3% over the whole period"
+        },
+        {
+          "label": "SP \u2192 MA",
+          "detail": null,
+          "orders": 68,
+          "late": 9,
+          "rate": 0.1323529411764706,
+          "rate_text": "13.2%",
+          "range_text": "between 7.1% and 23.3%",
+          "excess": 7.366069988711498,
+          "excess_text": "7 more late orders than typical",
+          "whole_text": "15.6% over the whole period"
+        },
+        {
+          "label": "MA \u2192 SP",
+          "detail": null,
+          "orders": 69,
+          "late": 8,
+          "rate": 0.11594202898550725,
+          "rate_text": "11.6%",
+          "range_text": "between 6.0% and 21.2%",
+          "excess": 6.3420416061925495,
+          "excess_text": "6 more late orders than typical",
+          "whole_text": "18.7% over the whole period"
+        },
+        {
+          "label": "SP \u2192 MS",
+          "detail": null,
+          "orders": 94,
+          "late": 8,
+          "rate": 0.0851063829787234,
+          "rate_text": "8.5%",
+          "range_text": "between 4.4% and 15.9%",
+          "excess": 5.741332043218836,
+          "excess_text": "6 more late orders than typical",
+          "whole_text": "9.0% over the whole period"
+        },
+        {
+          "label": "RJ \u2192 RJ",
+          "detail": null,
+          "orders": 244,
+          "late": 11,
+          "rate": 0.045081967213114756,
+          "rate_text": "4.5%",
+          "range_text": "between 2.5% and 7.9%",
+          "excess": 5.137074665376552,
+          "excess_text": "5 more late orders than typical",
+          "whole_text": "3.1% over the whole period"
+        },
+        {
+          "label": "SP \u2192 PI",
+          "detail": null,
+          "orders": 47,
+          "late": 5,
+          "rate": 0.10638297872340426,
+          "rate_text": "10.6%",
+          "range_text": "between 4.6% and 22.6%",
+          "excess": 3.870666021609418,
+          "excess_text": "4 more late orders than typical",
+          "whole_text": "13.7% over the whole period"
+        },
+        {
+          "label": "RJ \u2192 BA",
+          "detail": null,
+          "orders": 32,
+          "late": 4,
+          "rate": 0.125,
+          "rate_text": "12.5%",
+          "range_text": "between 5.0% and 28.1%",
+          "excess": 3.2310917593936463,
+          "excess_text": "3 more late orders than typical",
+          "whole_text": "10.4% over the whole period"
+        },
+        {
+          "label": "RS \u2192 PR",
+          "detail": null,
+          "orders": 38,
+          "late": 3,
+          "rate": 0.07894736842105263,
+          "rate_text": "7.9%",
+          "range_text": "between 2.7% and 20.8%",
+          "excess": 2.086921464279955,
+          "excess_text": "2 more late orders than typical",
+          "whole_text": "4.3% over the whole period"
+        }
+      ],
+      "clear_count": 8
+    },
+    {
+      "id": "sellers",
+      "title": "Sellers above the typical late rate",
+      "caption": "At least 30 delivered orders from Jun 2018 to Aug 2018. Listed only if even the low end of the likely range is above the typical rate (2.4%). Largest number of extra late orders first. These are rates that actually happened.",
+      "summary": "11 sellers are clearly above the typical rate. Their extra late orders total about 58 of the 447 late orders. The top 10 are shown.",
+      "rows": [
+        {
+          "label": "06a2c3af\u2026",
+          "detail": "MA",
+          "orders": 223,
+          "late": 19,
+          "rate": 0.08520179372197309,
+          "rate_text": "8.5%",
+          "range_text": "between 5.5% and 12.9%",
+          "excess": 13.641670698274472,
+          "excess_text": "14 more late orders than typical",
+          "whole_text": "16.2% over the whole period"
+        },
+        {
+          "label": "beadbee3\u2026",
+          "detail": "SP",
+          "orders": 63,
+          "late": 13,
+          "rate": 0.20634920634920634,
+          "rate_text": "20.6%",
+          "range_text": "between 12.5% and 32.2%",
+          "excess": 11.486211901306241,
+          "excess_text": "11 more late orders than typical",
+          "whole_text": "20.3% over the whole period"
+        },
+        {
+          "label": "16090f2c\u2026",
+          "detail": "SP",
+          "orders": 153,
+          "late": 11,
+          "rate": 0.0718954248366013,
+          "rate_text": "7.2%",
+          "range_text": "between 4.1% and 12.4%",
+          "excess": 7.323657474600871,
+          "excess_text": "7 more late orders than typical",
+          "whole_text": "6.5% over the whole period"
+        },
+        {
+          "label": "f4649062\u2026",
+          "detail": "SP",
+          "orders": 77,
+          "late": 6,
+          "rate": 0.07792207792207792,
+          "rate_text": "7.8%",
+          "range_text": "between 3.6% and 16.0%",
+          "excess": 4.149814546040961,
+          "excess_text": "4 more late orders than typical",
+          "whole_text": "7.5% over the whole period"
+        },
+        {
+          "label": "8b9d6eec\u2026",
+          "detail": "RJ",
+          "orders": 46,
+          "late": 5,
+          "rate": 0.10869565217391304,
+          "rate_text": "10.9%",
+          "range_text": "between 4.7% and 23.0%",
+          "excess": 3.8946944041283666,
+          "excess_text": "4 more late orders than typical",
+          "whole_text": "10.4% over the whole period"
+        },
+        {
+          "label": "e9bc59e7\u2026",
+          "detail": "PR",
+          "orders": 70,
+          "late": 5,
+          "rate": 0.07142857142857142,
+          "rate_text": "7.1%",
+          "range_text": "between 3.1% and 15.7%",
+          "excess": 3.318013223673601,
+          "excess_text": "3 more late orders than typical",
+          "whole_text": "5.7% over the whole period"
+        },
+        {
+          "label": "056b4ada\u2026",
+          "detail": "RJ",
+          "orders": 41,
+          "late": 4,
+          "rate": 0.0975609756097561,
+          "rate_text": "9.8%",
+          "range_text": "between 3.9% and 22.5%",
+          "excess": 3.0148363167231094,
+          "excess_text": "3 more late orders than typical",
+          "whole_text": "10.9% over the whole period"
+        },
+        {
+          "label": "04308b1e\u2026",
+          "detail": "SC",
+          "orders": 44,
+          "late": 4,
+          "rate": 0.09090909090909091,
+          "rate_text": "9.1%",
+          "range_text": "between 3.6% and 21.2%",
+          "excess": 2.9427511691662636,
+          "excess_text": "3 more late orders than typical",
+          "whole_text": "7.6% over the whole period"
+        },
+        {
+          "label": "b5619278\u2026",
+          "detail": "SP",
+          "orders": 46,
+          "late": 4,
+          "rate": 0.08695652173913043,
+          "rate_text": "8.7%",
+          "range_text": "between 3.4% and 20.3%",
+          "excess": 2.8946944041283666,
+          "excess_text": "3 more late orders than typical",
+          "whole_text": "10.6% over the whole period"
+        },
+        {
+          "label": "fe2032da\u2026",
+          "detail": "SP",
+          "orders": 55,
+          "late": 4,
+          "rate": 0.07272727272727272,
+          "rate_text": "7.3%",
+          "range_text": "between 2.9% and 17.3%",
+          "excess": 2.6784389614578297,
+          "excess_text": "3 more late orders than typical",
+          "whole_text": "7.8% over the whole period"
+        }
+      ],
+      "clear_count": 11
+    }
+  ],
+  "effect_options": [
+    {
+      "value": "0.1",
+      "label": "A fix removes 10% of the extra late orders"
+    },
+    {
+      "value": "0.25",
+      "label": "A fix removes 25% of the extra late orders"
+    },
+    {
+      "value": "0.5",
+      "label": "A fix removes 50% of the extra late orders"
+    },
+    {
+      "value": "0.75",
+      "label": "A fix removes 75% of the extra late orders"
+    },
+    {
+      "value": "1.0",
+      "label": "A fix removes all of the extra late orders (best case)"
+    }
+  ],
+  "caveats": [
+    "The counts come from three months in which late deliveries were fairly rare (447 of 18,603 orders), so each group's numbers are small. Read the ranges.",
+    "How much a fix helps is your assumption. The data cannot say, so every result here is a scenario, not a forecast.",
+    "A group above the typical rate is not necessarily at fault. The data shows where lateness happened, not why.",
+    "An order with several sellers counts for each of them, so seller figures can overlap. Only delivered orders are counted."
+  ],
+  "guide": {
+    "intro": "This page helps you decide where to act. It starts from what actually happened, and any 'what if' on it uses an assumption that you choose and that is always shown next to the result. It does not make the decision for you.",
+    "glossary": [
+      {
+        "term": "Typical late rate",
+        "meaning": "The share of all delivered orders that arrived late in the latest three months. Each route or seller is compared with it."
+      },
+      {
+        "term": "Clearly above typical",
+        "meaning": "A route or seller is listed only if even the low end of its likely range is above the typical late rate, so a few unlucky orders cannot put it on the list."
+      },
+      {
+        "term": "Extra late orders",
+        "meaning": "The late orders beyond what the typical late rate would give for the same number of orders. This is the most that fixing a route or seller could remove."
+      },
+      {
+        "term": "Effect of a fix",
+        "meaning": "How much of the extra late orders a fix would remove. Nothing in the data tells us this, so you choose it, and the result is a scenario, not a forecast."
+      },
+      {
+        "term": "Late delivery",
+        "meaning": "An order that arrived more than 3 days after the date promised to the customer."
+      }
+    ],
+    "explain": {
+      "Empirically validated": "Counted directly from your real orders, so it is a fact about the past, not an estimate.",
+      "Model-based estimate": "Worked out with a statistical method from your real orders. It is a careful estimate, so treat it as a guide rather than an exact fact.",
+      "Assumption-based simulation": "Not measured. It depends on a guess about how customers react, so use it to explore, not to predict.",
+      "Insufficient evidence": "The data does not hold enough to say. The page tells you so instead of guessing.",
+      "High": "Accounts for a large part of the movement. Worth your attention first.",
+      "Medium": "Accounts for a moderate part of the movement.",
+      "Low": "Accounts for only a small part of the movement.",
+      "No measurable effect": "Your data cannot tell its effect apart from no effect at all, so do not count on it.",
+      "Deteriorating": "Getting worse than before, by more than normal ups and downs.",
+      "Needs attention": "Worth a closer look, but not clearly getting worse.",
+      "Improving": "Getting better than before, by more than normal ups and downs.",
+      "Structural": "A lasting feature of how the business is built, not a recent change.",
+      "Recommended": "The data supports doing this.",
+      "Recommended with conditions": "The data supports this only if the stated condition holds. Check it first.",
+      "Requires further testing": "Try this on a small scale first. The data cannot say how it would turn out.",
+      "Inconclusive due to insufficient evidence": "The data is not enough to recommend for or against.",
+      "Not recommended": "The data points against doing this.",
+      "Directly measurable": "Taken straight from a field in your data.",
+      "Calculated from available fields": "Worked out by combining fields that are in your data.",
+      "Proxy-based": "Your data has no exact figure, so a close stand-in is used.",
+      "Requires additional assumptions": "Can only be worked out by adding assumptions that the data does not support.",
+      "Unavailable": "Your data does not contain what is needed to measure this.",
+      "Identity (true by definition)": "Always true, because one is built from the other (for example sales are orders times order value).",
+      "Association in observed history": "The two moved together in the past. That does not prove one causes the other.",
+      "Not testable with this data": "A link that makes sense, but your data cannot confirm or deny it.",
+      "Assumption": "A link we assume, with no measurement behind it.",
+      "Performing Well": "Nothing is falling by more than normal ups and downs.",
+      "Needs Attention": "At least one important number has dropped by more than normal ups and downs. See the reasons below.",
+      "At Risk": "Sales have fallen sharply. Look at the reasons below first."
+    }
+  }
+}

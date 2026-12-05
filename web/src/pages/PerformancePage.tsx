@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { usePerformance } from "../api/hooks";
+import { ExplainProvider, HelpButton } from "../components/PageGuide";
 import { OrdersOperationsTab } from "../components/OrdersOperations";
 import { SalesCustomersTab } from "../components/SalesCustomers";
 import { ErrorState, LoadingState } from "../components/StateViews";
@@ -23,18 +24,22 @@ export function PerformancePage() {
   }
   if (isPending || !data) return <LoadingState preparing={false} subject="business performance" />;
 
-  const { meta } = data;
+  const { meta, guide } = data;
+  const labels = [...data.sales_customers.kpis, ...data.orders_operations.kpis].flatMap((k) => [k.availability, k.evidence]);
   return (
-    <>
+    <ExplainProvider value={guide.explain}>
       <header className="page-head">
-        <h1>Business Performance</h1>
-        <p className="page-sub">{monthLabel(meta.window.start)} to {monthLabel(meta.window.end)} · the period with reliable data</p>
-        <p className="page-updated">Updated {formatDateTime(meta.generated_at)}</p>
+        <div>
+          <h1>Business Performance</h1>
+          <p className="page-sub">{monthLabel(meta.window.start)} to {monthLabel(meta.window.end)} · the period with reliable data</p>
+          <p className="page-updated">Updated {formatDateTime(meta.generated_at)}</p>
+        </div>
+        <HelpButton guide={guide} labels={labels} />
       </header>
       <Tabs tabs={TABS} value={tab} onChange={setTab} label="Performance view" idPrefix="perf-tab" panelId="perf-panel" />
       <div id="perf-panel" role="tabpanel" aria-labelledby={`perf-tab-${tab}`}>
         {tab === "sales" ? <SalesCustomersTab data={data.sales_customers} /> : <OrdersOperationsTab data={data.orders_operations} />}
       </div>
-    </>
+    </ExplainProvider>
   );
 }

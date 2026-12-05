@@ -1,0 +1,109 @@
+{
+  "meta": {
+    "api_version": "api-1.2",
+    "generated_at": "2026-12-05T09:50:52+00:00",
+    "formula_versions": {
+      "dynamic": "dynamic-1.0"
+    }
+  },
+  "timing_sentence": "Testing the model with a small discount shows customers respond with a lag of about 1.5 months, after a delay of about 1.5 months (this includes 1 month because decisions are made monthly). The tuning styles below turn that into settings.",
+  "tuning": [
+    {
+      "rule": "Ziegler-Nichols",
+      "plain": "Aggressive: acts fast, may swing.",
+      "kp": 0.4665531821268428,
+      "ki": 0.09347350256251918,
+      "reference": "Ziegler & Nichols (1942). Aggressive: designed for quarter-amplitude decay."
+    },
+    {
+      "rule": "Cohen-Coon",
+      "plain": "Strong against shocks, but fragile when the delay is long.",
+      "kp": 0.5097035939020912,
+      "ki": 0.2986335029888421,
+      "reference": "Cohen & Coon (1953). Strong disturbance rejection; low margin when dead time is large."
+    },
+    {
+      "rule": "SIMC",
+      "plain": "Tight but robust. A sensible default.",
+      "kp": 0.25919621229269046,
+      "ki": 0.17273000634797117,
+      "reference": "Skogestad (2003). Tight but robust (tau_c = effective dead time)."
+    },
+    {
+      "rule": "SIMC (detuned)",
+      "plain": "Slower and safer.",
+      "kp": 0.17279747486179364,
+      "ki": 0.11515333756531411,
+      "reference": "Skogestad (2003) with tau_c = 2 x dead time: slower, more robust."
+    },
+    {
+      "rule": "IMC",
+      "plain": "Smooth and steady.",
+      "kp": 0.5181965968245806,
+      "ki": 0.23030667513062825,
+      "reference": "Rivera, Morari & Skogestad (1986). Smooth, lambda-tuned."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "look",
+      "severity_label": "Worth a look",
+      "title": "Do not steer commission income automatically",
+      "evidence": "Whether commission income rises or falls when you change discount, price depends on how customers react, and the answer flips at a reaction of about -1.17. Published averages run from -1.76 to -2.62, so the direction is not certain.",
+      "action": "Let the adjusters steer orders (with the discount) and what sellers keep (with the commission), and only watch commission income.",
+      "basis": "Computed"
+    },
+    {
+      "severity": "look",
+      "severity_label": "Worth a look",
+      "title": "Sellers' margin is thin, so discounts eat into it",
+      "evidence": "At today's 20% commission a seller's estimated margin reaches zero at a 9.2% discount (costs are a general retail figure, 72.7% of the price). In this run the discount reached 12.1% and the commission was lowered to 10.6%.",
+      "action": "Treat the cost figure as an estimate. Check real seller margins before using discounts deeper than a few percent.",
+      "basis": "Arithmetic"
+    },
+    {
+      "severity": "look",
+      "severity_label": "Worth a look",
+      "title": "Extra orders are being bought with commission income",
+      "evidence": "Compared with doing nothing, orders change +14.9% while commission income changes -26.6% (-49 R$ per extra order).",
+      "action": "Weigh the target against what an extra order is worth to you (repeat purchases, lifetime value). Your data cannot supply that: only 3.1% of customers order twice.",
+      "basis": "Computed"
+    },
+    {
+      "severity": "info",
+      "severity_label": "For your information",
+      "title": "The two adjusters interact in one direction only",
+      "evidence": "The interaction score is 1.00: the discount moves what sellers keep, but the commission does not move orders.",
+      "action": "\"Looks ahead\" removes most of the dip in seller margin caused by discounts.",
+      "basis": "Computed"
+    },
+    {
+      "severity": "info",
+      "severity_label": "For your information",
+      "title": "How well the design copes if the model is wrong",
+      "evidence": "Set up for a customer reaction of -2.19, the design was tried against 12 different markets; 0% became unstable or overshot by more than 50%.",
+      "action": "No action needed.",
+      "basis": "Computed"
+    },
+    {
+      "severity": "info",
+      "severity_label": "For your information",
+      "title": "Experts disagree about how customers react",
+      "evidence": "The views span -2.62 to -1.20; the pooled central value is -1.93, with an 80% range of -2.94 to -0.95.",
+      "action": "Set the adjuster up on the pooled value and test it across the full range.",
+      "basis": "Literature"
+    },
+    {
+      "severity": "info",
+      "severity_label": "For your information",
+      "title": "How fast customers respond is an assumption",
+      "evidence": "A lag of 1.5 months and a delay of 0.5 months are your settings: monthly data with no price tests cannot show how fast customers respond. Research also finds that promotions work differently from ordinary price changes (Fok et al. 2006), which one number cannot capture.",
+      "action": "Treat adjuster timing as a design study and confirm it with a live price test before acting on it.",
+      "basis": "Literature"
+    }
+  ],
+  "caveats": [
+    "Findings are rules applied to the numbers above. They are suggestions, not forecasts, and the decision is yours.",
+    "Customer response speed and the reaction to price are assumptions."
+  ]
+}

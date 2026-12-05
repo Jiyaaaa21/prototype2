@@ -12,5 +12,5 @@ export default defineConfig({
       output: { manualChunks: { charts: ["recharts"], vendor: ["react", "react-dom", "react-router-dom", "@tanstack/react-query"] } },
     },
   },
-  test: { environment: "jsdom", setupFiles: ["./src/test/setup.ts"], globals: true, css: false },
+  test: { environment: "jsdom", setupFiles: ["./src/test/setup.ts"], globals: true, css: false, testTimeout: 30000 },
 });

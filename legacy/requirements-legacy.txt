@@ -1,0 +1,5 @@
+# Only needed to run the retired Streamlit interface in this folder.
+#   Python 3.12: streamlit 1.67, plotly 7.1   Python 3.10: streamlit 1.65, plotly 7.1
+-r ../requirements.txt
+streamlit>=1.65,<2
+plotly>=7.1,<8

@@ -81,6 +81,698 @@
         "title": "Action",
         "type": "object"
       },
+      "ActionGroup": {
+        "additionalProperties": false,
+        "properties": {
+          "caption": {
+            "title": "Caption",
+            "type": "string"
+          },
+          "clear_count": {
+            "title": "Clear Count",
+            "type": "integer"
+          },
+          "id": {
+            "enum": [
+              "routes",
+              "sellers"
+            ],
+            "title": "Id",
+            "type": "string"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/ActionRow"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "caption",
+          "summary",
+          "rows",
+          "clear_count"
+        ],
+        "title": "ActionGroup",
+        "type": "object"
+      },
+      "ActionRow": {
+        "additionalProperties": false,
+        "properties": {
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail"
+          },
+          "excess": {
+            "title": "Excess",
+            "type": "number"
+          },
+          "excess_text": {
+            "title": "Excess Text",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "late": {
+            "title": "Late",
+            "type": "integer"
+          },
+          "orders": {
+            "title": "Orders",
+            "type": "integer"
+          },
+          "range_text": {
+            "title": "Range Text",
+            "type": "string"
+          },
+          "rate": {
+            "title": "Rate",
+            "type": "number"
+          },
+          "rate_text": {
+            "title": "Rate Text",
+            "type": "string"
+          },
+          "whole_text": {
+            "title": "Whole Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "detail",
+          "orders",
+          "late",
+          "rate",
+          "rate_text",
+          "range_text",
+          "excess",
+          "excess_text",
+          "whole_text"
+        ],
+        "title": "ActionRow",
+        "type": "object"
+      },
+      "ActionStep": {
+        "additionalProperties": false,
+        "properties": {
+          "avoided": {
+            "title": "Avoided",
+            "type": "number"
+          },
+          "avoided_text": {
+            "title": "Avoided Text",
+            "type": "string"
+          },
+          "cumulative": {
+            "title": "Cumulative",
+            "type": "number"
+          },
+          "cumulative_text": {
+            "title": "Cumulative Text",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "rank": {
+            "title": "Rank",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "rank",
+          "label",
+          "avoided",
+          "avoided_text",
+          "cumulative",
+          "cumulative_text"
+        ],
+        "title": "ActionStep",
+        "type": "object"
+      },
+      "ActionsRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "effect": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 1.0,
+            "title": "Effect",
+            "type": "number"
+          },
+          "kind": {
+            "enum": [
+              "routes",
+              "sellers"
+            ],
+            "title": "Kind",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "effect"
+        ],
+        "title": "ActionsRequest",
+        "type": "object"
+      },
+      "ActionsResult": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence": {
+            "title": "Evidence",
+            "type": "string"
+          },
+          "headline": {
+            "title": "Headline",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "routes",
+              "sellers"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/ActionStep"
+            },
+            "title": "Steps",
+            "type": "array"
+          }
+        },
+        "required": [
+          "kind",
+          "headline",
+          "steps",
+          "note",
+          "evidence"
+        ],
+        "title": "ActionsResult",
+        "type": "object"
+      },
+      "ActionsSetup": {
+        "additionalProperties": false,
+        "properties": {
+          "caveats": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Caveats",
+            "type": "array"
+          },
+          "effect_options": {
+            "items": {
+              "$ref": "#/components/schemas/LateChoice"
+            },
+            "title": "Effect Options",
+            "type": "array"
+          },
+          "evidence_assumption": {
+            "title": "Evidence Assumption",
+            "type": "string"
+          },
+          "evidence_observed": {
+            "title": "Evidence Observed",
+            "type": "string"
+          },
+          "groups": {
+            "items": {
+              "$ref": "#/components/schemas/ActionGroup"
+            },
+            "title": "Groups",
+            "type": "array"
+          },
+          "guide": {
+            "$ref": "#/components/schemas/Guide"
+          },
+          "headline": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Headline",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PredictiveMeta"
+          }
+        },
+        "required": [
+          "meta",
+          "evidence_observed",
+          "evidence_assumption",
+          "headline",
+          "groups",
+          "effect_options",
+          "caveats",
+          "guide"
+        ],
+        "title": "ActionsSetup",
+        "type": "object"
+      },
+      "AdviceFinding": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "title": "Action",
+            "type": "string"
+          },
+          "basis": {
+            "title": "Basis",
+            "type": "string"
+          },
+          "evidence": {
+            "title": "Evidence",
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "act",
+              "look",
+              "info"
+            ],
+            "title": "Severity",
+            "type": "string"
+          },
+          "severity_label": {
+            "title": "Severity Label",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "severity",
+          "severity_label",
+          "title",
+          "evidence",
+          "action",
+          "basis"
+        ],
+        "title": "AdviceFinding",
+        "type": "object"
+      },
+      "AdviceRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "assumed_elasticity": {
+            "default": -2.19,
+            "maximum": -0.3,
+            "minimum": -4.0,
+            "title": "Assumed Elasticity",
+            "type": "number"
+          },
+          "controller": {
+            "default": "PI-AW",
+            "title": "Controller",
+            "type": "string"
+          },
+          "dead_time_months": {
+            "default": 0.5,
+            "maximum": 2.0,
+            "minimum": 0.0,
+            "title": "Dead Time Months",
+            "type": "number"
+          },
+          "experts": {
+            "items": {
+              "$ref": "#/components/schemas/ExpertIn"
+            },
+            "maxItems": 10,
+            "title": "Experts",
+            "type": "array"
+          },
+          "lag_months": {
+            "default": 1.5,
+            "maximum": 4.0,
+            "minimum": 0.5,
+            "title": "Lag Months",
+            "type": "number"
+          },
+          "name": {
+            "default": "My dynamic scenario",
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "noise_pct": {
+            "default": 2.0,
+            "maximum": 6.0,
+            "minimum": 0.0,
+            "title": "Noise Pct",
+            "type": "number"
+          },
+          "orders_target_pct": {
+            "default": 10.0,
+            "maximum": 30.0,
+            "minimum": -20.0,
+            "title": "Orders Target Pct",
+            "type": "number"
+          },
+          "rule": {
+            "default": "SIMC",
+            "title": "Rule",
+            "type": "string"
+          },
+          "shock_announced": {
+            "default": false,
+            "title": "Shock Announced",
+            "type": "boolean"
+          },
+          "shock_month": {
+            "default": 10,
+            "maximum": 19.0,
+            "minimum": 1.0,
+            "title": "Shock Month",
+            "type": "integer"
+          },
+          "shock_pct": {
+            "default": -10.0,
+            "maximum": 30.0,
+            "minimum": -30.0,
+            "title": "Shock Pct",
+            "type": "number"
+          },
+          "spread": {
+            "default": 0.5,
+            "maximum": 1.5,
+            "minimum": 0.1,
+            "title": "Spread",
+            "type": "number"
+          },
+          "target_month": {
+            "default": 3,
+            "maximum": 15.0,
+            "minimum": 0.0,
+            "title": "Target Month",
+            "type": "integer"
+          },
+          "true_elasticity": {
+            "default": -2.19,
+            "maximum": -0.3,
+            "minimum": -4.0,
+            "title": "True Elasticity",
+            "type": "number"
+          }
+        },
+        "title": "AdviceRequest",
+        "type": "object"
+      },
+      "AdviceResult": {
+        "additionalProperties": false,
+        "properties": {
+          "caveats": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Caveats",
+            "type": "array"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/AdviceFinding"
+            },
+            "title": "Findings",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/WhatIfMeta"
+          },
+          "timing_sentence": {
+            "title": "Timing Sentence",
+            "type": "string"
+          },
+          "tuning": {
+            "items": {
+              "$ref": "#/components/schemas/TuningRow"
+            },
+            "title": "Tuning",
+            "type": "array"
+          }
+        },
+        "required": [
+          "meta",
+          "timing_sentence",
+          "tuning",
+          "findings",
+          "caveats"
+        ],
+        "title": "AdviceResult",
+        "type": "object"
+      },
+      "AskAnswer": {
+        "additionalProperties": false,
+        "properties": {
+          "answer": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Answer",
+            "type": "array"
+          },
+          "asked": {
+            "title": "Asked",
+            "type": "string"
+          },
+          "evidence": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "question": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Question"
+          },
+          "question_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Question Id"
+          },
+          "source_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Label"
+          },
+          "source_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Path"
+          },
+          "status": {
+            "enum": [
+              "answered",
+              "not_sure"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "suggestions": {
+            "items": {
+              "$ref": "#/components/schemas/AskQuestion"
+            },
+            "title": "Suggestions",
+            "type": "array"
+          }
+        },
+        "required": [
+          "status",
+          "asked",
+          "question_id",
+          "question",
+          "answer",
+          "evidence",
+          "source_label",
+          "source_path",
+          "note",
+          "suggestions"
+        ],
+        "title": "AskAnswer",
+        "type": "object"
+      },
+      "AskCatalog": {
+        "additionalProperties": false,
+        "properties": {
+          "explain": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Explain",
+            "type": "object"
+          },
+          "groups": {
+            "items": {
+              "$ref": "#/components/schemas/AskGroup"
+            },
+            "title": "Groups",
+            "type": "array"
+          },
+          "intro": {
+            "title": "Intro",
+            "type": "string"
+          },
+          "limits": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limits",
+            "type": "array"
+          }
+        },
+        "required": [
+          "intro",
+          "groups",
+          "limits",
+          "explain"
+        ],
+        "title": "AskCatalog",
+        "type": "object"
+      },
+      "AskGroup": {
+        "additionalProperties": false,
+        "properties": {
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/AskQuestion"
+            },
+            "title": "Questions",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "questions"
+        ],
+        "title": "AskGroup",
+        "type": "object"
+      },
+      "AskQuestion": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "text"
+        ],
+        "title": "AskQuestion",
+        "type": "object"
+      },
+      "AskRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "question": {
+            "anyOf": [
+              {
+                "maxLength": 300,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Question"
+          },
+          "question_id": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Question Id"
+          }
+        },
+        "title": "AskRequest",
+        "type": "object"
+      },
       "Assessment": {
         "additionalProperties": false,
         "properties": {
@@ -139,6 +831,70 @@
           "share"
         ],
         "title": "Bucket",
+        "type": "object"
+      },
+      "BusinessComponent": {
+        "additionalProperties": false,
+        "properties": {
+          "covers": {
+            "title": "Covers",
+            "type": "string"
+          },
+          "influenced_by": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Influenced By",
+            "type": "array"
+          },
+          "influences": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Influences",
+            "type": "array"
+          },
+          "issues": {
+            "items": {
+              "$ref": "#/components/schemas/ComponentIssue"
+            },
+            "title": "Issues",
+            "type": "array"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "kpis": {
+            "items": {
+              "$ref": "#/components/schemas/ComponentKPI"
+            },
+            "title": "Kpis",
+            "type": "array"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "not_measured": {
+            "items": {
+              "$ref": "#/components/schemas/NotMeasured"
+            },
+            "title": "Not Measured",
+            "type": "array"
+          }
+        },
+        "required": [
+          "key",
+          "name",
+          "covers",
+          "kpis",
+          "not_measured",
+          "issues",
+          "influences",
+          "influenced_by"
+        ],
+        "title": "BusinessComponent",
         "type": "object"
       },
       "CategoryBlock": {
@@ -227,6 +983,33 @@
         "title": "CategoryRow",
         "type": "object"
       },
+      "ChartSeries": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "values": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Values",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "values"
+        ],
+        "title": "ChartSeries",
+        "type": "object"
+      },
       "Compare": {
         "additionalProperties": false,
         "description": "One comparison of a KPI (against the previous period, or against last year).",
@@ -272,6 +1055,17 @@
             ],
             "title": "Current"
           },
+          "current_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Text"
+          },
           "direction": {
             "enum": [
               "good",
@@ -315,6 +1109,17 @@
             ],
             "title": "Previous Period"
           },
+          "previous_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous Text"
+          },
           "reason": {
             "anyOf": [
               {
@@ -355,6 +1160,528 @@
           "direction"
         ],
         "title": "Compare",
+        "type": "object"
+      },
+      "CompareChart": {
+        "additionalProperties": false,
+        "properties": {
+          "months": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Months",
+            "type": "array"
+          },
+          "series": {
+            "items": {
+              "$ref": "#/components/schemas/ChartSeries"
+            },
+            "title": "Series",
+            "type": "array"
+          },
+          "target": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Target",
+            "type": "array"
+          },
+          "uncontrolled": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Uncontrolled",
+            "type": "array"
+          }
+        },
+        "required": [
+          "months",
+          "target",
+          "uncontrolled",
+          "series"
+        ],
+        "title": "CompareChart",
+        "type": "object"
+      },
+      "CompareColumn": {
+        "additionalProperties": false,
+        "properties": {
+          "help": {
+            "title": "Help",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "help"
+        ],
+        "title": "CompareColumn",
+        "type": "object"
+      },
+      "CompareRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "assumed_elasticity": {
+            "default": -2.19,
+            "maximum": -0.3,
+            "minimum": -4.0,
+            "title": "Assumed Elasticity",
+            "type": "number"
+          },
+          "controller": {
+            "default": "PI-AW",
+            "title": "Controller",
+            "type": "string"
+          },
+          "dead_time_months": {
+            "default": 0.5,
+            "maximum": 2.0,
+            "minimum": 0.0,
+            "title": "Dead Time Months",
+            "type": "number"
+          },
+          "lag_months": {
+            "default": 1.5,
+            "maximum": 4.0,
+            "minimum": 0.5,
+            "title": "Lag Months",
+            "type": "number"
+          },
+          "name": {
+            "default": "My dynamic scenario",
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "noise_pct": {
+            "default": 2.0,
+            "maximum": 6.0,
+            "minimum": 0.0,
+            "title": "Noise Pct",
+            "type": "number"
+          },
+          "orders_target_pct": {
+            "default": 10.0,
+            "maximum": 30.0,
+            "minimum": -20.0,
+            "title": "Orders Target Pct",
+            "type": "number"
+          },
+          "rule": {
+            "default": "SIMC",
+            "title": "Rule",
+            "type": "string"
+          },
+          "shock_announced": {
+            "default": false,
+            "title": "Shock Announced",
+            "type": "boolean"
+          },
+          "shock_month": {
+            "default": 10,
+            "maximum": 19.0,
+            "minimum": 1.0,
+            "title": "Shock Month",
+            "type": "integer"
+          },
+          "shock_pct": {
+            "default": -10.0,
+            "maximum": 30.0,
+            "minimum": -30.0,
+            "title": "Shock Pct",
+            "type": "number"
+          },
+          "show_all": {
+            "default": false,
+            "title": "Show All",
+            "type": "boolean"
+          },
+          "target_month": {
+            "default": 3,
+            "maximum": 15.0,
+            "minimum": 0.0,
+            "title": "Target Month",
+            "type": "integer"
+          },
+          "true_elasticity": {
+            "default": -2.19,
+            "maximum": -0.3,
+            "minimum": -4.0,
+            "title": "True Elasticity",
+            "type": "number"
+          }
+        },
+        "title": "CompareRequest",
+        "type": "object"
+      },
+      "CompareResult": {
+        "additionalProperties": false,
+        "properties": {
+          "adjusters": {
+            "items": {
+              "$ref": "#/components/schemas/CompareRow"
+            },
+            "title": "Adjusters",
+            "type": "array"
+          },
+          "adjusters_title": {
+            "title": "Adjusters Title",
+            "type": "string"
+          },
+          "caveats": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Caveats",
+            "type": "array"
+          },
+          "chart": {
+            "$ref": "#/components/schemas/CompareChart"
+          },
+          "columns": {
+            "items": {
+              "$ref": "#/components/schemas/CompareColumn"
+            },
+            "title": "Columns",
+            "type": "array"
+          },
+          "headline": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Headline",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/WhatIfMeta"
+          },
+          "more_adjusters": {
+            "title": "More Adjusters",
+            "type": "integer"
+          },
+          "more_styles": {
+            "title": "More Styles",
+            "type": "integer"
+          },
+          "styles": {
+            "items": {
+              "$ref": "#/components/schemas/CompareRow"
+            },
+            "title": "Styles",
+            "type": "array"
+          },
+          "styles_title": {
+            "title": "Styles Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "meta",
+          "headline",
+          "columns",
+          "adjusters_title",
+          "adjusters",
+          "styles_title",
+          "styles",
+          "chart",
+          "more_adjusters",
+          "more_styles",
+          "caveats"
+        ],
+        "title": "CompareResult",
+        "type": "object"
+      },
+      "CompareRow": {
+        "additionalProperties": false,
+        "properties": {
+          "cells": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Cells",
+            "type": "object"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "plain": {
+            "title": "Plain",
+            "type": "string"
+          },
+          "stable": {
+            "title": "Stable",
+            "type": "boolean"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Tags",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "plain",
+          "stable",
+          "tags",
+          "cells"
+        ],
+        "title": "CompareRow",
+        "type": "object"
+      },
+      "ComponentIssue": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence": {
+            "title": "Evidence",
+            "type": "string"
+          },
+          "happened": {
+            "title": "Happened",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "deteriorating",
+              "attention",
+              "improving",
+              "structural"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "title",
+          "happened",
+          "evidence"
+        ],
+        "title": "ComponentIssue",
+        "type": "object"
+      },
+      "ComponentKPI": {
+        "additionalProperties": false,
+        "properties": {
+          "availability": {
+            "title": "Availability",
+            "type": "string"
+          },
+          "change_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change Text"
+          },
+          "definition": {
+            "title": "Definition",
+            "type": "string"
+          },
+          "direction": {
+            "anyOf": [
+              {
+                "enum": [
+                  "good",
+                  "bad",
+                  "flat",
+                  "none"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Direction"
+          },
+          "evidence": {
+            "title": "Evidence",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "limitation": {
+            "title": "Limitation",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "plain": {
+            "title": "Plain",
+            "type": "string"
+          },
+          "sample_size": {
+            "title": "Sample Size",
+            "type": "integer"
+          },
+          "value_text": {
+            "title": "Value Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "name",
+          "value_text",
+          "availability",
+          "definition",
+          "limitation",
+          "evidence",
+          "sample_size",
+          "plain"
+        ],
+        "title": "ComponentKPI",
+        "type": "object"
+      },
+      "ComponentMap": {
+        "additionalProperties": false,
+        "properties": {
+          "caption": {
+            "title": "Caption",
+            "type": "string"
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/components/schemas/MapEdge"
+            },
+            "title": "Edges",
+            "type": "array"
+          },
+          "legend": {
+            "items": {
+              "$ref": "#/components/schemas/MapLegend"
+            },
+            "title": "Legend",
+            "type": "array"
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/MapNode"
+            },
+            "title": "Nodes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "nodes",
+          "edges",
+          "legend",
+          "caption"
+        ],
+        "title": "ComponentMap",
+        "type": "object"
+      },
+      "Components": {
+        "additionalProperties": false,
+        "properties": {
+          "components": {
+            "items": {
+              "$ref": "#/components/schemas/BusinessComponent"
+            },
+            "title": "Components",
+            "type": "array"
+          },
+          "guide": {
+            "$ref": "#/components/schemas/Guide"
+          },
+          "map": {
+            "$ref": "#/components/schemas/ComponentMap"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ComponentsMeta"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "relationships": {
+            "items": {
+              "$ref": "#/components/schemas/Relationship"
+            },
+            "title": "Relationships",
+            "type": "array"
+          }
+        },
+        "required": [
+          "meta",
+          "components",
+          "relationships",
+          "map",
+          "note",
+          "guide"
+        ],
+        "title": "Components",
+        "type": "object"
+      },
+      "ComponentsMeta": {
+        "additionalProperties": false,
+        "properties": {
+          "api_version": {
+            "title": "Api Version",
+            "type": "string"
+          },
+          "dataset_fingerprint": {
+            "title": "Dataset Fingerprint",
+            "type": "string"
+          },
+          "formula_versions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Formula Versions",
+            "type": "object"
+          },
+          "generated_at": {
+            "title": "Generated At",
+            "type": "string"
+          },
+          "window": {
+            "$ref": "#/components/schemas/Window"
+          }
+        },
+        "required": [
+          "api_version",
+          "generated_at",
+          "window",
+          "formula_versions",
+          "dataset_fingerprint"
+        ],
+        "title": "ComponentsMeta",
         "type": "object"
       },
       "DeliveryBlock": {
@@ -422,11 +1749,16 @@
           "p90_days": {
             "title": "P90 Days",
             "type": "number"
+          },
+          "sparse": {
+            "title": "Sparse",
+            "type": "boolean"
           }
         },
         "required": [
           "month",
           "delivered",
+          "sparse",
           "mean_days",
           "median_days",
           "p90_days",
@@ -434,6 +1766,725 @@
           "late_3d_share"
         ],
         "title": "DeliveryMonth",
+        "type": "object"
+      },
+      "DynCard": {
+        "additionalProperties": false,
+        "properties": {
+          "help": {
+            "title": "Help",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "sub": {
+            "title": "Sub",
+            "type": "string"
+          },
+          "value_text": {
+            "title": "Value Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "value_text",
+          "sub",
+          "help"
+        ],
+        "title": "DynCard",
+        "type": "object"
+      },
+      "DynChoice": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "plain": {
+            "title": "Plain",
+            "type": "string"
+          },
+          "technical": {
+            "title": "Technical",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "plain",
+          "technical"
+        ],
+        "title": "DynChoice",
+        "type": "object"
+      },
+      "DynMonth": {
+        "additionalProperties": false,
+        "properties": {
+          "commission_pct": {
+            "title": "Commission Pct",
+            "type": "number"
+          },
+          "commission_pinned": {
+            "title": "Commission Pinned",
+            "type": "boolean"
+          },
+          "commission_revenue": {
+            "title": "Commission Revenue",
+            "type": "number"
+          },
+          "discount_pct": {
+            "title": "Discount Pct",
+            "type": "number"
+          },
+          "discount_pinned": {
+            "title": "Discount Pinned",
+            "type": "boolean"
+          },
+          "index": {
+            "title": "Index",
+            "type": "integer"
+          },
+          "margin_pct": {
+            "title": "Margin Pct",
+            "type": "number"
+          },
+          "margin_target_pct": {
+            "title": "Margin Target Pct",
+            "type": "number"
+          },
+          "month": {
+            "title": "Month",
+            "type": "string"
+          },
+          "orders": {
+            "title": "Orders",
+            "type": "number"
+          },
+          "orders_index": {
+            "title": "Orders Index",
+            "type": "number"
+          },
+          "sales_value": {
+            "title": "Sales Value",
+            "type": "number"
+          },
+          "seller_margin": {
+            "title": "Seller Margin",
+            "type": "number"
+          },
+          "target": {
+            "title": "Target",
+            "type": "number"
+          },
+          "uncontrolled_commission_revenue": {
+            "title": "Uncontrolled Commission Revenue",
+            "type": "number"
+          },
+          "uncontrolled_index": {
+            "title": "Uncontrolled Index",
+            "type": "number"
+          }
+        },
+        "required": [
+          "month",
+          "index",
+          "target",
+          "uncontrolled_index",
+          "orders_index",
+          "discount_pct",
+          "commission_pct",
+          "margin_pct",
+          "margin_target_pct",
+          "commission_revenue",
+          "uncontrolled_commission_revenue",
+          "orders",
+          "sales_value",
+          "seller_margin",
+          "discount_pinned",
+          "commission_pinned"
+        ],
+        "title": "DynMonth",
+        "type": "object"
+      },
+      "DynSetup": {
+        "additionalProperties": false,
+        "properties": {
+          "commission_high_pct": {
+            "title": "Commission High Pct",
+            "type": "number"
+          },
+          "commission_low_pct": {
+            "title": "Commission Low Pct",
+            "type": "number"
+          },
+          "controllers": {
+            "items": {
+              "$ref": "#/components/schemas/DynChoice"
+            },
+            "title": "Controllers",
+            "type": "array"
+          },
+          "default_controller": {
+            "title": "Default Controller",
+            "type": "string"
+          },
+          "default_rule": {
+            "title": "Default Rule",
+            "type": "string"
+          },
+          "discount_limit_pct": {
+            "title": "Discount Limit Pct",
+            "type": "number"
+          },
+          "glossary": {
+            "items": {
+              "$ref": "#/components/schemas/WhatIfGlossaryEntry"
+            },
+            "title": "Glossary",
+            "type": "array"
+          },
+          "limits": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limits",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/WhatIfMeta"
+          },
+          "rules": {
+            "items": {
+              "$ref": "#/components/schemas/DynChoice"
+            },
+            "title": "Rules",
+            "type": "array"
+          },
+          "sliders": {
+            "items": {
+              "$ref": "#/components/schemas/DynSlider"
+            },
+            "title": "Sliders",
+            "type": "array"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/DynSourceRow"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "window": {
+            "$ref": "#/components/schemas/DynWindow"
+          }
+        },
+        "required": [
+          "meta",
+          "window",
+          "sliders",
+          "controllers",
+          "rules",
+          "default_controller",
+          "default_rule",
+          "discount_limit_pct",
+          "commission_low_pct",
+          "commission_high_pct",
+          "sources",
+          "limits",
+          "glossary"
+        ],
+        "title": "DynSetup",
+        "type": "object"
+      },
+      "DynSlider": {
+        "additionalProperties": false,
+        "properties": {
+          "default": {
+            "title": "Default",
+            "type": "number"
+          },
+          "group": {
+            "enum": [
+              "target",
+              "market",
+              "controller"
+            ],
+            "title": "Group",
+            "type": "string"
+          },
+          "help": {
+            "title": "Help",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "max": {
+            "title": "Max",
+            "type": "number"
+          },
+          "min": {
+            "title": "Min",
+            "type": "number"
+          },
+          "step": {
+            "title": "Step",
+            "type": "number"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "help",
+          "unit",
+          "min",
+          "max",
+          "step",
+          "default",
+          "group"
+        ],
+        "title": "DynSlider",
+        "type": "object"
+      },
+      "DynSourceRow": {
+        "additionalProperties": false,
+        "properties": {
+          "item": {
+            "title": "Item",
+            "type": "string"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "item",
+          "status",
+          "note"
+        ],
+        "title": "DynSourceRow",
+        "type": "object"
+      },
+      "DynWindow": {
+        "additionalProperties": false,
+        "properties": {
+          "end": {
+            "title": "End",
+            "type": "string"
+          },
+          "month_labels": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Month Labels",
+            "type": "array"
+          },
+          "months": {
+            "title": "Months",
+            "type": "integer"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "start": {
+            "title": "Start",
+            "type": "string"
+          }
+        },
+        "required": [
+          "start",
+          "end",
+          "months",
+          "month_labels",
+          "note"
+        ],
+        "title": "DynWindow",
+        "type": "object"
+      },
+      "DynamicRequest": {
+        "additionalProperties": false,
+        "description": "Anything outside the slider ranges is rejected, not clipped.",
+        "properties": {
+          "assumed_elasticity": {
+            "default": -2.19,
+            "maximum": -0.3,
+            "minimum": -4.0,
+            "title": "Assumed Elasticity",
+            "type": "number"
+          },
+          "controller": {
+            "default": "PI-AW",
+            "title": "Controller",
+            "type": "string"
+          },
+          "dead_time_months": {
+            "default": 0.5,
+            "maximum": 2.0,
+            "minimum": 0.0,
+            "title": "Dead Time Months",
+            "type": "number"
+          },
+          "lag_months": {
+            "default": 1.5,
+            "maximum": 4.0,
+            "minimum": 0.5,
+            "title": "Lag Months",
+            "type": "number"
+          },
+          "name": {
+            "default": "My dynamic scenario",
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "noise_pct": {
+            "default": 2.0,
+            "maximum": 6.0,
+            "minimum": 0.0,
+            "title": "Noise Pct",
+            "type": "number"
+          },
+          "orders_target_pct": {
+            "default": 10.0,
+            "maximum": 30.0,
+            "minimum": -20.0,
+            "title": "Orders Target Pct",
+            "type": "number"
+          },
+          "rule": {
+            "default": "SIMC",
+            "title": "Rule",
+            "type": "string"
+          },
+          "shock_announced": {
+            "default": false,
+            "title": "Shock Announced",
+            "type": "boolean"
+          },
+          "shock_month": {
+            "default": 10,
+            "maximum": 19.0,
+            "minimum": 1.0,
+            "title": "Shock Month",
+            "type": "integer"
+          },
+          "shock_pct": {
+            "default": -10.0,
+            "maximum": 30.0,
+            "minimum": -30.0,
+            "title": "Shock Pct",
+            "type": "number"
+          },
+          "target_month": {
+            "default": 3,
+            "maximum": 15.0,
+            "minimum": 0.0,
+            "title": "Target Month",
+            "type": "integer"
+          },
+          "true_elasticity": {
+            "default": -2.19,
+            "maximum": -0.3,
+            "minimum": -4.0,
+            "title": "True Elasticity",
+            "type": "number"
+          }
+        },
+        "title": "DynamicRequest",
+        "type": "object"
+      },
+      "DynamicResult": {
+        "additionalProperties": false,
+        "properties": {
+          "cards": {
+            "items": {
+              "$ref": "#/components/schemas/DynCard"
+            },
+            "title": "Cards",
+            "type": "array"
+          },
+          "caveats": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Caveats",
+            "type": "array"
+          },
+          "controller_text": {
+            "title": "Controller Text",
+            "type": "string"
+          },
+          "headline": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Headline",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/WhatIfMeta"
+          },
+          "months": {
+            "items": {
+              "$ref": "#/components/schemas/DynMonth"
+            },
+            "title": "Months",
+            "type": "array"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "rule_text": {
+            "title": "Rule Text",
+            "type": "string"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "meta",
+          "name",
+          "headline",
+          "warnings",
+          "cards",
+          "months",
+          "controller_text",
+          "rule_text",
+          "caveats"
+        ],
+        "title": "DynamicResult",
+        "type": "object"
+      },
+      "ExpertIn": {
+        "additionalProperties": false,
+        "properties": {
+          "confidence": {
+            "maximum": 1.0,
+            "minimum": 0.1,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "elasticity": {
+            "maximum": -0.05,
+            "minimum": -6.0,
+            "title": "Elasticity",
+            "type": "number"
+          },
+          "name": {
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "elasticity",
+          "confidence"
+        ],
+        "title": "ExpertIn",
+        "type": "object"
+      },
+      "ExpertRow": {
+        "additionalProperties": false,
+        "properties": {
+          "basis": {
+            "title": "Basis",
+            "type": "string"
+          },
+          "confidence": {
+            "title": "Confidence",
+            "type": "number"
+          },
+          "elasticity": {
+            "title": "Elasticity",
+            "type": "number"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "weight_text": {
+            "title": "Weight Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "elasticity",
+          "confidence",
+          "weight_text",
+          "basis"
+        ],
+        "title": "ExpertRow",
+        "type": "object"
+      },
+      "ExpertsRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "experts": {
+            "items": {
+              "$ref": "#/components/schemas/ExpertIn"
+            },
+            "maxItems": 10,
+            "title": "Experts",
+            "type": "array"
+          },
+          "spread": {
+            "default": 0.5,
+            "maximum": 1.5,
+            "minimum": 0.1,
+            "title": "Spread",
+            "type": "number"
+          }
+        },
+        "title": "ExpertsRequest",
+        "type": "object"
+      },
+      "ExpertsResult": {
+        "additionalProperties": false,
+        "properties": {
+          "cards": {
+            "items": {
+              "$ref": "#/components/schemas/DynCard"
+            },
+            "title": "Cards",
+            "type": "array"
+          },
+          "caveats": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Caveats",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/WhatIfMeta"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/ExpertRow"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "sentence": {
+            "title": "Sentence",
+            "type": "string"
+          },
+          "suggested_value": {
+            "title": "Suggested Value",
+            "type": "number"
+          }
+        },
+        "required": [
+          "meta",
+          "sentence",
+          "cards",
+          "rows",
+          "suggested_value",
+          "caveats"
+        ],
+        "title": "ExpertsResult",
+        "type": "object"
+      },
+      "GlossaryItem": {
+        "additionalProperties": false,
+        "properties": {
+          "meaning": {
+            "title": "Meaning",
+            "type": "string"
+          },
+          "term": {
+            "title": "Term",
+            "type": "string"
+          }
+        },
+        "required": [
+          "term",
+          "meaning"
+        ],
+        "title": "GlossaryItem",
+        "type": "object"
+      },
+      "Guide": {
+        "additionalProperties": false,
+        "description": "Plain-language help for a page: what it is for, the words it uses and what each label means.",
+        "properties": {
+          "explain": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Explain",
+            "type": "object"
+          },
+          "glossary": {
+            "items": {
+              "$ref": "#/components/schemas/GlossaryItem"
+            },
+            "title": "Glossary",
+            "type": "array"
+          },
+          "intro": {
+            "title": "Intro",
+            "type": "string"
+          }
+        },
+        "required": [
+          "intro",
+          "glossary",
+          "explain"
+        ],
+        "title": "Guide",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
         "type": "object"
       },
       "Health": {
@@ -530,6 +2581,261 @@
         "title": "Health",
         "type": "object"
       },
+      "HistoryRow": {
+        "additionalProperties": false,
+        "properties": {
+          "distinguishable": {
+            "title": "Distinguishable",
+            "type": "boolean"
+          },
+          "high": {
+            "title": "High",
+            "type": "number"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "low": {
+            "title": "Low",
+            "type": "number"
+          },
+          "n_months": {
+            "title": "N Months",
+            "type": "integer"
+          },
+          "rank": {
+            "title": "Rank",
+            "type": "integer"
+          },
+          "rho": {
+            "title": "Rho",
+            "type": "number"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "rank",
+          "label",
+          "rho",
+          "low",
+          "high",
+          "n_months",
+          "distinguishable",
+          "text"
+        ],
+        "title": "HistoryRow",
+        "type": "object"
+      },
+      "ImpactOutcome": {
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label"
+        ],
+        "title": "ImpactOutcome",
+        "type": "object"
+      },
+      "ImpactRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "assumed_elasticity": {
+            "default": -2.19,
+            "maximum": -0.3,
+            "minimum": -4.0,
+            "title": "Assumed Elasticity",
+            "type": "number"
+          },
+          "rank_by": {
+            "default": "combined",
+            "enum": [
+              "combined",
+              "commission_revenue",
+              "seller_margin",
+              "orders",
+              "customer_outlay"
+            ],
+            "title": "Rank By",
+            "type": "string"
+          }
+        },
+        "title": "ImpactRequest",
+        "type": "object"
+      },
+      "ImpactResult": {
+        "additionalProperties": false,
+        "properties": {
+          "caveats": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Caveats",
+            "type": "array"
+          },
+          "headline": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Headline",
+            "type": "array"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/HistoryRow"
+            },
+            "title": "History",
+            "type": "array"
+          },
+          "history_summary": {
+            "title": "History Summary",
+            "type": "string"
+          },
+          "history_title": {
+            "title": "History Title",
+            "type": "string"
+          },
+          "levers": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Levers",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/WhatIfMeta"
+          },
+          "outcomes": {
+            "items": {
+              "$ref": "#/components/schemas/ImpactOutcome"
+            },
+            "title": "Outcomes",
+            "type": "array"
+          },
+          "rank_label": {
+            "title": "Rank Label",
+            "type": "string"
+          },
+          "results": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Results",
+            "type": "array"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/ImpactRow"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "safe": {
+            "items": {
+              "$ref": "#/components/schemas/SafeCell"
+            },
+            "title": "Safe",
+            "type": "array"
+          },
+          "safe_explanation": {
+            "title": "Safe Explanation",
+            "type": "string"
+          },
+          "safe_title": {
+            "title": "Safe Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "meta",
+          "headline",
+          "rank_label",
+          "outcomes",
+          "rows",
+          "safe_title",
+          "safe_explanation",
+          "levers",
+          "results",
+          "safe",
+          "history_title",
+          "history_summary",
+          "history",
+          "caveats"
+        ],
+        "title": "ImpactResult",
+        "type": "object"
+      },
+      "ImpactRow": {
+        "additionalProperties": false,
+        "properties": {
+          "bar_pct": {
+            "title": "Bar Pct",
+            "type": "number"
+          },
+          "basis": {
+            "title": "Basis",
+            "type": "string"
+          },
+          "basis_kind": {
+            "enum": [
+              "tested",
+              "research",
+              "statistics",
+              "rates",
+              "limits"
+            ],
+            "title": "Basis Kind",
+            "type": "string"
+          },
+          "driver": {
+            "title": "Driver",
+            "type": "string"
+          },
+          "rank": {
+            "title": "Rank",
+            "type": "integer"
+          },
+          "score": {
+            "title": "Score",
+            "type": "number"
+          },
+          "score_text": {
+            "title": "Score Text",
+            "type": "string"
+          },
+          "swings": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Swings",
+            "type": "object"
+          }
+        },
+        "required": [
+          "rank",
+          "driver",
+          "basis",
+          "basis_kind",
+          "score",
+          "bar_pct",
+          "score_text",
+          "swings"
+        ],
+        "title": "ImpactRow",
+        "type": "object"
+      },
       "Insight": {
         "additionalProperties": false,
         "properties": {
@@ -567,12 +2873,23 @@
             "title": "Kpi",
             "type": "string"
           },
+          "kpis": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Kpis",
+            "type": "array"
+          },
           "matters": {
             "title": "Matters",
             "type": "string"
           },
           "matters_evidence": {
             "title": "Matters Evidence",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
             "type": "string"
           },
           "title": {
@@ -584,7 +2901,9 @@
           "id",
           "kind",
           "kpi",
+          "kpis",
           "title",
+          "summary",
           "happened",
           "matters",
           "component",
@@ -644,6 +2963,10 @@
             ],
             "title": "Net Gmv Text"
           },
+          "plain": {
+            "title": "Plain",
+            "type": "string"
+          },
           "sample_size": {
             "title": "Sample Size",
             "type": "integer"
@@ -691,10 +3014,167 @@
           "limitation",
           "sample_size",
           "evidence",
+          "plain",
           "vs_previous",
           "vs_last_year"
         ],
         "title": "KPI",
+        "type": "object"
+      },
+      "Late": {
+        "additionalProperties": false,
+        "properties": {
+          "bands": {
+            "items": {
+              "$ref": "#/components/schemas/LateBand"
+            },
+            "title": "Bands",
+            "type": "array"
+          },
+          "calculator": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LateCalc"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "caveats": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Caveats",
+            "type": "array"
+          },
+          "definition": {
+            "title": "Definition",
+            "type": "string"
+          },
+          "evidence_model": {
+            "title": "Evidence Model",
+            "type": "string"
+          },
+          "evidence_observed": {
+            "title": "Evidence Observed",
+            "type": "string"
+          },
+          "headline": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Headline",
+            "type": "array"
+          },
+          "how": {
+            "title": "How",
+            "type": "string"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PredictiveMeta"
+          },
+          "periods": {
+            "items": {
+              "$ref": "#/components/schemas/LatePeriod"
+            },
+            "title": "Periods",
+            "type": "array"
+          },
+          "probability_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Probability Note"
+          },
+          "rankings": {
+            "items": {
+              "$ref": "#/components/schemas/LateRanking"
+            },
+            "title": "Rankings",
+            "type": "array"
+          },
+          "scores": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LateScores"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "validated",
+              "not_better_than_baseline",
+              "insufficient_evidence"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "meta",
+          "status",
+          "evidence_model",
+          "evidence_observed",
+          "definition",
+          "headline",
+          "how",
+          "periods",
+          "scores",
+          "bands",
+          "probability_note",
+          "caveats",
+          "rankings",
+          "calculator"
+        ],
+        "title": "Late",
+        "type": "object"
+      },
+      "LateBand": {
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "late": {
+            "title": "Late",
+            "type": "integer"
+          },
+          "orders": {
+            "title": "Orders",
+            "type": "integer"
+          },
+          "range_text": {
+            "title": "Range Text",
+            "type": "string"
+          },
+          "rate": {
+            "title": "Rate",
+            "type": "number"
+          },
+          "rate_text": {
+            "title": "Rate Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "orders",
+          "late",
+          "rate",
+          "rate_text",
+          "range_text"
+        ],
+        "title": "LateBand",
         "type": "object"
       },
       "LateBin": {
@@ -714,6 +3194,477 @@
           "sellers"
         ],
         "title": "LateBin",
+        "type": "object"
+      },
+      "LateCalc": {
+        "additionalProperties": false,
+        "properties": {
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/LateChoice"
+            },
+            "title": "Categories",
+            "type": "array"
+          },
+          "customer_states": {
+            "items": {
+              "$ref": "#/components/schemas/LateChoice"
+            },
+            "title": "Customer States",
+            "type": "array"
+          },
+          "default_days": {
+            "title": "Default Days",
+            "type": "integer"
+          },
+          "max_days": {
+            "title": "Max Days",
+            "type": "integer"
+          },
+          "min_days": {
+            "title": "Min Days",
+            "type": "integer"
+          },
+          "seller_states": {
+            "items": {
+              "$ref": "#/components/schemas/LateChoice"
+            },
+            "title": "Seller States",
+            "type": "array"
+          },
+          "shows_probability": {
+            "title": "Shows Probability",
+            "type": "boolean"
+          },
+          "typical_text": {
+            "title": "Typical Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "seller_states",
+          "customer_states",
+          "categories",
+          "min_days",
+          "max_days",
+          "default_days",
+          "typical_text",
+          "shows_probability"
+        ],
+        "title": "LateCalc",
+        "type": "object"
+      },
+      "LateCheckRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "customer_state": {
+            "title": "Customer State",
+            "type": "string"
+          },
+          "promised_days": {
+            "title": "Promised Days",
+            "type": "number"
+          },
+          "seller_state": {
+            "title": "Seller State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "seller_state",
+          "customer_state",
+          "category",
+          "promised_days"
+        ],
+        "title": "LateCheckRequest",
+        "type": "object"
+      },
+      "LateCheckResult": {
+        "additionalProperties": false,
+        "properties": {
+          "band": {
+            "title": "Band",
+            "type": "string"
+          },
+          "band_index": {
+            "title": "Band Index",
+            "type": "integer"
+          },
+          "evidence_model": {
+            "title": "Evidence Model",
+            "type": "string"
+          },
+          "evidence_observed": {
+            "title": "Evidence Observed",
+            "type": "string"
+          },
+          "headline": {
+            "title": "Headline",
+            "type": "string"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
+          "observed": {
+            "title": "Observed",
+            "type": "string"
+          },
+          "probability": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Probability"
+          },
+          "reasons": {
+            "items": {
+              "$ref": "#/components/schemas/LateReason"
+            },
+            "title": "Reasons",
+            "type": "array"
+          }
+        },
+        "required": [
+          "band",
+          "band_index",
+          "headline",
+          "observed",
+          "probability",
+          "reasons",
+          "notes",
+          "evidence_model",
+          "evidence_observed"
+        ],
+        "title": "LateCheckResult",
+        "type": "object"
+      },
+      "LateChoice": {
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "label"
+        ],
+        "title": "LateChoice",
+        "type": "object"
+      },
+      "LateChoiceRange": {
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "max": {
+            "title": "Max",
+            "type": "number"
+          },
+          "min": {
+            "title": "Min",
+            "type": "number"
+          },
+          "step": {
+            "title": "Step",
+            "type": "number"
+          }
+        },
+        "required": [
+          "label",
+          "min",
+          "max",
+          "step"
+        ],
+        "title": "LateChoiceRange",
+        "type": "object"
+      },
+      "LatePeriod": {
+        "additionalProperties": false,
+        "properties": {
+          "late_rate": {
+            "title": "Late Rate",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "orders": {
+            "title": "Orders",
+            "type": "integer"
+          },
+          "span": {
+            "title": "Span",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "span",
+          "orders",
+          "late_rate"
+        ],
+        "title": "LatePeriod",
+        "type": "object"
+      },
+      "LateRankRow": {
+        "additionalProperties": false,
+        "properties": {
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "late": {
+            "title": "Late",
+            "type": "integer"
+          },
+          "orders": {
+            "title": "Orders",
+            "type": "integer"
+          },
+          "range_text": {
+            "title": "Range Text",
+            "type": "string"
+          },
+          "rate": {
+            "title": "Rate",
+            "type": "number"
+          },
+          "rate_text": {
+            "title": "Rate Text",
+            "type": "string"
+          },
+          "recent_text": {
+            "title": "Recent Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "detail",
+          "orders",
+          "late",
+          "rate",
+          "rate_text",
+          "range_text",
+          "recent_text"
+        ],
+        "title": "LateRankRow",
+        "type": "object"
+      },
+      "LateRanking": {
+        "additionalProperties": false,
+        "properties": {
+          "caption": {
+            "title": "Caption",
+            "type": "string"
+          },
+          "id": {
+            "enum": [
+              "routes",
+              "sellers",
+              "categories"
+            ],
+            "title": "Id",
+            "type": "string"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/LateRankRow"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "caption",
+          "rows"
+        ],
+        "title": "LateRanking",
+        "type": "object"
+      },
+      "LateReason": {
+        "additionalProperties": false,
+        "properties": {
+          "effect": {
+            "enum": [
+              "raises",
+              "lowers",
+              "little"
+            ],
+            "title": "Effect",
+            "type": "string"
+          },
+          "group": {
+            "title": "Group",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "group",
+          "effect",
+          "text"
+        ],
+        "title": "LateReason",
+        "type": "object"
+      },
+      "LateScores": {
+        "additionalProperties": false,
+        "properties": {
+          "baseline": {
+            "title": "Baseline",
+            "type": "string"
+          },
+          "gain": {
+            "title": "Gain",
+            "type": "string"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          }
+        },
+        "required": [
+          "model",
+          "baseline",
+          "gain"
+        ],
+        "title": "LateScores",
+        "type": "object"
+      },
+      "MapEdge": {
+        "additionalProperties": false,
+        "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "kind": {
+            "enum": [
+              "identity",
+              "association",
+              "association_ns",
+              "assumption",
+              "untestable"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "kind_label": {
+            "title": "Kind Label",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "target": {
+            "title": "Target",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "target",
+          "kind",
+          "kind_label",
+          "count"
+        ],
+        "title": "MapEdge",
+        "type": "object"
+      },
+      "MapLegend": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "meaning": {
+            "title": "Meaning",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "label",
+          "meaning"
+        ],
+        "title": "MapLegend",
+        "type": "object"
+      },
+      "MapNode": {
+        "additionalProperties": false,
+        "properties": {
+          "attention": {
+            "title": "Attention",
+            "type": "boolean"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "name",
+          "note",
+          "attention"
+        ],
+        "title": "MapNode",
         "type": "object"
       },
       "Measure": {
@@ -859,6 +3810,17 @@
             "title": "Orders",
             "type": "integer"
           },
+          "removed_gmv": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Removed Gmv"
+          },
           "satisfaction": {
             "anyOf": [
               {
@@ -880,6 +3842,7 @@
           "orders",
           "gmv",
           "net_gmv",
+          "removed_gmv",
           "aov",
           "cancellation_rate",
           "on_time_rate",
@@ -929,6 +3892,30 @@
         "title": "Mover",
         "type": "object"
       },
+      "NotMeasured": {
+        "additionalProperties": false,
+        "properties": {
+          "availability": {
+            "title": "Availability",
+            "type": "string"
+          },
+          "limitation": {
+            "title": "Limitation",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "availability",
+          "limitation"
+        ],
+        "title": "NotMeasured",
+        "type": "object"
+      },
       "OrdersOperations": {
         "additionalProperties": false,
         "properties": {
@@ -962,11 +3949,239 @@
         "title": "OrdersOperations",
         "type": "object"
       },
+      "OrdersOutlook": {
+        "additionalProperties": false,
+        "properties": {
+          "caveats": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Caveats",
+            "type": "array"
+          },
+          "evidence": {
+            "title": "Evidence",
+            "type": "string"
+          },
+          "headline": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Headline",
+            "type": "array"
+          },
+          "how": {
+            "title": "How",
+            "type": "string"
+          },
+          "methods": {
+            "items": {
+              "$ref": "#/components/schemas/OutlookMethod"
+            },
+            "title": "Methods",
+            "type": "array"
+          },
+          "recent_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recent Note"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/OutlookRow"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "status": {
+            "enum": [
+              "beats_naive",
+              "no_better_than_naive",
+              "insufficient_history",
+              "insufficient_evidence"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "evidence",
+          "headline",
+          "how",
+          "rows",
+          "methods",
+          "recent_note",
+          "caveats"
+        ],
+        "title": "OrdersOutlook",
+        "type": "object"
+      },
+      "OutlookMethod": {
+        "additionalProperties": false,
+        "properties": {
+          "avg_miss": {
+            "title": "Avg Miss",
+            "type": "string"
+          },
+          "avg_miss_orders": {
+            "title": "Avg Miss Orders",
+            "type": "string"
+          },
+          "avg_miss_value": {
+            "title": "Avg Miss Value",
+            "type": "number"
+          },
+          "chosen": {
+            "title": "Chosen",
+            "type": "boolean"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "lean": {
+            "title": "Lean",
+            "type": "string"
+          },
+          "plain": {
+            "title": "Plain",
+            "type": "string"
+          },
+          "recent_miss": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recent Miss"
+          },
+          "recent_miss_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recent Miss Value"
+          },
+          "worst": {
+            "title": "Worst",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "plain",
+          "avg_miss",
+          "avg_miss_value",
+          "avg_miss_orders",
+          "lean",
+          "worst",
+          "recent_miss",
+          "recent_miss_value",
+          "chosen"
+        ],
+        "title": "OutlookMethod",
+        "type": "object"
+      },
+      "OutlookRow": {
+        "additionalProperties": false,
+        "description": "One month on the chart: what happened, what a forecast made a month earlier said, and the range around it.",
+        "properties": {
+          "actual": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual"
+          },
+          "forecast": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Forecast"
+          },
+          "high": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "High"
+          },
+          "kind": {
+            "enum": [
+              "history",
+              "test",
+              "outlook"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "low": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Low"
+          },
+          "month": {
+            "title": "Month",
+            "type": "string"
+          }
+        },
+        "required": [
+          "month",
+          "kind",
+          "actual",
+          "forecast",
+          "low",
+          "high"
+        ],
+        "title": "OutlookRow",
+        "type": "object"
+      },
       "Overview": {
         "additionalProperties": false,
         "properties": {
           "assessment": {
             "$ref": "#/components/schemas/Assessment"
+          },
+          "guide": {
+            "$ref": "#/components/schemas/Guide"
           },
           "kpis": {
             "items": {
@@ -987,6 +4202,16 @@
           },
           "top_kpis": {
             "$ref": "#/components/schemas/TopKPIs"
+          },
+          "years": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Years"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -994,7 +4219,8 @@
           "kpis",
           "monthly",
           "top_kpis",
-          "assessment"
+          "assessment",
+          "guide"
         ],
         "title": "Overview",
         "type": "object"
@@ -1116,6 +4342,10 @@
             "title": "Name",
             "type": "string"
           },
+          "plain": {
+            "title": "Plain",
+            "type": "string"
+          },
           "sample_size": {
             "title": "Sample Size",
             "type": "integer"
@@ -1145,7 +4375,8 @@
           "definition",
           "limitation",
           "sample_size",
-          "evidence"
+          "evidence",
+          "plain"
         ],
         "title": "PerfKPI",
         "type": "object"
@@ -1153,6 +4384,9 @@
       "Performance": {
         "additionalProperties": false,
         "properties": {
+          "guide": {
+            "$ref": "#/components/schemas/Guide"
+          },
           "meta": {
             "$ref": "#/components/schemas/PerformanceMeta"
           },
@@ -1166,7 +4400,8 @@
         "required": [
           "meta",
           "sales_customers",
-          "orders_operations"
+          "orders_operations",
+          "guide"
         ],
         "title": "Performance",
         "type": "object"
@@ -1205,6 +4440,235 @@
           "dataset_fingerprint"
         ],
         "title": "PerformanceMeta",
+        "type": "object"
+      },
+      "Predictive": {
+        "additionalProperties": false,
+        "properties": {
+          "guide": {
+            "$ref": "#/components/schemas/Guide"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PredictiveMeta"
+          },
+          "orders": {
+            "$ref": "#/components/schemas/OrdersOutlook"
+          }
+        },
+        "required": [
+          "meta",
+          "orders",
+          "guide"
+        ],
+        "title": "Predictive",
+        "type": "object"
+      },
+      "PredictiveMeta": {
+        "additionalProperties": false,
+        "properties": {
+          "api_version": {
+            "title": "Api Version",
+            "type": "string"
+          },
+          "dataset_fingerprint": {
+            "title": "Dataset Fingerprint",
+            "type": "string"
+          },
+          "formula_versions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Formula Versions",
+            "type": "object"
+          },
+          "generated_at": {
+            "title": "Generated At",
+            "type": "string"
+          },
+          "window": {
+            "$ref": "#/components/schemas/Window"
+          }
+        },
+        "required": [
+          "api_version",
+          "generated_at",
+          "window",
+          "formula_versions",
+          "dataset_fingerprint"
+        ],
+        "title": "PredictiveMeta",
+        "type": "object"
+      },
+      "PricingIdea": {
+        "additionalProperties": false,
+        "properties": {
+          "break_even_sentence": {
+            "title": "Break Even Sentence",
+            "type": "string"
+          },
+          "break_even_text": {
+            "title": "Break Even Text",
+            "type": "string"
+          },
+          "changes": {
+            "title": "Changes",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
+          "references": {
+            "items": {
+              "$ref": "#/components/schemas/PricingReference"
+            },
+            "title": "References",
+            "type": "array"
+          },
+          "verdict": {
+            "enum": [
+              "pays_off",
+              "depends",
+              "loses"
+            ],
+            "title": "Verdict",
+            "type": "string"
+          },
+          "verdict_text": {
+            "title": "Verdict Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "changes",
+          "verdict",
+          "verdict_text",
+          "break_even_text",
+          "break_even_sentence",
+          "references",
+          "notes"
+        ],
+        "title": "PricingIdea",
+        "type": "object"
+      },
+      "PricingReference": {
+        "additionalProperties": false,
+        "properties": {
+          "commission": {
+            "title": "Commission",
+            "type": "string"
+          },
+          "orders": {
+            "title": "Orders",
+            "type": "string"
+          },
+          "reference": {
+            "title": "Reference",
+            "type": "string"
+          },
+          "sellers": {
+            "title": "Sellers",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reference",
+          "commission",
+          "orders",
+          "sellers"
+        ],
+        "title": "PricingReference",
+        "type": "object"
+      },
+      "PricingRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "discount_pct": {
+            "default": 0.0,
+            "maximum": 30.0,
+            "minimum": 0.0,
+            "title": "Discount Pct",
+            "type": "number"
+          },
+          "freight_change_pct": {
+            "default": 0.0,
+            "maximum": 50.0,
+            "minimum": -100.0,
+            "title": "Freight Change Pct",
+            "type": "number"
+          },
+          "price_change_pct": {
+            "default": 0.0,
+            "maximum": 30.0,
+            "minimum": -30.0,
+            "title": "Price Change Pct",
+            "type": "number"
+          }
+        },
+        "title": "PricingRequest",
+        "type": "object"
+      },
+      "PricingSetup": {
+        "additionalProperties": false,
+        "properties": {
+          "bounds": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/LateChoiceRange"
+            },
+            "title": "Bounds",
+            "type": "object"
+          },
+          "caveats": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Caveats",
+            "type": "array"
+          },
+          "evidence": {
+            "title": "Evidence",
+            "type": "string"
+          },
+          "headline": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Headline",
+            "type": "array"
+          },
+          "ideas": {
+            "items": {
+              "$ref": "#/components/schemas/PricingIdea"
+            },
+            "title": "Ideas",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PredictiveMeta"
+          }
+        },
+        "required": [
+          "meta",
+          "evidence",
+          "headline",
+          "ideas",
+          "bounds",
+          "caveats"
+        ],
+        "title": "PricingSetup",
         "type": "object"
       },
       "RankedKPI": {
@@ -1250,6 +4714,17 @@
           "measure": {
             "$ref": "#/components/schemas/Measure"
           },
+          "measure_plain": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Measure Plain"
+          },
           "name": {
             "title": "Name",
             "type": "string"
@@ -1285,6 +4760,219 @@
           "measure"
         ],
         "title": "RankedKPI",
+        "type": "object"
+      },
+      "RelationLink": {
+        "additionalProperties": false,
+        "properties": {
+          "cause": {
+            "title": "Cause",
+            "type": "string"
+          },
+          "direction": {
+            "enum": [
+              "positive",
+              "negative",
+              "none"
+            ],
+            "title": "Direction",
+            "type": "string"
+          },
+          "effect": {
+            "title": "Effect",
+            "type": "string"
+          },
+          "evidence": {
+            "title": "Evidence",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "identity",
+              "association",
+              "association_ns",
+              "assumption",
+              "untestable"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "kind_label": {
+            "title": "Kind Label",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cause",
+          "effect",
+          "kind",
+          "kind_label",
+          "direction",
+          "evidence",
+          "summary"
+        ],
+        "title": "RelationLink",
+        "type": "object"
+      },
+      "Relationship": {
+        "additionalProperties": false,
+        "properties": {
+          "from_component": {
+            "title": "From Component",
+            "type": "string"
+          },
+          "links": {
+            "items": {
+              "$ref": "#/components/schemas/RelationLink"
+            },
+            "title": "Links",
+            "type": "array"
+          },
+          "to_component": {
+            "title": "To Component",
+            "type": "string"
+          }
+        },
+        "required": [
+          "from_component",
+          "to_component",
+          "links"
+        ],
+        "title": "Relationship",
+        "type": "object"
+      },
+      "RobustResult": {
+        "additionalProperties": false,
+        "properties": {
+          "caveats": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Caveats",
+            "type": "array"
+          },
+          "headline": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Headline",
+            "type": "array"
+          },
+          "how": {
+            "title": "How",
+            "type": "string"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/WhatIfMeta"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/RobustRow"
+            },
+            "title": "Rows",
+            "type": "array"
+          }
+        },
+        "required": [
+          "meta",
+          "headline",
+          "how",
+          "rows",
+          "caveats"
+        ],
+        "title": "RobustResult",
+        "type": "object"
+      },
+      "RobustRow": {
+        "additionalProperties": false,
+        "properties": {
+          "adjuster": {
+            "title": "Adjuster",
+            "type": "string"
+          },
+          "adjuster_id": {
+            "title": "Adjuster Id",
+            "type": "string"
+          },
+          "failures": {
+            "title": "Failures",
+            "type": "string"
+          },
+          "rank": {
+            "title": "Rank",
+            "type": "integer"
+          },
+          "sellers": {
+            "title": "Sellers",
+            "type": "string"
+          },
+          "style": {
+            "title": "Style",
+            "type": "string"
+          },
+          "style_id": {
+            "title": "Style Id",
+            "type": "string"
+          },
+          "tracking": {
+            "title": "Tracking",
+            "type": "string"
+          },
+          "worst_case": {
+            "title": "Worst Case",
+            "type": "string"
+          }
+        },
+        "required": [
+          "rank",
+          "adjuster_id",
+          "adjuster",
+          "style_id",
+          "style",
+          "tracking",
+          "worst_case",
+          "failures",
+          "sellers"
+        ],
+        "title": "RobustRow",
+        "type": "object"
+      },
+      "SafeCell": {
+        "additionalProperties": false,
+        "properties": {
+          "lever": {
+            "title": "Lever",
+            "type": "string"
+          },
+          "result": {
+            "title": "Result",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "verdict": {
+            "enum": [
+              "safe",
+              "unsafe",
+              "none"
+            ],
+            "title": "Verdict",
+            "type": "string"
+          }
+        },
+        "required": [
+          "result",
+          "lever",
+          "verdict",
+          "text"
+        ],
+        "title": "SafeCell",
         "type": "object"
       },
       "SalesCustomers": {
@@ -1357,11 +5045,16 @@
           "repeat_orders": {
             "title": "Repeat Orders",
             "type": "integer"
+          },
+          "sparse": {
+            "title": "Sparse",
+            "type": "boolean"
           }
         },
         "required": [
           "month",
           "orders",
+          "sparse",
           "gmv",
           "net_gmv",
           "aov",
@@ -1670,6 +5363,1524 @@
         "title": "TopKPIs",
         "type": "object"
       },
+      "TuningRow": {
+        "additionalProperties": false,
+        "properties": {
+          "ki": {
+            "title": "Ki",
+            "type": "number"
+          },
+          "kp": {
+            "title": "Kp",
+            "type": "number"
+          },
+          "plain": {
+            "title": "Plain",
+            "type": "string"
+          },
+          "reference": {
+            "title": "Reference",
+            "type": "string"
+          },
+          "rule": {
+            "title": "Rule",
+            "type": "string"
+          }
+        },
+        "required": [
+          "rule",
+          "plain",
+          "kp",
+          "ki",
+          "reference"
+        ],
+        "title": "TuningRow",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "VerdictLine": {
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "tone": {
+            "enum": [
+              "good",
+              "bad",
+              "flat"
+            ],
+            "title": "Tone",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tone",
+          "text"
+        ],
+        "title": "VerdictLine",
+        "type": "object"
+      },
+      "WhatIfAssumption": {
+        "additionalProperties": false,
+        "properties": {
+          "basis": {
+            "title": "Basis",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "value_text": {
+            "title": "Value Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "value_text",
+          "basis",
+          "source"
+        ],
+        "title": "WhatIfAssumption",
+        "type": "object"
+      },
+      "WhatIfBasis": {
+        "additionalProperties": false,
+        "properties": {
+          "elasticity": {
+            "title": "Elasticity",
+            "type": "number"
+          },
+          "explanation": {
+            "title": "Explanation",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "historical",
+              "assumption"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "volume_multiplier": {
+            "title": "Volume Multiplier",
+            "type": "number"
+          }
+        },
+        "required": [
+          "kind",
+          "label",
+          "explanation",
+          "elasticity",
+          "volume_multiplier"
+        ],
+        "title": "WhatIfBasis",
+        "type": "object"
+      },
+      "WhatIfBreakEven": {
+        "additionalProperties": false,
+        "properties": {
+          "explanation": {
+            "title": "Explanation",
+            "type": "string"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/WhatIfBreakEvenRow"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "sensitivity": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WhatIfSensitivity"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "explanation",
+          "rows",
+          "sensitivity"
+        ],
+        "title": "WhatIfBreakEven",
+        "type": "object"
+      },
+      "WhatIfBreakEvenChange": {
+        "additionalProperties": false,
+        "properties": {
+          "change_pct": {
+            "title": "Change Pct",
+            "type": "number"
+          },
+          "change_text": {
+            "title": "Change Text",
+            "type": "string"
+          },
+          "elasticity": {
+            "title": "Elasticity",
+            "type": "number"
+          },
+          "reference": {
+            "title": "Reference",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reference",
+          "elasticity",
+          "change_text",
+          "change_pct"
+        ],
+        "title": "WhatIfBreakEvenChange",
+        "type": "object"
+      },
+      "WhatIfBreakEvenRow": {
+        "additionalProperties": false,
+        "properties": {
+          "break_even": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Break Even"
+          },
+          "break_even_text": {
+            "title": "Break Even Text",
+            "type": "string"
+          },
+          "changes": {
+            "items": {
+              "$ref": "#/components/schemas/WhatIfBreakEvenChange"
+            },
+            "title": "Changes",
+            "type": "array"
+          },
+          "metric": {
+            "title": "Metric",
+            "type": "string"
+          },
+          "no_reaction_pct": {
+            "title": "No Reaction Pct",
+            "type": "number"
+          },
+          "sentence": {
+            "title": "Sentence",
+            "type": "string"
+          }
+        },
+        "required": [
+          "metric",
+          "break_even",
+          "break_even_text",
+          "sentence",
+          "no_reaction_pct",
+          "changes"
+        ],
+        "title": "WhatIfBreakEvenRow",
+        "type": "object"
+      },
+      "WhatIfCard": {
+        "additionalProperties": false,
+        "properties": {
+          "baseline": {
+            "title": "Baseline",
+            "type": "number"
+          },
+          "baseline_text": {
+            "title": "Baseline Text",
+            "type": "string"
+          },
+          "change": {
+            "title": "Change",
+            "type": "number"
+          },
+          "change_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change Pct"
+          },
+          "change_text": {
+            "title": "Change Text",
+            "type": "string"
+          },
+          "direction": {
+            "enum": [
+              "up",
+              "down",
+              "flat"
+            ],
+            "title": "Direction",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "scenario": {
+            "title": "Scenario",
+            "type": "number"
+          },
+          "sentence": {
+            "title": "Sentence",
+            "type": "string"
+          },
+          "technical_name": {
+            "title": "Technical Name",
+            "type": "string"
+          },
+          "value_text": {
+            "title": "Value Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "technical_name",
+          "baseline",
+          "scenario",
+          "change",
+          "change_pct",
+          "value_text",
+          "baseline_text",
+          "change_text",
+          "direction",
+          "sentence"
+        ],
+        "title": "WhatIfCard",
+        "type": "object"
+      },
+      "WhatIfCompareRow": {
+        "additionalProperties": false,
+        "properties": {
+          "baseline": {
+            "title": "Baseline",
+            "type": "number"
+          },
+          "change_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change Pct"
+          },
+          "is_count": {
+            "title": "Is Count",
+            "type": "boolean"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "scenario": {
+            "title": "Scenario",
+            "type": "number"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "is_count",
+          "baseline",
+          "scenario",
+          "change_pct"
+        ],
+        "title": "WhatIfCompareRow",
+        "type": "object"
+      },
+      "WhatIfEvidence": {
+        "additionalProperties": false,
+        "properties": {
+          "finding": {
+            "title": "Finding",
+            "type": "string"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "used_for": {
+            "title": "Used For",
+            "type": "string"
+          }
+        },
+        "required": [
+          "used_for",
+          "source",
+          "finding",
+          "limit"
+        ],
+        "title": "WhatIfEvidence",
+        "type": "object"
+      },
+      "WhatIfFlowEdge": {
+        "additionalProperties": false,
+        "properties": {
+          "active": {
+            "title": "Active",
+            "type": "boolean"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "target": {
+            "title": "Target",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "target",
+          "active"
+        ],
+        "title": "WhatIfFlowEdge",
+        "type": "object"
+      },
+      "WhatIfFlowNode": {
+        "additionalProperties": false,
+        "properties": {
+          "active": {
+            "title": "Active",
+            "type": "boolean"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "name",
+          "note",
+          "active"
+        ],
+        "title": "WhatIfFlowNode",
+        "type": "object"
+      },
+      "WhatIfGlossaryEntry": {
+        "additionalProperties": false,
+        "properties": {
+          "meaning": {
+            "title": "Meaning",
+            "type": "string"
+          },
+          "term": {
+            "title": "Term",
+            "type": "string"
+          }
+        },
+        "required": [
+          "term",
+          "meaning"
+        ],
+        "title": "WhatIfGlossaryEntry",
+        "type": "object"
+      },
+      "WhatIfMeta": {
+        "additionalProperties": false,
+        "properties": {
+          "api_version": {
+            "title": "Api Version",
+            "type": "string"
+          },
+          "formula_versions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Formula Versions",
+            "type": "object"
+          },
+          "generated_at": {
+            "title": "Generated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "api_version",
+          "generated_at",
+          "formula_versions"
+        ],
+        "title": "WhatIfMeta",
+        "type": "object"
+      },
+      "WhatIfMonthPoint": {
+        "additionalProperties": false,
+        "properties": {
+          "baseline": {
+            "title": "Baseline",
+            "type": "number"
+          },
+          "month": {
+            "title": "Month",
+            "type": "string"
+          },
+          "scenario": {
+            "title": "Scenario",
+            "type": "number"
+          }
+        },
+        "required": [
+          "month",
+          "baseline",
+          "scenario"
+        ],
+        "title": "WhatIfMonthPoint",
+        "type": "object"
+      },
+      "WhatIfPortfolio": {
+        "additionalProperties": false,
+        "properties": {
+          "explanation": {
+            "title": "Explanation",
+            "type": "string"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/WhatIfMeta"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/WhatIfPortfolioRow"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "meta",
+          "title",
+          "explanation",
+          "rows"
+        ],
+        "title": "WhatIfPortfolio",
+        "type": "object"
+      },
+      "WhatIfPortfolioRow": {
+        "additionalProperties": false,
+        "properties": {
+          "base_order_value": {
+            "title": "Base Order Value",
+            "type": "number"
+          },
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "change": {
+            "title": "Change",
+            "type": "number"
+          },
+          "change_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change Pct"
+          },
+          "commission_break_even_text": {
+            "title": "Commission Break Even Text",
+            "type": "string"
+          },
+          "commission_change": {
+            "title": "Commission Change",
+            "type": "number"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "orders": {
+            "title": "Orders",
+            "type": "integer"
+          },
+          "product_id": {
+            "title": "Product Id",
+            "type": "string"
+          },
+          "scen_order_value": {
+            "title": "Scen Order Value",
+            "type": "number"
+          },
+          "sellers": {
+            "title": "Sellers",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "product_id",
+          "label",
+          "category",
+          "orders",
+          "sellers",
+          "base_order_value",
+          "scen_order_value",
+          "change",
+          "change_pct",
+          "commission_change",
+          "commission_break_even_text"
+        ],
+        "title": "WhatIfPortfolioRow",
+        "type": "object"
+      },
+      "WhatIfPreset": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "values": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Values",
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "values"
+        ],
+        "title": "WhatIfPreset",
+        "type": "object"
+      },
+      "WhatIfProduct": {
+        "additionalProperties": false,
+        "properties": {
+          "price_hint": {
+            "title": "Price Hint",
+            "type": "string"
+          },
+          "price_max_pct": {
+            "title": "Price Max Pct",
+            "type": "number"
+          },
+          "price_min_pct": {
+            "title": "Price Min Pct",
+            "type": "number"
+          },
+          "profile": {
+            "$ref": "#/components/schemas/WhatIfProfile"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/WhatIfScope"
+          }
+        },
+        "required": [
+          "scope",
+          "profile",
+          "price_min_pct",
+          "price_max_pct",
+          "price_hint"
+        ],
+        "title": "WhatIfProduct",
+        "type": "object"
+      },
+      "WhatIfProductChoice": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "orders": {
+            "title": "Orders",
+            "type": "integer"
+          },
+          "sellers": {
+            "title": "Sellers",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "category",
+          "orders",
+          "sellers"
+        ],
+        "title": "WhatIfProductChoice",
+        "type": "object"
+      },
+      "WhatIfProfile": {
+        "additionalProperties": false,
+        "properties": {
+          "avg_price": {
+            "title": "Avg Price",
+            "type": "number"
+          },
+          "avg_price_text": {
+            "title": "Avg Price Text",
+            "type": "string"
+          },
+          "first_month": {
+            "title": "First Month",
+            "type": "string"
+          },
+          "freight_share_text": {
+            "title": "Freight Share Text",
+            "type": "string"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/WhatIfProfileHistory"
+            },
+            "title": "History",
+            "type": "array"
+          },
+          "last_month": {
+            "title": "Last Month",
+            "type": "string"
+          },
+          "order_value_text": {
+            "title": "Order Value Text",
+            "type": "string"
+          },
+          "orders": {
+            "title": "Orders",
+            "type": "integer"
+          },
+          "price_max": {
+            "title": "Price Max",
+            "type": "number"
+          },
+          "price_min": {
+            "title": "Price Min",
+            "type": "number"
+          },
+          "price_range_text": {
+            "title": "Price Range Text",
+            "type": "string"
+          },
+          "sellers": {
+            "title": "Sellers",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "orders",
+          "sellers",
+          "first_month",
+          "last_month",
+          "avg_price",
+          "price_min",
+          "price_max",
+          "order_value_text",
+          "avg_price_text",
+          "price_range_text",
+          "freight_share_text",
+          "history"
+        ],
+        "title": "WhatIfProfile",
+        "type": "object"
+      },
+      "WhatIfProfileHistory": {
+        "additionalProperties": false,
+        "properties": {
+          "avg_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Price"
+          },
+          "month": {
+            "title": "Month",
+            "type": "string"
+          },
+          "orders": {
+            "title": "Orders",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "month",
+          "orders",
+          "avg_price"
+        ],
+        "title": "WhatIfProfileHistory",
+        "type": "object"
+      },
+      "WhatIfReconciliation": {
+        "additionalProperties": false,
+        "properties": {
+          "failed": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Failed",
+            "type": "array"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "integer"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "passed",
+          "total",
+          "failed",
+          "text"
+        ],
+        "title": "WhatIfReconciliation",
+        "type": "object"
+      },
+      "WhatIfReference": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "plain": {
+            "title": "Plain",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "number"
+          }
+        },
+        "required": [
+          "name",
+          "value",
+          "plain"
+        ],
+        "title": "WhatIfReference",
+        "type": "object"
+      },
+      "WhatIfReport": {
+        "additionalProperties": false,
+        "properties": {
+          "files": {
+            "items": {
+              "$ref": "#/components/schemas/WhatIfReportFile"
+            },
+            "title": "Files",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/WhatIfMeta"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "meta",
+          "note",
+          "files"
+        ],
+        "title": "WhatIfReport",
+        "type": "object"
+      },
+      "WhatIfReportFile": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "excel",
+              "pdf"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "label",
+          "name",
+          "url"
+        ],
+        "title": "WhatIfReportFile",
+        "type": "object"
+      },
+      "WhatIfRequest": {
+        "additionalProperties": false,
+        "description": "What the owner chose. Ranges match the sliders; anything outside is rejected, not clipped.",
+        "properties": {
+          "commission_pct": {
+            "default": 20.0,
+            "maximum": 30.0,
+            "minimum": 10.0,
+            "title": "Commission Pct",
+            "type": "number"
+          },
+          "discount_pct": {
+            "default": 0.0,
+            "maximum": 30.0,
+            "minimum": 0.0,
+            "title": "Discount Pct",
+            "type": "number"
+          },
+          "elasticity": {
+            "default": 0.0,
+            "maximum": 0.0,
+            "minimum": -4.0,
+            "title": "Elasticity",
+            "type": "number"
+          },
+          "focus": {
+            "default": "business",
+            "enum": [
+              "business",
+              "product"
+            ],
+            "title": "Focus",
+            "type": "string"
+          },
+          "freight_change_pct": {
+            "default": 0.0,
+            "maximum": 50.0,
+            "minimum": -100.0,
+            "title": "Freight Change Pct",
+            "type": "number"
+          },
+          "name": {
+            "default": "Scenario",
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "price_change_pct": {
+            "default": 0.0,
+            "maximum": 50.0,
+            "minimum": -50.0,
+            "title": "Price Change Pct",
+            "type": "number"
+          },
+          "product_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product Id"
+          },
+          "seller_cost_pct": {
+            "default": 72.67,
+            "maximum": 85.0,
+            "minimum": 60.0,
+            "title": "Seller Cost Pct",
+            "type": "number"
+          }
+        },
+        "title": "WhatIfRequest",
+        "type": "object"
+      },
+      "WhatIfResult": {
+        "additionalProperties": false,
+        "properties": {
+          "basis": {
+            "$ref": "#/components/schemas/WhatIfBasis"
+          },
+          "break_even": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WhatIfBreakEven"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cards": {
+            "items": {
+              "$ref": "#/components/schemas/WhatIfCard"
+            },
+            "title": "Cards",
+            "type": "array"
+          },
+          "caveats": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Caveats",
+            "type": "array"
+          },
+          "changes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Changes",
+            "type": "array"
+          },
+          "compare": {
+            "items": {
+              "$ref": "#/components/schemas/WhatIfCompareRow"
+            },
+            "title": "Compare",
+            "type": "array"
+          },
+          "flow_edges": {
+            "items": {
+              "$ref": "#/components/schemas/WhatIfFlowEdge"
+            },
+            "title": "Flow Edges",
+            "type": "array"
+          },
+          "flow_nodes": {
+            "items": {
+              "$ref": "#/components/schemas/WhatIfFlowNode"
+            },
+            "title": "Flow Nodes",
+            "type": "array"
+          },
+          "headline": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Headline",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/WhatIfMeta"
+          },
+          "months": {
+            "items": {
+              "$ref": "#/components/schemas/WhatIfMonthPoint"
+            },
+            "title": "Months",
+            "type": "array"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "period": {
+            "title": "Period",
+            "type": "string"
+          },
+          "reconciliation": {
+            "$ref": "#/components/schemas/WhatIfReconciliation"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/WhatIfScope"
+          },
+          "sellers": {
+            "items": {
+              "$ref": "#/components/schemas/WhatIfSellerBar"
+            },
+            "title": "Sellers",
+            "type": "array"
+          },
+          "trace": {
+            "items": {
+              "$ref": "#/components/schemas/WhatIfTraceStage"
+            },
+            "title": "Trace",
+            "type": "array"
+          }
+        },
+        "required": [
+          "meta",
+          "name",
+          "scope",
+          "period",
+          "changes",
+          "headline",
+          "basis",
+          "reconciliation",
+          "cards",
+          "compare",
+          "flow_nodes",
+          "flow_edges",
+          "sellers",
+          "months",
+          "break_even",
+          "trace",
+          "caveats"
+        ],
+        "title": "WhatIfResult",
+        "type": "object"
+      },
+      "WhatIfScope": {
+        "additionalProperties": false,
+        "properties": {
+          "focus": {
+            "enum": [
+              "business",
+              "product"
+            ],
+            "title": "Focus",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "orders_in_scope": {
+            "title": "Orders In Scope",
+            "type": "integer"
+          },
+          "orders_total": {
+            "title": "Orders Total",
+            "type": "integer"
+          },
+          "scope_text": {
+            "title": "Scope Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "focus",
+          "label",
+          "orders_in_scope",
+          "orders_total",
+          "scope_text"
+        ],
+        "title": "WhatIfScope",
+        "type": "object"
+      },
+      "WhatIfSellerBar": {
+        "additionalProperties": false,
+        "properties": {
+          "base_payout": {
+            "title": "Base Payout",
+            "type": "number"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "scen_payout": {
+            "title": "Scen Payout",
+            "type": "number"
+          }
+        },
+        "required": [
+          "label",
+          "base_payout",
+          "scen_payout"
+        ],
+        "title": "WhatIfSellerBar",
+        "type": "object"
+      },
+      "WhatIfSensitivity": {
+        "additionalProperties": false,
+        "properties": {
+          "assumed": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assumed"
+          },
+          "grid": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Grid",
+            "type": "array"
+          },
+          "series": {
+            "items": {
+              "$ref": "#/components/schemas/WhatIfSeries"
+            },
+            "title": "Series",
+            "type": "array"
+          }
+        },
+        "required": [
+          "grid",
+          "series",
+          "assumed"
+        ],
+        "title": "WhatIfSensitivity",
+        "type": "object"
+      },
+      "WhatIfSeries": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "values": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Values",
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "values"
+        ],
+        "title": "WhatIfSeries",
+        "type": "object"
+      },
+      "WhatIfSetup": {
+        "additionalProperties": false,
+        "properties": {
+          "assumptions": {
+            "items": {
+              "$ref": "#/components/schemas/WhatIfAssumption"
+            },
+            "title": "Assumptions",
+            "type": "array"
+          },
+          "default_product_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Default Product Id"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/WhatIfEvidence"
+            },
+            "title": "Evidence",
+            "type": "array"
+          },
+          "glossary": {
+            "items": {
+              "$ref": "#/components/schemas/WhatIfGlossaryEntry"
+            },
+            "title": "Glossary",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/WhatIfMeta"
+          },
+          "presets": {
+            "items": {
+              "$ref": "#/components/schemas/WhatIfPreset"
+            },
+            "title": "Presets",
+            "type": "array"
+          },
+          "products": {
+            "items": {
+              "$ref": "#/components/schemas/WhatIfProductChoice"
+            },
+            "title": "Products",
+            "type": "array"
+          },
+          "references": {
+            "items": {
+              "$ref": "#/components/schemas/WhatIfReference"
+            },
+            "title": "References",
+            "type": "array"
+          },
+          "sliders": {
+            "items": {
+              "$ref": "#/components/schemas/WhatIfSlider"
+            },
+            "title": "Sliders",
+            "type": "array"
+          }
+        },
+        "required": [
+          "meta",
+          "sliders",
+          "presets",
+          "products",
+          "default_product_id",
+          "assumptions",
+          "evidence",
+          "references",
+          "glossary"
+        ],
+        "title": "WhatIfSetup",
+        "type": "object"
+      },
+      "WhatIfSlider": {
+        "additionalProperties": false,
+        "properties": {
+          "default": {
+            "title": "Default",
+            "type": "number"
+          },
+          "group": {
+            "enum": [
+              "decision",
+              "assumption"
+            ],
+            "title": "Group",
+            "type": "string"
+          },
+          "help": {
+            "title": "Help",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "max": {
+            "title": "Max",
+            "type": "number"
+          },
+          "min": {
+            "title": "Min",
+            "type": "number"
+          },
+          "step": {
+            "title": "Step",
+            "type": "number"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "help",
+          "unit",
+          "min",
+          "max",
+          "step",
+          "default",
+          "group"
+        ],
+        "title": "WhatIfSlider",
+        "type": "object"
+      },
+      "WhatIfTraceStage": {
+        "additionalProperties": false,
+        "properties": {
+          "stage": {
+            "title": "Stage",
+            "type": "string"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/WhatIfTraceStep"
+            },
+            "title": "Steps",
+            "type": "array"
+          }
+        },
+        "required": [
+          "stage",
+          "steps"
+        ],
+        "title": "WhatIfTraceStage",
+        "type": "object"
+      },
+      "WhatIfTraceStep": {
+        "additionalProperties": false,
+        "properties": {
+          "baseline": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline"
+          },
+          "change": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change"
+          },
+          "fields": {
+            "title": "Fields",
+            "type": "string"
+          },
+          "formula": {
+            "title": "Formula",
+            "type": "string"
+          },
+          "item": {
+            "title": "Item",
+            "type": "string"
+          },
+          "scenario": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scenario"
+          }
+        },
+        "required": [
+          "item",
+          "baseline",
+          "scenario",
+          "change",
+          "formula",
+          "fields"
+        ],
+        "title": "WhatIfTraceStep",
+        "type": "object"
+      },
       "Window": {
         "additionalProperties": false,
         "properties": {
@@ -1688,15 +6899,897 @@
         ],
         "title": "Window",
         "type": "object"
+      },
+      "YearRow": {
+        "additionalProperties": false,
+        "description": "One month or quarter of the later year set against the same one a year earlier.",
+        "properties": {
+          "cells": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Compare"
+            },
+            "title": "Cells",
+            "type": "object"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "cells"
+        ],
+        "title": "YearRow",
+        "type": "object"
+      },
+      "YearTotal": {
+        "additionalProperties": false,
+        "description": "One calendar year of the reliable window, every KPI over the months the window holds for it.",
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "values": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/YearValue"
+            },
+            "title": "Values",
+            "type": "object"
+          },
+          "year": {
+            "title": "Year",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "year",
+          "label",
+          "values"
+        ],
+        "title": "YearTotal",
+        "type": "object"
+      },
+      "YearValue": {
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "value",
+          "text"
+        ],
+        "title": "YearValue",
+        "type": "object"
+      },
+      "Years": {
+        "additionalProperties": false,
+        "description": "The business year on year, on the months both years have. Evidence: Empirically validated.",
+        "properties": {
+          "basis": {
+            "title": "Basis",
+            "type": "string"
+          },
+          "early": {
+            "title": "Early",
+            "type": "integer"
+          },
+          "evidence": {
+            "title": "Evidence",
+            "type": "string"
+          },
+          "kpis": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Compare"
+            },
+            "title": "Kpis",
+            "type": "object"
+          },
+          "late": {
+            "title": "Late",
+            "type": "integer"
+          },
+          "months": {
+            "items": {
+              "$ref": "#/components/schemas/YearRow"
+            },
+            "title": "Months",
+            "type": "array"
+          },
+          "quarters": {
+            "items": {
+              "$ref": "#/components/schemas/YearRow"
+            },
+            "title": "Quarters",
+            "type": "array"
+          },
+          "totals": {
+            "items": {
+              "$ref": "#/components/schemas/YearTotal"
+            },
+            "title": "Totals",
+            "type": "array"
+          },
+          "verdict": {
+            "items": {
+              "$ref": "#/components/schemas/VerdictLine"
+            },
+            "title": "Verdict",
+            "type": "array"
+          }
+        },
+        "required": [
+          "early",
+          "late",
+          "basis",
+          "evidence",
+          "totals",
+          "kpis",
+          "months",
+          "quarters",
+          "verdict"
+        ],
+        "title": "Years",
+        "type": "object"
       }
     }
   },
   "info": {
     "title": "BizTwin API",
-    "version": "api-1.1"
+    "version": "api-1.2"
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/ask": {
+      "get": {
+        "operationId": "ask_catalog_api_ask_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AskCatalog"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Ask Catalog",
+        "tags": [
+          "ask"
+        ]
+      },
+      "post": {
+        "operationId": "ask_question_api_ask_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AskRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AskAnswer"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "Unknown question"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Failed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Still preparing"
+          }
+        },
+        "summary": "Ask Question",
+        "tags": [
+          "ask"
+        ]
+      }
+    },
+    "/api/components": {
+      "get": {
+        "operationId": "components_api_components_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Components"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Preparation failed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Still preparing"
+          }
+        },
+        "summary": "Components",
+        "tags": [
+          "components"
+        ]
+      }
+    },
+    "/api/dynamic/advice": {
+      "post": {
+        "operationId": "dynamic_advice_api_dynamic_advice_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdviceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdviceResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Failed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Still preparing"
+          }
+        },
+        "summary": "Dynamic Advice",
+        "tags": [
+          "dynamic"
+        ]
+      }
+    },
+    "/api/dynamic/compare": {
+      "post": {
+        "operationId": "dynamic_compare_api_dynamic_compare_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompareRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompareResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Failed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Still preparing"
+          }
+        },
+        "summary": "Dynamic Compare",
+        "tags": [
+          "dynamic"
+        ]
+      }
+    },
+    "/api/dynamic/experts": {
+      "post": {
+        "operationId": "dynamic_experts_api_dynamic_experts_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExpertsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExpertsResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Failed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Still preparing"
+          }
+        },
+        "summary": "Dynamic Experts",
+        "tags": [
+          "dynamic"
+        ]
+      }
+    },
+    "/api/dynamic/impact": {
+      "post": {
+        "operationId": "dynamic_impact_api_dynamic_impact_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImpactRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImpactResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Failed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Still preparing"
+          }
+        },
+        "summary": "Dynamic Impact",
+        "tags": [
+          "dynamic"
+        ]
+      }
+    },
+    "/api/dynamic/robust": {
+      "post": {
+        "operationId": "dynamic_robust_api_dynamic_robust_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdviceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RobustResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Failed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Still preparing"
+          }
+        },
+        "summary": "Dynamic Robust",
+        "tags": [
+          "dynamic"
+        ]
+      }
+    },
+    "/api/dynamic/run": {
+      "post": {
+        "operationId": "dynamic_run_api_dynamic_run_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DynamicRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DynamicResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Failed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Still preparing"
+          }
+        },
+        "summary": "Dynamic Run",
+        "tags": [
+          "dynamic"
+        ]
+      }
+    },
+    "/api/dynamic/setup": {
+      "get": {
+        "operationId": "dynamic_setup_api_dynamic_setup_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DynSetup"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Failed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Still preparing"
+          }
+        },
+        "summary": "Dynamic Setup",
+        "tags": [
+          "dynamic"
+        ]
+      }
+    },
+    "/api/optimization/late": {
+      "get": {
+        "operationId": "optimization_late_api_optimization_late_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActionsSetup"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Failed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Still preparing"
+          }
+        },
+        "summary": "Optimization Late",
+        "tags": [
+          "optimization"
+        ]
+      }
+    },
+    "/api/optimization/late-scenario": {
+      "post": {
+        "operationId": "optimization_late_scenario_api_optimization_late_scenario_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActionsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActionsResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Failed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Still preparing"
+          }
+        },
+        "summary": "Optimization Late Scenario",
+        "tags": [
+          "optimization"
+        ]
+      }
+    },
+    "/api/optimization/pricing": {
+      "get": {
+        "operationId": "optimization_pricing_api_optimization_pricing_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PricingSetup"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Failed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Still preparing"
+          }
+        },
+        "summary": "Optimization Pricing",
+        "tags": [
+          "optimization"
+        ]
+      }
+    },
+    "/api/optimization/pricing-check": {
+      "post": {
+        "operationId": "optimization_pricing_check_api_optimization_pricing_check_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PricingRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PricingIdea"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Failed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Still preparing"
+          }
+        },
+        "summary": "Optimization Pricing Check",
+        "tags": [
+          "optimization"
+        ]
+      }
+    },
     "/api/overview": {
       "get": {
         "operationId": "overview_api_overview_get",
@@ -1779,6 +7872,149 @@
         ]
       }
     },
+    "/api/predictive": {
+      "get": {
+        "operationId": "predictive_api_predictive_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Predictive"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Preparation failed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Still preparing"
+          }
+        },
+        "summary": "Predictive",
+        "tags": [
+          "predictive"
+        ]
+      }
+    },
+    "/api/predictive/late": {
+      "get": {
+        "operationId": "predictive_late_api_predictive_late_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Late"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Failed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Still preparing"
+          }
+        },
+        "summary": "Predictive Late",
+        "tags": [
+          "predictive"
+        ]
+      }
+    },
+    "/api/predictive/late-check": {
+      "post": {
+        "operationId": "predictive_late_check_api_predictive_late_check_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LateCheckRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LateCheckResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Failed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Still preparing"
+          }
+        },
+        "summary": "Predictive Late Check",
+        "tags": [
+          "predictive"
+        ]
+      }
+    },
     "/api/status": {
       "get": {
         "operationId": "status_api_status_get",
@@ -1797,6 +8033,332 @@
         "summary": "Status",
         "tags": [
           "system"
+        ]
+      }
+    },
+    "/api/whatif/portfolio": {
+      "post": {
+        "operationId": "whatif_portfolio_api_whatif_portfolio_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WhatIfRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WhatIfPortfolio"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Failed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Still preparing"
+          }
+        },
+        "summary": "Whatif Portfolio",
+        "tags": [
+          "what-if"
+        ]
+      }
+    },
+    "/api/whatif/product/{product_id}": {
+      "get": {
+        "operationId": "whatif_product_api_whatif_product__product_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "product_id",
+            "required": true,
+            "schema": {
+              "title": "Product Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WhatIfProduct"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Failed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Still preparing"
+          }
+        },
+        "summary": "Whatif Product",
+        "tags": [
+          "what-if"
+        ]
+      }
+    },
+    "/api/whatif/report": {
+      "post": {
+        "operationId": "whatif_report_api_whatif_report_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WhatIfRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WhatIfReport"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Failed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Still preparing"
+          }
+        },
+        "summary": "Whatif Report",
+        "tags": [
+          "what-if"
+        ]
+      }
+    },
+    "/api/whatif/report/{name}": {
+      "get": {
+        "operationId": "whatif_report_file_api_whatif_report__name__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Whatif Report File",
+        "tags": [
+          "what-if"
+        ]
+      }
+    },
+    "/api/whatif/run": {
+      "post": {
+        "operationId": "whatif_run_api_whatif_run_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WhatIfRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WhatIfResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Failed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Still preparing"
+          }
+        },
+        "summary": "Whatif Run",
+        "tags": [
+          "what-if"
+        ]
+      }
+    },
+    "/api/whatif/setup": {
+      "get": {
+        "operationId": "whatif_setup_api_whatif_setup_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WhatIfSetup"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Failed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Still preparing"
+          }
+        },
+        "summary": "Whatif Setup",
+        "tags": [
+          "what-if"
         ]
       }
     }

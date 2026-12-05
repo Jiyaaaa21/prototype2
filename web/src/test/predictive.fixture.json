@@ -1,0 +1,315 @@
+{
+  "meta": {
+    "api_version": "api-1.2",
+    "generated_at": "2026-12-05T09:48:06+00:00",
+    "window": {
+      "start": "2017-01",
+      "end": "2018-08"
+    },
+    "formula_versions": {
+      "kpi": "kpi-1.3",
+      "outlook": "outlook-1.0"
+    },
+    "dataset_fingerprint": "front-end-fixture"
+  },
+  "orders": {
+    "status": "beats_naive",
+    "evidence": "Model-based estimate",
+    "headline": [
+      "About 6,324 orders are expected in September 2018, most likely between 5,975 and 7,726.",
+      "This uses the \"average of the last three months\" method. Tested on 11 past months, it was off by 9.6% on average, against 12.5% for simply guessing \"same as last month\"."
+    ],
+    "how": "To test each method, we pretended to stand at the end of each month before October 2017 through August 2018, used only the months up to then to guess the next one, and compared with what really happened. That gives 11 tests. The likely range is what the real number did in those tests, leaving out the single best and worst; 9 of the 11 months fell inside it.",
+    "rows": [
+      {
+        "month": "2017-01",
+        "kind": "history",
+        "actual": 800.0,
+        "forecast": null,
+        "low": null,
+        "high": null
+      },
+      {
+        "month": "2017-02",
+        "kind": "history",
+        "actual": 1780.0,
+        "forecast": null,
+        "low": null,
+        "high": null
+      },
+      {
+        "month": "2017-03",
+        "kind": "history",
+        "actual": 2682.0,
+        "forecast": null,
+        "low": null,
+        "high": null
+      },
+      {
+        "month": "2017-04",
+        "kind": "history",
+        "actual": 2404.0,
+        "forecast": null,
+        "low": null,
+        "high": null
+      },
+      {
+        "month": "2017-05",
+        "kind": "history",
+        "actual": 3700.0,
+        "forecast": null,
+        "low": null,
+        "high": null
+      },
+      {
+        "month": "2017-06",
+        "kind": "history",
+        "actual": 3245.0,
+        "forecast": null,
+        "low": null,
+        "high": null
+      },
+      {
+        "month": "2017-07",
+        "kind": "history",
+        "actual": 4026.0,
+        "forecast": null,
+        "low": null,
+        "high": null
+      },
+      {
+        "month": "2017-08",
+        "kind": "history",
+        "actual": 4331.0,
+        "forecast": null,
+        "low": null,
+        "high": null
+      },
+      {
+        "month": "2017-09",
+        "kind": "history",
+        "actual": 4285.0,
+        "forecast": null,
+        "low": null,
+        "high": null
+      },
+      {
+        "month": "2017-10",
+        "kind": "test",
+        "actual": 4631.0,
+        "forecast": 4214.0,
+        "low": 3981.353621302367,
+        "high": 5148.739242492156
+      },
+      {
+        "month": "2017-11",
+        "kind": "test",
+        "actual": 7544.0,
+        "forecast": 4415.666666666667,
+        "low": 4171.886681015066,
+        "high": 5395.139119229047
+      },
+      {
+        "month": "2017-12",
+        "kind": "test",
+        "actual": 5673.0,
+        "forecast": 5486.666666666667,
+        "low": 5183.758946894239,
+        "high": 6703.705737337518
+      },
+      {
+        "month": "2018-01",
+        "kind": "test",
+        "actual": 7269.0,
+        "forecast": 5949.333333333333,
+        "low": 5620.882726863206,
+        "high": 7269.000000000001
+      },
+      {
+        "month": "2018-02",
+        "kind": "test",
+        "actual": 6728.0,
+        "forecast": 6828.666666666667,
+        "low": 6451.669853346013,
+        "high": 8343.384917077545
+      },
+      {
+        "month": "2018-03",
+        "kind": "test",
+        "actual": 7211.0,
+        "forecast": 6556.666666666667,
+        "low": 6194.686420741778,
+        "high": 8011.050537875393
+      },
+      {
+        "month": "2018-04",
+        "kind": "test",
+        "actual": 6939.0,
+        "forecast": 7069.333333333333,
+        "low": 6679.049802292406,
+        "high": 8637.435679067683
+      },
+      {
+        "month": "2018-05",
+        "kind": "test",
+        "actual": 6873.0,
+        "forecast": 6959.333333333333,
+        "low": 6575.122678812752,
+        "high": 8503.035746302108
+      },
+      {
+        "month": "2018-06",
+        "kind": "test",
+        "actual": 6167.0,
+        "forecast": 7007.666666666667,
+        "low": 6620.787627008359,
+        "high": 8562.090262214255
+      },
+      {
+        "month": "2018-07",
+        "kind": "test",
+        "actual": 6292.0,
+        "forecast": 6659.666666666667,
+        "low": 6292.0,
+        "high": 8136.897747646796
+      },
+      {
+        "month": "2018-08",
+        "kind": "test",
+        "actual": 6512.0,
+        "forecast": 6444.0,
+        "low": 6088.239851844436,
+        "high": 7873.392424921561
+      },
+      {
+        "month": "2018-09",
+        "kind": "outlook",
+        "actual": null,
+        "forecast": 6323.666666666667,
+        "low": 5974.54987737124,
+        "high": 7726.3670439264915
+      }
+    ],
+    "methods": [
+      {
+        "id": "last",
+        "label": "Same as last month",
+        "plain": "Assumes next month will look like the latest month.",
+        "avg_miss": "12.5%",
+        "avg_miss_value": 0.12495838915007482,
+        "avg_miss_orders": "831 orders",
+        "lean": "tends to guess 202 too low",
+        "worst": "39% off in November 2017",
+        "recent_miss": "4.7%",
+        "recent_miss_value": 0.04731885097983777,
+        "chosen": false
+      },
+      {
+        "id": "avg3",
+        "label": "Average of the last three months",
+        "plain": "Smooths out one-off ups and downs by averaging the latest three months.",
+        "avg_miss": "9.6%",
+        "avg_miss_value": 0.09648700335889672,
+        "avg_miss_orders": "664 orders",
+        "lean": "tends to guess 386 too low",
+        "worst": "41% off in November 2017",
+        "recent_miss": "5.5%",
+        "recent_miss_value": 0.05454635994586135,
+        "chosen": true
+      },
+      {
+        "id": "trend",
+        "label": "Last month plus the usual monthly change",
+        "plain": "Carries on the typical month-to-month change seen so far.",
+        "avg_miss": "13.8%",
+        "avg_miss_value": 0.13767251082179313,
+        "avg_miss_orders": "904 orders",
+        "lean": "tends to guess 238 too high",
+        "worst": "45% off in December 2017",
+        "recent_miss": "6.6%",
+        "recent_miss_value": 0.0662488459940485,
+        "chosen": false
+      }
+    ],
+    "recent_note": "In the most recent 6 months the chosen method was off by 5.5% on average, against 4.7% for guessing same as last month. The earlier tests include a period of fast growth, which is harder to predict.",
+    "caveats": [
+      "It counts orders placed, the same as the Overview, including orders that were later canceled.",
+      "It looks only at past order counts. It does not know about holidays, promotions, price changes or anything you plan to do.",
+      "There are only 20 months of history, so it cannot learn seasons. The biggest miss in the tests was November 2017, when the forecast was 41% off the real number and orders came in higher than forecast.",
+      "Three simple methods were compared on the same tests, so the winner's real error is probably a little higher than shown.",
+      "The data ends in August 2018, so the forecast for September 2018 cannot be checked against what actually happened."
+    ]
+  },
+  "guide": {
+    "intro": "This page looks ahead. A prediction is shown only after the method behind it has been tested on past months it had not seen, and the test results are shown next to the prediction so you can judge how far to trust it.",
+    "glossary": [
+      {
+        "term": "Test on past months (backtest)",
+        "meaning": "To check a method, we pretend to stand at the end of each past month, use only what was known then to guess the next month, and compare with what really happened."
+      },
+      {
+        "term": "Average miss",
+        "meaning": "How far off the guesses were in those tests, as a share of the real number, averaged over all tests. Lower is better."
+      },
+      {
+        "term": "Likely range",
+        "meaning": "The span the real number fell in during the tests, leaving out the single best and worst miss. It is a guide, not a guarantee."
+      },
+      {
+        "term": "Lean",
+        "meaning": "Whether a method tends to guess too high or too low, and by how many orders on average."
+      },
+      {
+        "term": "Late delivery",
+        "meaning": "An order that arrived more than 3 days after the date promised to the customer."
+      },
+      {
+        "term": "Risk group",
+        "meaning": "Orders are sorted from lowest to highest risk of arriving late and split into four groups. The page shows how many in each group really were late, in months the model had never seen."
+      },
+      {
+        "term": "Rated riskier",
+        "meaning": "Take one order that was late and one that was on time at random. This is how often the model gave the late one the higher risk. 50% is no better than guessing; 100% would be perfect."
+      },
+      {
+        "term": "Route table",
+        "meaning": "The simple comparison: how often orders from each seller state to each customer state were late in the past."
+      },
+      {
+        "term": "Same as last month",
+        "meaning": "The simplest possible guess. A method is only worth using if it does better than this."
+      }
+    ],
+    "explain": {
+      "Empirically validated": "Counted directly from your real orders, so it is a fact about the past, not an estimate.",
+      "Model-based estimate": "Worked out with a statistical method from your real orders. It is a careful estimate, so treat it as a guide rather than an exact fact.",
+      "Assumption-based simulation": "Not measured. It depends on a guess about how customers react, so use it to explore, not to predict.",
+      "Insufficient evidence": "The data does not hold enough to say. The page tells you so instead of guessing.",
+      "High": "Accounts for a large part of the movement. Worth your attention first.",
+      "Medium": "Accounts for a moderate part of the movement.",
+      "Low": "Accounts for only a small part of the movement.",
+      "No measurable effect": "Your data cannot tell its effect apart from no effect at all, so do not count on it.",
+      "Deteriorating": "Getting worse than before, by more than normal ups and downs.",
+      "Needs attention": "Worth a closer look, but not clearly getting worse.",
+      "Improving": "Getting better than before, by more than normal ups and downs.",
+      "Structural": "A lasting feature of how the business is built, not a recent change.",
+      "Recommended": "The data supports doing this.",
+      "Recommended with conditions": "The data supports this only if the stated condition holds. Check it first.",
+      "Requires further testing": "Try this on a small scale first. The data cannot say how it would turn out.",
+      "Inconclusive due to insufficient evidence": "The data is not enough to recommend for or against.",
+      "Not recommended": "The data points against doing this.",
+      "Directly measurable": "Taken straight from a field in your data.",
+      "Calculated from available fields": "Worked out by combining fields that are in your data.",
+      "Proxy-based": "Your data has no exact figure, so a close stand-in is used.",
+      "Requires additional assumptions": "Can only be worked out by adding assumptions that the data does not support.",
+      "Unavailable": "Your data does not contain what is needed to measure this.",
+      "Identity (true by definition)": "Always true, because one is built from the other (for example sales are orders times order value).",
+      "Association in observed history": "The two moved together in the past. That does not prove one causes the other.",
+      "Not testable with this data": "A link that makes sense, but your data cannot confirm or deny it.",
+      "Assumption": "A link we assume, with no measurement behind it.",
+      "Performing Well": "Nothing is falling by more than normal ups and downs.",
+      "Needs Attention": "At least one important number has dropped by more than normal ups and downs. See the reasons below.",
+      "At Risk": "Sales have fallen sharply. Look at the reasons below first."
+    }
+  }
+}

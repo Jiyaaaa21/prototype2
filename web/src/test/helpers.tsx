@@ -32,3 +32,39 @@ export function renderApp(ui: ReactElement, route = "/") {
     </QueryClientProvider>,
   );
 }
+
+/** Replace fetch with handlers keyed "METHOD /path". Every call is recorded; an unexpected one fails loudly. */
+export function mockRoutes(handlers: Record<string, (body?: unknown) => Response | Promise<Response>>) {
+  const calls: Array<{ method: string; path: string; body?: unknown }> = [];
+  vi.stubGlobal("fetch", vi.fn(async (url: string, init?: RequestInit) => {
+    const method = init?.method ?? "GET";
+    const body = init?.body ? JSON.parse(String(init.body)) : undefined;
+    calls.push({ method, path: url, body });
+    const h = handlers[`${method} ${url}`];
+    if (!h) throw new Error(`unexpected request ${method} ${url}`);
+    return h(body);
+  }));
+  return calls;
+}
+
+/** The paragraph is shown one sentence per line, so check each sentence (the words themselves are unchanged). */
+export const SENTENCE_SPLIT = /(?<=[.!?])\s+(?=[A-Z0-9])/;
+export const sentencesOf = (text: string) => text.split(SENTENCE_SPLIT);
+export function expectSentences(scope: { getByText: (t: string) => HTMLElement }, text: string, visible = false) {
+  for (const s of sentencesOf(text)) {
+    const el = scope.getByText(s);
+    expect(el).toBeInTheDocument();
+    if (visible) expect(el).toBeVisible();
+  }
+}
+
+/** Replace fetch with GET responses by path. Each path's responders are consumed in turn and the last repeats; any other path fails (500). */
+export function mockApi(routes: Record<string, Array<() => Promise<Response> | Response>>) {
+  const seen: Record<string, number> = {};
+  vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+    const list = routes[url];
+    if (!list) return jsonResponse(status("failed", "not mocked"), 500);
+    const i = (seen[url] = (seen[url] ?? -1) + 1);
+    return list[Math.min(i, list.length - 1)]();
+  }));
+}

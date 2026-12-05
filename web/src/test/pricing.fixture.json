@@ -1,0 +1,147 @@
+{
+  "meta": {
+    "api_version": "api-1.2",
+    "generated_at": "2026-12-05T09:48:25+00:00",
+    "window": {
+      "start": "2016-09-04",
+      "end": "2018-10-17"
+    },
+    "formula_versions": {
+      "pricing": "pricing-1.0"
+    },
+    "dataset_fingerprint": "live"
+  },
+  "evidence": "Assumption-based simulation",
+  "headline": [
+    "4 pricing ideas were tested on all 99,441 orders from Sep 2016 to Oct 2018. The result that decides each idea is the commission the marketplace keeps.",
+    "Your data cannot tell how strongly customers react to price. So each idea is judged at the two published average reactions (-1.76 and -2.62), and the break-even shows how strong the reaction would have to be for the idea to pay off.",
+    "3 pay off at both reactions, 1 lose at both, and 0 depend on the reaction."
+  ],
+  "ideas": [
+    {
+      "id": "price_up_10",
+      "label": "Raise prices by 10%",
+      "changes": "raise prices by 10%",
+      "verdict": "loses",
+      "verdict_text": "The marketplace keeps less commission than today at both published average reactions (-1.76 and -2.62).",
+      "break_even_text": "-1.16",
+      "break_even_sentence": "Commission the marketplace keeps stays at or above today's level if customers react less strongly than -1.16; a stronger reaction pushes it below.",
+      "references": [
+        {
+          "reference": "Tellis 1988 average (-1.76)",
+          "commission": "-4.8%",
+          "orders": "-13.5%",
+          "sellers": "-4.8%"
+        },
+        {
+          "reference": "Bijmolt et al. 2005 average (-2.62)",
+          "commission": "-11.3%",
+          "orders": "-19.4%",
+          "sellers": "-11.3%"
+        }
+      ],
+      "notes": [
+        "Sellers would receive less than today at both published average reactions.",
+        "There would be fewer orders than today at both published average reactions."
+      ]
+    },
+    {
+      "id": "promo_15",
+      "label": "Run a 15% discount",
+      "changes": "give a 15% discount",
+      "verdict": "pays_off",
+      "verdict_text": "The marketplace keeps at least as much commission as today at both published average reactions (-1.76 and -2.62).",
+      "break_even_text": "-1.18",
+      "break_even_sentence": "Commission the marketplace keeps rises above today's level only if customers react more strongly than -1.18.",
+      "references": [
+        {
+          "reference": "Tellis 1988 average (-1.76)",
+          "commission": "+8.3%",
+          "orders": "+27.4%",
+          "sellers": "+8.3%"
+        },
+        {
+          "reference": "Bijmolt et al. 2005 average (-2.62)",
+          "commission": "+21.9%",
+          "orders": "+43.5%",
+          "sellers": "+21.9%"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "freight_half",
+      "label": "Cut delivery charges by half",
+      "changes": "cut the delivery charge by 50%",
+      "verdict": "pays_off",
+      "verdict_text": "The marketplace keeps at least as much commission as today at both published average reactions (-1.76 and -2.62).",
+      "break_even_text": "0.00",
+      "break_even_sentence": "Commission the marketplace keeps rises above today's level only if customers react more strongly than 0.00.",
+      "references": [
+        {
+          "reference": "Tellis 1988 average (-1.76)",
+          "commission": "+13.9%",
+          "orders": "+13.9%",
+          "sellers": "+13.9%"
+        },
+        {
+          "reference": "Bijmolt et al. 2005 average (-2.62)",
+          "commission": "+21.3%",
+          "orders": "+21.3%",
+          "sellers": "+21.3%"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "combined",
+      "label": "Combined: prices +5%, discount 5%, delivery charge -10%",
+      "changes": "raise prices by 5%, give a 5% discount, cut the delivery charge by 10%",
+      "verdict": "pays_off",
+      "verdict_text": "The marketplace keeps at least as much commission as today at both published average reactions (-1.76 and -2.62).",
+      "break_even_text": "-0.15",
+      "break_even_sentence": "Commission the marketplace keeps rises above today's level only if customers react more strongly than -0.15.",
+      "references": [
+        {
+          "reference": "Tellis 1988 average (-1.76)",
+          "commission": "+2.7%",
+          "orders": "+2.9%",
+          "sellers": "+2.7%"
+        },
+        {
+          "reference": "Bijmolt et al. 2005 average (-2.62)",
+          "commission": "+4.2%",
+          "orders": "+4.4%",
+          "sellers": "+4.2%"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "bounds": {
+    "price_change_pct": {
+      "label": "Change the price",
+      "min": -30.0,
+      "max": 30.0,
+      "step": 0.5
+    },
+    "discount_pct": {
+      "label": "Give a discount",
+      "min": 0.0,
+      "max": 30.0,
+      "step": 0.5
+    },
+    "freight_change_pct": {
+      "label": "Change the delivery charge",
+      "min": -100.0,
+      "max": 50.0,
+      "step": 1.0
+    }
+  },
+  "caveats": [
+    "One customer reaction is applied to price, discount and delivery charge together, so the response to a short promotion is probably understated.",
+    "The published averages come from studies of many brands, not from your customers.",
+    "This is an estimate for a past period, not a forecast. Delivery times and reviews are not changed by these ideas.",
+    "The page does not pick a winner: it shows which ideas are worth a closer look in the What-If page."
+  ]
+}

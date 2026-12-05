@@ -141,7 +141,7 @@ def test_not_assessed_when_no_sales_comparison_exists():
 def test_main_positive_and_concern_use_the_largest_multiple_of_threshold():
     h = assess_health(make_kpis(gmv=(-0.10, 0.0), orders=(-0.06, 0.0), on_time_rate=(0.03, 0.0), satisfaction=(0.15, 0.0)))
     assert h["main_concern"]["kpi"] == "gmv" and h["main_concern"]["multiple_of_threshold"] == pytest.approx(2.0)
-    assert h["main_positive"]["kpi"] == "on_time_rate" and h["main_positive"]["change_text"] == "+3.0 pp"      # 3x beats 1.5x
+    assert h["main_positive"]["kpi"] == "on_time_rate" and h["main_positive"]["change_text"] == "+3.0 points"      # 3x beats 1.5x
     tie = assess_health(make_kpis(gmv=(-0.10, 0.0), orders=(-0.10, 0.0)))
     assert tie["main_concern"]["kpi"] == "gmv"                                                                  # ties go to the fixed KPI order
 
@@ -199,7 +199,7 @@ def test_insight_text_carries_computed_numbers_and_follows_the_inputs():
     k = make_kpis(on_time_rate=(0.063, -0.02))
     text = lambda **kw: [i for i in build_insights(k, assess_health(k), drivers_stub(**kw), lateness_stub()) if i["kpi"] == "on_time_rate"][0]
     i = text()
-    assert "+6.3 pp" in i["happened"] and "-2.0 pp" in i["happened"] and "2.4%" in i["happened"] and "8.2%" in i["happened"]
+    assert "+6.3 points" in i["happened"] and "-2.0 points" in i["happened"] and "2.4%" in i["happened"] and "8.2%" in i["happened"]
     assert "2.3 out of 5" in i["matters"] and "1.7" in i["matters"] and "4.3" in i["matters"]
     none = [x for x in build_insights(k, assess_health(k), drivers_stub(), None) if x["kpi"] == "on_time_rate"][0]
     assert "days late were" not in none["happened"]                              # no lateness numbers without lateness data
@@ -360,3 +360,14 @@ def test_real_assessment_matches_the_engine_and_the_agreed_rules(real):
 def test_real_assessment_is_deterministic_and_does_not_change_its_inputs(real):
     again = assess(real["kpis"], real["drivers"], real["lateness"])
     assert again == real["assessment"]
+
+
+
+@pytest.mark.needs_data
+def test_real_insights_carry_a_one_line_summary_from_their_own_numbers(real):
+    by = {i["id"]: i for i in real["assessment"]["insights"]}
+    assert by["sales_and_orders_deteriorating"]["summary"] == "Total sales (GMV) -12.1% against the previous 3 months · Orders -9.8%"
+    assert by["cancellation_rate_deteriorating"]["summary"] == "Cancellation rate +0.4 points against the previous 3 months"
+    assert by["first_time_dependence"]["summary"] == "Repeat customers place 3.4% of orders"
+    for i in real["assessment"]["insights"]:
+        assert i["summary"] and "\n" not in i["summary"] and len(i["summary"]) < 100 and i["summary"] != i["happened"]

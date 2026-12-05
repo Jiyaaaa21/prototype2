@@ -2,7 +2,7 @@
 Data pipeline: load the Olist CSVs and build the monthly component states.
 
 Moved verbatim from scripts/test_monthly_state_alignment_integration.py so that
-production code (app.py) no longer imports from a test script. No logic changed.
+production code no longer imports from a test script. No logic changed.
 """
 import pandas as pd
 
