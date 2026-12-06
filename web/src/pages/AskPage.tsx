@@ -64,7 +64,7 @@ export function AskPage() {
           {ask.error && (
             <div className="card" role="alert">
               <p>{ask.error.kind === "preparing" ? "The twin is still preparing the numbers for this answer. Try again in a moment."
-                : ask.error.kind === "network" ? "Cannot reach the BizTwin API." : ask.error.message}</p>
+                : ask.error.kind === "network" ? "Cannot reach the CostTwin API." : ask.error.message}</p>
             </div>
           )}
           {ask.data && !ask.isPending && !ask.error && <AnswerCard a={ask.data} explain={data.explain} onPick={pick} />}

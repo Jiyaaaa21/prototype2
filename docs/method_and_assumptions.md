@@ -1,4 +1,4 @@
-# BizTwin: method, assumptions and limits
+# CostTwin: method, assumptions and limits
 
 ## Purpose
 A what-if tool for commercial decisions on a marketplace product. It shows how a

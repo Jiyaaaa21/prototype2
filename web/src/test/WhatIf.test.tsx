@@ -385,7 +385,7 @@ test("a failed start and an unreachable API are both handled", async () => {
   unmount();
   vi.stubGlobal("fetch", vi.fn(async () => { throw new TypeError("Failed to fetch"); }));
   renderApp(<App />, "/what-if");
-  expect(await screen.findByText("Cannot reach the BizTwin API")).toBeInTheDocument();
+  expect(await screen.findByText("Cannot reach the CostTwin API")).toBeInTheDocument();
 });
 
 test("the product chart draws the first 12 rows the API returned, in order, and all of them when there are fewer", () => {

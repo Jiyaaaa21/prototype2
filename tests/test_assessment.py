@@ -366,7 +366,7 @@ def test_real_assessment_is_deterministic_and_does_not_change_its_inputs(real):
 @pytest.mark.needs_data
 def test_real_insights_carry_a_one_line_summary_from_their_own_numbers(real):
     by = {i["id"]: i for i in real["assessment"]["insights"]}
-    assert by["sales_and_orders_deteriorating"]["summary"] == "Total sales (GMV) -12.1% against the previous 3 months · Orders -9.8%"
+    assert by["sales_and_orders_deteriorating"]["summary"] == "Total sales (GMV) -12.1% against the previous 3 months; Orders -9.8%"
     assert by["cancellation_rate_deteriorating"]["summary"] == "Cancellation rate +0.4 points against the previous 3 months"
     assert by["first_time_dependence"]["summary"] == "Repeat customers place 3.4% of orders"
     for i in real["assessment"]["insights"]:

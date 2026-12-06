@@ -34,7 +34,7 @@ export function Layout() {
         <div className="brand">
           <div className="brand-mark" aria-hidden="true" />
           <div className="brand-text">
-            <div className="brand-name">BizTwin</div>
+            <div className="brand-name">CostTwin</div>
             <div className="brand-sub">Commercial &amp; Sales</div>
           </div>
         </div>

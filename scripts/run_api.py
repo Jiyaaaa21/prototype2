@@ -1,5 +1,5 @@
 """
-Start the BizTwin API.
+Start the CostTwin API.
 
 Usage:  python scripts/run_api.py            (http://127.0.0.1:8000, docs at /docs)
 The overview is computed in the background after start-up; /api/status shows progress.

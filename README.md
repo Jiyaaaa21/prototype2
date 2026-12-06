@@ -1,29 +1,68 @@
-# BizTwin: Commercial & Sales Digital Twin
+# CostTwin: Commercial and Sales Digital Twin
 
-A decision-support twin for the Olist Brazilian e-commerce dataset. It replays
-the historical data month by month, runs what-if scenarios (price, discount,
-freight, commission), and tests feedback controllers (PI family) in simulation.
+CostTwin is a digital twin of an e-commerce marketplace, built on the public
+[Olist Brazilian e-commerce dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce).
+It replays the marketplace month by month and shows what happened, why, what would happen
+if you changed something, and what to expect next. It can also steer the business toward a target
+with feedback controllers.
 
-Method, assumptions and limits: [`docs/method_and_assumptions.md`](docs/method_and_assumptions.md),
-[`docs/dynamic_twin_method.md`](docs/dynamic_twin_method.md),
-[`docs/live_twin_method.md`](docs/live_twin_method.md),
-[`docs/component_interaction_matrix.md`](docs/component_interaction_matrix.md).
+![CostTwin architecture and workflow](docs/architecture.png)
 
-## Setup
+An interactive version of this diagram is in [`docs/architecture.html`](docs/architecture.html):
+open it in a browser and hover over a block to see its path from data to pages.
 
-Python 3.10 or newer (full test suite run on 3.12; the API and data-governance tests also run on 3.10). The web app needs Node 18 or newer.
+## What it does
+
+| Page | What you get |
+|---|---|
+| **Overview** | Business health, the key numbers against the previous period and last year, trends, what drives sales and satisfaction, how accurate the twin has been, and suggested actions. Click any month for its detail, or drag across months to compare two periods. |
+| **Business Performance** | A driver tree (net sales = orders × completed share × order value) that you can change box by box and watch the effect, plus service and quality. Filter by category, customer state and seller state. |
+| **What-If Simulation** | Whole-period scenarios for price, discount, delivery charge and commission, and a month-by-month simulation with PI controllers, a ranking of what matters most, and a comparison of controllers. |
+| **Predictive Insights** | A six-month outlook for orders, net sales, on-time delivery and review stars, with a likely range, and the risk of late delivery by route, seller and category. |
+| **PI Control** | An autopilot that steers orders (with the discount), on-time delivery or review stars (with delivery speed) toward a target, and a side-by-side test of the whole PI controller family. |
+| **Ask Your Business Twin** | Plain questions answered from the twin's own numbers, with a link to the page that holds them. |
+
+A **twin clock** at the top of every page replays the data one month at a time, so the twin only
+knows what was known in that month. Every page follows it.
+
+## How it works
+
+1. **Data.** Nine Olist tables: orders, items, customers, sellers, payments, reviews, products and categories.
+2. **Prepare.** The data is validated, joined, cached and fed to the twin month by month.
+3. **Static twin.** A KPI engine, a driver tree, quality and delivery analysis and rule-based health and insights. Everything here is measured from the data.
+4. **Dynamic twin.** A marketplace model in which orders react to price with a customer reaction of −2.19, taken from published research. PI controllers steer it, the twin re-fits itself as each month of actuals arrives, and a forward simulation runs the next six months.
+5. **Predictive twin.** A six-month outlook with a likely range, and a logistic model of late-delivery risk.
+6. **Serve.** A FastAPI service with a typed contract. The React app reads everything from it.
+
+Method notes are in [`docs/`](docs): [method and assumptions](docs/method_and_assumptions.md),
+[driver analysis](docs/driver_analysis_method.md), [business assessment](docs/business_assessment_method.md),
+[dynamic twin](docs/dynamic_twin_method.md), [live twin](docs/live_twin_method.md) and
+[PI control](docs/pi_control_method.md).
+
+## Tech stack
+
+- **Back end:** Python 3.10 or newer, pandas, NumPy, SciPy, scikit-learn, FastAPI, pydantic
+- **Front end:** React 18, TypeScript, Vite, Recharts, TanStack Query
+- **Tests:** pytest, Vitest and Testing Library
+
+## Getting started
+
+### 1. Get the code and install
 
 ```bash
+git clone https://github.com/Jiyaaaa21/prototype2.git
+cd prototype2
 python -m venv venv
-source venv/bin/activate          # Windows: venv\Scripts\activate
+venv\Scripts\activate             # macOS/Linux: source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Data
+The web app needs Node 18 or newer.
 
-The dataset is not stored in the repo (`data/raw/` is git-ignored). Download
-"Brazilian E-Commerce Public Dataset by Olist" from Kaggle and place the nine
-CSV files in `data/raw/olist/`:
+### 2. Add the data
+
+The dataset is not stored in the repository. Download it from
+[Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and put the nine CSV files in `data/raw/olist/`:
 
 ```
 data/raw/olist/olist_orders_dataset.csv
@@ -37,159 +76,88 @@ data/raw/olist/olist_geolocation_dataset.csv
 data/raw/olist/product_category_name_translation.csv
 ```
 
-## Run
+### 3. Run
+
+One command starts both the API and the web app:
 
 ```bash
 python scripts/dev.py
 ```
 
-This starts the API (http://127.0.0.1:8000) and the web app (http://localhost:5173) together; open the web address.
-The first run also installs the web app's packages. The first start of the API prepares the data in the background
-(the page says when it is ready) and caches it, so later starts take about a second. Press Ctrl+C to stop both.
-To run them separately, see [API](#api) and [Web interface](#web-interface-react).
+Open http://localhost:5173. Press Ctrl+C to stop both.
 
-The earlier Streamlit interface is kept, unmaintained, in [`legacy/`](legacy/README.md) for one release.
+On Windows you can also start them in two PowerShell windows:
 
-## Layout
+```powershell
+.\start-api.ps1      # API on http://127.0.0.1:8000 (interactive docs at /docs)
+.\start-web.ps1      # web app on http://localhost:5173
+```
+
+The first start prepares the data in the background and caches it in `data/outputs/api_cache/`.
+Pages show a loading state until they are ready. The lightest pages are ready first and the rest follow
+within a minute or two. Later starts take a few seconds.
+
+## Project layout
 
 | Path | Contents |
 |---|---|
-| `scripts/dev.py` | Starts the API and the web app together |
-| `config/` | Paths, assumptions register, literature evidence |
-| `src/data_pipeline.py` | Loads the CSVs and builds the monthly component states |
-| `src/data_governance/` | Schema, data dictionary, metric availability catalogue, dataset validator |
-| `web/` | The interface: React + TypeScript (Vite) |
-| `src/api/` | HTTP API (FastAPI): serves every page from the engines, with a disk cache for the data pages |
-| `legacy/` | The retired Streamlit interface and its tests, kept for one release ([`legacy/README.md`](legacy/README.md)) |
-| `src/kpi/` | KPI engine: the six essential KPIs, comparisons and monthly series |
-| `src/assessment/` | Business health label, insights and recommended actions (rule-based) |
-| `src/analysis/` | Driver analysis: measured effects, KPI dependency graph, top-KPI ranking |
-| `src/components/` | Business components (customer, product, order/sales, seller, payment, delivery) |
-| `src/simulation/` | Time, state and replay engine |
-| `src/twin/` | Live twin: simulated monthly feed (no future data) and the forecast-vs-actual record |
-| `src/scenarios/` | What-if scenario engine, demand response, Excel and PDF reports |
-| `src/control/` | Plant model, controller family, tuning rules, closed loop |
-| `src/insights/` | KPI/driver ranking, advisor, expert panel |
-| `scripts/test_*.py` | Test scripts (also runnable directly: `PYTHONPATH=. python scripts/<name>.py`) |
-| `tests/` | pytest entry point that runs every script test |
-
-## API
-
-```bash
-python scripts/run_api.py        # http://127.0.0.1:8000  (interactive docs at /docs)
-```
-
-Endpoints: `GET /api/overview` (add `?as_of=YYYY-MM` for a twin-clock month), `GET /api/twin` (twin clock and forecast record, same `as_of`), `POST /api/twin/forward` (next 6 months from the clock month, with price, discount, delivery-charge and delivery-speed changes), `POST /api/twin/action-check` (a logged plan judged at the current clock month), `GET /api/performance/drivers` and `POST /api/performance/drivers-sim` (what drives sales: driver tree, what moved, advice, driver simulator; same `as_of`), `GET /api/performance` (Business Performance: customers, categories, sellers, delivery, payments) and
-`GET /api/components` (the six components with their KPIs, issues and links; used by Ask, no longer a page), and
-`GET /api/status`. The What-If page (Scenario Analysis) is live rather than cached: `GET /api/whatif/setup`,
-`GET /api/whatif/product/{id}`, `POST /api/whatif/run`, `POST /api/whatif/portfolio` (about 15 s),
-`POST /api/whatif/report` (a one-product report takes about a second; a whole-business report about two minutes) and
-`GET /api/whatif/report/{name}`. The month-by-month view of the What-If section (the Dynamic Twin's live simulation) is also live: `GET /api/dynamic/setup` and
-`POST /api/dynamic/run` (a run takes well under a second), plus `POST /api/dynamic/impact` (which drivers matter most), `POST /api/dynamic/experts` (the elasticity expert panel) and `POST /api/dynamic/advice` (plain-language findings; about a second), `POST /api/dynamic/compare` (every adjuster and tuning style side by side on the same scenario; about a second) and `POST /api/dynamic/robust` (scores all 40 adjuster and tuning-style combinations, then stress-tests the best eight; **about 8 seconds**, so the page runs it only when asked). The experts a user adds are kept in the browser and sent with each request; the API stores nothing. It is reached from the "Month by month" tab on the What-If page. Each page's data is computed and cached separately, so a problem in one cannot break the other.
-
-### Plain-language layer
-
-The Overview is laid out as a product screen: a status strip, KPI tiles with sparklines, a trend chart with a metric switch, a needs-attention list, a change-at-a-glance view, year on year, the ranked drivers (cards, month scatter and strength bars), removed sales and the suggested actions. Detail sits in side panels and a Help panel. The Overview can be narrowed to 2017 or 2018, and a Year on year section sets the latest year against the one before, month by month and quarter by quarter. Only months present in both years inside the reliable period are compared (`KPIEngine.years_view`, formatted by `years_payload`), so a part year is never set against a full one. A month, a quarter or a key number opens in a side panel with every figure. The top bar takes a question and opens Ask. Changes in ratios are written in points (for example +6.3 points). Charts show only values the API sends; a likely range that includes zero gets no bar.
-
-The Overview and Business Performance pages carry plain wording next to every technical item. `src/api/plain.py` holds it: a sentence for every KPI ("what this tells you"), a meaning for every label (evidence strength, impact level, finding type, recommendation firmness, link type), a short "how to read this page" intro and a glossary per page, and a sentence for each ranked factor built from its own measured numbers. Each page's response has a `guide` block and every KPI a `plain` field; ranked factors have `measure_plain`. No number or label changes. Tests fail if a KPI or a label shown on a page has no explanation. Bump `PLAIN_VERSION` whenever this wording or its fields change, so a cached page from before is rebuilt.
-
-The data is computed in the background after start-up (a few seconds on a fast machine, longer on a slow one)
-and cached in `data/outputs/api_cache/`, so later starts take about a second. `GET /api/status` reports
-`preparing`, `ready` or `failed`; `GET /api/overview` returns 503 while preparing and 500 with a message if it fails.
-The cache is keyed by the data files' sizes and modification times plus code versions, not by a content hash.
-Set `BIZTWIN_CORS_ORIGINS` (comma-separated) to allow front-end origins other than `http://localhost:5173`.
-
-## Web interface (React)
-
-`python scripts/dev.py` starts everything. To run the parts yourself (Node 18 or newer): the interface reads everything from the API, so start that first.
-
-```bash
-python scripts/run_api.py            # terminal 1: the API on http://127.0.0.1:8000
-cd web
-npm install                          # first time only
-npm run dev                          # terminal 2: http://localhost:5173 (proxies /api to the API)
-```
-
-If the API is not running, the page says so and shows the command to start it. Overview, Business Performance,
-What-If Simulation (including the month-by-month view) is complete. The Business Components and Optimization pages have been removed; how the parts connect is shown by the Business Performance driver tree.
-Business Performance also shows product and seller quality (`src/analysis/quality.py`): where 1-2 star reviews come from
-(on-time vs late orders), complaint reasons from the review comments, sellers and categories with clearly more low reviews,
-and a "Fix problem sellers" lever (assumption-sized). See `docs/driver_analysis_method.md`.
-PI Control (`/control`, `src/api/control.py`, `src/control/autopilot.py`) shows the controller family (P, PI, PI-AW, PI-Velocity,
-PI-2DOF, PI-FF, PI-GS, PI-Deadband, PID, PI with a Smith predictor, cascade PI) with gains tuned on the identified orders loop,
-ranks every variant on the same target step and demand shock, and runs an Autopilot from the twin-clock month: orders are steered
-with the discount, on-time delivery and review stars with delivery speed (an assumption; stars use the cascade). See
-`docs/pi_control_method.md`.
-Predictive Insights shows the next-month orders outlook (`src/predict/outlook.py`): three simple methods are tested on past
-months, the best is used only if it beats "same as last month", and the page shows the test results, a likely range and the
-limits. Late-delivery risk (`src/predict/late.py`) is below it: a logistic model on purchase-time facts (seller state, customer state,
-product category, days promised) is fitted on the earliest months, its risk groups are anchored on the next two months, and
-everything shown is measured on the latest three months. It is shown only if it ranks orders clearly better than a route
-table; the page says plainly that it cannot give an exact chance when the late rate has moved too much between periods, and
-adds rankings of routes, sellers and categories plus a "check an order" calculator. This needs `scikit-learn`
-(`pip install -r requirements.txt`). The Optimization page has been removed; its engines stay behind Ask Your Business Twin. `src/optimize/late_actions.py` finds where to act on late deliveries: routes and sellers whose late rate in
-the latest three months is clearly above the typical rate, with their extra late orders (the most a fix could remove). How much
-a fix helps is not in the data, so the owner chooses it and the result is labelled an assumption-based scenario. `src/api/pricing.py` also compares four
-pricing ideas (price +10%, 15% discount, half the delivery charge, a combined change) plus an owner-entered change (`src/api/pricing.py`). It reuses the What-If simulator
-and break-even; each idea is judged on the commission the marketplace keeps at the two published average customer reactions (-1.76, -2.62), with the break-even
-reaction, and no winner is picked. Labelled assumption-based simulation. Ask Your Business Twin (`src/api/ask.py`) takes a typed question, matches it by wording to one of 22 fixed questions and answers only with sentences and figures the other pages already hold,
-with their evidence label and a link to the page. If no question matches clearly it says so and lists the closest ones; it never guesses and calls no outside AI service.
-
-```bash
-npm test                             # component and client tests (Vitest)
-npm run typecheck                    # strict TypeScript
-npm run build                        # production build into web/dist
-```
-
-The TypeScript types are generated from the API's schema. After changing the API, run
-`python scripts/export_openapi.py`, then `npm run gen:api` in `web/`, and (if the Overview payload changed)
-`python scripts/export_overview_fixture.py`. The Python tests fail until these are done, so the two sides cannot drift apart.
-To also run the test that renders the real API's JSON: start the API, then in PowerShell
-`$env:LIVE_API="1"; npm test` (macOS/Linux: `LIVE_API=1 npm test`).
-
-## Data validation
-
-```bash
-PYTHONPATH=. python scripts/run_data_validation.py
-```
-
-Checks keys, relationships, duplicates, missing values, dates, coverage and
-consistency; writes `data/outputs/validation_report.json` and regenerates
-`docs/data_dictionary.md`, `docs/metric_availability.md` and
-`docs/data_validation_report.md`. Trends and period comparisons use the reliable
-window 2017-01 to 2018-08; the review rule is one score per order (mean).
-
-## Driver analysis
-
-```bash
-python scripts/run_driver_analysis.py
-```
-
-Prints the two rankings (what moves net sales, what moves customer satisfaction) with
-effect sizes and 95% intervals, and the chains of influence rated by their weakest link;
-writes the full output to `data/outputs/driver_analysis.json`. Method and rules:
-[`docs/driver_analysis_method.md`](docs/driver_analysis_method.md).
-
-Health, insight and action rules: [`docs/business_assessment_method.md`](docs/business_assessment_method.md).
+| `src/api/` | FastAPI service: one module per page, typed schemas, staged start-up and caching |
+| `src/kpi/` | KPI engine: key numbers, comparisons and monthly series |
+| `src/analysis/` | Driver analysis, driver tree, product and seller quality |
+| `src/assessment/` | Business health label, insights and actions (rule-based) |
+| `src/twin/` | Twin clock and live feed, forward simulation, self-calibration, action log |
+| `src/control/` | Marketplace plant model, PI controller family, tuning rules, autopilot |
+| `src/predict/` | Six-month outlook and the late-delivery risk model |
+| `src/insights/` | Driver ranking, advisor, expert panel |
+| `src/optimize/` | Where to act on late deliveries |
+| `src/scenarios/`, `src/simulation/`, `src/components/` | What-if scenario engine, replay engine and business components |
+| `src/data_governance/` | Schema, data dictionary, metric catalogue and dataset validator |
+| `src/data_pipeline.py` | Loads and joins the CSV files |
+| `config/` | Paths, assumptions register and published evidence |
+| `web/` | React and TypeScript front end |
+| `scripts/` | Start-up, data validation, driver analysis and test-fixture export scripts |
+| `tests/` | Python tests |
+| `docs/` | Method notes and the architecture diagram |
 
 ## Tests
 
 ```bash
 pip install -r requirements-dev.txt
-pytest -m "not slow"     # ~1 minute
-pytest                    # everything; slow tests need several minutes
-cd web && npm test        # the web app's tests
+pytest -m "not slow"          # about a minute
+pytest                        # everything, including the slow scenario tests
+
+cd web
+npm install
+npm test                      # front-end tests
+npm run typecheck
+npm run build
 ```
 
-The retired Streamlit pages have their own tests, which the plain `pytest` does not run:
-`PYTHONPATH=. python -m pytest legacy/tests` (after `pip install -r legacy/requirements-legacy.txt`).
+Tests that need the Olist data are skipped when `data/raw/olist/` is empty.
+GitHub Actions runs the Python tests that need no data, plus the front-end tests, type check and build, on every push
+(see [`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
 
-Tests marked `known_issue` are currently failing for a documented reason and
-appear in the pytest summary (none at the moment). Scenario tests that write the
-Excel/PDF report take about two minutes each.
+### Keeping the API and the web app in step
 
-## Product redesign (all pages)
-Every page now shows its numbers as tiles, charts and ranked bars, with detail in side panels and a Help/"How this works" drawer.
-Shared parts live in `web/src/components/Product.tsx` (Panel, BarList, Stat, YearSwitch, Donut). The UI only filters and looks up values the API sends;
-the API gained numeric fields (`avg_miss_value`, `recent_miss_value`, `rate`, `excess`, `avoided`, `cumulative`) so bars need no text parsing.
-Page tests use `mockApi(routes)` from `web/src/test/helpers.tsx`.
+The front end's TypeScript types are generated from the API schema. After changing the API:
+
+```bash
+python scripts/export_openapi.py
+cd web && npm run gen:api
+```
+
+`npm run check:api` and the Python contract tests fail if the two sides drift apart.
+The test fixtures in `web/src/test/` are real API output; refresh them with the matching `scripts/export_*.py` script.
+
+## Data validation and driver analysis
+
+```bash
+python scripts/run_data_validation.py    # checks keys, relationships, dates and coverage; regenerates the data docs
+python scripts/run_driver_analysis.py    # ranks what moves net sales and customer satisfaction
+```
+
+## Configuration
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `BIZTWIN_CORS_ORIGINS` | `http://localhost:5173` | Comma-separated list of other front-end addresses allowed to call the API |

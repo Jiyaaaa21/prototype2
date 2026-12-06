@@ -235,7 +235,7 @@ def test_real_data_no_errors_and_expected_facts(real_report):
     assert r.get("primary_key_duplicate", "reviews")[0].count == 814
     assert r.get("delivered_without_date")[0].count == 8
     assert r.facts["customers"]["repeat_rate_pct"] == 3.12
-    assert r.facts["payment_reconciliation"]["mismatch_pct"] == 0.39
+    assert r.facts["payment_reconciliation"]["mismatch_pct"] == 0.37
 
 
 @pytest.mark.needs_data

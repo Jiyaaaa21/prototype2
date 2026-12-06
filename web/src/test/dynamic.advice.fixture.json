@@ -1,7 +1,7 @@
 {
   "meta": {
     "api_version": "api-1.2",
-    "generated_at": "2026-12-05T09:50:52+00:00",
+    "generated_at": "2026-12-06T05:56:07+00:00",
     "formula_versions": {
       "dynamic": "dynamic-1.0"
     }
@@ -11,36 +11,36 @@
     {
       "rule": "Ziegler-Nichols",
       "plain": "Aggressive: acts fast, may swing.",
-      "kp": 0.4665531821268428,
-      "ki": 0.09347350256251918,
+      "kp": 0.46669566210269453,
+      "ki": 0.09350204829513498,
       "reference": "Ziegler & Nichols (1942). Aggressive: designed for quarter-amplitude decay."
     },
     {
       "rule": "Cohen-Coon",
       "plain": "Strong against shocks, but fragile when the delay is long.",
-      "kp": 0.5097035939020912,
-      "ki": 0.2986335029888421,
+      "kp": 0.5098592515174123,
+      "ki": 0.2987247022259779,
       "reference": "Cohen & Coon (1953). Strong disturbance rejection; low margin when dead time is large."
     },
     {
       "rule": "SIMC",
       "plain": "Tight but robust. A sensible default.",
-      "kp": 0.25919621229269046,
-      "ki": 0.17273000634797117,
+      "kp": 0.2592753678348303,
+      "ki": 0.17278275610528734,
       "reference": "Skogestad (2003). Tight but robust (tau_c = effective dead time)."
     },
     {
       "rule": "SIMC (detuned)",
       "plain": "Slower and safer.",
-      "kp": 0.17279747486179364,
-      "ki": 0.11515333756531411,
+      "kp": 0.1728502452232202,
+      "ki": 0.11518850407019157,
       "reference": "Skogestad (2003) with tau_c = 2 x dead time: slower, more robust."
     },
     {
       "rule": "IMC",
       "plain": "Smooth and steady.",
-      "kp": 0.5181965968245806,
-      "ki": 0.23030667513062825,
+      "kp": 0.5183548481053115,
+      "ki": 0.23037700814038314,
       "reference": "Rivera, Morari & Skogestad (1986). Smooth, lambda-tuned."
     }
   ],

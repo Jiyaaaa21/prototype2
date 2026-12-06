@@ -1,28 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
 # Virtual environments
 ven/
 venv/
+.venv/
 .env
 
-# Python
-__pycache__/
-*.pyc
-
-# Datasets
+# Data (download from Kaggle into data/raw/olist/; see README)
 data/raw/
 data/external/
 
-# Generated reports
-data/outputs/reports/
+# Generated output
+data/outputs/
+!data/outputs/.gitkeep
 
-# Archives
-*.zip
+# Web app
+web/node_modules/
+web/dist/
+web/.schema.check.d.ts
+web/coverage/
 
-# Jupyter
+# Notebooks
 .ipynb_checkpoints/
 
-# IDE
+# Working files that should never be committed
+*.zip
+*.patch
+*.log
+
+# Editors and OS
 .vscode/
-# Generated validation output (regenerate with scripts/run_data_validation.py)
-data/outputs/validation_report.json
-data/outputs/driver_analysis.json
-data/outputs/api_cache/
+.idea/
+.DS_Store
+Thumbs.db

@@ -72,7 +72,7 @@ export function LateCheck({ calc, bands }: { calc: Calc; bands: Late["bands"] })
         <button type="submit" className="primary" disabled={check.isPending}>{check.isPending ? "Checking…" : "Check this order"}</button>
         {missing && <span role="alert" className="late-error">{missing}</span>}
       </form>
-      {check.error && <p role="alert" className="late-error">{check.error.kind === "network" ? "Cannot reach the BizTwin API." : check.error.message}</p>}
+      {check.error && <p role="alert" className="late-error">{check.error.kind === "network" ? "Cannot reach the CostTwin API." : check.error.message}</p>}
       {check.data && !check.isPending && <Result r={check.data} bands={bands} />}
       <p className="caption">{calc.typical_text}.</p>
     </section>

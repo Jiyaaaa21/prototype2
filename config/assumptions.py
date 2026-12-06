@@ -1,5 +1,5 @@
 """
-Assumption register for the Commercial & Sales Digital Twin (BizTwin).
+Assumption register for the Commercial & Sales Digital Twin (CostTwin).
 
 Single source of truth for every scenario parameter's BASELINE value and
 where that value comes from. Nothing here is a hidden default: each entry

@@ -1,6 +1,6 @@
 # Live twin: method and assumptions
 
-The live twin turns BizTwin from a digital model into a digital shadow: it follows the business month by
+The live twin turns CostTwin from a digital model into a digital shadow: it follows the business month by
 month and checks its own forecasts against what happened. Code: `src/twin/`, API: `src/api/twin.py`.
 
 ## Simulated live feed (`src/twin/feed.py`)

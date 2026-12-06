@@ -22,7 +22,7 @@ export function ErrorState({ error, onRetry, short = "overview" }: { error: ApiE
   const unreachable = error.kind === "network";
   return (
     <div className="state" role="alert">
-      <h2>{unreachable ? "Cannot reach the BizTwin API" : `The ${short} could not be prepared`}</h2>
+      <h2>{unreachable ? "Cannot reach the CostTwin API" : `The ${short} could not be prepared`}</h2>
       <p>
         {unreachable ? (
           <>Start it with <code>python scripts/run_api.py</code>, then try again.</>

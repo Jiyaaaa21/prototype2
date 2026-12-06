@@ -1,7 +1,7 @@
 {
   "meta": {
     "api_version": "api-1.2",
-    "generated_at": "2026-12-05T09:50:50+00:00",
+    "generated_at": "2026-12-06T05:56:06+00:00",
     "formula_versions": {
       "dynamic": "dynamic-1.0"
     }
@@ -50,14 +50,14 @@
       "driver": "Product price, from 10% lower to 10% higher",
       "basis": "A range we chose to test",
       "basis_kind": "tested",
-      "score": 66.66525471207291,
-      "bar_pct": 95.23607816010416,
+      "score": 66.6603857276038,
+      "bar_pct": 95.22912246800543,
       "score_text": "67 out of 100",
       "swings": {
-        "commission_revenue": 17.67751907054723,
-        "seller_margin": 185.90500242347935,
-        "orders": 38.192043965307036,
-        "customer_outlay": 20.592474994039467
+        "commission_revenue": 17.666110785048097,
+        "seller_margin": 185.9132982460098,
+        "orders": 38.18009732515365,
+        "customer_outlay": 20.58625343505715
       }
     },
     {
@@ -65,14 +65,14 @@
       "driver": "Discount, from none to 10%",
       "basis": "A range we chose to test",
       "basis_kind": "tested",
-      "score": 38.423791192567805,
-      "bar_pct": 54.89113027509686,
+      "score": 38.419508810435815,
+      "bar_pct": 54.88501258633688,
       "score_text": "38 out of 100",
       "swings": {
-        "commission_revenue": 9.534418506405622,
-        "seller_margin": 111.204578965382,
-        "orders": 21.70072459331284,
-        "customer_outlay": 11.263083913434604
+        "commission_revenue": 9.527731783408132,
+        "seller_margin": 111.20389496197133,
+        "orders": 21.69315265373293,
+        "customer_outlay": 11.259394111472298
       }
     },
     {
@@ -80,14 +80,14 @@
       "driver": "Sudden change in demand, from 10% lower to 10% higher",
       "basis": "A range we chose to test",
       "basis_kind": "tested",
-      "score": 29.3069774951661,
-      "bar_pct": 41.86711070738014,
+      "score": 29.311893214743222,
+      "bar_pct": 41.87413316391889,
       "score_text": "29 out of 100",
       "swings": {
         "commission_revenue": 20.0,
         "seller_margin": 20.000000000000014,
         "orders": 20.000000000000004,
-        "customer_outlay": 19.999999999999996
+        "customer_outlay": 20.0
       }
     },
     {
@@ -95,14 +95,14 @@
       "driver": "Delivery charge, from 20% lower to 20% higher",
       "basis": "A range we chose to test",
       "basis_kind": "tested",
-      "score": 18.28630755818482,
-      "bar_pct": 26.123296511692597,
+      "score": 18.322609837650514,
+      "bar_pct": 26.175156910929307,
       "score_text": "18 out of 100",
       "swings": {
-        "commission_revenue": 12.472389582738447,
-        "seller_margin": 12.472389582738431,
-        "orders": 12.484999981491868,
-        "customer_outlay": 6.774219355040824
+        "commission_revenue": 12.49483471479985,
+        "seller_margin": 12.494834714799815,
+        "orders": 12.507875499738228,
+        "customer_outlay": 6.786380863718849
       }
     },
     {
@@ -110,14 +110,14 @@
       "driver": "How strongly customers react to price (-2.62 to -0.80), judged with a 5% discount",
       "basis": "Published research",
       "basis_kind": "research",
-      "score": 11.450747167718205,
-      "bar_pct": 16.358210239597437,
+      "score": 11.449225805307343,
+      "bar_pct": 16.356036864724775,
       "score_text": "11 out of 100",
       "swings": {
-        "commission_revenue": 7.8150501290014684,
-        "seller_margin": 7.815050129001482,
-        "orders": 7.813741739601804,
-        "customer_outlay": 7.814480877491201
+        "commission_revenue": 7.812725595553831,
+        "seller_margin": 7.812725595553864,
+        "orders": 7.8113726031930435,
+        "customer_outlay": 7.812156982494091
       }
     },
     {
@@ -194,7 +194,7 @@
       "result": "Marketplace commission income",
       "lever": "Price",
       "verdict": "unsafe",
-      "text": "Unsafe to automate: the effect reverses at a customer reaction of -1.16"
+      "text": "Unsafe to automate: the effect reverses at a customer reaction of -1.17"
     },
     {
       "result": "What sellers keep (estimate)",
@@ -319,12 +319,12 @@
     {
       "rank": 6,
       "label": "Delivery charge as a share of price",
-      "rho": -0.034055727554179564,
-      "low": -0.4284993623228918,
-      "high": 0.3653494955677732,
+      "rho": -0.007223942208462332,
+      "low": -0.39488919170910136,
+      "high": 0.3852789043672486,
       "n_months": 18,
       "distinguishable": false,
-      "text": "No clear link to next month's order growth (-0.03, 90% range -0.43 to +0.37)."
+      "text": "No clear link to next month's order growth (-0.01, 90% range -0.39 to +0.39)."
     }
   ],
   "caveats": [

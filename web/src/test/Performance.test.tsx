@@ -206,7 +206,7 @@ test("a failed build shows the performance error and a retry that recovers", asy
 test("an unreachable API shows how to start it", async () => {
   mockFetch(() => { throw new TypeError("Failed to fetch"); });
   renderApp(<App />, "/performance");
-  expect(await screen.findByText("Cannot reach the BizTwin API")).toBeInTheDocument();
+  expect(await screen.findByText("Cannot reach the CostTwin API")).toBeInTheDocument();
 });
 
 test("quality shows where low reviews come from, why, and the sellers and categories that stand out", async () => {

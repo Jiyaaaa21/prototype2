@@ -25,7 +25,7 @@ test("only the current section is marked as the current page", () => {
 
 test("branding only: no profile, account or login control", () => {
   renderApp(<App />, "/performance");
-  expect(screen.getByText("BizTwin")).toBeInTheDocument();
+  expect(screen.getByText("CostTwin")).toBeInTheDocument();
   expect(screen.queryByText(/profile|account|log ?in|sign ?in|log ?out/i)).toBeNull();
   expect(screen.queryByRole("button", { name: /profile|account|user/i })).toBeNull();
 });

@@ -1,5 +1,5 @@
 """
-Start the whole BizTwin interface with one command: the API and the React app.
+Start the whole CostTwin interface with one command: the API and the React app.
 
 Usage:  python scripts/dev.py        (API on http://127.0.0.1:8000, web app on http://localhost:5173)
 Press Ctrl+C once to stop both. Needs Node 18 or newer; the first run also runs `npm install` in web/.

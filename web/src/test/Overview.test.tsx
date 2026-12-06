@@ -208,7 +208,7 @@ test("an unreachable API tells the owner how to start it", async () => {
   mockFetch(() => Promise.reject(new TypeError("failed to fetch")));
   renderApp(<App />, "/");
   const alert = await screen.findByRole("alert");
-  expect(alert).toHaveTextContent("Cannot reach the BizTwin API");
+  expect(alert).toHaveTextContent("Cannot reach the CostTwin API");
   expect(within(alert).getByText("python scripts/run_api.py")).toBeInTheDocument();
 });
 

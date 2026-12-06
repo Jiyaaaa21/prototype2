@@ -10998,7 +10998,7 @@
     }
   },
   "info": {
-    "title": "BizTwin API",
+    "title": "CostTwin API",
     "version": "api-1.2"
   },
   "openapi": "3.1.0",

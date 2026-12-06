@@ -12,4 +12,3 @@ fastapi>=0.115,<1
 uvicorn>=0.30,<1
 pydantic>=2.7,<3
 scikit-learn>=1.7,<2     # late-delivery risk model (needs Python 3.10+; version 1.7 is the newest that supports Python 3.10)
-# The retired Streamlit interface (streamlit, plotly) is installed separately: see legacy/requirements-legacy.txt

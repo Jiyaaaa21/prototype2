@@ -389,7 +389,8 @@ class DatasetValidator:
             self._add("items_without_payment", Severity.WARNING, "payments",
                       f"{no_pay} orders have items but no payment row.", no_pay)
         if len(both):
-            mismatch = int(((both["items"] - both["paid"]).abs() > PAYMENT_TOLERANCE).sum())
+            # compare in whole cents: summing floats in a different order (pandas versions) must not move an order across the line
+            mismatch = int(((both["items"] - both["paid"]).abs().round(2) > PAYMENT_TOLERANCE).sum())
             pct = round(100 * mismatch / len(both), 2)
             self.facts["payment_reconciliation"] = {
                 "orders_compared": int(len(both)), "mismatched": mismatch, "mismatch_pct": pct,

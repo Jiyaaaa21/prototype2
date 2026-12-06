@@ -1,7 +1,7 @@
 {
   "meta": {
     "api_version": "api-1.2",
-    "generated_at": "2026-12-05T09:47:51+00:00",
+    "generated_at": "2026-12-06T05:55:31+00:00",
     "window": {
       "start": "2017-01",
       "end": "2018-08"
@@ -10,10 +10,11 @@
     "formula_versions": {
       "kpi": "kpi-1.3",
       "health": "health-1.1",
-      "drivers": "drivers-1.1",
+      "drivers": "drivers-1.4",
       "years": "years-1.1"
     },
-    "dataset_fingerprint": "front-end-fixture"
+    "dataset_fingerprint": "front-end-fixture",
+    "as_of": null
   },
   "kpis": [
     {
@@ -344,9 +345,9 @@
       "month": "2017-02",
       "orders": 1780,
       "gmv": 247303.02000000002,
-      "net_gmv": 244959.35,
-      "removed_gmv": 2343.670000000013,
-      "aov": 142.58402211874272,
+      "net_gmv": 244959.35000000003,
+      "removed_gmv": 2343.6699999999837,
+      "aov": 142.58402211874275,
       "cancellation_rate": 0.009550561797752809,
       "on_time_rate": 0.9679370840895342,
       "satisfaction": 4.202678027997566,
@@ -938,10 +939,10 @@
             "period": "Feb 2018",
             "previous_period": "Feb 2017",
             "current": 126.49387530193238,
-            "previous": 142.58402211874272,
+            "previous": 142.58402211874275,
             "current_text": "R$ 126.49",
             "previous_text": "R$ 142.58",
-            "change": -0.11284677327597487,
+            "change": -0.11284677327597505,
             "change_kind": "relative",
             "change_text": "-11.3%",
             "status": "declining",
@@ -1774,7 +1775,7 @@
   },
   "top_kpis": {
     "headline": [
-      "Sales movement follows order volume: it accounts for 106% of month-to-month movement. 98% of the movement in orders comes from first-time customers.",
+      "Sales movement follows order volume: it accounts for nearly all of month-to-month movement. 98% of the movement in orders comes from first-time customers.",
       "Delivery time is the strongest measured driver of customer satisfaction. Orders delivered more than 7 days late average 1.7 out of 5, against 4.3 for on-time orders.",
       "No link was found between review scores and repeat purchase, so higher satisfaction should not be expected to lift sales on its own."
     ],
@@ -1787,7 +1788,7 @@
           "current_value": "99,092 orders",
           "impact_level": "High",
           "direction": "Moves with net sales (exact identity)",
-          "explanation": "Order volume accounts for 106% of month-to-month movement in net sales. 98% of the movement in orders comes from first-time customers; repeat customers place only 3.4% of orders. Shares can exceed 100% because the other factors partly offset each other.",
+          "explanation": "Order volume accounts for nearly all of month-to-month movement in net sales. 98% of the movement in orders comes from first-time customers; repeat customers place only 3.4% of orders.",
           "affected_components": [
             "Order & Sales Management",
             "Product Management",
@@ -1811,7 +1812,7 @@
             ],
             "n": 19
           },
-          "measure_plain": "Over 19 months, about 106% of the ups and downs in net sales line up with order volume. The real figure is probably between 92% and 114%."
+          "measure_plain": "Over 19 months, nearly all of the ups and downs in net sales line up with order volume."
         },
         {
           "rank": 2,
@@ -1951,10 +1952,10 @@
           "evidence": "Model-based estimate",
           "measure": {
             "quantity": "standardised effect on review score",
-            "estimate": -0.29444256250430034,
+            "estimate": -0.29445441991871646,
             "ci": [
-              -0.3068389222462724,
-              -0.2820462027623283
+              -0.3068466660709588,
+              -0.28206217376647413
             ],
             "n": 95560
           },
@@ -1979,10 +1980,10 @@
           "evidence": "Model-based estimate",
           "measure": {
             "quantity": "standardised effect on review score",
-            "estimate": -0.13700114346571657,
+            "estimate": -0.13700195642262317,
             "ci": [
-              -0.14665716530351797,
-              -0.1273451216279152
+              -0.14665505724933206,
+              -0.12734885559591427
             ],
             "n": 95560
           },
@@ -2008,10 +2009,10 @@
           "evidence": "Model-based estimate",
           "measure": {
             "quantity": "standardised effect on review score",
-            "estimate": -0.06776858501374991,
+            "estimate": -0.06775769007069428,
             "ci": [
-              -0.09867159267335687,
-              -0.036865577354142955
+              -0.09865920352074435,
+              -0.03685617662064419
             ],
             "n": 95560
           },
@@ -2021,7 +2022,7 @@
           "rank": 4,
           "key": "freight_ratio",
           "name": "Freight relative to price",
-          "current_value": "16.6% of item value",
+          "current_value": "16.7% of item value",
           "impact_level": "Low",
           "direction": "Higher freight relative to price \u2192 higher satisfaction",
           "explanation": "One standard deviation more freight relative to price goes with +0.03 standard deviations of review score (interval +0.02 to +0.04), holding the other four factors fixed (n=95,560). Observational association; delivery time and lateness overlap (correlation 0.71), so their separate effects are hard to split.",
@@ -2036,10 +2037,10 @@
           "evidence": "Model-based estimate",
           "measure": {
             "quantity": "standardised effect on review score",
-            "estimate": 0.02889126799758059,
+            "estimate": 0.028974571140758736,
             "ci": [
-              0.019643245506089282,
-              0.0381392904890719
+              0.019754239812306597,
+              0.038194902469210874
             ],
             "n": 95560
           },
@@ -2064,10 +2065,10 @@
           "evidence": "Model-based estimate",
           "measure": {
             "quantity": "standardised effect on review score",
-            "estimate": 0.02750732912937954,
+            "estimate": 0.027530548094363432,
             "ci": [
-              0.018313665266302064,
-              0.036700992992457014
+              0.018360931994938722,
+              0.036700164193788146
             ],
             "n": 95560
           },
@@ -2233,9 +2234,9 @@
           "orders"
         ],
         "title": "Sales and orders",
-        "summary": "Total sales (GMV) -12.1% against the previous 3 months \u00b7 Orders -9.8%",
+        "summary": "Total sales (GMV) -12.1% against the previous 3 months; Orders -9.8%",
         "happened": "Total sales (GMV): R$ 13.54M over the reliable period. Latest 3 months: R$ 2.62M, -12.1% against the previous 3 months (R$ 2.98M) and +73.8% against the same months last year. Orders: 99,092 over the reliable period. Latest 3 months: 18,971, -9.8% against the previous 3 months (21,023) and +63.5% against the same months last year.",
-        "matters": "Sales follow order volume, which accounts for 106% of month-to-month movement. 98% of the movement in orders comes from first-time customers.",
+        "matters": "Sales follow order volume, which accounts for nearly all of month-to-month movement. 98% of the movement in orders comes from first-time customers.",
         "component": "Order & Sales Management",
         "investigate": "Check whether the movement is seasonal or tied to acquisition: this data holds one earlier year only, so compare first-time-customer orders by month.",
         "evidence": "Empirically validated",

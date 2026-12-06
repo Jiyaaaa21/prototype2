@@ -203,7 +203,7 @@ def create_app(service: OverviewService | None = None, cors_origins: list[str] |
         threading.Thread(target=later, name="staged-start", daemon=True).start()
         yield
 
-    app = FastAPI(title="BizTwin API", version=API_VERSION, lifespan=lifespan)
+    app = FastAPI(title="CostTwin API", version=API_VERSION, lifespan=lifespan)
     app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["GET"], allow_headers=["*"])
     app.state.service = svc
     app.state.performance_service = perf

@@ -39,7 +39,7 @@ async function request<T>(url: string, init?: { method: "POST"; body: unknown })
       ? { method: "POST", headers: { Accept: "application/json", "Content-Type": "application/json" }, body: JSON.stringify(init.body) }
       : { headers: { Accept: "application/json" } });
   } catch {
-    throw new ApiError("network", "Cannot reach the BizTwin API.");
+    throw new ApiError("network", "Cannot reach the CostTwin API.");
   }
   if (res.status >= 500) {
     // The API answers 503 "preparing" or 500 "failed" with a Status body. Anything else
@@ -47,7 +47,7 @@ async function request<T>(url: string, init?: { method: "POST"; body: unknown })
     const status = await readStatus(res);
     if (status?.state === "preparing") throw new ApiError("preparing", "The data is still being prepared.");
     if (status?.state === "failed") throw new ApiError("failed", status.detail ?? "The API could not prepare the data.");
-    throw new ApiError("network", "Cannot reach the BizTwin API.");
+    throw new ApiError("network", "Cannot reach the CostTwin API.");
   }
   if (!res.ok) {
     const detail = await readDetail(res);

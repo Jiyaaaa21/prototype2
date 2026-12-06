@@ -2,7 +2,7 @@
 
 # Dataset validation report
 
-- Generated: 2026-11-24T13:09:42+00:00
+- Generated: 2026-12-06T06:10:22+00:00
 - Result: **PASSED** (0 errors, 8 warnings, 15 info)
 - Reliable window: 2017-01 to 2018-08
 - Review rule: mean of review_score per order_id
@@ -12,12 +12,12 @@
 | Table | Rows | SHA-256 |
 |---|---|---|
 | orders | 99,441 | `8df58ef3d2d7e994…` |
-| order_items | 112,650 | `0bc4d068c4fe38cb…` |
-| payments | 103,886 | `4f713964f2815dbb…` |
+| order_items | 112,650 | `4f6abdbbc94036d0…` |
+| payments | 103,886 | `61674868ed7b872a…` |
 | reviews | 99,224 | `012b61c7593e34f5…` |
-| customers | 99,441 | `983a422239e1712d…` |
+| customers | 99,441 | `c26c17f59f3027a6…` |
 | products | 32,951 | `3e6569628a17fbc7…` |
-| sellers | 3,095 | `1f643d2b950373b8…` |
+| sellers | 3,095 | `31eb9bd50d684526…` |
 | geolocation | 1,000,163 | `b514f6fc991b9566…` |
 | category_translation | 71 | `a81f0d1f27b27e72…` |
 
@@ -38,18 +38,18 @@ None.
 
 ## Info findings (15)
 
-- **customers** · foreign_key: 278 rows have a zip prefix absent from geolocation.
-- **sellers** · foreign_key: 7 rows have a zip prefix absent from geolocation.
+- **customers** · foreign_key: 24265 rows have a zip prefix absent from geolocation.
+- **sellers** · foreign_key: 1033 rows have a zip prefix absent from geolocation.
 - **orders** · missing_values: Missing values in 3 column(s).
 - **reviews** · missing_values: Missing values in 2 column(s).
 - **products** · missing_values: Missing values in 8 column(s).
 - **geolocation** · duplicate_rows: 261831 fully duplicated rows.
 - **orders** · outside_reliable_window: 6 month(s) fall outside the reliable window 2017-01 to 2018-08.
 - **orders** · orders_without_items: 775 orders have no item rows; excluded from value KPIs.
-- **payments** · payment_vs_items: 381 orders (0.39%) where items + freight differ from payments by more than 0.01 BRL (interest, vouchers, rounding).
+- **payments** · payment_vs_items: 366 orders (0.37%) where items + freight differ from payments by more than 0.01 BRL (interest, vouchers, rounding).
 - **reviews** · multiple_reviews_per_order: 547 orders have more than one review; rule: mean of review_score per order_id.
 - **order_items** · outliers: 4074 values in order_items.price above the IQR fence (419.9); max 6735.0. Kept, not removed.
-- **order_items** · outliers: 5538 values in order_items.freight_value above the IQR fence (45.36); max 409.68. Kept, not removed.
+- **order_items** · outliers: 5577 values in order_items.freight_value above the IQR fence (45.36); max 409.68. Kept, not removed.
 - **payments** · outliers: 4046 values in payments.payment_value above the IQR fence (516.98); max 13664.08. Kept, not removed.
 - **products** · outliers: 3073 values in products.product_weight_g above the IQR fence (6700.0); max 40425.0. Kept, not removed.
 - **orders** · outliers: 1370 values in orders.delivery_days above the IQR fence (42.58); max 209.6286111111111. Kept, not removed.

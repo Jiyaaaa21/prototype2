@@ -138,7 +138,7 @@ test("preparing, failure with retry, and unreachable API are all handled", async
 test("an unreachable API shows how to start it", async () => {
   mockFetch(() => { throw new TypeError("Failed to fetch"); });
   renderApp(<App />, "/predictive");
-  expect(await screen.findByText("Cannot reach the BizTwin API")).toBeInTheDocument();
+  expect(await screen.findByText("Cannot reach the CostTwin API")).toBeInTheDocument();
 });
 
 

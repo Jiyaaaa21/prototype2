@@ -1,6 +1,6 @@
 """
-The Streamlit interface was retired into legacy/. These checks keep it that way: the core (engines, API, tests) must not
-depend on Streamlit or Plotly or on legacy/, the requirements say so, and the docs and the dev command point at the new app.
+The Streamlit interface was retired and removed. These checks keep it that way: nothing imports Streamlit, Plotly or the
+old legacy/ package, the requirements say so, and the docs and the dev command point at the React app.
 """
 import ast
 import os
@@ -47,23 +47,18 @@ def test_nothing_outside_legacy_imports_streamlit_plotly_or_legacy():
     assert {k: v for k, v in offenders.items() if v} == {}
 
 
-def test_the_moved_files_are_gone_from_their_old_places():
-    for old in ("app.py", "src/dashboard", "src/scenarios/scenario_page.py", "tests/test_assessment_ui.py",
+def test_the_retired_interface_is_gone():
+    for old in ("app.py", "legacy", "src/dashboard", "src/scenarios/scenario_page.py", "tests/test_assessment_ui.py",
                 "tests/test_top_kpis.py", "scripts/test_overview_metrics.py"):
         assert not (ROOT / old).exists(), old
-    for new in ("legacy/app.py", "legacy/dashboard/overview_page.py", "legacy/scenario_page.py", "legacy/tests/test_top_kpis.py",
-                "legacy/README.md", "legacy/requirements-legacy.txt"):
-        assert (ROOT / new).exists(), new
 
 
-def test_the_main_requirements_no_longer_need_streamlit_or_plotly_and_the_legacy_ones_do():
+def test_the_requirements_do_not_need_streamlit_or_plotly():
     def names(path):
         return {line.split(">")[0].split("=")[0].strip().lower() for line in path.read_text(encoding="utf-8").splitlines()
                 if line.strip() and not line.startswith(("#", "-"))}
-    main, legacy = names(ROOT / "requirements.txt"), names(ROOT / "legacy" / "requirements-legacy.txt")
+    main = names(ROOT / "requirements.txt")
     assert not {"streamlit", "plotly"} & main
-    assert {"streamlit", "plotly"} <= legacy
-    assert "-r ../requirements.txt" in (ROOT / "legacy" / "requirements-legacy.txt").read_text(encoding="utf-8")
     assert {"pandas", "fastapi", "uvicorn", "reportlab", "openpyxl"} <= main        # what the API and the reports still need
 
 
@@ -82,7 +77,7 @@ def test_no_text_file_still_points_at_the_old_streamlit_locations():
 
 def test_the_readme_points_at_the_new_app_and_explains_where_the_old_one_went():
     text = (ROOT / "README.md").read_text(encoding="utf-8")
-    assert "python scripts/dev.py" in text and "legacy/" in text
+    assert "python scripts/dev.py" in text and "legacy/" not in text
     assert "Streamlit stays the primary app" not in text and "still in the classic Streamlit app" not in text
 
 

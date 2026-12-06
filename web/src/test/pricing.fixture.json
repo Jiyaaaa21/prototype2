@@ -1,7 +1,7 @@
 {
   "meta": {
     "api_version": "api-1.2",
-    "generated_at": "2026-12-05T09:48:25+00:00",
+    "generated_at": "2026-12-06T05:56:25+00:00",
     "window": {
       "start": "2016-09-04",
       "end": "2018-10-17"
@@ -63,7 +63,7 @@
         {
           "reference": "Bijmolt et al. 2005 average (-2.62)",
           "commission": "+21.9%",
-          "orders": "+43.5%",
+          "orders": "+43.4%",
           "sellers": "+21.9%"
         }
       ],

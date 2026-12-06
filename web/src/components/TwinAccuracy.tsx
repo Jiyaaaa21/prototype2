@@ -86,7 +86,7 @@ function Calibration({ cal }: { cal: TwinCalibration }) {
 
 /** Why the twin is not shown, in the owner's terms. A 404 "Not Found" means an API started before the live twin was added. */
 export function twinProblem(error: ApiError): string {
-  if (error.kind === "network") return "Cannot reach the BizTwin API. Start it with python scripts/dev.py, then try again.";
+  if (error.kind === "network") return "Cannot reach the CostTwin API. Start it with python scripts/dev.py, then try again.";
   if (error.kind === "http" && error.message === "Not Found") return "The running API was started before the live twin was added. Stop it (Ctrl+C) and start python scripts/dev.py again.";
   return error.message;
 }

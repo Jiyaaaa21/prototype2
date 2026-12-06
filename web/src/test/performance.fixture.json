@@ -1,7 +1,7 @@
 {
   "meta": {
     "api_version": "api-1.2",
-    "generated_at": "2026-12-05T09:52:51+00:00",
+    "generated_at": "2026-12-06T05:55:34+00:00",
     "window": {
       "start": "2017-01",
       "end": "2018-08"
@@ -501,7 +501,7 @@
       {
         "key": "freight_ratio",
         "name": "Freight relative to item value",
-        "value": 0.16611562732355709,
+        "value": 0.1664643309668506,
         "value_text": "16.6%",
         "availability": "Calculated from available fields",
         "definition": "Sum of freight_value / sum of price.",
@@ -1045,7 +1045,7 @@
       ],
       "total_value": 15944480.57,
       "orders_with_payment": 99092,
-      "avg_card_installments": 3.504265910605328,
+      "avg_card_installments": 3.5043835007904676,
       "summary": "Credit card accounts for 78.4% of payment value; card payments average 3.5 installments.",
       "availability": "Directly measurable",
       "limitation": "Payment value includes freight and installment interest, and covers all orders placed in the period, including canceled ones."
@@ -1110,5 +1110,6 @@
       "Needs Attention": "At least one important number has dropped by more than normal ups and downs. See the reasons below.",
       "At Risk": "Sales have fallen sharply. Look at the reasons below first."
     }
-  }
+  },
+  "slice": null
 }

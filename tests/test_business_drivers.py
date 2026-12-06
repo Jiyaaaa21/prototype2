@@ -118,7 +118,7 @@ def test_published_research_cards_carry_their_source_and_bad_news_comes_first():
 def test_api_validates_and_maps_errors():
     class Stub:
         def start(self): ...
-        def drivers(self, as_of): raise KeyError("The twin clock has no month 2016-01.")
+        def drivers(self, as_of, slice_=None): raise KeyError("The twin clock has no month 2016-01.")
         def simulate(self, req): return {}
     class S:
         def start(self): ...
