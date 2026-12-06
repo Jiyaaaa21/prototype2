@@ -1,104 +1,124 @@
-import { screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { App } from "../App";
-import type { Predictive } from "../api/types";
+import type { OutlookDetail, Predictive } from "../api/types";
+import { value } from "../components/TwinAccuracy";
 import predJson from "./predictive.fixture.json";
 import type { Late } from "../api/types";
 import lateJson from "./late.fixture.json";
+import odJson from "./outlook.fixture.json";
+import odFebJson from "./outlook.feb2018.fixture.json";
+import twinJson from "./twin.fixture.json";
 import { jsonResponse, mockFetch, mockRoutes, renderApp, status } from "./helpers";
 
 const late = lateJson as unknown as Late;
-const routes = (pred: unknown) => ({ "GET /api/predictive": () => jsonResponse(pred), "GET /api/predictive/late": () => jsonResponse(late) });
+const od = odJson as unknown as OutlookDetail;
+const odFeb = odFebJson as unknown as OutlookDetail;
+type H = () => Response;
+const routes = (pred: unknown, latest: H = () => jsonResponse(od)) => ({
+  "GET /api/predictive": () => jsonResponse(pred), "GET /api/predictive/late": () => jsonResponse(late),
+  "GET /api/twin": () => jsonResponse(twinJson), "GET /api/predictive/outlook": latest,
+  "GET /api/predictive/outlook?as_of=2018-02": () => jsonResponse(odFeb) });
 
 const data = predJson as unknown as Predictive;
-const clone = (): Predictive => JSON.parse(JSON.stringify(data)) as Predictive;
 
-async function open(payload: Predictive = data) {
-  mockRoutes(routes(payload));
+async function open(latest?: H) {
+  const calls = mockRoutes(routes(data, latest));
   renderApp(<App />, "/predictive");
   await screen.findByRole("heading", { level: 1, name: "Predictive Insights" });
+  return calls;
 }
+const outlook = async () => within(await screen.findByRole("region", { name: /Next 6 months/ }));
+const by = (k: string) => od.measures.find((m) => m.key === k)!;
 
-test("the lead sentence is the API's, with the evidence label and its meaning; the rest sits behind 'How reliable is this?'", async () => {
+test("seven measures are shown: four main ones and three more, each with its six-month figure", async () => {
   await open();
-  const section = screen.getByRole("region", { name: /Next month's orders/ });
-  expect(within(section).getByText(data.orders.headline[0])).toBeInTheDocument();
-  expect(within(section).queryByText(data.orders.headline[1])).toBeNull();
-  const tag = within(section).getByText(data.orders.evidence);
-  expect(tag).toHaveAttribute("title", data.guide.explain[data.orders.evidence]);
+  const s = await outlook();
+  expect(s.getByText(data.orders.evidence)).toHaveAttribute("title", data.guide.explain[data.orders.evidence]);
+  const main = within(await s.findByRole("group", { name: "Outlook" }));
+  const more = within(s.getByRole("group", { name: "More measures" }));
+  for (const m of od.measures) {
+    const t = within((m.group === "core" ? main : more).getByRole("article", { name: m.name }));
+    expect(t.getByText(value(m.unit, m.totals.expected))).toBeInTheDocument();
+  }
+  expect(more.getAllByRole("article")).toHaveLength(3);
 });
 
-test("how it was tested, the test-result sentence, the recent note and every caveat open from the forecast", async () => {
+test("the selected measure shows low, expected, high and the last six months", async () => {
   await open();
-  await userEvent.click(within(screen.getByRole("region", { name: /Next month's orders/ })).getByRole("button", { name: "How reliable is this?" }));
-  const d = within(screen.getByRole("dialog", { name: "How reliable is this?" }));
-  expect(d.getByText(data.orders.headline[1])).toBeInTheDocument();
-  expect(d.getByText(data.orders.how)).toBeInTheDocument();
-  expect(d.getByText(data.orders.recent_note!)).toBeInTheDocument();
-  for (const c of data.orders.caveats) expect(d.getByText(c)).toBeInTheDocument();
+  const s = await outlook();
+  const o = by("orders");
+  const t = within(await s.findByRole("group", { name: "Orders, 6-month total" }));
+  for (const v of [o.totals.low, o.totals.expected, o.totals.high, o.totals.recent]) expect(t.getByText(value(o.unit, v))).toBeInTheDocument();
+  expect(t.queryByText(/season|trend|adjust/i)).toBeNull();
 });
 
-test("every tested method is a bar with the API's miss, the one used is marked, and a shorter bar is the better method", async () => {
+test("the month-by-month table compares with last year and flags Black Friday", async () => {
   await open();
-  const list = screen.getByRole("list", { name: "Average miss by method" });
-  const rows = within(list).getAllByRole("listitem");
-  expect(rows).toHaveLength(data.orders.methods.length);
-  const widths = rows.map((r) => parseFloat((r.querySelector(".bl-fill") as HTMLElement).style.width));
-  const top = Math.max(...data.orders.methods.map((m) => m.avg_miss_value));
-  data.orders.methods.forEach((m, i) => {
-    expect(within(rows[i]).getByText(m.label)).toBeInTheDocument();
-    expect(within(rows[i]).getByText(m.avg_miss)).toBeInTheDocument();
-    expect(Boolean(within(rows[i]).queryByText("Used"))).toBe(m.chosen);
-    expect(widths[i]).toBeCloseTo((m.avg_miss_value / top) * 100, 6);
-  });
-  expect(screen.getAllByText("Used")).toHaveLength(1);
+  const s = await outlook();
+  const table = await s.findByRole("table", { name: "Orders month by month" });
+  const rows = within(table).getAllByRole("row").slice(1);
+  expect(rows).toHaveLength(6);
+  const nov = rows.find((r) => r.textContent!.includes("Nov 2018"))!;
+  expect(nov).toHaveTextContent(value("count", by("orders").rows.find((r) => r.month === "2018-11")!.last_year!));
+  const r = by("orders").rows.find((x) => x.month === "2018-11")!;
+  expect(r.adjusted).toBe(true);
+  expect(nov).toHaveTextContent("Black Friday");
+  expect(nov).toHaveTextContent(value("count", r.expected));
+  expect(nov.textContent).not.toMatch(/adjust|tested trend/i);
 });
 
-test("switching to recent months redraws the bars with the recent misses", async () => {
+test("the track record shows the method, its miss and the forecast record", async () => {
   await open();
-  const user = userEvent.setup();
-  await user.click(within(screen.getByRole("group", { name: "Tests shown" })).getByRole("button", { name: "Recent months" }));
-  const rows = within(screen.getByRole("list", { name: "Average miss by method" })).getAllByRole("listitem");
-  const top = Math.max(...data.orders.methods.map((m) => m.recent_miss_value!));
-  data.orders.methods.forEach((m, i) => {
-    expect(within(rows[i]).getByText(m.recent_miss!)).toBeInTheDocument();
-    expect(parseFloat((rows[i].querySelector(".bl-fill") as HTMLElement).style.width)).toBeCloseTo((m.recent_miss_value! / top) * 100, 6);
-  });
+  const s = await outlook();
+  const rec = within(await s.findByRole("group", { name: "Orders track record" }));
+  const r = by("orders").record;
+  expect(rec.getByText(r.method_label)).toBeInTheDocument();
+  expect(rec.getByText(`${r.in_range} of ${r.scored}`)).toBeInTheDocument();
 });
 
-test("a method opens its plain description, miss in orders, lean and worst month", async () => {
+test("choosing a tile shows that measure in detail", async () => {
   await open();
-  const m = data.orders.methods[1];
-  await userEvent.click(within(screen.getByRole("list", { name: "Average miss by method" })).getByRole("button", { name: new RegExp(`^${m.label}`) }));
-  const d = within(screen.getByRole("dialog", { name: m.label }));
-  for (const v of [m.plain, m.avg_miss_orders, m.lean, m.worst, m.recent_miss!]) expect(d.getByText(v)).toBeInTheDocument();
+  const s = await outlook();
+  await s.findByRole("group", { name: "Orders: what happened and what is expected" });
+  await userEvent.click(s.getByRole("button", { name: "Show Low reviews, on-time orders in detail" }));
+  expect(s.getByRole("group", { name: "Low reviews, on-time orders: what happened and what is expected" })).toBeInTheDocument();
+  expect(s.getByRole("table", { name: "Low reviews, on-time orders month by month" })).toBeInTheDocument();
+  expect(s.queryByRole("group", { name: "Low reviews, on-time orders track record" })).toHaveTextContent(/Average miss/);
+  expect(s.queryByText(/Actual inside the range/)).toBeNull();
 });
 
-test("the chart is drawn, with no caption: the lines are named by its own legend", async () => {
+test("what's behind the orders outlook and where the orders come from", async () => {
   await open();
-  const chart = screen.getByRole("group", { name: "Orders: what happened and what was forecast" });
-  expect(within(chart).queryByText(/Dashed line/)).toBeNull();
+  const s = await outlook();
+  expect(await s.findByRole("group", { name: "First-time and repeat orders" })).toBeInTheDocument();
+  const parts = within(s.getByRole("group", { name: "Net sales from its parts" }));
+  expect(parts.getByText(value("BRL", od.behind.net_from_parts!.reduce((a, b) => a + b, 0)))).toBeInTheDocument();
+  expect(s.getByText("Where the expected orders come from")).toBeInTheDocument();
+  expect(s.getAllByText("Assumption").length).toBeGreaterThan(0);
+  const cats = within(s.getByRole("group", { name: "By category" }));
+  expect(cats.getByText(od.mix.categories[0].name)).toBeInTheDocument();
 });
 
-test("with no forecast the page says why and shows no methods, numbers or caveats", async () => {
-  const p = clone();
-  p.orders.status = "insufficient_history";
-  p.orders.headline = ["No forecast is given. Only 8 months of history."];
-  p.orders.how = ""; p.orders.methods = []; p.orders.caveats = []; p.orders.recent_note = null;
-  p.orders.rows = p.orders.rows.filter((r) => r.kind === "history").slice(0, 8).map((r) => ({ ...r }));
-  await open(p);
-  const section = within(screen.getByRole("region", { name: /Next month's orders/ }));
-  expect(section.getByText("No forecast is given. Only 8 months of history.")).toBeInTheDocument();
-  expect(section.queryByRole("list", { name: "Average miss by method" })).toBeNull();
-  expect(section.queryByRole("button", { name: "How reliable is this?" })).toBeNull();
+test("the header clock is on this page and moving it asks for that month's outlook", async () => {
+  const calls = await open();
+  await outlook();
+  const slider = within(await screen.findByRole("group", { name: "Twin clock" })).getByRole("slider");
+  fireEvent.change(slider, { target: { value: "8" } });
+  await waitFor(() => expect(calls.some((c) => c.path === "/api/predictive/outlook?as_of=2018-02")).toBe(true));
 });
 
-test("the recent-months switch is left out when the API gives no recent score", async () => {
-  const p = clone();
-  p.orders.methods = p.orders.methods.map((m) => ({ ...m, recent_miss: null, recent_miss_value: null }));
-  await open(p);
-  expect(screen.queryByRole("group", { name: "Tests shown" })).toBeNull();
-  expect(screen.getByRole("list", { name: "Average miss by method" })).toBeInTheDocument();
+test("no method comparison or next-month-only forecast is shown", async () => {
+  await open();
+  await outlook();
+  expect(screen.queryByRole("list", { name: "Average miss by method" })).toBeNull();
+  expect(screen.queryByText(data.orders.headline[0])).toBeNull();
+});
+
+test("a clock month too early to look ahead shows the API's reason", async () => {
+  await open(() => jsonResponse({ detail: "The twin needs 9 months of history before it can look ahead. The first clock month that can look ahead is Oct 2017." }, 422));
+  const s = await outlook();
+  expect(await s.findByRole("alert")).toHaveTextContent("Oct 2017");
 });
 
 test("preparing, failure with retry, and unreachable API are all handled", async () => {
@@ -119,4 +139,27 @@ test("an unreachable API shows how to start it", async () => {
   mockFetch(() => { throw new TypeError("Failed to fetch"); });
   renderApp(<App />, "/predictive");
   expect(await screen.findByText("Cannot reach the BizTwin API")).toBeInTheDocument();
+});
+
+
+test("month by month shows every measure for the chosen month, marked Black Friday", async () => {
+  await open();
+  const s = await outlook();
+  const tabs = within(await s.findByRole("tablist", { name: "Month" }));
+  expect(tabs.getAllByRole("tab")).toHaveLength(6);
+  await userEvent.click(tabs.getByRole("tab", { name: /^Nov 2018/ }));
+  const nov = od.months.find((x) => x.month === "2018-11")!;
+  const panel = within(s.getByRole("tabpanel", { name: "Nov 2018" }));
+  expect(panel.getByText(nov.summary, { exact: false })).toBeInTheDocument();
+  const table = within(panel.getByRole("table", { name: "Nov 2018 by measure" }));
+  expect(table.getAllByRole("row")).toHaveLength(od.measures.length + 1);
+  expect(s.getByRole("tabpanel").textContent).not.toMatch(/adjust/i);
+  expect(panel.getByText(Math.round(nov.first).toLocaleString("en-US"))).toBeInTheDocument();
+});
+
+test("no 'adjusted' wording anywhere in the outlook", async () => {
+  await open();
+  const s = await outlook();
+  await s.findByRole("group", { name: "Orders, 6-month total" });
+  expect(screen.getByRole("region", { name: /Next 6 months/ }).textContent).not.toMatch(/adjusted|tested trend/i);
 });

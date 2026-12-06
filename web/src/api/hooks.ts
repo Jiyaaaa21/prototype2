@@ -1,36 +1,169 @@
 import { keepPreviousData, useMutation, useQuery } from "@tanstack/react-query";
-import { ApiError, askTwin, fetchAskCatalog, fetchPricing, runPricing, fetchActions, runActions, fetchComponents, fetchDynamicSetup, fetchOverview, fetchLate, fetchPerformance, fetchPredictive, runLateCheck, fetchWhatIfProduct, fetchWhatIfSetup, makeWhatIfReport, runAdvice, runCompare, runRobust, runDynamic, runExperts, runImpact, runWhatIf, runWhatIfPortfolio } from "./client";
-import type { AskAnswer, AskCatalog, AskRequest, PricingIdea, PricingRequest, PricingSetup, ActionsRequest, ActionsResult, ActionsSetup, AdviceRequest, AdviceResult, CompareRequest, CompareResult, RobustResult, Components, DynamicRequest, ExpertsRequest, ExpertsResult, ImpactRequest, ImpactResult, Late, LateCheckRequest, LateCheckResult, DynamicResult, DynSetup, Overview, Performance, Predictive, WhatIfPortfolio, WhatIfProduct, WhatIfReport, WhatIfRequest, WhatIfResult, WhatIfSetup } from "./types";
+import type { SliceSel } from "./client";
+import { ApiError, fetchExploreFilters, fetchExploreMonth, fetchExplorePeriod, fetchOutlookDetail, fetchControlSetup, runControlCompare, runAutopilot, fetchTwin, runForward, checkAction, fetchDrivers, runDriversSim, askTwin, fetchAskCatalog, fetchDynamicSetup, fetchOverview, fetchLate, fetchPerformance, fetchPredictive, runLateCheck, fetchWhatIfProduct, fetchWhatIfSetup, makeWhatIfReport, runAdvice, runCompare, runRobust, runDynamic, runExperts, runImpact, runWhatIf, runWhatIfPortfolio } from "./client";
+import type { ExFilters, ExMonth, ExPeriod, OutlookDetail, Autopilot, AutopilotRequest, ControlCompare, ControlCompareRequest, ControlSetup, Drivers, DriversSim, DriversSimRequest, Twin, TwinForward, TwinForwardRequest, ActionCheck, ActionCheckRequest, AskAnswer, AskCatalog, AskRequest, AdviceRequest, AdviceResult, CompareRequest, CompareResult, RobustResult, DynamicRequest, ExpertsRequest, ExpertsResult, ImpactRequest, ImpactResult, Late, LateCheckRequest, LateCheckResult, DynamicResult, DynSetup, Overview, Performance, Predictive, WhatIfPortfolio, WhatIfProduct, WhatIfReport, WhatIfRequest, WhatIfResult, WhatIfSetup } from "./types";
 
 export const PREPARING_POLL_MS = 1500;
 
-/** The Overview. While the API is still preparing it, poll until it is ready. */
-export function useOverview() {
+/** The Overview, at a twin-clock month or (null) the latest. While the API is still preparing it, poll until it is ready.
+ * Moving the clock keeps the previous month on screen until the next one arrives. */
+export function useOverview(asOf: string | null = null) {
   return useQuery<Overview, ApiError>({
-    queryKey: ["overview"],
-    queryFn: fetchOverview,
+    queryKey: asOf ? ["overview", asOf] : ["overview"],
+    queryFn: () => fetchOverview(asOf),
     retry: false,
     staleTime: 60_000,
+    placeholderData: keepPreviousData,
+    refetchInterval: (query) => (query.state.error?.kind === "preparing" ? PREPARING_POLL_MS : false),
+  });
+}
+
+/** The next six months from the twin clock month, with the owner's changes. Fast, so it follows the settings; polls while preparing. */
+export function useForward(req: TwinForwardRequest) {
+  return useQuery<TwinForward, ApiError>({
+    queryKey: ["twin", "forward", req],
+    queryFn: () => runForward(req),
+    retry: false,
+    staleTime: 5 * 60_000,
+    placeholderData: keepPreviousData,
+    refetchInterval: (query) => (query.state.error?.kind === "preparing" ? PREPARING_POLL_MS : false),
+  });
+}
+
+/** What drives sales at a twin-clock month. Polls while the data is loading. */
+export function useDrivers(asOf: string | null, slice?: SliceSel) {
+  return useQuery<Drivers, ApiError>({
+    queryKey: ["drivers", asOf ?? "latest", slice ?? {}],
+    queryFn: () => fetchDrivers(asOf, slice),
+    retry: false,
+    staleTime: 5 * 60_000,
+    placeholderData: keepPreviousData,
+    refetchInterval: (query) => (query.state.error?.kind === "preparing" ? PREPARING_POLL_MS : false),
+  });
+}
+
+/** The driver simulator: fast, so it follows the sliders. */
+export function useDriversSim(req: DriversSimRequest) {
+  return useQuery<DriversSim, ApiError>({
+    queryKey: ["drivers", "sim", req],
+    queryFn: () => runDriversSim(req),
+    retry: false,
+    staleTime: 5 * 60_000,
+    placeholderData: keepPreviousData,
+  });
+}
+
+/** One month in detail, as known at the clock month. */
+export function useExploreMonth(month: string | null, asOf: string | null) {
+  return useQuery<ExMonth, ApiError>({
+    queryKey: ["explore", "month", month, asOf ?? "latest"],
+    queryFn: () => fetchExploreMonth(month!, asOf),
+    enabled: month !== null,
+    retry: false,
+    staleTime: 5 * 60_000,
+  });
+}
+
+/** The key numbers for a chosen period against the period before it. */
+export function useExplorePeriod(range: [string, string] | null, asOf: string | null) {
+  return useQuery<ExPeriod, ApiError>({
+    queryKey: ["explore", "period", range, asOf ?? "latest"],
+    queryFn: () => fetchExplorePeriod(range![0], range![1], asOf),
+    enabled: range !== null,
+    retry: false,
+    staleTime: 5 * 60_000,
+    placeholderData: keepPreviousData,
+  });
+}
+
+/** The categories and states a Business Performance slice can use. */
+export function useExploreFilters() {
+  return useQuery<ExFilters, ApiError>({
+    queryKey: ["explore", "filters"],
+    queryFn: fetchExploreFilters,
+    retry: false,
+    staleTime: Infinity,
+    refetchInterval: (query) => (query.state.error?.kind === "preparing" ? PREPARING_POLL_MS : false),
+  });
+}
+
+/** The detailed 6-month outlook at a twin-clock month. Polls while the data is loading. */
+export function useOutlookDetail(asOf: string | null) {
+  return useQuery<OutlookDetail, ApiError>({
+    queryKey: ["outlook", asOf ?? "latest"],
+    queryFn: () => fetchOutlookDetail(asOf),
+    retry: false,
+    staleTime: 5 * 60_000,
+    placeholderData: keepPreviousData,
+    refetchInterval: (query) => (query.state.error?.kind === "preparing" ? PREPARING_POLL_MS : false),
+  });
+}
+
+/** PI Control: the family with its tuned gains. Polls while the data is loading. */
+export function useControlSetup(rule: string) {
+  return useQuery<ControlSetup, ApiError>({
+    queryKey: ["control", "setup", rule],
+    queryFn: () => fetchControlSetup(rule),
+    retry: false,
+    staleTime: 5 * 60_000,
+    placeholderData: keepPreviousData,
+    refetchInterval: (query) => (query.state.error?.kind === "preparing" ? PREPARING_POLL_MS : false),
+  });
+}
+
+/** Every variant on the same target step and shock. Fast, so it follows the settings. */
+export function useControlCompare(req: ControlCompareRequest) {
+  return useQuery<ControlCompare, ApiError>({
+    queryKey: ["control", "compare", req],
+    queryFn: () => runControlCompare(req),
+    retry: false,
+    staleTime: 5 * 60_000,
+    placeholderData: keepPreviousData,
+  });
+}
+
+/** The Autopilot from the twin clock month. Follows the settings and the clock. */
+export function useAutopilot(req: AutopilotRequest | null) {
+  return useQuery<Autopilot, ApiError>({
+    queryKey: ["control", "autopilot", req],
+    queryFn: () => runAutopilot(req!),
+    enabled: req !== null,
+    retry: false,
+    staleTime: 5 * 60_000,
+    placeholderData: keepPreviousData,
+  });
+}
+
+/** A logged plan seen from the current clock month. Cheap, so it follows the clock. */
+export function useActionCheck(req: ActionCheckRequest) {
+  return useQuery<ActionCheck, ApiError>({
+    queryKey: ["twin", "action", req],
+    queryFn: () => checkAction(req),
+    retry: false,
+    staleTime: 5 * 60_000,
+    placeholderData: keepPreviousData,
+    refetchInterval: (query) => (query.state.error?.kind === "preparing" ? PREPARING_POLL_MS : false),
+  });
+}
+
+/** The live twin at a clock month (null: latest): clock stops, this month's sync and the forecast record. */
+export function useTwin(asOf: string | null = null) {
+  return useQuery<Twin, ApiError>({
+    queryKey: ["twin", asOf ?? "latest"],
+    queryFn: () => fetchTwin(asOf),
+    retry: false,
+    staleTime: 5 * 60_000,
+    placeholderData: keepPreviousData,
     refetchInterval: (query) => (query.state.error?.kind === "preparing" ? PREPARING_POLL_MS : false),
   });
 }
 
 /** Business Performance. Same behaviour: poll while the API is still preparing it. */
-export function usePerformance() {
+export function usePerformance(slice?: SliceSel) {
   return useQuery<Performance, ApiError>({
-    queryKey: ["performance"],
-    queryFn: fetchPerformance,
-    retry: false,
-    staleTime: 60_000,
-    refetchInterval: (query) => (query.state.error?.kind === "preparing" ? PREPARING_POLL_MS : false),
-  });
-}
-
-/** Business Components. Same behaviour: poll while the API is still preparing it. */
-export function useComponents() {
-  return useQuery<Components, ApiError>({
-    queryKey: ["components"],
-    queryFn: fetchComponents,
+    queryKey: ["performance", slice ?? {}],
+    queryFn: () => fetchPerformance(slice),
+    placeholderData: keepPreviousData,
     retry: false,
     staleTime: 60_000,
     refetchInterval: (query) => (query.state.error?.kind === "preparing" ? PREPARING_POLL_MS : false),
@@ -61,36 +194,10 @@ export function useLate() {
 /** Place one order in a risk group. Runs only when asked. */
 export const useLateCheck = () => useMutation<LateCheckResult, ApiError, LateCheckRequest>({ mutationFn: runLateCheck });
 
-/** Optimization: where to act on late deliveries. Polls while the API is still preparing it. */
-export function useActions() {
-  return useQuery<ActionsSetup, ApiError>({
-    queryKey: ["optimization", "late"],
-    queryFn: fetchActions,
-    retry: false,
-    staleTime: 60_000,
-    refetchInterval: (query) => (query.state.error?.kind === "preparing" ? PREPARING_POLL_MS : false),
-  });
-}
-/** One scenario for the owner's stated effect. Runs only when asked. */
-export const useActionsScenario = () => useMutation<ActionsResult, ApiError, ActionsRequest>({ mutationFn: runActions });
-
 /** Ask Your Business Twin: the list of questions the twin can answer (needs no data, so it is ready at once). */
 export const useAskCatalog = () => useQuery<AskCatalog, ApiError>({ queryKey: ["ask", "catalog"], queryFn: fetchAskCatalog, retry: false, staleTime: 5 * 60_000 });
 /** One question, asked on demand: typed words or the id of a listed question. */
 export const useAsk = () => useMutation<AskAnswer, ApiError, AskRequest>({ mutationFn: askTwin });
-
-/** Optimization: the pricing ideas, judged once. Polls while the API is still preparing them. */
-export function usePricing() {
-  return useQuery<PricingSetup, ApiError>({
-    queryKey: ["optimization", "pricing"],
-    queryFn: fetchPricing,
-    retry: false,
-    staleTime: 60_000,
-    refetchInterval: (query) => (query.state.error?.kind === "preparing" ? PREPARING_POLL_MS : false),
-  });
-}
-/** The owner's own price, discount and delivery-charge change. Runs only when asked. */
-export const usePricingCheck = () => useMutation<PricingIdea, ApiError, PricingRequest>({ mutationFn: runPricing });
 
 /** What-If set-up (levers, presets, products, glossary). Polls while the API is still loading the data. */
 export function useWhatIfSetup() {

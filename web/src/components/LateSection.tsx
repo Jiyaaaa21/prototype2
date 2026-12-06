@@ -5,7 +5,7 @@ import type { Late } from "../api/types";
 import { Drawer } from "./Drawer";
 import { LateCheck } from "./LateCheck";
 import { useExplain } from "./PageGuide";
-import { BarList, Panel } from "./Product";
+import { Panel } from "./Product";
 import { Facts } from "./SalesCustomers";
 import { ErrorState, LoadingState } from "./StateViews";
 
@@ -36,18 +36,26 @@ function BandChart({ bands, onOpen }: { bands: Late["bands"]; onOpen: (label: st
   );
 }
 
-/** The detail behind the risk model: its other sentence, the scores, how it was tested and what to keep in mind. */
-function Reliability({ d, onClose }: { d: Late; onClose: () => void }) {
+
+/** Each row: its likely range as a faint band and its late rate as a marker, on one shared scale, with its order count. */
+function RangeList({ label, rows, onOpen }: { label: string; rows: Late["rankings"][number]["rows"]; onOpen: (id: string) => void }) {
+  const top = Math.max(...rows.map((r) => r.high ?? r.rate), 0.0001);
+  const pct = (v: number) => `${(v / top) * 100}%`;
   return (
-    <Drawer title="How reliable is this?" onClose={onClose}>
-      {d.headline.slice(1).map((t, i) => <p key={i}>{t}</p>)}
-      <div className="dpart"><h3>What counts as late</h3><p>{d.definition}</p></div>
-      {d.scores && <p>The model rated a late order riskier {d.scores.model} of the time; the route table {d.scores.baseline}. The gain is {d.scores.gain}.</p>}
-      {d.probability_note && <p>{d.probability_note}</p>}
-      <div className="dpart"><h3>How it was tested</h3><p>{d.how}</p></div>
-      <Facts rows={d.periods.map((p) => [p.name, `${p.span} · ${n(p.orders)} orders · ${p.late_rate} late`] as [string, string])} />
-      <div className="dpart"><h3>What to keep in mind</h3><ul>{d.caveats.map((c, i) => <li key={i}>{c}</li>)}</ul></div>
-    </Drawer>
+    <ol className="range-list" aria-label={label}>
+      {rows.map((r) => (
+        <li key={r.label}>
+          <button type="button" className="row-btn range-row" onClick={() => onOpen(r.label)} aria-label={`${r.label}: ${r.rate_text} of ${n(r.orders)} orders`}>
+            <span className="range-label">{r.label}</span>
+            <span className="range-track" aria-hidden="true">
+              {r.low !== null && r.high !== null && r.low !== undefined && r.high !== undefined && <i className="range-band" style={{ left: pct(r.low), width: pct(r.high - r.low) }} />}
+              <i className="range-dot" style={{ left: pct(r.rate) }} />
+            </span>
+            <span className="range-value">{r.rate_text}<small>{n(r.orders)} orders</small></span>
+          </button>
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -64,9 +72,7 @@ function Rankings({ rankings }: { rankings: Late["rankings"] }) {
           {rankings.map((x) => <button key={x.id} type="button" aria-pressed={x.id === r.id} onClick={() => { setId(x.id); setOpen(null); }}>{x.id === "routes" ? "Routes" : x.id === "sellers" ? "Sellers" : "Categories"}</button>)}
         </div>
       </div>
-      <p className="caption">{r.caption}</p>
-      <BarList label={`${r.title}, by late rate`} tone="red" onOpen={setOpen}
-        rows={r.rows.map((x) => ({ id: x.label, label: x.label, value: x.rate, text: x.rate_text }))} />
+      <RangeList label={`${r.title}, by late rate`} rows={r.rows} onOpen={setOpen} />
       {row && (
         <Drawer title={row.label} kicker={row.detail ? <span className="caption">{row.detail}</span> : undefined} onClose={() => setOpen(null)}>
           <Facts rows={[["Orders", n(row.orders)], ["Late", n(row.late)], ["Late rate", row.rate_text], ["Likely range", row.range_text], ["Latest 3 months", row.recent_text]]} />
@@ -78,7 +84,6 @@ function Rankings({ rankings }: { rankings: Late["rankings"] }) {
 
 export function LateSection() {
   const { data, error, isPending, refetch } = useLate();
-  const [why, setWhy] = useState(false);
   const [band, setBand] = useState<string | null>(null);
   if (error) {
     return error.kind === "preparing"
@@ -93,25 +98,15 @@ export function LateSection() {
       <h2 id="late-title">Late-delivery risk <Tag label={data.evidence_model} /></h2>
       <div className="card hero">
         <p className="pred-main">{data.headline[0]}</p>
-        <button type="button" className="ghost-btn" onClick={() => setWhy(true)}>How reliable is this?</button>
       </div>
       {data.status === "validated" && data.scores && (
         <>
-          <div className="grid2">
-            <BandChart bands={data.bands} onOpen={setBand} />
-            <section className="card" aria-labelledby="bands-title">
-              <h3 id="bands-title">Risk groups</h3>
-              <BarList label="Risk groups by late rate" tone="amber" onOpen={setBand}
-                rows={data.bands.map((x) => ({ id: x.label, label: x.label, value: x.rate, text: x.rate_text }))} />
-              <p className="caption">Observed rates <Tag label={data.evidence_observed} /></p>
-            </section>
-          </div>
+          <BandChart bands={data.bands} onOpen={setBand} />
           {data.calculator && <LateCheck calc={data.calculator} bands={data.bands} />}
         </>
       )}
       <h2 className="late-sub">Where late deliveries have happened <Tag label={data.evidence_observed} /></h2>
       <Rankings rankings={data.rankings} />
-      {why && <Reliability d={data} onClose={() => setWhy(false)} />}
       {b && (
         <Drawer title={`${b.label} risk group`} onClose={() => setBand(null)}>
           <Facts rows={[["Orders", n(b.orders)], ["Late", n(b.late)], ["Late rate", b.rate_text], ["Likely range", b.range_text]]} />

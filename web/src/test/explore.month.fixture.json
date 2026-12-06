@@ -1,0 +1,164 @@
+{
+  "as_of": "latest",
+  "month": "2018-06",
+  "label": "Jun 2018",
+  "kpis": [
+    {
+      "key": "gmv",
+      "name": "Total sales (GMV)",
+      "unit": "BRL",
+      "change_kind": "relative",
+      "higher_is_better": true,
+      "value": 865124.31,
+      "vs_previous": -0.13185252267676772,
+      "vs_last_year": 0.9977995264163515
+    },
+    {
+      "key": "orders",
+      "name": "Orders",
+      "unit": "count",
+      "change_kind": "relative",
+      "higher_is_better": true,
+      "value": 6167.0,
+      "vs_previous": -0.10272079150298263,
+      "vs_last_year": 0.900462249614792
+    },
+    {
+      "key": "aov",
+      "name": "Average order value",
+      "unit": "BRL",
+      "change_kind": "relative",
+      "higher_is_better": true,
+      "value": 140.4825923515053,
+      "vs_previous": -0.033190788701727425,
+      "vs_last_year": 0.04728846946986853
+    },
+    {
+      "key": "cancellation_rate",
+      "name": "Cancellation rate",
+      "unit": "ratio",
+      "change_kind": "absolute",
+      "higher_is_better": false,
+      "value": 0.0029187611480460517,
+      "vs_previous": -0.0005731637755680905,
+      "vs_last_year": -0.0020119014097351503
+    },
+    {
+      "key": "on_time_rate",
+      "name": "On-time delivery",
+      "unit": "ratio",
+      "change_kind": "absolute",
+      "higher_is_better": true,
+      "value": 0.9863845144356955,
+      "vs_previous": 0.06876708963202094,
+      "vs_last_year": 0.02498100566376571
+    },
+    {
+      "key": "satisfaction",
+      "name": "Customer satisfaction",
+      "unit": "score",
+      "change_kind": "absolute",
+      "higher_is_better": true,
+      "value": 4.306995884773663,
+      "vs_previous": 0.07075667025417509,
+      "vs_last_year": 0.08407720910667482
+    }
+  ],
+  "delivery_days": 9.239216293167347,
+  "categories": [
+    {
+      "name": "Health beauty",
+      "sales": 107908.81999999999,
+      "share": 0.12473215554421305,
+      "items": 885
+    },
+    {
+      "name": "Watches gifts",
+      "sales": 86885.56,
+      "share": 0.10043130102308649,
+      "items": 481
+    },
+    {
+      "name": "Bed bath table",
+      "sales": 71565.48,
+      "share": 0.08272277078885923,
+      "items": 773
+    },
+    {
+      "name": "Housewares",
+      "sales": 56825.45,
+      "share": 0.06568472223373309,
+      "items": 584
+    },
+    {
+      "name": "Sports leisure",
+      "sales": 45851.01,
+      "share": 0.05299933139088416,
+      "items": 426
+    }
+  ],
+  "states": [
+    {
+      "name": "SP",
+      "orders": 2773,
+      "sales": 343828.57,
+      "share": 0.4496513701962056
+    },
+    {
+      "name": "MG",
+      "orders": 717,
+      "sales": 106078.61,
+      "share": 0.11626398573050105
+    },
+    {
+      "name": "RJ",
+      "orders": 716,
+      "sales": 102798.57,
+      "share": 0.11610183233338739
+    },
+    {
+      "name": "PR",
+      "orders": 308,
+      "sales": 42281.76,
+      "share": 0.049943246311010214
+    },
+    {
+      "name": "RS",
+      "orders": 305,
+      "sales": 44093.83,
+      "share": 0.04945678611966921
+    }
+  ],
+  "sellers": [
+    {
+      "name": "Seller b839e4 (SP)",
+      "sales": 18091.0,
+      "share": 0.020911445662647025,
+      "items": 18
+    },
+    {
+      "name": "Seller 4869f7 (SP)",
+      "sales": 15769.1,
+      "share": 0.018227553910720645,
+      "items": 97
+    },
+    {
+      "name": "Seller 955fee (SP)",
+      "sales": 13912.77,
+      "share": 0.016081816034044863,
+      "items": 115
+    },
+    {
+      "name": "Seller edb1ef (RJ)",
+      "sales": 13425.550000000001,
+      "share": 0.015518636853471381,
+      "items": 27
+    },
+    {
+      "name": "Seller 966cb4 (SP)",
+      "sales": 13287.92,
+      "share": 0.015359549889425717,
+      "items": 20
+    }
+  ]
+}

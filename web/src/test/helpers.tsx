@@ -5,6 +5,7 @@ import { MemoryRouter } from "react-router-dom";
 import { vi } from "vitest";
 import type { Overview } from "../api/types";
 import fixtureJson from "./overview.fixture.json";
+import twinJson from "./twin.fixture.json";
 
 /** A real Overview payload built from the Olist data by scripts/export_overview_fixture.py. */
 export const fixture = fixtureJson as unknown as Overview;
@@ -16,11 +17,13 @@ export const jsonResponse = (body: unknown, status = 200) =>
 export const status = (state: "preparing" | "failed" | "ready", detail: string | null = null) =>
   ({ state, detail, api_version: "test", generated_at: null });
 
-/** Replace fetch. Each call consumes the next responder; the last one repeats. */
+/** Replace fetch. Each call consumes the next responder; the last one repeats.
+ * The live-twin requests the Overview makes (/api/twin...) are answered with the real twin fixture and are not counted. */
 export function mockFetch(...responders: Array<() => Promise<Response> | Response>) {
   let i = 0;
-  const fn = vi.fn(async () => responders[Math.min(i++, responders.length - 1)]());
-  vi.stubGlobal("fetch", fn);
+  const fn = vi.fn(async (..._args: unknown[]) => responders[Math.min(i++, responders.length - 1)]());
+  vi.stubGlobal("fetch", async (url: string, init?: RequestInit) =>
+    String(url).startsWith("/api/twin") ? jsonResponse(twinJson) : fn(url, init));
   return fn;
 }
 

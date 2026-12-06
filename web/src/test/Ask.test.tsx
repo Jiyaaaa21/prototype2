@@ -19,7 +19,7 @@ async function open(post: (body?: unknown) => Response = () => jsonResponse(answ
 }
 const posts = (calls: { method: string; body?: unknown }[]) => calls.filter((c) => c.method === "POST").map((c) => c.body);
 
-test("shows every listed question as a chip in its group; the intro and limits are one click away", async () => {
+test("shows every listed question as a chip in its group; no intro or limits panel", async () => {
   await open();
   expect(screen.queryByText(catalog.intro)).toBeNull();
   for (const g of catalog.groups) {
@@ -27,10 +27,7 @@ test("shows every listed question as a chip in its group; the intro and limits a
     for (const q of g.questions) expect(group.getByRole("button", { name: q.text })).toHaveClass("qchip");
   }
   for (const l of catalog.limits) expect(screen.queryByText(l)).toBeNull();
-  await userEvent.click(screen.getByRole("button", { name: "What to keep in mind" }));
-  const d = within(screen.getByRole("dialog", { name: "What to keep in mind" }));
-  expect(d.getByText(catalog.intro)).toBeInTheDocument();
-  for (const l of catalog.limits) expect(d.getByText(l)).toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "What to keep in mind" })).toBeNull();
 });
 
 test("typing a question sends only the words and shows the page's own sentences, evidence and a link to the source", async () => {

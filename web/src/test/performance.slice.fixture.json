@@ -1,0 +1,995 @@
+{
+  "meta": {
+    "api_version": "api-1.2",
+    "generated_at": "fixture",
+    "window": {
+      "start": "2017-01",
+      "end": "2018-08"
+    },
+    "formula_versions": {
+      "kpi": "kpi-1.3",
+      "performance": "perf-1.1"
+    },
+    "dataset_fingerprint": "fixture"
+  },
+  "sales_customers": {
+    "kpis": [
+      {
+        "key": "repeat_180",
+        "name": "Repeat purchase within 180 days",
+        "value": 0.022818026240730177,
+        "value_text": "2.3%",
+        "availability": "Calculated from available fields",
+        "definition": "Among customers whose first order was delivered and placed early enough for 180 days to be observed inside the reliable period, the share who placed another order within 180 days.",
+        "limitation": "Only about 3% of customers repeat. The cohort excludes recent customers so they are not mislabelled as non-repeaters.",
+        "sample_size": 1753,
+        "evidence": "Empirically validated",
+        "plain": "Out of customers who bought once, how many came back and bought again within about six months. Higher means more loyal customers."
+      },
+      {
+        "key": "sales_per_customer",
+        "name": "Net sales per customer",
+        "value": 124.69873812754409,
+        "value_text": "R$ 124.70",
+        "availability": "Calculated from available fields",
+        "definition": "Net GMV / distinct customers (customer_unique_id) with at least one order that was not canceled or unavailable.",
+        "limitation": "About 97% of customers order once, so this is close to AOV. Shown as 'net sales per customer'; customers whose only orders were canceled are not counted.",
+        "sample_size": 3685,
+        "evidence": "Empirically validated",
+        "plain": "On average, how much each buying customer spent with you in total."
+      },
+      {
+        "key": "orders_per_customer",
+        "name": "Orders per customer",
+        "value": 1.0191581219643822,
+        "value_text": "1.02",
+        "availability": "Calculated from available fields",
+        "definition": "Orders / distinct customers who placed an order in the period (customer_unique_id).",
+        "limitation": "Close to 1.0 in this dataset.",
+        "sample_size": 3706,
+        "evidence": "Empirically validated",
+        "plain": "On average, how many orders each customer placed. A number close to 1 means most customers buy only once."
+      }
+    ],
+    "category": {
+      "top": [
+        {
+          "category": "health_beauty",
+          "gmv": 461296.08,
+          "share": 1.0000000000000002,
+          "orders": 3777
+        }
+      ],
+      "other_share": 0.0,
+      "uncategorised_share": 0.0,
+      "named_categories": 1,
+      "top5_share": 1.0000000000000002,
+      "total_gmv": 461296.07999999996,
+      "summary": "The 5 largest of 1 named categories account for 100.0% of sales; 0.0% of sales have no category.",
+      "availability": "Calculated from available fields",
+      "limitation": "Products with no category are shown as 'Uncategorised' and kept out of the named-category ranking."
+    },
+    "sellers": {
+      "count": 376,
+      "top_fraction": 0.1,
+      "top_fraction_sellers": 38,
+      "top_fraction_share": 0.6861874698783481,
+      "largest_share": 0.05547044752688989,
+      "top": [
+        {
+          "seller_id": "edb1ef5e36e0c8cd84eb3c9b003e486d",
+          "gmv": 25588.3,
+          "share": 0.05547044752688989,
+          "orders": 42
+        },
+        {
+          "seller_id": "c70c1b0d8ca86052f45a432a38b73958",
+          "gmv": 24584.03,
+          "share": 0.05329338588786621,
+          "orders": 172
+        },
+        {
+          "seller_id": "cc419e0650a3c5ba77189a1882b7556a",
+          "gmv": 24124.719999999998,
+          "share": 0.052297691322241456,
+          "orders": 419
+        },
+        {
+          "seller_id": "f7ba60f8c3f99e7ee4042fdef03b70c4",
+          "gmv": 22333.0,
+          "share": 0.04841359154840423,
+          "orders": 65
+        },
+        {
+          "seller_id": "04308b1ee57b6625f47df1d56f00eedf",
+          "gmv": 17010.0,
+          "share": 0.036874364941492675,
+          "orders": 30
+        },
+        {
+          "seller_id": "17f51e7198701186712e53a39c564617",
+          "gmv": 16860.0,
+          "share": 0.036549194174812845,
+          "orders": 19
+        },
+        {
+          "seller_id": "620c87c171fb2a6dd6e8bb4dec959fc6",
+          "gmv": 13312.4,
+          "share": 0.028858688762323757,
+          "orders": 114
+        },
+        {
+          "seller_id": "900ba814c251a692506d7834c1218441",
+          "gmv": 13309.82,
+          "share": 0.028853095825136864,
+          "orders": 43
+        },
+        {
+          "seller_id": "06a2c3af7b3aee5d69171b0e14f0ee87",
+          "gmv": 11610.689999999999,
+          "share": 0.025169713126545538,
+          "orders": 125
+        },
+        {
+          "seller_id": "ccc4bbb5f32a6ab2b7066a4130f114e3",
+          "gmv": 11512.279999999999,
+          "share": 0.024956379425552455,
+          "orders": 30
+        }
+      ],
+      "summary": "376 sellers sold in the period. The top 10% (38 sellers) account for 68.6% of sales; the largest single seller accounts for 5.5%.",
+      "availability": "Calculated from available fields",
+      "limitation": "Concentrated: the top 10% of sellers account for about 67% of GMV, and about 59% of sellers have fewer than 10 orders."
+    },
+    "monthly": [
+      {
+        "month": "2016-09",
+        "orders": 1,
+        "sparse": true,
+        "gmv": 134.97,
+        "net_gmv": 134.97,
+        "aov": 134.97,
+        "first_time_orders": 1,
+        "repeat_orders": 0
+      },
+      {
+        "month": "2016-10",
+        "orders": 11,
+        "sparse": true,
+        "gmv": 874.1700000000001,
+        "net_gmv": 824.27,
+        "aov": 82.42699999999999,
+        "first_time_orders": 11,
+        "repeat_orders": 0
+      },
+      {
+        "month": "2017-01",
+        "orders": 30,
+        "sparse": true,
+        "gmv": 3204.25,
+        "net_gmv": 3204.25,
+        "aov": 106.80833333333334,
+        "first_time_orders": 30,
+        "repeat_orders": 0
+      },
+      {
+        "month": "2017-02",
+        "orders": 62,
+        "sparse": true,
+        "gmv": 6668.58,
+        "net_gmv": 6668.58,
+        "aov": 107.55774193548388,
+        "first_time_orders": 61,
+        "repeat_orders": 1
+      },
+      {
+        "month": "2017-03",
+        "orders": 71,
+        "sparse": true,
+        "gmv": 9434.53,
+        "net_gmv": 9434.53,
+        "aov": 132.88070422535213,
+        "first_time_orders": 70,
+        "repeat_orders": 1
+      },
+      {
+        "month": "2017-04",
+        "orders": 63,
+        "sparse": true,
+        "gmv": 8575.84,
+        "net_gmv": 8575.84,
+        "aov": 136.12444444444444,
+        "first_time_orders": 62,
+        "repeat_orders": 1
+      },
+      {
+        "month": "2017-05",
+        "orders": 109,
+        "sparse": false,
+        "gmv": 11970.97,
+        "net_gmv": 11970.97,
+        "aov": 109.82541284403669,
+        "first_time_orders": 106,
+        "repeat_orders": 3
+      },
+      {
+        "month": "2017-06",
+        "orders": 92,
+        "sparse": true,
+        "gmv": 10120.33,
+        "net_gmv": 10070.43,
+        "aov": 110.66406593406593,
+        "first_time_orders": 92,
+        "repeat_orders": 0
+      },
+      {
+        "month": "2017-07",
+        "orders": 111,
+        "sparse": false,
+        "gmv": 10015.2,
+        "net_gmv": 10015.2,
+        "aov": 90.22702702702703,
+        "first_time_orders": 106,
+        "repeat_orders": 5
+      },
+      {
+        "month": "2017-08",
+        "orders": 139,
+        "sparse": false,
+        "gmv": 13397.69,
+        "net_gmv": 13397.69,
+        "aov": 96.38625899280576,
+        "first_time_orders": 132,
+        "repeat_orders": 7
+      },
+      {
+        "month": "2017-09",
+        "orders": 119,
+        "sparse": false,
+        "gmv": 16569.08,
+        "net_gmv": 16569.08,
+        "aov": 139.23596638655462,
+        "first_time_orders": 114,
+        "repeat_orders": 5
+      },
+      {
+        "month": "2017-10",
+        "orders": 124,
+        "sparse": false,
+        "gmv": 12868.72,
+        "net_gmv": 12868.72,
+        "aov": 103.78,
+        "first_time_orders": 123,
+        "repeat_orders": 1
+      },
+      {
+        "month": "2017-11",
+        "orders": 205,
+        "sparse": false,
+        "gmv": 31888.08,
+        "net_gmv": 31744.33,
+        "aov": 155.60946078431374,
+        "first_time_orders": 201,
+        "repeat_orders": 4
+      },
+      {
+        "month": "2017-12",
+        "orders": 163,
+        "sparse": false,
+        "gmv": 22496.91,
+        "net_gmv": 22496.91,
+        "aov": 138.0178527607362,
+        "first_time_orders": 158,
+        "repeat_orders": 5
+      },
+      {
+        "month": "2018-01",
+        "orders": 259,
+        "sparse": false,
+        "gmv": 28162.88,
+        "net_gmv": 28162.88,
+        "aov": 108.73698841698842,
+        "first_time_orders": 257,
+        "repeat_orders": 2
+      },
+      {
+        "month": "2018-02",
+        "orders": 241,
+        "sparse": false,
+        "gmv": 27855.04,
+        "net_gmv": 27510.65,
+        "aov": 117.06659574468085,
+        "first_time_orders": 237,
+        "repeat_orders": 4
+      },
+      {
+        "month": "2018-03",
+        "orders": 270,
+        "sparse": false,
+        "gmv": 35576.85,
+        "net_gmv": 35481.86,
+        "aov": 131.9028252788104,
+        "first_time_orders": 267,
+        "repeat_orders": 3
+      },
+      {
+        "month": "2018-04",
+        "orders": 297,
+        "sparse": false,
+        "gmv": 40047.78,
+        "net_gmv": 40047.78,
+        "aov": 134.84101010101008,
+        "first_time_orders": 295,
+        "repeat_orders": 2
+      },
+      {
+        "month": "2018-05",
+        "orders": 350,
+        "sparse": false,
+        "gmv": 43274.67,
+        "net_gmv": 42822.98,
+        "aov": 123.76583815028903,
+        "first_time_orders": 347,
+        "repeat_orders": 3
+      },
+      {
+        "month": "2018-06",
+        "orders": 372,
+        "sparse": false,
+        "gmv": 41808.8,
+        "net_gmv": 41695.97,
+        "aov": 112.38805929919138,
+        "first_time_orders": 362,
+        "repeat_orders": 10
+      },
+      {
+        "month": "2018-07",
+        "orders": 321,
+        "sparse": false,
+        "gmv": 36476.05,
+        "net_gmv": 36180.7,
+        "aov": 113.41912225705329,
+        "first_time_orders": 312,
+        "repeat_orders": 9
+      },
+      {
+        "month": "2018-08",
+        "orders": 379,
+        "sparse": false,
+        "gmv": 50883.83,
+        "net_gmv": 50595.5,
+        "aov": 135.28208556149733,
+        "first_time_orders": 374,
+        "repeat_orders": 5
+      }
+    ]
+  },
+  "orders_operations": {
+    "kpis": [
+      {
+        "key": "delivery_mean",
+        "name": "Delivery time (average)",
+        "value": 8.15661369145799,
+        "value_text": "8.2 days",
+        "availability": "Calculated from available fields",
+        "definition": "Mean days from order_purchase_timestamp to order_delivered_customer_date.",
+        "limitation": "Delivered orders with a delivery date only; a few delivered orders have none. The distribution is skewed, so the median and 90th percentile are shown too.",
+        "sample_size": 3705,
+        "evidence": "Empirically validated",
+        "plain": "How many days an order typically takes from purchase to the customer's door. A few very slow orders pull this average up."
+      },
+      {
+        "key": "delivery_median",
+        "name": "Delivery time (median)",
+        "value": 6.7878240740740745,
+        "value_text": "6.8 days",
+        "availability": "Calculated from available fields",
+        "definition": "Median and 90th percentile of days from purchase to delivery, and the share of delivered orders by lateness band.",
+        "limitation": "Delivered orders with both dates only. Lateness is measured against the platform's estimate, not against an absolute standard.",
+        "sample_size": 3705,
+        "evidence": "Empirically validated",
+        "plain": "The delivery time of the middle order: half arrive faster than this, half slower. Less affected by a few very slow orders."
+      },
+      {
+        "key": "delivery_p90",
+        "name": "Delivery time (90th percentile)",
+        "value": 14.550185185185182,
+        "value_text": "14.6 days",
+        "availability": "Calculated from available fields",
+        "definition": "Median and 90th percentile of days from purchase to delivery, and the share of delivered orders by lateness band.",
+        "limitation": "Delivered orders with both dates only. Lateness is measured against the platform's estimate, not against an absolute standard.",
+        "sample_size": 3705,
+        "evidence": "Empirically validated",
+        "plain": "Nine out of ten orders arrive within this many days. It shows how slow your slower orders are."
+      },
+      {
+        "key": "late_3d",
+        "name": "Delivered more than 3 days late",
+        "value": 0.03940620782726046,
+        "value_text": "3.9%",
+        "availability": "Calculated from available fields",
+        "definition": "Share of delivered orders delivered more than 3 days after the estimated date.",
+        "limitation": "The 3-day line is a reporting choice: review scores fall steeply beyond it, but it is not a measured threshold.",
+        "sample_size": 3705,
+        "evidence": "Empirically validated",
+        "plain": "Out of every 100 delivered orders, how many arrived more than 3 days after the promised date. Lower is better."
+      },
+      {
+        "key": "freight_ratio",
+        "name": "Freight relative to item value",
+        "value": 0.12410216992987279,
+        "value_text": "12.4%",
+        "availability": "Calculated from available fields",
+        "definition": "Sum of freight_value / sum of price.",
+        "limitation": "Freight is what the customer paid, not what logistics cost the seller or platform.",
+        "sample_size": 3777,
+        "evidence": "Empirically validated",
+        "plain": "How much customers pay for shipping compared with what they pay for the items."
+      }
+    ],
+    "status": {
+      "totals": {
+        "delivered": 3705,
+        "canceled": 21,
+        "unavailable": 0,
+        "in_progress": 51,
+        "other": 0
+      },
+      "monthly": [
+        {
+          "month": "2016-09",
+          "delivered": 1,
+          "canceled": 0,
+          "unavailable": 0,
+          "in_progress": 0,
+          "other": 0
+        },
+        {
+          "month": "2016-10",
+          "delivered": 9,
+          "canceled": 1,
+          "unavailable": 0,
+          "in_progress": 1,
+          "other": 0
+        },
+        {
+          "month": "2017-01",
+          "delivered": 28,
+          "canceled": 0,
+          "unavailable": 0,
+          "in_progress": 2,
+          "other": 0
+        },
+        {
+          "month": "2017-02",
+          "delivered": 58,
+          "canceled": 0,
+          "unavailable": 0,
+          "in_progress": 4,
+          "other": 0
+        },
+        {
+          "month": "2017-03",
+          "delivered": 71,
+          "canceled": 0,
+          "unavailable": 0,
+          "in_progress": 0,
+          "other": 0
+        },
+        {
+          "month": "2017-04",
+          "delivered": 62,
+          "canceled": 0,
+          "unavailable": 0,
+          "in_progress": 1,
+          "other": 0
+        },
+        {
+          "month": "2017-05",
+          "delivered": 107,
+          "canceled": 0,
+          "unavailable": 0,
+          "in_progress": 2,
+          "other": 0
+        },
+        {
+          "month": "2017-06",
+          "delivered": 90,
+          "canceled": 1,
+          "unavailable": 0,
+          "in_progress": 1,
+          "other": 0
+        },
+        {
+          "month": "2017-07",
+          "delivered": 109,
+          "canceled": 0,
+          "unavailable": 0,
+          "in_progress": 2,
+          "other": 0
+        },
+        {
+          "month": "2017-08",
+          "delivered": 137,
+          "canceled": 0,
+          "unavailable": 0,
+          "in_progress": 2,
+          "other": 0
+        },
+        {
+          "month": "2017-09",
+          "delivered": 118,
+          "canceled": 0,
+          "unavailable": 0,
+          "in_progress": 1,
+          "other": 0
+        },
+        {
+          "month": "2017-10",
+          "delivered": 120,
+          "canceled": 0,
+          "unavailable": 0,
+          "in_progress": 4,
+          "other": 0
+        },
+        {
+          "month": "2017-11",
+          "delivered": 201,
+          "canceled": 1,
+          "unavailable": 0,
+          "in_progress": 3,
+          "other": 0
+        },
+        {
+          "month": "2017-12",
+          "delivered": 162,
+          "canceled": 0,
+          "unavailable": 0,
+          "in_progress": 1,
+          "other": 0
+        },
+        {
+          "month": "2018-01",
+          "delivered": 256,
+          "canceled": 0,
+          "unavailable": 0,
+          "in_progress": 3,
+          "other": 0
+        },
+        {
+          "month": "2018-02",
+          "delivered": 235,
+          "canceled": 6,
+          "unavailable": 0,
+          "in_progress": 0,
+          "other": 0
+        },
+        {
+          "month": "2018-03",
+          "delivered": 267,
+          "canceled": 1,
+          "unavailable": 0,
+          "in_progress": 2,
+          "other": 0
+        },
+        {
+          "month": "2018-04",
+          "delivered": 293,
+          "canceled": 0,
+          "unavailable": 0,
+          "in_progress": 4,
+          "other": 0
+        },
+        {
+          "month": "2018-05",
+          "delivered": 342,
+          "canceled": 4,
+          "unavailable": 0,
+          "in_progress": 4,
+          "other": 0
+        },
+        {
+          "month": "2018-06",
+          "delivered": 366,
+          "canceled": 1,
+          "unavailable": 0,
+          "in_progress": 5,
+          "other": 0
+        },
+        {
+          "month": "2018-07",
+          "delivered": 313,
+          "canceled": 2,
+          "unavailable": 0,
+          "in_progress": 6,
+          "other": 0
+        },
+        {
+          "month": "2018-08",
+          "delivered": 370,
+          "canceled": 5,
+          "unavailable": 0,
+          "in_progress": 4,
+          "other": 0
+        }
+      ]
+    },
+    "delivery": {
+      "n": 3705,
+      "late_days": 3.0,
+      "buckets": [
+        {
+          "label": "On time",
+          "orders": 3444,
+          "share": 0.9295546558704454
+        },
+        {
+          "label": "1-3 days late",
+          "orders": 115,
+          "share": 0.0310391363022942
+        },
+        {
+          "label": "3-7 days late",
+          "orders": 76,
+          "share": 0.020512820512820513
+        },
+        {
+          "label": "More than 7 days late",
+          "orders": 70,
+          "share": 0.018893387314439947
+        }
+      ],
+      "monthly": [
+        {
+          "month": "2016-09",
+          "delivered": 1,
+          "sparse": true,
+          "mean_days": 54.81319444444444,
+          "median_days": 54.81319444444444,
+          "p90_days": 54.81319444444444,
+          "late_share": 1.0,
+          "late_3d_share": 1.0
+        },
+        {
+          "month": "2016-10",
+          "delivered": 9,
+          "sparse": true,
+          "mean_days": 24.77384387860082,
+          "median_days": 20.88116898148148,
+          "p90_days": 49.360712962962964,
+          "late_share": 0.1111111111111111,
+          "late_3d_share": 0.0
+        },
+        {
+          "month": "2017-01",
+          "delivered": 28,
+          "sparse": true,
+          "mean_days": 9.978987681878305,
+          "median_days": 8.434612268518517,
+          "p90_days": 16.116841435185187,
+          "late_share": 0.0,
+          "late_3d_share": 0.0
+        },
+        {
+          "month": "2017-02",
+          "delivered": 58,
+          "sparse": true,
+          "mean_days": 9.820933109833971,
+          "median_days": 8.918964120370369,
+          "p90_days": 14.391862268518521,
+          "late_share": 0.034482758620689655,
+          "late_3d_share": 0.034482758620689655
+        },
+        {
+          "month": "2017-03",
+          "delivered": 71,
+          "sparse": true,
+          "mean_days": 8.805111339332289,
+          "median_days": 8.008298611111112,
+          "p90_days": 15.569375,
+          "late_share": 0.028169014084507043,
+          "late_3d_share": 0.0
+        },
+        {
+          "month": "2017-04",
+          "delivered": 62,
+          "sparse": true,
+          "mean_days": 11.072801299283153,
+          "median_days": 9.3709375,
+          "p90_days": 16.920386574074072,
+          "late_share": 0.03225806451612903,
+          "late_3d_share": 0.03225806451612903
+        },
+        {
+          "month": "2017-05",
+          "delivered": 107,
+          "sparse": false,
+          "mean_days": 7.784695071824161,
+          "median_days": 7.564618055555556,
+          "p90_days": 13.125731481481488,
+          "late_share": 0.06542056074766354,
+          "late_3d_share": 0.028037383177570093
+        },
+        {
+          "month": "2017-06",
+          "delivered": 90,
+          "sparse": true,
+          "mean_days": 8.901322916666667,
+          "median_days": 6.960190972222222,
+          "p90_days": 13.555896990740784,
+          "late_share": 0.05555555555555555,
+          "late_3d_share": 0.044444444444444446
+        },
+        {
+          "month": "2017-07",
+          "delivered": 109,
+          "sparse": false,
+          "mean_days": 7.246250530920829,
+          "median_days": 6.288240740740741,
+          "p90_days": 13.248650462962962,
+          "late_share": 0.045871559633027525,
+          "late_3d_share": 0.009174311926605505
+        },
+        {
+          "month": "2017-08",
+          "delivered": 137,
+          "sparse": false,
+          "mean_days": 6.893318633414436,
+          "median_days": 5.718831018518519,
+          "p90_days": 13.309094907407408,
+          "late_share": 0.021897810218978103,
+          "late_3d_share": 0.021897810218978103
+        },
+        {
+          "month": "2017-09",
+          "delivered": 118,
+          "sparse": false,
+          "mean_days": 8.041078056340238,
+          "median_days": 7.02792824074074,
+          "p90_days": 13.718717592592592,
+          "late_share": 0.05084745762711865,
+          "late_3d_share": 0.0423728813559322
+        },
+        {
+          "month": "2017-10",
+          "delivered": 120,
+          "sparse": false,
+          "mean_days": 7.182085165895061,
+          "median_days": 6.708541666666667,
+          "p90_days": 10.845850694444449,
+          "late_share": 0.016666666666666666,
+          "late_3d_share": 0.008333333333333333
+        },
+        {
+          "month": "2017-11",
+          "delivered": 201,
+          "sparse": false,
+          "mean_days": 9.257863518057857,
+          "median_days": 7.715578703703704,
+          "p90_days": 15.864456018518519,
+          "late_share": 0.05970149253731343,
+          "late_3d_share": 0.03482587064676617
+        },
+        {
+          "month": "2017-12",
+          "delivered": 162,
+          "sparse": false,
+          "mean_days": 9.432972250800182,
+          "median_days": 7.480596064814815,
+          "p90_days": 17.189019675925934,
+          "late_share": 0.018518518518518517,
+          "late_3d_share": 0.012345679012345678
+        },
+        {
+          "month": "2018-01",
+          "delivered": 256,
+          "sparse": false,
+          "mean_days": 9.554374367042824,
+          "median_days": 7.45884837962963,
+          "p90_days": 18.060069444444444,
+          "late_share": 0.05859375,
+          "late_3d_share": 0.04296875
+        },
+        {
+          "month": "2018-02",
+          "delivered": 235,
+          "sparse": false,
+          "mean_days": 10.18452354215918,
+          "median_days": 8.488125,
+          "p90_days": 18.041375,
+          "late_share": 0.06382978723404255,
+          "late_3d_share": 0.05106382978723404
+        },
+        {
+          "month": "2018-03",
+          "delivered": 267,
+          "sparse": false,
+          "mean_days": 10.743313999861284,
+          "median_days": 8.04076388888889,
+          "p90_days": 21.609546296296298,
+          "late_share": 0.18352059925093633,
+          "late_3d_share": 0.11610486891385768
+        },
+        {
+          "month": "2018-04",
+          "delivered": 293,
+          "sparse": false,
+          "mean_days": 7.143942414043736,
+          "median_days": 6.092731481481482,
+          "p90_days": 12.064504629629631,
+          "late_share": 0.010238907849829351,
+          "late_3d_share": 0.010238907849829351
+        },
+        {
+          "month": "2018-05",
+          "delivered": 342,
+          "sparse": false,
+          "mean_days": 8.023275158382067,
+          "median_days": 6.327916666666667,
+          "p90_days": 16.155255787037042,
+          "late_share": 0.07602339181286549,
+          "late_3d_share": 0.043859649122807015
+        },
+        {
+          "month": "2018-06",
+          "delivered": 366,
+          "sparse": false,
+          "mean_days": 6.043062481026108,
+          "median_days": 5.398819444444444,
+          "p90_days": 11.016568287037037,
+          "late_share": 0.01092896174863388,
+          "late_3d_share": 0.00546448087431694
+        },
+        {
+          "month": "2018-07",
+          "delivered": 313,
+          "sparse": false,
+          "mean_days": 7.6984600565021895,
+          "median_days": 6.140590277777778,
+          "p90_days": 14.933692129629634,
+          "late_share": 0.10543130990415335,
+          "late_3d_share": 0.05750798722044728
+        },
+        {
+          "month": "2018-08",
+          "delivered": 370,
+          "sparse": false,
+          "mean_days": 6.2846288163163155,
+          "median_days": 5.905555555555555,
+          "p90_days": 10.588925925925931,
+          "late_share": 0.1810810810810811,
+          "late_3d_share": 0.06486486486486487
+        }
+      ]
+    },
+    "sellers": {
+      "eligible": 31,
+      "min_orders": 30,
+      "late_days": 3.0,
+      "median_late_rate": 0.03333333333333333,
+      "p90_late_rate": 0.13274336283185842,
+      "bins": [
+        {
+          "label": "Under 2%",
+          "sellers": 10
+        },
+        {
+          "label": "2% to 5%",
+          "sellers": 10
+        },
+        {
+          "label": "5% to 10%",
+          "sellers": 7
+        },
+        {
+          "label": "10% to 20%",
+          "sellers": 4
+        },
+        {
+          "label": "20% or more",
+          "sellers": 0
+        }
+      ],
+      "summary": "Among 31 sellers with at least 30 delivered orders, the median seller delivered 3.3% of them more than 3 days late; the worst 10% were at 13.3% or more."
+    },
+    "payments": {
+      "methods": [
+        {
+          "type": "credit_card",
+          "value": 417806.03,
+          "share": 0.7990900488617961,
+          "payments": 2901
+        },
+        {
+          "type": "boleto",
+          "value": 87807.02,
+          "share": 0.16793849505285674,
+          "payments": 758
+        },
+        {
+          "type": "voucher",
+          "value": 8716.9,
+          "share": 0.016671822680307872,
+          "payments": 158
+        },
+        {
+          "type": "debit_card",
+          "value": 8522.300000000001,
+          "share": 0.01629963340503938,
+          "payments": 71
+        }
+      ],
+      "total_value": 522852.24999999994,
+      "orders_with_payment": 3777,
+      "avg_card_installments": 3.178559117545674,
+      "summary": "Credit card accounts for 79.9% of payment value; card payments average 3.2 installments.",
+      "availability": "Directly measurable",
+      "limitation": "Payment value includes freight and installment interest, and covers all orders placed in the period, including canceled ones."
+    }
+  },
+  "guide": {
+    "intro": "This page looks at two sides of the business: who buys and what sells (Sales & Customers), and how orders are handled, delivered and paid for (Orders & Operations). Everything is counted from your real orders.",
+    "glossary": [
+      {
+        "term": "Repeat purchase",
+        "meaning": "A customer who bought once and came back to buy again."
+      },
+      {
+        "term": "Median",
+        "meaning": "The middle value: half of orders are below it and half are above it."
+      },
+      {
+        "term": "90th percentile",
+        "meaning": "Nine out of ten orders are at or below this value. It shows how bad the slower orders are."
+      },
+      {
+        "term": "Freight",
+        "meaning": "The shipping charge paid by the customer."
+      },
+      {
+        "term": "Percentage points (shown as points)",
+        "meaning": "The gap between two percentages. If cancellations go from 2% to 3%, that is 1 point, not 1%."
+      },
+      {
+        "term": "Previous months",
+        "meaning": "The months just before the latest ones, used to see whether things are getting better or worse."
+      }
+    ],
+    "explain": {
+      "Empirically validated": "Counted directly from your real orders, so it is a fact about the past, not an estimate.",
+      "Model-based estimate": "Worked out with a statistical method from your real orders. It is a careful estimate, so treat it as a guide rather than an exact fact.",
+      "Assumption-based simulation": "Not measured. It depends on a guess about how customers react, so use it to explore, not to predict.",
+      "Insufficient evidence": "The data does not hold enough to say. The page tells you so instead of guessing.",
+      "High": "Accounts for a large part of the movement. Worth your attention first.",
+      "Medium": "Accounts for a moderate part of the movement.",
+      "Low": "Accounts for only a small part of the movement.",
+      "No measurable effect": "Your data cannot tell its effect apart from no effect at all, so do not count on it.",
+      "Deteriorating": "Getting worse than before, by more than normal ups and downs.",
+      "Needs attention": "Worth a closer look, but not clearly getting worse.",
+      "Improving": "Getting better than before, by more than normal ups and downs.",
+      "Structural": "A lasting feature of how the business is built, not a recent change.",
+      "Recommended": "The data supports doing this.",
+      "Recommended with conditions": "The data supports this only if the stated condition holds. Check it first.",
+      "Requires further testing": "Try this on a small scale first. The data cannot say how it would turn out.",
+      "Inconclusive due to insufficient evidence": "The data is not enough to recommend for or against.",
+      "Not recommended": "The data points against doing this.",
+      "Directly measurable": "Taken straight from a field in your data.",
+      "Calculated from available fields": "Worked out by combining fields that are in your data.",
+      "Proxy-based": "Your data has no exact figure, so a close stand-in is used.",
+      "Requires additional assumptions": "Can only be worked out by adding assumptions that the data does not support.",
+      "Unavailable": "Your data does not contain what is needed to measure this.",
+      "Identity (true by definition)": "Always true, because one is built from the other (for example sales are orders times order value).",
+      "Association in observed history": "The two moved together in the past. That does not prove one causes the other.",
+      "Not testable with this data": "A link that makes sense, but your data cannot confirm or deny it.",
+      "Assumption": "A link we assume, with no measurement behind it.",
+      "Performing Well": "Nothing is falling by more than normal ups and downs.",
+      "Needs Attention": "At least one important number has dropped by more than normal ups and downs. See the reasons below.",
+      "At Risk": "Sales have fallen sharply. Look at the reasons below first."
+    }
+  },
+  "slice": {
+    "label": "Health beauty, customers in SP",
+    "orders_recent": 1072,
+    "few": false
+  }
+}

@@ -1,11 +1,13 @@
 """FastAPI application. Run with:  python scripts/run_api.py"""
 from __future__ import annotations
 
+import logging
 import os
+import threading
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 
@@ -18,11 +20,16 @@ from src.api.ask import AskService
 from src.api.late import LateService, default_loader as late_loader
 from src.api.performance import build_performance_payload
 from src.api.predictive import build_predictive_payload
-from src.api.schemas import (AskAnswer, AskCatalog, AskRequest, PricingIdea, PricingRequest, PricingSetup, ActionsRequest, ActionsResult, ActionsSetup, Components, Overview, Late, LateCheckRequest, LateCheckResult, Performance, Predictive, Status, CompareRequest, CompareResult, RobustResult, AdviceRequest, AdviceResult, DynamicRequest, DynamicResult, DynSetup, ExpertsRequest, ExpertsResult, ImpactRequest, ImpactResult, WhatIfPortfolio, WhatIfProduct, WhatIfReport,
+from src.api.schemas import (AskAnswer, AskCatalog, Autopilot, OutlookDetail, ExFilters, ExMonth, ExPeriod, AutopilotRequest, ControlCompare, ControlCompareRequest, ControlSetup, Drivers, DriversSim, DriversSimRequest, Twin, TwinForward, TwinForwardRequest, ActionCheck, ActionCheckRequest, AskRequest, PricingIdea, PricingRequest, PricingSetup, ActionsRequest, ActionsResult, ActionsSetup, Components, Overview, Late, LateCheckRequest, LateCheckResult, Performance, Predictive, Status, CompareRequest, CompareResult, RobustResult, AdviceRequest, AdviceResult, DynamicRequest, DynamicResult, DynSetup, ExpertsRequest, ExpertsResult, ImpactRequest, ImpactResult, WhatIfPortfolio, WhatIfProduct, WhatIfReport,
                              WhatIfRequest, WhatIfResult, WhatIfSetup)
 from src.api.service import NotReady, OverviewService, dataset_fingerprint
 from src.api.plain import PLAIN_VERSION
 from src.api.dynamic import DYNAMIC_VERSION, BadInput, DynamicService
+from src.api.twin import TWIN_VERSION, TwinService, build_twin_bundle, build_twin_core, build_clock_overviews
+from src.api.twin_forward import BadForward, ForwardService
+from src.api.drivers import DriversService
+from src.api.control import BadControl, ControlService
+from src.api.explore import BadExplore, ExploreService
 from src.api.whatif import WHATIF_VERSION, WhatIfService
 from src.assessment.rules import RULES_VERSION
 from src.kpi.engine import FORMULA_VERSION
@@ -33,12 +40,17 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 DEFAULT_ORIGINS = ["http://localhost:5173", "http://127.0.0.1:5173"]
 VERSIONS = {"api": API_VERSION, "kpi": FORMULA_VERSION, "health": RULES_VERSION, "drivers": DRIVERS_VERSION,
             "performance": PERFORMANCE_VERSION, "components": "comp-1.1", "whatif": WHATIF_VERSION, "dynamic": DYNAMIC_VERSION, "plain": PLAIN_VERSION,
-            "predict": OUTLOOK_VERSION, "predict_page": "pred-1.3"}
+            "predict": OUTLOOK_VERSION, "predict_page": "pred-1.3", "twin": TWIN_VERSION}
+
+
+log = logging.getLogger(__name__)
+STEP_WAIT = 120          # seconds each later service gets before the next one starts
+FIRST_WAIT = 600          # seconds the other services wait for the twin and Overview before starting anyway
 
 
 def _service(builder, cache_name: str) -> OverviewService:
     def build(fingerprint: str) -> dict:
-        from src.data_pipeline import load_datasets       # imported lazily: loading is part of the background build
+        from src.data_pipeline import load_shared as load_datasets       # lazily; one read shared by every service
         return builder(load_datasets(), fingerprint)
 
     return OverviewService(build=build, fingerprint=lambda: dataset_fingerprint(Path(DATA_DIR), VERSIONS),
@@ -73,15 +85,50 @@ def default_whatif_service() -> WhatIfService:
     from config.settings import REPORT_DIR
 
     def load() -> dict:
-        from src.data_pipeline import load_datasets
+        from src.data_pipeline import load_shared as load_datasets
         return load_datasets()
     return WhatIfService(load, REPORT_DIR)
+
+
+def default_twin_service() -> TwinService:
+    return TwinService(_service(build_twin_core, "twin.json"), _service(build_clock_overviews, "twin_overviews.json"))
+
+
+def default_forward_service() -> ForwardService:
+    def load() -> dict:
+        from src.data_pipeline import load_shared as load_datasets
+        return load_datasets()
+    from src.api.dynamic import default_elasticity
+    return ForwardService(load, default_elasticity)
+
+
+def default_drivers_service() -> DriversService:
+    def load() -> dict:
+        from src.data_pipeline import load_shared as load_datasets
+        return load_datasets()
+    from src.api.dynamic import default_elasticity
+    return DriversService(load, default_elasticity)
+
+
+def default_control_service() -> ControlService:
+    def load() -> dict:
+        from src.data_pipeline import load_shared as load_datasets
+        return load_datasets()
+    from src.api.dynamic import default_elasticity
+    return ControlService(load, default_elasticity)
+
+
+def default_explore_service() -> ExploreService:
+    def load() -> dict:
+        from src.data_pipeline import load_shared
+        return load_shared()
+    return ExploreService(load)
 
 
 def default_dynamic_service() -> DynamicService:
     def load():
         from src.control.plant import monthly_baseline
-        from src.data_pipeline import load_datasets
+        from src.data_pipeline import load_shared as load_datasets
         from src.insights.kpi_ranking import monthly_operational_kpis
         data = load_datasets()
         return monthly_baseline(data), monthly_operational_kpis(data)
@@ -97,7 +144,12 @@ def create_app(service: OverviewService | None = None, cors_origins: list[str] |
                ideas_service: IdeasService | None = None,
                ask_service: AskService | None = None,
                whatif_service: WhatIfService | None = None,
-               dynamic_service: DynamicService | None = None) -> FastAPI:
+               dynamic_service: DynamicService | None = None,
+               twin_service: TwinService | None = None,
+               forward_service: ForwardService | None = None,
+               drivers_service: DriversService | None = None,
+               control_service: ControlService | None = None,
+               explore_service: ExploreService | None = None) -> FastAPI:
     svc = service or default_service()
     # With an injected overview service (tests) the performance service is only built if given, so nothing runs unasked.
     perf = performance_service if performance_service is not None else (default_performance_service() if service is None else None)
@@ -107,6 +159,11 @@ def create_app(service: OverviewService | None = None, cors_origins: list[str] |
     acts = actions_service if actions_service is not None else (default_actions_service() if service is None else None)
     wi = whatif_service if whatif_service is not None else (default_whatif_service() if service is None else None)
     dyn = dynamic_service if dynamic_service is not None else (default_dynamic_service() if service is None else None)
+    twin = twin_service if twin_service is not None else (default_twin_service() if service is None else None)
+    fwd = forward_service if forward_service is not None else (default_forward_service() if service is None else None)
+    drv = drivers_service if drivers_service is not None else (default_drivers_service() if service is None else None)
+    ctl = control_service if control_service is not None else (default_control_service() if service is None else None)
+    exp = explore_service if explore_service is not None else (default_explore_service() if service is None else None)
     ideas = ideas_service if ideas_service is not None else (IdeasService(wi) if wi is not None and service is None else None)
     sources = {"overview": svc.overview, **{k: fn for k, fn in (("performance", perf and perf.overview), ("components", comps and comps.overview),
                ("predictive", pred and pred.overview), ("late", late and late.late), ("actions", acts and acts.setup),
@@ -118,9 +175,32 @@ def create_app(service: OverviewService | None = None, cors_origins: list[str] |
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):
-        for s in (svc, perf, comps, pred, late, acts, wi, ideas, dyn):
-            if s is not None:
-                s.start()
+        # The twin clock and the Overview gate the first screen: build them first, alone, then start the rest.
+        # On a laptop every build at once fights for the same cores and nothing is ready for minutes.
+        first = [x for x in (twin, svc) if x is not None]
+        # The rest start one at a time, quickest pages first. Started together they share the same cores and the
+        # light pages (month by month, PI Control) wait behind the heavy builds for minutes on a laptop.
+        rest = [x for x in (dyn, ctl, exp, fwd, drv, perf, pred, late, acts, wi, ideas, comps) if x is not None]
+        for x in first:
+            x.start()
+
+        def wait_for(x, seconds: float) -> None:
+            ready = getattr(x, "wait_ready", None) or getattr(x, "wait", None)
+            if ready is not None:
+                ready(seconds)
+
+        def later() -> None:
+            for x in first:
+                wait_for(x, FIRST_WAIT)
+            for x in rest:
+                try:
+                    x.start()
+                    wait_for(x, STEP_WAIT)        # a slow build keeps going; the next one starts after this cap
+                except Exception:
+                    log.exception("starting %s failed", type(x).__name__)
+            if twin is not None and hasattr(twin, "start_history"):
+                twin.start_history()
+        threading.Thread(target=later, name="staged-start", daemon=True).start()
         yield
 
     app = FastAPI(title="BizTwin API", version=API_VERSION, lifespan=lifespan)
@@ -135,6 +215,11 @@ def create_app(service: OverviewService | None = None, cors_origins: list[str] |
     app.state.ask_service = ask
     app.state.whatif_service = wi
     app.state.dynamic_service = dyn
+    app.state.twin_service = twin
+    app.state.forward_service = fwd
+    app.state.drivers_service = drv
+    app.state.control_service = ctl
+    app.state.explore_service = exp
 
     @app.get("/api/status", response_model=Status, tags=["system"])
     def status() -> Status:
@@ -143,7 +228,10 @@ def create_app(service: OverviewService | None = None, cors_origins: list[str] |
     @app.get("/api/overview", response_model=Overview, tags=["overview"],
              responses={503: {"model": Status, "description": "Still preparing"},
                         500: {"model": Status, "description": "Preparation failed"}})
-    def overview():
+    def overview(as_of: str | None = Query(None, pattern=r"^(\d{4}-\d{2}|latest)$",
+                                           description="Twin clock month (YYYY-MM). Omit, or 'latest', for everything known.")):
+        if as_of not in (None, "latest"):
+            return service_call(twin, "live twin", lambda s: s.overview(as_of))
         try:
             return svc.overview()
         except NotReady as nr:
@@ -153,7 +241,11 @@ def create_app(service: OverviewService | None = None, cors_origins: list[str] |
     @app.get("/api/performance", response_model=Performance, tags=["performance"],
              responses={503: {"model": Status, "description": "Still preparing"},
                         500: {"model": Status, "description": "Preparation failed"}})
-    def performance():
+    def performance(category: str | None = Query(None, max_length=80), customer_state: str | None = Query(None, max_length=2),
+                    seller_state: str | None = Query(None, max_length=2)):
+        if category or customer_state or seller_state:
+            fp = dataset_fingerprint(Path(DATA_DIR), VERSIONS)
+            return service_call(exp, "explore", lambda s: s.performance(category, customer_state, seller_state, fp))
         if perf is None:
             body = Status(state="failed", detail="The performance service is not configured.", api_version=API_VERSION)
             return JSONResponse(status_code=500, content=body.model_dump())
@@ -200,7 +292,7 @@ def create_app(service: OverviewService | None = None, cors_origins: list[str] |
             return JSONResponse(status_code=503 if nr.state == "preparing" else 500, content=body)
         except KeyError as exc:
             raise HTTPException(status_code=404, detail=str(exc.args[0]))
-        except BadInput as exc:
+        except (BadInput, BadForward, BadControl, BadExplore) as exc:
             raise HTTPException(status_code=422, detail=str(exc))
         except RuntimeError as exc:
             raise HTTPException(status_code=500, detail=str(exc))
@@ -212,6 +304,58 @@ def create_app(service: OverviewService | None = None, cors_origins: list[str] |
         return service_call(dyn, "dynamic twin", fn)
 
     errors = {503: {"model": Status, "description": "Still preparing"}, 500: {"model": Status, "description": "Failed"}}
+
+    @app.get("/api/twin", response_model=Twin, tags=["twin"], responses={**errors, 404: {"description": "Not a clock month"}})
+    def twin_state(as_of: str | None = Query(None, pattern=r"^(\d{4}-\d{2}|latest)$",
+                                             description="Twin clock month (YYYY-MM). Omit, or 'latest', for everything known.")):
+        return service_call(twin, "live twin", lambda s: s.twin(as_of))
+
+    @app.get("/api/predictive/outlook", response_model=OutlookDetail, tags=["predictive"], responses={**errors, 404: {"description": "Not a clock month"}})
+    def predictive_outlook(as_of: str | None = Query(None, pattern=r"^(\d{4}-\d{2}|latest)$")):
+        return service_call(fwd, "outlook", lambda s: s.outlook(as_of))
+
+    @app.post("/api/twin/forward", response_model=TwinForward, tags=["twin"], responses={**errors, 404: {"description": "Not a clock month"}})
+    def twin_forward(req: TwinForwardRequest):
+        return service_call(fwd, "forward simulation", lambda s: s.run(req))
+
+    @app.post("/api/twin/action-check", response_model=ActionCheck, tags=["twin"], responses={**errors, 404: {"description": "Not a clock month"}})
+    def twin_action_check(req: ActionCheckRequest):
+        return service_call(fwd, "forward simulation", lambda s: s.check(req))
+
+    @app.get("/api/performance/drivers", response_model=Drivers, tags=["performance"], responses={**errors, 404: {"description": "Not a clock month"}})
+    def performance_drivers(as_of: str | None = Query(None, pattern=r"^(\d{4}-\d{2}|latest)$"),
+                            category: str | None = Query(None, max_length=80), customer_state: str | None = Query(None, max_length=2),
+                            seller_state: str | None = Query(None, max_length=2)):
+        return service_call(drv, "drivers", lambda s: s.drivers(as_of, (category, customer_state, seller_state)))
+
+    @app.get("/api/explore/month", response_model=ExMonth, tags=["explore"], responses={**errors, 404: {"description": "Not a clock month"}})
+    def explore_month(month: str = Query(..., pattern=r"^\d{4}-\d{2}$"), as_of: str | None = Query(None, pattern=r"^(\d{4}-\d{2}|latest)$")):
+        return service_call(exp, "explore", lambda s: s.month(month, as_of))
+
+    @app.get("/api/explore/period", response_model=ExPeriod, tags=["explore"], responses={**errors, 404: {"description": "Not a clock month"}})
+    def explore_period(start: str = Query(..., pattern=r"^\d{4}-\d{2}$"), end: str = Query(..., pattern=r"^\d{4}-\d{2}$"),
+                       as_of: str | None = Query(None, pattern=r"^(\d{4}-\d{2}|latest)$")):
+        return service_call(exp, "explore", lambda s: s.period(start, end, as_of))
+
+    @app.get("/api/explore/filters", response_model=ExFilters, tags=["explore"], responses=errors)
+    def explore_filters():
+        return service_call(exp, "explore", lambda s: s.filters())
+
+    @app.post("/api/performance/drivers-sim", response_model=DriversSim, tags=["performance"], responses={**errors, 404: {"description": "Not a clock month"}})
+    def performance_drivers_sim(req: DriversSimRequest):
+        return service_call(drv, "drivers", lambda s: s.simulate(req))
+
+    @app.get("/api/control/setup", response_model=ControlSetup, tags=["control"], responses={**errors, 404: {"description": "Unknown rule"}})
+    def control_setup(rule: str = Query("SIMC")):
+        return service_call(ctl, "PI control", lambda s: s.setup(rule))
+
+    @app.post("/api/control/compare", response_model=ControlCompare, tags=["control"], responses={**errors, 404: {"description": "Unknown rule"}})
+    def control_compare(req: ControlCompareRequest):
+        return service_call(ctl, "PI control", lambda s: s.compare(req))
+
+    @app.post("/api/control/autopilot", response_model=Autopilot, tags=["control"], responses={**errors, 404: {"description": "Unknown month, rule or controller"}})
+    def control_autopilot(req: AutopilotRequest):
+        return service_call(ctl, "PI control", lambda s: s.autopilot(req))
 
     @app.get("/api/predictive/late", response_model=Late, tags=["predictive"], responses=errors)
     def predictive_late():

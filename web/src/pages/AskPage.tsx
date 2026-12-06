@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useAsk, useAskCatalog } from "../api/hooks";
 import type { AskAnswer, AskCatalog } from "../api/types";
-import { Drawer } from "../components/Drawer";
 import { ErrorState, LoadingState } from "../components/StateViews";
 
 const TAG: Record<string, string> = { "Empirically validated": "obs", "Model-based estimate": "ext", "Assumption-based simulation": "asm" };
@@ -36,7 +35,6 @@ export function AskPage() {
   const { data, error, isPending, refetch } = useAskCatalog();
   const ask = useAsk();
   const [text, setText] = useState("");
-  const [limits, setLimits] = useState(false);
   const [params] = useSearchParams();
   const fromBar = params.get("q")?.trim().slice(0, 300) || null;       // a question typed in the top bar is answered on arrival
   const answered = useRef<string | null>(null);
@@ -51,9 +49,8 @@ export function AskPage() {
       <header className="page-head">
         <div>
           <h1>Ask Your Business Twin</h1>
-          <p className="page-sub">Plain-language questions, answered only from the twin's own calculations</p>
+          <p className="page-sub">Questions answered from your business data</p>
         </div>
-        <button type="button" className="ghost-btn" onClick={() => setLimits(true)}>What to keep in mind</button>
       </header>
       <section className="section" aria-labelledby="ask-form-title">
         <h2 id="ask-form-title" className="sr-only">Your question</h2>
@@ -86,12 +83,6 @@ export function AskPage() {
           ))}
         </div>
       </section>
-      {limits && (
-        <Drawer title="What to keep in mind" onClose={() => setLimits(false)}>
-          <p>{data.intro}</p>
-          <ul>{data.limits.map((l, i) => <li key={i}>{l}</li>)}</ul>
-        </Drawer>
-      )}
     </>
   );
 }

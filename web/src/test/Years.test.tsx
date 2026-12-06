@@ -97,16 +97,16 @@ test("selecting a month opens every key number for it against the same month a y
 test("choosing one year shows that year's figures on the key numbers, and both years restores the whole period", async () => {
   const user = await overview();
   const pick = within(screen.getByRole("group", { name: "Year shown" }));
-  expect(pick.getAllByRole("button").map((b) => b.textContent)).toEqual(["All years", ...years.totals.map((t) => String(t.year))]);
-  const t = years.totals[0];
+  expect(pick.getAllByRole("button").map((b) => b.textContent)).toEqual(["All years", "2017", "2018"]);
+  const t = years.totals[1];
   await user.click(pick.getByRole("button", { name: String(t.year) }));
   for (const k of fixture.kpis) {
     expect(within(tile(k.key)).getByText(t.values[k.key].text)).toBeInTheDocument();
     expect(within(tile(k.key)).getByText(t.label)).toBeInTheDocument();
   }
-  await user.click(pick.getByRole("button", { name: years.totals[1].year.toString() }));
-  expect(within(tile("gmv")).getByText(years.totals[1].values.gmv.text)).toBeInTheDocument();
-  expect(within(tile("gmv")).getByText(years.totals[1].label)).toBeInTheDocument();
+  await user.click(pick.getByRole("button", { name: years.totals[2].year.toString() }));
+  expect(within(tile("gmv")).getByText(years.totals[2].values.gmv.text)).toBeInTheDocument();
+  expect(within(tile("gmv")).getByText(years.totals[2].label)).toBeInTheDocument();
   await user.click(pick.getByRole("button", { name: "All years" }));
   expect(within(tile("gmv")).getByText(kpi("gmv").value_text)).toBeInTheDocument();
   expect(within(tile("gmv")).getByText(kpi("gmv").vs_previous.change_text!)).toBeInTheDocument();
@@ -151,27 +151,25 @@ test("an unknown measure falls back to sales rather than showing nothing", () =>
   expect(screen.getByRole("table", { name: "Sales by month" })).toBeInTheDocument();
 });
 
-test("narrowing to a year keeps that year's months, and every month in the data is there", () => {
+test("narrowing to a year keeps that year's months, and only the full-volume months are drawn", () => {
   const monthly = clone().monthly;
-  expect(inYear(monthly, null)).toHaveLength(25);                                                 // Sep 2016 to Oct 2018; November 2016 has no orders
-  expect(inYear(monthly, undefined)).toHaveLength(25);
-  expect(inYear(monthly, 2016).map((m) => m.month)).toEqual(["2016-09", "2016-10", "2016-12"]);
+  expect(inYear(monthly, null)).toHaveLength(20);                                                 // Jan 2017 to Aug 2018: start-up and cut-off months left out
+  expect(inYear(monthly, undefined)).toHaveLength(20);
+  expect(inYear(monthly, 2016)).toHaveLength(0);
   expect(inYear(monthly, 2017)).toHaveLength(12);
-  expect(inYear(monthly, 2018).map((m) => m.month)).toEqual(["2018-01", "2018-02", "2018-03", "2018-04", "2018-05", "2018-06", "2018-07", "2018-08", "2018-09", "2018-10"]);
+  expect(inYear(monthly, 2018).map((m) => m.month)).toEqual(["2018-01", "2018-02", "2018-03", "2018-04", "2018-05", "2018-06", "2018-07", "2018-08"]);
 });
 
 test("each tile's small chart follows the year chosen, and leaves thin months off a rate", async () => {
   const user = await overview();
   const points = (key: string) => tile(key).querySelector(".spark-line")!.getAttribute("points")!.split(" ").length;
-  expect(points("gmv")).toBe(25);                                                                 // totals draw every month
-  expect(points("satisfaction")).toBe(21);                                                        // 25 months less 4 with very few orders (Sep 16, Dec 16, Sep 18, Oct 18)
+  expect(points("gmv")).toBe(20);                                                                 // Jan 2017 to Aug 2018
+  expect(points("satisfaction")).toBe(20);
   const pick = () => within(screen.getByRole("group", { name: "Year shown" }));
   await user.click(pick().getByRole("button", { name: "2018" }));
-  expect(points("gmv")).toBe(10);
+  expect(points("gmv")).toBe(8);
   expect(points("satisfaction")).toBe(8);                                                         // Jan to Aug 2018
   await user.click(pick().getByRole("button", { name: "2017" }));
   expect(points("gmv")).toBe(12);
-  await user.click(pick().getByRole("button", { name: "2016" }));
-  expect(points("gmv")).toBe(3);
-  expect(tile("satisfaction").querySelector(".spark-line")).toBeNull();                          // only Oct 2016 is left, and one point is no line
+  expect(pick().queryByRole("button", { name: "2016" })).toBeNull();                              // start-up months are not offered
 });

@@ -67,7 +67,6 @@ function Robust({ r }: { r: RobustResult }) {
           <tbody>{r.rows.map((x) => <tr key={`${x.adjuster_id}-${x.style_id}`}><td>{x.rank}</td><td>{x.adjuster}</td><td>{x.style}</td><td>{x.tracking}</td><td>{x.worst_case}</td><td>{x.failures}</td><td>{x.sellers}</td></tr>)}</tbody>
         </table>
       </div>
-      <div className="card"><ul className="caveats">{r.caveats.map((c) => <li key={c}>{c}</li>)}</ul></div>
     </div>
   );
 }
@@ -116,7 +115,6 @@ export function CompareTab({ base, search }: { base: DynamicRequest; search: Rob
               {showAll ? "Show fewer" : `Show all (${d.more_adjusters} more adjusters, ${d.more_styles} more tuning styles)`}
             </button>
           )}
-          <div className="card"><ul className="caveats">{d.caveats.map((c) => <li key={c}>{c}</li>)}</ul></div>
         </div>
       )}
 

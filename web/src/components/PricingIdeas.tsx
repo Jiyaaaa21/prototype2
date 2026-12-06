@@ -73,7 +73,6 @@ function CustomChange({ setup }: { setup: PricingSetup }) {
 export function PricingIdeas() {
   const explain = useExplain();
   const { data, error, isPending } = usePricing();
-  const [keep, setKeep] = useState(false);
   return (
     <section className="section" aria-labelledby="pricing-ideas-title">
       <h2 id="pricing-ideas-title">Which pricing idea is worth testing first</h2>
@@ -88,16 +87,9 @@ export function PricingIdeas() {
           <div className="card hero">
             <p><span className="tag asm" title={explain(data.evidence)}>{data.evidence}</span></p>
             <p className="pred-main">{data.headline[0]}</p>
-            <button type="button" className="ghost-btn" onClick={() => setKeep(true)}>What to keep in mind</button>
           </div>
           <div className="grid2">{data.ideas.map((i) => <IdeaCard key={i.id} idea={i} />)}</div>
           <CustomChange setup={data} />
-          {keep && (
-            <Drawer title="What to keep in mind" onClose={() => setKeep(false)}>
-              {data.headline.slice(1).map((t, i) => <p key={i}>{t}</p>)}
-              <ul>{data.caveats.map((c, i) => <li key={i}>{c}</li>)}</ul>
-            </Drawer>
-          )}
         </>
       )}
     </section>

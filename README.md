@@ -6,6 +6,7 @@ freight, commission), and tests feedback controllers (PI family) in simulation.
 
 Method, assumptions and limits: [`docs/method_and_assumptions.md`](docs/method_and_assumptions.md),
 [`docs/dynamic_twin_method.md`](docs/dynamic_twin_method.md),
+[`docs/live_twin_method.md`](docs/live_twin_method.md),
 [`docs/component_interaction_matrix.md`](docs/component_interaction_matrix.md).
 
 ## Setup
@@ -65,6 +66,7 @@ The earlier Streamlit interface is kept, unmaintained, in [`legacy/`](legacy/REA
 | `src/analysis/` | Driver analysis: measured effects, KPI dependency graph, top-KPI ranking |
 | `src/components/` | Business components (customer, product, order/sales, seller, payment, delivery) |
 | `src/simulation/` | Time, state and replay engine |
+| `src/twin/` | Live twin: simulated monthly feed (no future data) and the forecast-vs-actual record |
 | `src/scenarios/` | What-if scenario engine, demand response, Excel and PDF reports |
 | `src/control/` | Plant model, controller family, tuning rules, closed loop |
 | `src/insights/` | KPI/driver ranking, advisor, expert panel |
@@ -77,8 +79,8 @@ The earlier Streamlit interface is kept, unmaintained, in [`legacy/`](legacy/REA
 python scripts/run_api.py        # http://127.0.0.1:8000  (interactive docs at /docs)
 ```
 
-Endpoints: `GET /api/overview`, `GET /api/performance` (Business Performance: customers, categories, sellers, delivery, payments) and
-`GET /api/components` (Business Components: the six components with their KPIs, issues and links), and
+Endpoints: `GET /api/overview` (add `?as_of=YYYY-MM` for a twin-clock month), `GET /api/twin` (twin clock and forecast record, same `as_of`), `POST /api/twin/forward` (next 6 months from the clock month, with price, discount, delivery-charge and delivery-speed changes), `POST /api/twin/action-check` (a logged plan judged at the current clock month), `GET /api/performance/drivers` and `POST /api/performance/drivers-sim` (what drives sales: driver tree, what moved, advice, driver simulator; same `as_of`), `GET /api/performance` (Business Performance: customers, categories, sellers, delivery, payments) and
+`GET /api/components` (the six components with their KPIs, issues and links; used by Ask, no longer a page), and
 `GET /api/status`. The What-If page (Scenario Analysis) is live rather than cached: `GET /api/whatif/setup`,
 `GET /api/whatif/product/{id}`, `POST /api/whatif/run`, `POST /api/whatif/portfolio` (about 15 s),
 `POST /api/whatif/report` (a one-product report takes about a second; a whole-business report about two minutes) and
@@ -89,7 +91,7 @@ Endpoints: `GET /api/overview`, `GET /api/performance` (Business Performance: cu
 
 The Overview is laid out as a product screen: a status strip, KPI tiles with sparklines, a trend chart with a metric switch, a needs-attention list, a change-at-a-glance view, year on year, the ranked drivers (cards, month scatter and strength bars), removed sales and the suggested actions. Detail sits in side panels and a Help panel. The Overview can be narrowed to 2017 or 2018, and a Year on year section sets the latest year against the one before, month by month and quarter by quarter. Only months present in both years inside the reliable period are compared (`KPIEngine.years_view`, formatted by `years_payload`), so a part year is never set against a full one. A month, a quarter or a key number opens in a side panel with every figure. The top bar takes a question and opens Ask. Changes in ratios are written in points (for example +6.3 points). Charts show only values the API sends; a likely range that includes zero gets no bar.
 
-The Overview, Business Performance and Business Components pages carry plain wording next to every technical item. `src/api/plain.py` holds it: a sentence for every KPI ("what this tells you"), a meaning for every label (evidence strength, impact level, finding type, recommendation firmness, link type), a short "how to read this page" intro and a glossary per page, and a sentence for each ranked factor built from its own measured numbers. Each page's response has a `guide` block and every KPI a `plain` field; ranked factors have `measure_plain`. No number or label changes. Tests fail if a KPI or a label shown on a page has no explanation. Bump `PLAIN_VERSION` whenever this wording or its fields change, so a cached page from before is rebuilt.
+The Overview and Business Performance pages carry plain wording next to every technical item. `src/api/plain.py` holds it: a sentence for every KPI ("what this tells you"), a meaning for every label (evidence strength, impact level, finding type, recommendation firmness, link type), a short "how to read this page" intro and a glossary per page, and a sentence for each ranked factor built from its own measured numbers. Each page's response has a `guide` block and every KPI a `plain` field; ranked factors have `measure_plain`. No number or label changes. Tests fail if a KPI or a label shown on a page has no explanation. Bump `PLAIN_VERSION` whenever this wording or its fields change, so a cached page from before is rebuilt.
 
 The data is computed in the background after start-up (a few seconds on a fast machine, longer on a slow one)
 and cached in `data/outputs/api_cache/`, so later starts take about a second. `GET /api/status` reports
@@ -109,7 +111,15 @@ npm run dev                          # terminal 2: http://localhost:5173 (proxie
 ```
 
 If the API is not running, the page says so and shows the command to start it. Overview, Business Performance,
-Business Components (with the component map) and What-If Simulation (including the month-by-month view) are complete.
+What-If Simulation (including the month-by-month view) is complete. The Business Components and Optimization pages have been removed; how the parts connect is shown by the Business Performance driver tree.
+Business Performance also shows product and seller quality (`src/analysis/quality.py`): where 1-2 star reviews come from
+(on-time vs late orders), complaint reasons from the review comments, sellers and categories with clearly more low reviews,
+and a "Fix problem sellers" lever (assumption-sized). See `docs/driver_analysis_method.md`.
+PI Control (`/control`, `src/api/control.py`, `src/control/autopilot.py`) shows the controller family (P, PI, PI-AW, PI-Velocity,
+PI-2DOF, PI-FF, PI-GS, PI-Deadband, PID, PI with a Smith predictor, cascade PI) with gains tuned on the identified orders loop,
+ranks every variant on the same target step and demand shock, and runs an Autopilot from the twin-clock month: orders are steered
+with the discount, on-time delivery and review stars with delivery speed (an assumption; stars use the cascade). See
+`docs/pi_control_method.md`.
 Predictive Insights shows the next-month orders outlook (`src/predict/outlook.py`): three simple methods are tested on past
 months, the best is used only if it beats "same as last month", and the page shows the test results, a likely range and the
 limits. Late-delivery risk (`src/predict/late.py`) is below it: a logistic model on purchase-time facts (seller state, customer state,
@@ -117,9 +127,9 @@ product category, days promised) is fitted on the earliest months, its risk grou
 everything shown is measured on the latest three months. It is shown only if it ranks orders clearly better than a route
 table; the page says plainly that it cannot give an exact chance when the late rate has moved too much between periods, and
 adds rankings of routes, sellers and categories plus a "check an order" calculator. This needs `scikit-learn`
-(`pip install -r requirements.txt`). Optimization (`src/optimize/late_actions.py`) shows where to act on late deliveries: routes and sellers whose late rate in
+(`pip install -r requirements.txt`). The Optimization page has been removed; its engines stay behind Ask Your Business Twin. `src/optimize/late_actions.py` finds where to act on late deliveries: routes and sellers whose late rate in
 the latest three months is clearly above the typical rate, with their extra late orders (the most a fix could remove). How much
-a fix helps is not in the data, so the owner chooses it and the result is labelled an assumption-based scenario. The page also compares four
+a fix helps is not in the data, so the owner chooses it and the result is labelled an assumption-based scenario. `src/api/pricing.py` also compares four
 pricing ideas (price +10%, 15% discount, half the delivery charge, a combined change) plus an owner-entered change (`src/api/pricing.py`). It reuses the What-If simulator
 and break-even; each idea is judged on the commission the marketplace keeps at the two published average customer reactions (-1.76, -2.62), with the break-even
 reaction, and no winner is picked. Labelled assumption-based simulation. Ask Your Business Twin (`src/api/ask.py`) takes a typed question, matches it by wording to one of 22 fixed questions and answers only with sentences and figures the other pages already hold,

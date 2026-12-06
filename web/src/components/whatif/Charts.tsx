@@ -10,7 +10,7 @@ const margin = { top: 8, right: 8, left: 8, bottom: 8 };
 export function TodayVsChange({ rows }: { rows: WhatIfResult["compare"] }) {
   const data = rows.filter((r) => !r.is_count).map((r) => ({ label: r.label, today: r.baseline, change: r.scenario }));
   return (
-    <Chart title="Today and with your change" caption="Grey: what happened. Blue: with your change.">
+    <Chart title="Today and with your change" caption="">
       <ResponsiveContainer>
         <BarChart data={data} margin={margin} layout="vertical">
           <CartesianGrid horizontal={false} stroke={C.grid} />
@@ -28,7 +28,7 @@ export function TodayVsChange({ rows }: { rows: WhatIfResult["compare"] }) {
 
 export function SellerChart({ rows }: { rows: WhatIfResult["sellers"] }) {
   return (
-    <Chart title="What the largest sellers would receive" caption="Each pair is one seller, shown by a short reference.">
+    <Chart title="What the largest sellers would receive" caption="">
       <ResponsiveContainer>
         <BarChart data={rows} margin={margin}>
           <CartesianGrid vertical={false} stroke={C.grid} />
@@ -45,9 +45,12 @@ export function SellerChart({ rows }: { rows: WhatIfResult["sellers"] }) {
 }
 
 export function MonthChart({ rows }: { rows: WhatIfResult["months"] }) {
-  const data = rows.map((r) => ({ ...r, gap: [Math.min(r.baseline, r.scenario), Math.max(r.baseline, r.scenario)] }));        // the band between the two lines
+  // months with almost no orders (the start-up months and the cut-off month) would read as collapses: leave them out
+  const typical = [...rows].map((r) => r.baseline).sort((x, y) => x - y)[Math.floor(rows.length / 2)] ?? 0;
+  const data = rows.filter((r) => r.baseline >= typical * 0.1)
+    .map((r) => ({ ...r, gap: [Math.min(r.baseline, r.scenario), Math.max(r.baseline, r.scenario)] }));        // the band between the two lines
   return (
-    <Chart title="Month by month" caption="What customers spend each month. The shaded gap is the effect of your change.">
+    <Chart title="Month by month" caption="">
       <ResponsiveContainer>
         <ComposedChart data={data} margin={margin}>
           <CartesianGrid vertical={false} stroke={C.grid} />
@@ -92,7 +95,7 @@ export function ChangeBars({ rows }: { rows: WhatIfResult["compare"] }) {
   const data = rows.filter((r) => r.change_pct !== null).map((r) => ({ label: r.label, pct: r.change_pct as number }));
   if (!data.length) return null;
   return (
-    <Chart title="Change against today" caption="Percentage change in each result.">
+    <Chart title="Change against today" caption="">
       <ResponsiveContainer>
         <BarChart data={data} margin={margin} layout="vertical">
           <CartesianGrid horizontal={false} stroke={C.grid} />

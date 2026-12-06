@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class Strict(BaseModel):
@@ -27,6 +27,7 @@ class Meta(Strict):
     comparison_months: int
     formula_versions: dict[str, str]
     dataset_fingerprint: str
+    as_of: str | None = None          # set when the Overview is shown at a twin-clock month
 
 
 class Compare(Strict):
@@ -392,6 +393,7 @@ class Performance(Strict):
     sales_customers: SalesCustomers
     orders_operations: OrdersOperations
     guide: Guide
+    slice: "Slice | None" = None
 
 
 # ---- Business Components -------------------------------------------------------------------
@@ -1149,6 +1151,8 @@ class LateRankRow(Strict):
     rate_text: str
     range_text: str
     recent_text: str           # "5.1% of 210 orders" or "too few orders"
+    low: float | None = None   # likely range of the late rate, as fractions, for drawing
+    high: float | None = None
 
 
 class LateRanking(Strict):
@@ -1362,3 +1366,729 @@ class AskAnswer(Strict):
     source_path: str | None
     note: str | None
     suggestions: list[AskQuestion]
+
+
+# ---------------------------------------------------------------- live twin (clock + prediction tracker)
+class TwinMeta(Strict):
+    version: str
+    dataset_fingerprint: str
+
+
+class TwinStop(Strict):
+    key: str                          # "YYYY-MM" or "latest"
+    label: str
+
+
+class TwinClock(Strict):
+    stops: list[TwinStop]
+    as_of: str                        # the stop shown
+    month: str                        # the month that stop stands for ("latest" -> the data's last month)
+    label: str
+
+
+class TwinInflow(Strict):
+    month: str
+    orders: int                       # orders placed in the month
+    deliveries: int                   # deliveries completed in the month
+    reviews: int                      # reviews written in the month
+
+
+class TwinSummary(Strict):
+    in_range: int                     # forecasts whose actual fell inside the likely range, last `months` scored months
+    total: int
+    months: int
+    text: str | None
+
+
+class TwinAlert(Strict):
+    kpi: str
+    name: str
+    text: str
+
+
+class TwinNext(Strict):
+    month: str
+    forecast: float
+    low: float
+    high: float
+
+
+class TwinLast(Strict):
+    month: str
+    forecast: float
+    actual: float
+    miss_text: str
+    outside: bool
+
+
+class TwinRow(Strict):
+    month: str
+    actual: float | None
+    forecast: float | None
+    low: float | None
+    high: float | None
+    outside: Literal["above", "below"] | None
+
+
+class TwinKpi(Strict):
+    key: str
+    name: str
+    unit: Literal["count", "BRL", "ratio", "score"]
+    typical_miss: float | None
+    typical_miss_text: str | None
+    in_range: int
+    recent: int
+    alert: bool
+    next: TwinNext | None
+    last: TwinLast | None
+    rows: list[TwinRow]
+
+
+class CalPoint(Strict):
+    month: str
+    value: float
+
+
+class CalLearned(Strict):
+    key: str
+    name: str
+    unit: Literal["score", "ratio", "number"]
+    value: float | None
+    shifted_month: str | None         # latest month in the last three where the value moved beyond its normal range
+    series: list[CalPoint]
+
+
+class CalFixed(Strict):
+    key: str
+    name: str
+    value_text: str
+
+
+class TwinCalibration(Strict):
+    learned: list[CalLearned]
+    fixed: list[CalFixed]
+
+
+class Twin(Strict):
+    meta: TwinMeta
+    clock: TwinClock
+    inflow: TwinInflow
+    summary: TwinSummary
+    alerts: list[TwinAlert]
+    kpis: list[TwinKpi]
+    calibration: TwinCalibration | None = None
+
+
+# ---------------------------------------------------------------- live twin: forward simulation
+class TwinForwardRequest(Strict):
+    as_of: str | None = Field(None, pattern=r"^(\d{4}-\d{2}|latest)$")
+    price_change_pct: float = Field(0.0, ge=-30, le=30)
+    discount_pct: float = Field(0.0, ge=0, le=30)
+    freight_change_pct: float = Field(0.0, ge=-100, le=100)
+    faster_days: float = Field(0.0, ge=0, le=10)
+    fix_sellers_pct: float = Field(0.0, ge=0, le=100)
+    repeat_link: Literal["measured", "olist", "literature"] = "measured"
+
+
+class ForwardLever(Strict):
+    key: str
+    label: str
+    help: str
+    unit: str
+    min: float
+    max: float
+    step: float
+    default: float
+    assumption: bool = False          # the size of this change is not in the data
+
+
+class ForwardLink(Strict):
+    id: Literal["measured", "olist", "literature"]
+    label: str
+    effect: float                     # relative change in repeat purchase after a late delivery
+
+
+class ForwardRow(Strict):
+    month: str
+    actual: float | None
+    baseline: float | None
+    low: float | None
+    high: float | None
+    changed: float | None
+
+
+class ForwardKpi(Strict):
+    key: str
+    name: str
+    unit: Literal["count", "BRL", "ratio", "score"]
+    summary: Literal["total", "average"]
+    baseline: float
+    changed: float
+    change: float
+    change_kind: Literal["relative", "absolute"]
+    rows: list[ForwardRow]
+
+
+class ForwardChain(Strict):
+    faster_days: float
+    repeat_link: str
+    on_time: list[float]              # [now, with the change]
+    satisfaction: list[float]
+    late_share: list[float]
+    repeat_rate: list[float]
+    extra_orders: float
+
+
+class ForwardClock(Strict):
+    as_of: str
+    now: str
+    now_label: str
+
+
+class ForwardMeta(Strict):
+    version: str
+
+
+class TwinForward(Strict):
+    meta: ForwardMeta
+    clock: ForwardClock
+    months: list[str]
+    levers: list[ForwardLever]
+    links: list[ForwardLink]
+    kpis: list[ForwardKpi]
+    chain: ForwardChain
+
+
+# ---------------------------------------------------------------- live twin: action log check
+class ActionCheckRequest(Strict):
+    made_at: str = Field(..., pattern=r"^(\d{4}-\d{2}|latest)$")      # clock month the plan was logged at
+    as_of: str | None = Field(None, pattern=r"^(\d{4}-\d{2}|latest)$")  # clock month it is seen from
+    goal: Literal["orders", "net_gmv", "on_time_rate", "satisfaction"] = "orders"
+    price_change_pct: float = Field(0.0, ge=-30, le=30)
+    discount_pct: float = Field(0.0, ge=0, le=30)
+    freight_change_pct: float = Field(0.0, ge=-100, le=100)
+    faster_days: float = Field(0.0, ge=0, le=10)
+    fix_sellers_pct: float = Field(0.0, ge=0, le=100)
+    repeat_link: Literal["measured", "olist", "literature"] = "measured"
+
+
+class ActionRow(Strict):
+    month: str
+    baseline: float
+    low: float
+    high: float
+    changed: float
+    actual: float | None
+
+
+class ActionVerdict(Strict):
+    kind: Literal["worked", "no_effect", "other_way", "too_early", "not_started"]
+    months: int
+    actual: float | None
+    low: float | None
+    high: float | None
+
+
+class ActionCheck(Strict):
+    made_at: str
+    made_label: str
+    now: str
+    clock: str
+    goal: str
+    goal_name: str
+    unit: Literal["count", "BRL", "ratio", "score"]
+    rows: list[ActionRow]
+    verdict: ActionVerdict
+
+
+# ---------------------------------------------------------------- business performance: what drives sales
+class DrvPoint(Strict):
+    month: str
+    value: float
+
+
+class DrvNode(Strict):
+    key: str
+    name: str
+    unit: Literal["BRL", "count", "ratio", "number", "days", "score"]
+    parent: str | None
+    value: float
+    previous: float
+    change: float
+    change_kind: Literal["relative", "absolute"]
+    service: bool
+    series: list[DrvPoint]
+
+
+class DrvBar(Strict):
+    key: str
+    name: str
+    points: float                     # contribution to the net-sales change, as a fraction (0.01 = one point)
+    share: float
+
+
+class DrvMoved(Strict):
+    change: float
+    bars: list[DrvBar]
+
+
+class DrvSensitivity(Strict):
+    key: str
+    label: str
+    net_change: float
+    net_sales: float
+    stars_change: float
+    evidence: Literal["Arithmetic", "Measured", "Published research"]
+
+
+class DrvLink(Strict):
+    label: str
+    path: str
+
+
+class DrvAdvice(Strict):
+    id: str
+    tone: Literal["bad", "watch", "good", "info"]
+    title: str
+    finding: str
+    action: str
+    evidence: Literal["Arithmetic", "Measured", "Published research"]
+    source: str | None
+    link: DrvLink | None
+
+
+class DrvClock(Strict):
+    as_of: str
+    month: str
+    label: str
+
+
+class DrvPeriods(Strict):
+    cur: str
+    prev: str
+    svc_cur: str
+    svc_prev: str
+
+
+class DrvMeta(Strict):
+    version: str
+
+
+class QSplit(Strict):
+    reviewed: int
+    on_time: int
+    late: int
+    low_late: int
+    low_on_time: int
+    share_on_time: float              # share of the 1-2 star reviews that came from on-time orders
+    issue_rate: float | None          # 1-2 star share of on-time orders
+    late_low_rate: float | None
+
+
+class QReason(Strict):
+    key: str
+    label: str
+    orders: int
+
+
+class QReasons(Strict):
+    low_on_time: int
+    with_comment: int
+    other: int
+    no_comment: int
+    reasons: list[QReason]
+
+
+class QSpot(Strict):
+    id: str
+    name: str
+    orders: int
+    low: int
+    rate: float
+    excess: float
+
+
+class QSpots(Strict):
+    flagged: int
+    order_share: float
+    low_share: float
+    excess: float
+    rows: list[QSpot]
+
+
+class DrvQuality(Strict):
+    period: str
+    split: QSplit
+    reasons: QReasons
+    typical_rate: float
+    sellers: QSpots
+    categories: QSpots
+
+
+class Drivers(Strict):
+    meta: DrvMeta
+    clock: DrvClock
+    periods: DrvPeriods
+    nodes: list[DrvNode]
+    moved: DrvMoved
+    sensitivity: list[DrvSensitivity]
+    advice: list[DrvAdvice]
+    quality: DrvQuality
+    slice: "Slice | None" = None
+    levers: list[ForwardLever]
+    elasticity: float
+
+
+class DriversSimRequest(Strict):
+    as_of: str | None = Field(None, pattern=r"^(\d{4}-\d{2}|latest)$")
+    new_customers_pct: float = Field(0.0, ge=-30, le=30)
+    repeat_pct: float = Field(0.0, ge=-50, le=100)
+    items_pct: float = Field(0.0, ge=-20, le=20)
+    price_pct: float = Field(0.0, ge=-20, le=20)
+    completion_pts: float = Field(0.0, ge=-2, le=5)
+    faster_days: float = Field(0.0, ge=0, le=10)
+    fix_sellers_pct: float = Field(0.0, ge=0, le=100)
+    category: str | None = None
+    customer_state: str | None = Field(None, max_length=2)
+    seller_state: str | None = Field(None, max_length=2)
+
+
+class DriversSim(Strict):
+    orders: list[float]               # [as it was, with the changes]
+    completion: list[float]
+    order_value: list[float]
+    net_sales: list[float]
+    net_change: float
+    late_share: list[float]
+    stars: list[float]
+    issue_rate: list[float] | None = None
+
+
+# ---------------------------------------------------------------- PI Control
+class CtlVariant(Strict):
+    kind: str
+    name: str
+    plain: str
+    technical: str
+    kp: float | None
+    ki: float | None
+    kd: float | None
+    goals: list[str]
+
+
+class CtlRule(Strict):
+    id: str
+    label: str
+    plain: str
+    technical: str
+
+
+class CtlModel(Strict):
+    gain: float
+    tau: float
+    dead_time: float
+
+
+class CtlGoal(Strict):
+    id: Literal["orders", "on_time", "satisfaction"]
+    label: str
+    unit: Literal["count", "ratio", "score"]
+    lever: str
+    min: float
+    max: float
+    step: float
+
+
+class CtlMeta(Strict):
+    version: str
+
+
+class ControlSetup(Strict):
+    meta: CtlMeta
+    rule: str
+    rules: list[CtlRule]
+    family: list[CtlVariant]
+    model: CtlModel
+    goals: list[CtlGoal]
+    default_kind: str
+
+
+class ControlCompareRequest(Strict):
+    rule: str = "SIMC"
+    target_pct: float = Field(10.0, ge=0, le=30)
+    shock_pct: float = Field(-10.0, ge=-30, le=30)
+
+
+class CtlRun(Strict):
+    kind: str
+    name: str
+    stable: bool
+    rank: int
+    orders_index: list[float]
+    discount: list[float]          # percent
+    itae: float
+    overshoot: float               # percent of the target step
+    settling: float | None         # months after the target step
+    recovery: float | None         # months after the shock
+    saturated: float               # percent of months at the discount limit
+    effort: float                  # total discount movement, percentage points
+    final_error: float             # points of the orders index, average of the last three months
+
+
+class ControlCompare(Strict):
+    months: list[str]
+    target: list[float]
+    target_month: str
+    shock_month: str
+    variants: list[CtlRun]
+
+
+class AutopilotRequest(Strict):
+    as_of: str | None = Field(None, pattern=r"^(\d{4}-\d{2}|latest)$")
+    goal: Literal["orders", "on_time", "satisfaction"] = "orders"
+    target: float | None = None    # none: 8% above the orders outlook, 96% on time, 4.4 stars
+    kind: str = "PI-AW"
+    rule: str = "SIMC"
+    max_days: float = Field(10.0, ge=1, le=10)
+    max_discount: float = Field(20.0, ge=1, le=20)   # percent, orders goal
+
+
+class ApClock(Strict):
+    as_of: str
+    now: str
+    now_label: str
+
+
+class ApRow(Strict):
+    month: str
+    value: float
+    baseline: float
+    lever: float
+    at_limit: bool
+
+
+class ApSummary(Strict):
+    avg_gap: float
+    settle_month: str | None
+    settle_label: str | None
+    months_at_limit: int
+    lever_avg: float
+    lever_last: float
+    net_sales_change: float | None = None
+    on_time_avg: float | None = None
+    stars_avg: float | None = None
+
+
+class Autopilot(Strict):
+    clock: ApClock
+    goal: str
+    goal_label: str
+    unit: Literal["count", "ratio", "score"]
+    target: float
+    kind: str
+    lever_name: str
+    lever_unit: str
+    rows: list[ApRow]
+    summary: ApSummary
+    model: CtlModel
+
+
+# ---------------------------------------------------------------- detailed outlook
+class OdRow(Strict):
+    month: str
+    expected: float
+    low: float
+    high: float
+    last_year: float | None
+    vs_last_year: float | None          # share (totals, order value) or points (rates, stars)
+    ly_step: float | None               # last year's change from the month before, drift removed
+    seasonal_flag: bool
+    trend: float                        # the tested method's value; differs from expected only on adjusted months
+    adjusted: bool
+    adjust_label: str | None
+
+
+class OdTotals(Strict):
+    low: float
+    expected: float
+    trend: float
+    high: float
+    scenario: float | None
+    recent: float                       # the same summary over the latest known months
+    recent_months: int
+
+
+class OdRecord(Strict):
+    method: str
+    method_label: str
+    beats_naive: bool
+    avg_miss: float
+    miss_kind: Literal["relative", "absolute"]
+    tests: int
+    in_range: int | None                # tracked KPIs: forecasts whose actual landed in the range
+    scored: int | None
+
+
+class OdPoint(Strict):
+    month: str
+    value: float
+
+
+class OdMeasure(Strict):
+    key: str
+    name: str
+    unit: Literal["count", "BRL", "ratio", "score"]
+    group: Literal["core", "more", "behind"]
+    summary: Literal["total", "average"]
+    lower_is_better: bool
+    last_month: str
+    last_value: float
+    history: list[OdPoint]
+    rows: list[OdRow]
+    scenario: list[float] | None
+    totals: OdTotals
+    record: OdRecord
+
+
+class OdBehind(Strict):
+    months: list[str]
+    orders: list[float]
+    repeat_share: list[float]
+    first: list[float]
+    repeat: list[float]
+    repeat_share_recent: float
+    completed: list[float] | None = None
+    order_value: list[float] | None = None
+    net_from_parts: list[float] | None = None
+    net_direct: list[float] | None = None
+
+
+class OdMixRow(Strict):
+    name: str
+    share: float
+    orders: float
+
+
+class OdMix(Strict):
+    months: str
+    categories: list[OdMixRow]
+    states: list[OdMixRow]
+
+
+class OdClock(Strict):
+    as_of: str
+    now: str
+    now_label: str
+
+
+class OdMeta(Strict):
+    version: str
+
+
+class OdNote(Strict):
+    key: str
+    kind: Literal["adjusted"]
+    text: str
+
+
+class OdMonth(Strict):
+    month: str
+    label: str
+    headline: str | None
+    summary: str
+    first: float
+    repeat: float
+    notes: list[OdNote]
+
+
+class OutlookDetail(Strict):
+    meta: OdMeta
+    clock: OdClock
+    now: str
+    measures: list[OdMeasure]
+    skipped: list[str]
+    behind: OdBehind
+    months: list[OdMonth]
+    mix: OdMix
+
+
+# ---------------------------------------------------------------- explore
+class Slice(Strict):
+    label: str
+    orders_recent: int                 # orders in the latest 3 months of the slice
+    few: bool                          # too few to read changes reliably
+
+
+class ExKpi(Strict):
+    key: str
+    name: str
+    unit: Literal["BRL", "count", "ratio", "score"]
+    change_kind: Literal["relative", "absolute"]
+    higher_is_better: bool
+    current: float | None
+    previous: float | None
+    change: float | None
+
+
+class ExPeriod(Strict):
+    as_of: str
+    start: str
+    end: str
+    months: int
+    label: str
+    previous_label: str | None
+    previous_reason: str | None
+    kpis: list[ExKpi]
+
+
+class ExMonthKpi(Strict):
+    key: str
+    name: str
+    unit: Literal["BRL", "count", "ratio", "score"]
+    change_kind: Literal["relative", "absolute"]
+    higher_is_better: bool
+    value: float | None
+    vs_previous: float | None
+    vs_last_year: float | None
+
+
+class ExShare(Strict):
+    name: str
+    sales: float
+    share: float
+    items: int
+
+
+class ExState(Strict):
+    name: str
+    orders: int
+    sales: float
+    share: float
+
+
+class ExMonth(Strict):
+    as_of: str
+    month: str
+    label: str
+    kpis: list[ExMonthKpi]
+    delivery_days: float | None
+    categories: list[ExShare]
+    states: list[ExState]
+    sellers: list[ExShare]
+
+
+class ExOption(Strict):
+    id: str
+    label: str
+    items: int
+
+
+class ExFilters(Strict):
+    categories: list[ExOption]
+    customer_states: list[ExOption]
+    seller_states: list[ExOption]
+    few_orders: int
+
+
+Drivers.model_rebuild()
+Performance.model_rebuild()

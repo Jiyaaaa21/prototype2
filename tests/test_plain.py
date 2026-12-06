@@ -17,8 +17,10 @@ def m(q, est, lo, hi, n):
 # ------------------------------------------------------------ hand-computed sentences
 def test_sales_share_with_a_clear_effect_quotes_the_share_and_range():
     s = measure_plain("Order volume", m("share of month-to-month variance in net GMV", 1.0625, 0.92, 1.1425, 19))
-    assert s == ("Over 19 months, about 106% of the ups and downs in net sales line up with order volume. "
-                 "The real figure is probably between 92% and 114%.")
+    assert s == "Over 19 months, nearly all of the ups and downs in net sales line up with order volume."
+    s = measure_plain("Order volume", m("share of month-to-month variance in net GMV", 0.62, 0.40, 1.1, 19))
+    assert s == ("Over 19 months, about 62% of the ups and downs in net sales line up with order volume. "
+                 "The real figure is probably between 40% and 100%.")
 
 
 def test_sales_share_that_could_be_zero_says_no_clear_link_with_signed_figures():

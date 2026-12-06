@@ -125,11 +125,6 @@ export function YearsView({ years, metric, onMetric, onOpen }: { years: Years; m
           </tbody>
         </table>
       </div>
-      <div className="ytotals" aria-label={`${SHORT[key]} by calendar year`}>
-        {years.totals.map((t) => (
-          <div key={t.year} className="card ytot"><span>{t.label}</span><strong>{t.values[key].text}</strong></div>
-        ))}
-      </div>
     </section>
   );
 }

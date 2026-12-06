@@ -19,18 +19,14 @@ async function open(pricing: () => Response = () => jsonResponse(data), extra: R
 }
 const section = () => within(screen.getByRole("region", { name: "Which pricing idea is worth testing first" }));
 
-test("the lead sentence is the API's, the label is explained, no idea is picked as the winner, and the rest sits behind 'What to keep in mind'", async () => {
+test("the lead sentence is the API's, the label is explained, no idea is picked as the winner, and there is no caveats panel", async () => {
   await open();
   const s = section();
   expect(await s.findByText(data.headline[0])).toBeInTheDocument();
   expect(s.getByText(data.evidence)).toHaveAttribute("title", actions.guide.explain[data.evidence]);
   expect(s.queryByText(/best idea|top pick|recommended|ranked/i)).toBeNull();
   expect(s.queryByText(data.headline[1])).toBeNull();
-  await userEvent.click(s.getByRole("button", { name: "What to keep in mind" }));
-  const d = within(screen.getByRole("dialog", { name: "What to keep in mind" }));
-  for (const t of data.headline.slice(1)) expect(d.getByText(t)).toBeInTheDocument();
-  for (const c of data.caveats) expect(d.getByText(c)).toBeInTheDocument();
-  expect(d.getByText(/does not pick a winner/)).toBeInTheDocument();
+  expect(s.queryByRole("button", { name: "What to keep in mind" })).toBeNull();
 });
 
 test("every idea shows its verdict, sentence and per-reaction numbers, and opens its break-even and notes", async () => {

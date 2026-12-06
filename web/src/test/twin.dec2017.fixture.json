@@ -1,0 +1,953 @@
+{
+  "meta": {
+    "version": "twin-1.3/ledger-1.0",
+    "dataset_fingerprint": "front-end-fixture"
+  },
+  "clock": {
+    "stops": [
+      {
+        "key": "2017-06",
+        "label": "Jun 2017"
+      },
+      {
+        "key": "2017-07",
+        "label": "Jul 2017"
+      },
+      {
+        "key": "2017-08",
+        "label": "Aug 2017"
+      },
+      {
+        "key": "2017-09",
+        "label": "Sep 2017"
+      },
+      {
+        "key": "2017-10",
+        "label": "Oct 2017"
+      },
+      {
+        "key": "2017-11",
+        "label": "Nov 2017"
+      },
+      {
+        "key": "2017-12",
+        "label": "Dec 2017"
+      },
+      {
+        "key": "2018-01",
+        "label": "Jan 2018"
+      },
+      {
+        "key": "2018-02",
+        "label": "Feb 2018"
+      },
+      {
+        "key": "2018-03",
+        "label": "Mar 2018"
+      },
+      {
+        "key": "2018-04",
+        "label": "Apr 2018"
+      },
+      {
+        "key": "2018-05",
+        "label": "May 2018"
+      },
+      {
+        "key": "2018-06",
+        "label": "Jun 2018"
+      },
+      {
+        "key": "2018-07",
+        "label": "Jul 2018"
+      },
+      {
+        "key": "2018-08",
+        "label": "Aug 2018"
+      },
+      {
+        "key": "latest",
+        "label": "Latest"
+      }
+    ],
+    "as_of": "2017-12",
+    "month": "2017-12",
+    "label": "Dec 2017"
+  },
+  "inflow": {
+    "month": "2017-12",
+    "orders": 5673,
+    "deliveries": 7205,
+    "reviews": 7982
+  },
+  "summary": {
+    "in_range": 2,
+    "total": 10,
+    "months": 6,
+    "text": "2 of 10 forecasts in range"
+  },
+  "alerts": [
+    {
+      "kpi": "orders",
+      "name": "Orders",
+      "text": "Orders outside the expected range in Nov and Dec 2017 (above, then below)"
+    },
+    {
+      "kpi": "net_gmv",
+      "name": "Net sales",
+      "text": "Net sales outside the expected range in Nov and Dec 2017 (above, then below)"
+    },
+    {
+      "kpi": "satisfaction",
+      "name": "Customer satisfaction",
+      "text": "Customer satisfaction outside the expected range in Oct and Nov 2017 (both below)"
+    }
+  ],
+  "kpis": [
+    {
+      "key": "orders",
+      "name": "Orders",
+      "unit": "count",
+      "typical_miss": 0.2735324595986947,
+      "typical_miss_text": "27.4%",
+      "in_range": 1,
+      "recent": 3,
+      "alert": true,
+      "next": {
+        "month": "2018-01",
+        "forecast": 5949.333333333333,
+        "low": 5949.333333333333,
+        "high": 10164.21167056692
+      },
+      "last": {
+        "month": "2017-12",
+        "forecast": 8218.4,
+        "actual": 5673.0,
+        "miss_text": "-31.0%",
+        "outside": true
+      },
+      "rows": [
+        {
+          "month": "2017-01",
+          "actual": 800.0,
+          "forecast": null,
+          "low": null,
+          "high": null,
+          "outside": null
+        },
+        {
+          "month": "2017-02",
+          "actual": 1780.0,
+          "forecast": null,
+          "low": null,
+          "high": null,
+          "outside": null
+        },
+        {
+          "month": "2017-03",
+          "actual": 2682.0,
+          "forecast": null,
+          "low": null,
+          "high": null,
+          "outside": null
+        },
+        {
+          "month": "2017-04",
+          "actual": 2404.0,
+          "forecast": null,
+          "low": null,
+          "high": null,
+          "outside": null
+        },
+        {
+          "month": "2017-05",
+          "actual": 3700.0,
+          "forecast": null,
+          "low": null,
+          "high": null,
+          "outside": null
+        },
+        {
+          "month": "2017-06",
+          "actual": 3245.0,
+          "forecast": null,
+          "low": null,
+          "high": null,
+          "outside": null
+        },
+        {
+          "month": "2017-07",
+          "actual": 4026.0,
+          "forecast": null,
+          "low": null,
+          "high": null,
+          "outside": null
+        },
+        {
+          "month": "2017-08",
+          "actual": 4331.0,
+          "forecast": null,
+          "low": null,
+          "high": null,
+          "outside": null
+        },
+        {
+          "month": "2017-09",
+          "actual": 4285.0,
+          "forecast": null,
+          "low": null,
+          "high": null,
+          "outside": null
+        },
+        {
+          "month": "2017-10",
+          "actual": 4631.0,
+          "forecast": 4720.625,
+          "low": 4183.264797772395,
+          "high": 5089.7793920728445,
+          "outside": null
+        },
+        {
+          "month": "2017-11",
+          "actual": 7544.0,
+          "forecast": 5056.666666666667,
+          "low": 4481.054025841015,
+          "high": 5452.099625066952,
+          "outside": "above"
+        },
+        {
+          "month": "2017-12",
+          "actual": 5673.0,
+          "forecast": 8218.4,
+          "low": 7282.879579295674,
+          "high": 12260.964324324323,
+          "outside": "below"
+        },
+        {
+          "month": "2018-01",
+          "actual": null,
+          "forecast": 5949.333333333333,
+          "low": 5949.333333333333,
+          "high": 10164.21167056692,
+          "outside": null
+        }
+      ]
+    },
+    {
+      "key": "net_gmv",
+      "name": "Net sales",
+      "unit": "BRL",
+      "typical_miss": 0.24977317821933562,
+      "typical_miss_text": "25.0%",
+      "in_range": 0,
+      "recent": 3,
+      "alert": true,
+      "next": {
+        "month": "2018-01",
+        "forecast": 798737.0190909092,
+        "low": 542747.4433358762,
+        "high": 1113349.736052323
+      },
+      "last": {
+        "month": "2017-12",
+        "forecast": 1092238.527,
+        "actual": 742183.79,
+        "miss_text": "-32.0%",
+        "outside": true
+      },
+      "rows": [
+        {
+          "month": "2017-01",
+          "actual": 120098.27000000002,
+          "forecast": null,
+          "low": null,
+          "high": null,
+          "outside": null
+        },
+        {
+          "month": "2017-02",
+          "actual": 244959.35000000003,
+          "forecast": null,
+          "low": null,
+          "high": null,
+          "outside": null
+        },
+        {
+          "month": "2017-03",
+          "actual": 368341.32,
+          "forecast": null,
+          "low": null,
+          "high": null,
+          "outside": null
+        },
+        {
+          "month": "2017-04",
+          "actual": 353842.98,
+          "forecast": null,
+          "low": null,
+          "high": null,
+          "outside": null
+        },
+        {
+          "month": "2017-05",
+          "actual": 503159.19000000006,
+          "forecast": null,
+          "low": null,
+          "high": null,
+          "outside": null
+        },
+        {
+          "month": "2017-06",
+          "actual": 429916.61000000004,
+          "forecast": null,
+          "low": null,
+          "high": null,
+          "outside": null
+        },
+        {
+          "month": "2017-07",
+          "actual": 492287.30000000005,
+          "forecast": null,
+          "low": null,
+          "high": null,
+          "outside": null
+        },
+        {
+          "month": "2017-08",
+          "actual": 568245.79,
+          "forecast": null,
+          "low": null,
+          "high": null,
+          "outside": null
+        },
+        {
+          "month": "2017-09",
+          "actual": 621415.91,
+          "forecast": null,
+          "low": null,
+          "high": null,
+          "outside": null
+        },
+        {
+          "month": "2017-10",
+          "actual": 660179.62,
+          "forecast": 684080.615,
+          "low": 672340.4339144481,
+          "high": 701267.8011065506,
+          "outside": "below"
+        },
+        {
+          "month": "2017-11",
+          "actual": 1003862.14,
+          "forecast": 720188.6588888889,
+          "low": 695026.0900955019,
+          "high": 738283.0416863761,
+          "outside": "above"
+        },
+        {
+          "month": "2017-12",
+          "actual": 742183.79,
+          "forecast": 1092238.527,
+          "low": 1054076.960950311,
+          "high": 1522457.8887374979,
+          "outside": "below"
+        },
+        {
+          "month": "2018-01",
+          "actual": null,
+          "forecast": 798737.0190909092,
+          "low": 542747.4433358762,
+          "high": 1113349.736052323,
+          "outside": null
+        }
+      ]
+    },
+    {
+      "key": "on_time_rate",
+      "name": "On-time delivery",
+      "unit": "ratio",
+      "typical_miss": 0.03061283338682791,
+      "typical_miss_text": "3.1 pts",
+      "in_range": 1,
+      "recent": 2,
+      "alert": false,
+      "next": {
+        "month": "2017-12",
+        "forecast": 0.8929339257560556,
+        "low": 0.8413242645728345,
+        "high": 0.8968787564231872
+      },
+      "last": {
+        "month": "2017-11",
+        "forecast": 0.9536349313526896,
+        "actual": 0.8929339257560556,
+        "miss_text": "-6.1 pts",
+        "outside": true
+      },
+      "rows": [
+        {
+          "month": "2017-01",
+          "actual": 0.9693333333333334,
+          "forecast": null,
+          "low": null,
+          "high": null,
+          "outside": null
+        },
+        {
+          "month": "2017-02",
+          "actual": 0.9679370840895342,
+          "forecast": null,
+          "low": null,
+          "high": null,
+          "outside": null
+        },
+        {
+          "month": "2017-03",
+          "actual": 0.9442262372348782,
+          "forecast": null,
+          "low": null,
+          "high": null,
+          "outside": null
+        },
+        {
+          "month": "2017-04",
+          "actual": 0.921406860616587,
+          "forecast": null,
+          "low": null,
+          "high": null,
+          "outside": null
+        },
+        {
+          "month": "2017-05",
+          "actual": 0.9638928067700987,
+          "forecast": null,
+          "low": null,
+          "high": null,
+          "outside": null
+        },
+        {
+          "month": "2017-06",
+          "actual": 0.9614035087719298,
+          "forecast": null,
+          "low": null,
+          "high": null,
+          "outside": null
+        },
+        {
+          "month": "2017-07",
+          "actual": 0.965650826446281,
+          "forecast": null,
+          "low": null,
+          "high": null,
+          "outside": null
+        },
+        {
+          "month": "2017-08",
+          "actual": 0.9668495110899118,
+          "forecast": null,
+          "low": null,
+          "high": null,
+          "outside": null
+        },
+        {
+          "month": "2017-09",
+          "actual": 0.948180284405881,
+          "forecast": null,
+          "low": null,
+          "high": null,
+          "outside": null
+        },
+        {
+          "month": "2017-10",
+          "actual": 0.9536349313526896,
+          "forecast": 0.9541595925297114,
+          "low": 0.9411870826139626,
+          "high": 0.9580692060854925,
+          "outside": null
+        },
+        {
+          "month": "2017-11",
+          "actual": 0.8929339257560556,
+          "forecast": 0.9536349313526896,
+          "low": 0.9354487534509519,
+          "high": 0.9586586191615952,
+          "outside": "below"
+        },
+        {
+          "month": "2017-12",
+          "actual": null,
+          "forecast": 0.8929339257560556,
+          "low": 0.8413242645728345,
+          "high": 0.8968787564231872,
+          "outside": null
+        }
+      ]
+    },
+    {
+      "key": "satisfaction",
+      "name": "Customer satisfaction",
+      "unit": "score",
+      "typical_miss": 0.09523133502488479,
+      "typical_miss_text": "0.10",
+      "in_range": 0,
+      "recent": 2,
+      "alert": true,
+      "next": {
+        "month": "2017-12",
+        "forecast": 4.088672438672439,
+        "low": 3.9738220312827046,
+        "high": 4.139664338175985
+      },
+      "last": {
+        "month": "2017-11",
+        "forecast": 4.2202084277299505,
+        "actual": 4.088672438672439,
+        "miss_text": "-0.13",
+        "outside": true
+      },
+      "rows": [
+        {
+          "month": "2017-01",
+          "actual": 4.199055330634278,
+          "forecast": null,
+          "low": null,
+          "high": null,
+          "outside": null
+        },
+        {
+          "month": "2017-02",
+          "actual": 4.202678027997566,
+          "forecast": null,
+          "low": null,
+          "high": null,
+          "outside": null
+        },
+        {
+          "month": "2017-03",
+          "actual": 4.187376335575782,
+          "forecast": null,
+          "low": null,
+          "high": null,
+          "outside": null
+        },
+        {
+          "month": "2017-04",
+          "actual": 4.137554585152839,
+          "forecast": null,
+          "low": null,
+          "high": null,
+          "outside": null
+        },
+        {
+          "month": "2017-05",
+          "actual": 4.238487777146106,
+          "forecast": null,
+          "low": null,
+          "high": null,
+          "outside": null
+        },
+        {
+          "month": "2017-06",
+          "actual": 4.222918675666988,
+          "forecast": null,
+          "low": null,
+          "high": null,
+          "outside": null
+        },
+        {
+          "month": "2017-07",
+          "actual": 4.258415755682805,
+          "forecast": null,
+          "low": null,
+          "high": null,
+          "outside": null
+        },
+        {
+          "month": "2017-08",
+          "actual": 4.3115246098439375,
+          "forecast": null,
+          "low": null,
+          "high": null,
+          "outside": null
+        },
+        {
+          "month": "2017-09",
+          "actual": 4.268277872237066,
+          "forecast": null,
+          "low": null,
+          "high": null,
+          "outside": null
+        },
+        {
+          "month": "2017-10",
+          "actual": 4.2202084277299505,
+          "forecast": 4.279135108722208,
+          "low": 4.2473147608984,
+          "high": 4.332169995835127,
+          "outside": "below"
+        },
+        {
+          "month": "2017-11",
+          "actual": 4.088672438672439,
+          "forecast": 4.2202084277299505,
+          "low": 4.171904228896544,
+          "high": 4.272676922552965,
+          "outside": "below"
+        },
+        {
+          "month": "2017-12",
+          "actual": null,
+          "forecast": 4.088672438672439,
+          "low": 3.9738220312827046,
+          "high": 4.139664338175985,
+          "outside": null
+        }
+      ]
+    }
+  ],
+  "calibration": {
+    "learned": [
+      {
+        "key": "stars_on_time",
+        "name": "Stars when on time",
+        "unit": "score",
+        "value": 4.29440348235457,
+        "shifted_month": null,
+        "series": [
+          {
+            "month": "2017-06",
+            "value": 4.275234645150667
+          },
+          {
+            "month": "2017-07",
+            "value": 4.28639566395664
+          },
+          {
+            "month": "2017-08",
+            "value": 4.298601886856715
+          },
+          {
+            "month": "2017-09",
+            "value": 4.305113434321883
+          },
+          {
+            "month": "2017-10",
+            "value": 4.306595657020988
+          },
+          {
+            "month": "2017-11",
+            "value": 4.301856095085637
+          },
+          {
+            "month": "2017-12",
+            "value": 4.29440348235457
+          }
+        ]
+      },
+      {
+        "key": "stars_late_1_3",
+        "name": "Stars, 1-3 days late",
+        "unit": "score",
+        "value": 3.667481662591687,
+        "shifted_month": null,
+        "series": [
+          {
+            "month": "2017-06",
+            "value": 3.586021505376344
+          },
+          {
+            "month": "2017-07",
+            "value": 3.620614035087719
+          },
+          {
+            "month": "2017-08",
+            "value": 3.6618181818181816
+          },
+          {
+            "month": "2017-09",
+            "value": 3.684375
+          },
+          {
+            "month": "2017-10",
+            "value": 3.7132169576059852
+          },
+          {
+            "month": "2017-11",
+            "value": 3.75
+          },
+          {
+            "month": "2017-12",
+            "value": 3.667481662591687
+          }
+        ]
+      },
+      {
+        "key": "stars_late_3_7",
+        "name": "Stars, 3-7 days late",
+        "unit": "score",
+        "value": 2.411242603550296,
+        "shifted_month": "2017-11",
+        "series": [
+          {
+            "month": "2017-06",
+            "value": 2.2731481481481484
+          },
+          {
+            "month": "2017-07",
+            "value": 2.217857142857143
+          },
+          {
+            "month": "2017-08",
+            "value": 2.2253086419753085
+          },
+          {
+            "month": "2017-09",
+            "value": 2.2860696517412937
+          },
+          {
+            "month": "2017-10",
+            "value": 2.360557768924303
+          },
+          {
+            "month": "2017-11",
+            "value": 2.4594155844155843
+          },
+          {
+            "month": "2017-12",
+            "value": 2.411242603550296
+          }
+        ]
+      },
+      {
+        "key": "stars_late_7",
+        "name": "Stars, 7+ days late",
+        "unit": "score",
+        "value": 1.9529411764705882,
+        "shifted_month": null,
+        "series": [
+          {
+            "month": "2017-06",
+            "value": 2.0913705583756346
+          },
+          {
+            "month": "2017-07",
+            "value": 2.0256410256410255
+          },
+          {
+            "month": "2017-08",
+            "value": 1.9840425531914894
+          },
+          {
+            "month": "2017-09",
+            "value": 2.0760869565217392
+          },
+          {
+            "month": "2017-10",
+            "value": 2.044543429844098
+          },
+          {
+            "month": "2017-11",
+            "value": 2.034090909090909
+          },
+          {
+            "month": "2017-12",
+            "value": 1.9529411764705882
+          }
+        ]
+      },
+      {
+        "key": "late_share",
+        "name": "Late deliveries",
+        "unit": "ratio",
+        "value": 0.059288832506249764,
+        "shifted_month": "2017-12",
+        "series": [
+          {
+            "month": "2017-06",
+            "value": 0.04571216203660689
+          },
+          {
+            "month": "2017-07",
+            "value": 0.0434250324067406
+          },
+          {
+            "month": "2017-08",
+            "value": 0.04118616144975288
+          },
+          {
+            "month": "2017-09",
+            "value": 0.041949823718767563
+          },
+          {
+            "month": "2017-10",
+            "value": 0.04190485189209619
+          },
+          {
+            "month": "2017-11",
+            "value": 0.04020057429391848
+          },
+          {
+            "month": "2017-12",
+            "value": 0.059288832506249764
+          }
+        ]
+      },
+      {
+        "key": "repeat_rate",
+        "name": "Repeat buyers (180 days)",
+        "unit": "ratio",
+        "value": 0.03356473198311028,
+        "shifted_month": null,
+        "series": [
+          {
+            "month": "2017-07",
+            "value": 0.04639175257731959
+          },
+          {
+            "month": "2017-08",
+            "value": 0.0338274420372482
+          },
+          {
+            "month": "2017-09",
+            "value": 0.031169346833432598
+          },
+          {
+            "month": "2017-10",
+            "value": 0.03028290609642715
+          },
+          {
+            "month": "2017-11",
+            "value": 0.032388663967611336
+          },
+          {
+            "month": "2017-12",
+            "value": 0.03356473198311028
+          }
+        ]
+      },
+      {
+        "key": "freight_ratio",
+        "name": "Delivery charge vs price",
+        "unit": "ratio",
+        "value": 0.16360856635189597,
+        "shifted_month": null,
+        "series": [
+          {
+            "month": "2017-06",
+            "value": 0.15591493135103
+          },
+          {
+            "month": "2017-07",
+            "value": 0.164899862798452
+          },
+          {
+            "month": "2017-08",
+            "value": 0.16689255187178328
+          },
+          {
+            "month": "2017-09",
+            "value": 0.163435656293956
+          },
+          {
+            "month": "2017-10",
+            "value": 0.15865569758457135
+          },
+          {
+            "month": "2017-11",
+            "value": 0.16149646476073357
+          },
+          {
+            "month": "2017-12",
+            "value": 0.16360856635189597
+          }
+        ]
+      },
+      {
+        "key": "items_per_order",
+        "name": "Items per order",
+        "unit": "number",
+        "value": 1.1503145723516408,
+        "shifted_month": null,
+        "series": [
+          {
+            "month": "2017-06",
+            "value": 1.12246439361243
+          },
+          {
+            "month": "2017-07",
+            "value": 1.1283422459893049
+          },
+          {
+            "month": "2017-08",
+            "value": 1.133548218485931
+          },
+          {
+            "month": "2017-09",
+            "value": 1.140343862455018
+          },
+          {
+            "month": "2017-10",
+            "value": 1.149496336996337
+          },
+          {
+            "month": "2017-11",
+            "value": 1.1571762390849833
+          },
+          {
+            "month": "2017-12",
+            "value": 1.1503145723516408
+          }
+        ]
+      },
+      {
+        "key": "issue_rate",
+        "name": "Low reviews, on-time orders",
+        "unit": "ratio",
+        "value": 0.08837264998203807,
+        "shifted_month": null,
+        "series": [
+          {
+            "month": "2017-06",
+            "value": 0.09222635598198552
+          },
+          {
+            "month": "2017-07",
+            "value": 0.09194183580733112
+          },
+          {
+            "month": "2017-08",
+            "value": 0.08957343045867029
+          },
+          {
+            "month": "2017-09",
+            "value": 0.08717122920021471
+          },
+          {
+            "month": "2017-10",
+            "value": 0.08586034046354658
+          },
+          {
+            "month": "2017-11",
+            "value": 0.08607515282272564
+          },
+          {
+            "month": "2017-12",
+            "value": 0.08837264998203807
+          }
+        ]
+      }
+    ],
+    "fixed": [
+      {
+        "key": "elasticity",
+        "name": "Price reaction",
+        "value_text": "-2.19"
+      },
+      {
+        "key": "response_time",
+        "name": "Customer response time",
+        "value_text": "2.0 months"
+      }
+    ]
+  }
+}

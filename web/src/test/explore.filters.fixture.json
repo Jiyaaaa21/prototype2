@@ -1,0 +1,624 @@
+{
+  "categories": [
+    {
+      "id": "bed_bath_table",
+      "label": "Bed bath table",
+      "items": 11115
+    },
+    {
+      "id": "health_beauty",
+      "label": "Health beauty",
+      "items": 9670
+    },
+    {
+      "id": "sports_leisure",
+      "label": "Sports leisure",
+      "items": 8641
+    },
+    {
+      "id": "furniture_decor",
+      "label": "Furniture decor",
+      "items": 8334
+    },
+    {
+      "id": "computers_accessories",
+      "label": "Computers accessories",
+      "items": 7827
+    },
+    {
+      "id": "housewares",
+      "label": "Housewares",
+      "items": 6964
+    },
+    {
+      "id": "watches_gifts",
+      "label": "Watches gifts",
+      "items": 5991
+    },
+    {
+      "id": "telephony",
+      "label": "Telephony",
+      "items": 4545
+    },
+    {
+      "id": "garden_tools",
+      "label": "Garden tools",
+      "items": 4347
+    },
+    {
+      "id": "auto",
+      "label": "Auto",
+      "items": 4235
+    },
+    {
+      "id": "toys",
+      "label": "Toys",
+      "items": 4117
+    },
+    {
+      "id": "cool_stuff",
+      "label": "Cool stuff",
+      "items": 3796
+    },
+    {
+      "id": "perfumery",
+      "label": "Perfumery",
+      "items": 3419
+    },
+    {
+      "id": "baby",
+      "label": "Baby",
+      "items": 3065
+    },
+    {
+      "id": "electronics",
+      "label": "Electronics",
+      "items": 2767
+    },
+    {
+      "id": "stationery",
+      "label": "Stationery",
+      "items": 2517
+    },
+    {
+      "id": "fashion_bags_accessories",
+      "label": "Fashion bags accessories",
+      "items": 2031
+    },
+    {
+      "id": "pet_shop",
+      "label": "Pet shop",
+      "items": 1947
+    },
+    {
+      "id": "office_furniture",
+      "label": "Office furniture",
+      "items": 1691
+    },
+    {
+      "id": "consoles_games",
+      "label": "Consoles games",
+      "items": 1137
+    },
+    {
+      "id": "luggage_accessories",
+      "label": "Luggage accessories",
+      "items": 1092
+    },
+    {
+      "id": "construction_tools_construction",
+      "label": "Construction tools construction",
+      "items": 929
+    },
+    {
+      "id": "home_appliances",
+      "label": "Home appliances",
+      "items": 771
+    },
+    {
+      "id": "musical_instruments",
+      "label": "Musical instruments",
+      "items": 680
+    },
+    {
+      "id": "small_appliances",
+      "label": "Small appliances",
+      "items": 679
+    },
+    {
+      "id": "home_construction",
+      "label": "Home construction",
+      "items": 604
+    },
+    {
+      "id": "books_general_interest",
+      "label": "Books general interest",
+      "items": 553
+    },
+    {
+      "id": "food",
+      "label": "Food",
+      "items": 510
+    },
+    {
+      "id": "furniture_living_room",
+      "label": "Furniture living room",
+      "items": 503
+    },
+    {
+      "id": "home_confort",
+      "label": "Home confort",
+      "items": 434
+    },
+    {
+      "id": "drinks",
+      "label": "Drinks",
+      "items": 379
+    },
+    {
+      "id": "audio",
+      "label": "Audio",
+      "items": 364
+    },
+    {
+      "id": "market_place",
+      "label": "Market place",
+      "items": 311
+    },
+    {
+      "id": "construction_tools_lights",
+      "label": "Construction tools lights",
+      "items": 304
+    },
+    {
+      "id": "air_conditioning",
+      "label": "Air conditioning",
+      "items": 297
+    },
+    {
+      "id": "kitchen_dining_laundry_garden_furniture",
+      "label": "Kitchen dining laundry garden furniture",
+      "items": 281
+    },
+    {
+      "id": "food_drink",
+      "label": "Food drink",
+      "items": 278
+    },
+    {
+      "id": "industry_commerce_and_business",
+      "label": "Industry commerce and business",
+      "items": 268
+    },
+    {
+      "id": "books_technical",
+      "label": "Books technical",
+      "items": 267
+    },
+    {
+      "id": "fixed_telephony",
+      "label": "Fixed telephony",
+      "items": 264
+    },
+    {
+      "id": "fashion_shoes",
+      "label": "Fashion shoes",
+      "items": 262
+    },
+    {
+      "id": "costruction_tools_garden",
+      "label": "Costruction tools garden",
+      "items": 238
+    },
+    {
+      "id": "home_appliances_2",
+      "label": "Home appliances 2",
+      "items": 238
+    },
+    {
+      "id": "agro_industry_and_commerce",
+      "label": "Agro industry and commerce",
+      "items": 212
+    },
+    {
+      "id": "art",
+      "label": "Art",
+      "items": 209
+    },
+    {
+      "id": "computers",
+      "label": "Computers",
+      "items": 203
+    },
+    {
+      "id": "signaling_and_security",
+      "label": "Signaling and security",
+      "items": 199
+    },
+    {
+      "id": "construction_tools_safety",
+      "label": "Construction tools safety",
+      "items": 194
+    },
+    {
+      "id": "christmas_supplies",
+      "label": "Christmas supplies",
+      "items": 153
+    },
+    {
+      "id": "fashion_male_clothing",
+      "label": "Fashion male clothing",
+      "items": 132
+    },
+    {
+      "id": "fashion_underwear_beach",
+      "label": "Fashion underwear beach",
+      "items": 131
+    },
+    {
+      "id": "furniture_bedroom",
+      "label": "Furniture bedroom",
+      "items": 109
+    },
+    {
+      "id": "costruction_tools_tools",
+      "label": "Costruction tools tools",
+      "items": 103
+    },
+    {
+      "id": "tablets_printing_image",
+      "label": "Tablets printing image",
+      "items": 83
+    },
+    {
+      "id": "small_appliances_home_oven_and_coffee",
+      "label": "Small appliances home oven and coffee",
+      "items": 76
+    },
+    {
+      "id": "cine_photo",
+      "label": "Cine photo",
+      "items": 72
+    },
+    {
+      "id": "dvds_blu_ray",
+      "label": "Dvds blu ray",
+      "items": 64
+    },
+    {
+      "id": "books_imported",
+      "label": "Books imported",
+      "items": 60
+    },
+    {
+      "id": "fashio_female_clothing",
+      "label": "Fashio female clothing",
+      "items": 48
+    },
+    {
+      "id": "party_supplies",
+      "label": "Party supplies",
+      "items": 43
+    },
+    {
+      "id": "diapers_and_hygiene",
+      "label": "Diapers and hygiene",
+      "items": 39
+    },
+    {
+      "id": "music",
+      "label": "Music",
+      "items": 38
+    },
+    {
+      "id": "furniture_mattress_and_upholstery",
+      "label": "Furniture mattress and upholstery",
+      "items": 38
+    },
+    {
+      "id": "flowers",
+      "label": "Flowers",
+      "items": 33
+    },
+    {
+      "id": "fashion_sport",
+      "label": "Fashion sport",
+      "items": 30
+    },
+    {
+      "id": "home_comfort_2",
+      "label": "Home comfort 2",
+      "items": 30
+    },
+    {
+      "id": "arts_and_craftmanship",
+      "label": "Arts and craftmanship",
+      "items": 24
+    },
+    {
+      "id": "portateis_cozinha_e_preparadores_de_alimentos",
+      "label": "Portateis cozinha e preparadores de alimentos",
+      "items": 15
+    },
+    {
+      "id": "cds_dvds_musicals",
+      "label": "Cds dvds musicals",
+      "items": 14
+    },
+    {
+      "id": "la_cuisine",
+      "label": "La cuisine",
+      "items": 14
+    },
+    {
+      "id": "pc_gamer",
+      "label": "Pc gamer",
+      "items": 9
+    },
+    {
+      "id": "fashion_childrens_clothes",
+      "label": "Fashion childrens clothes",
+      "items": 8
+    },
+    {
+      "id": "security_and_services",
+      "label": "Security and services",
+      "items": 2
+    }
+  ],
+  "customer_states": [
+    {
+      "id": "SP",
+      "label": "SP",
+      "items": 41746
+    },
+    {
+      "id": "RJ",
+      "label": "RJ",
+      "items": 12852
+    },
+    {
+      "id": "MG",
+      "label": "MG",
+      "items": 11635
+    },
+    {
+      "id": "RS",
+      "label": "RS",
+      "items": 5466
+    },
+    {
+      "id": "PR",
+      "label": "PR",
+      "items": 5045
+    },
+    {
+      "id": "SC",
+      "label": "SC",
+      "items": 3637
+    },
+    {
+      "id": "BA",
+      "label": "BA",
+      "items": 3380
+    },
+    {
+      "id": "DF",
+      "label": "DF",
+      "items": 2140
+    },
+    {
+      "id": "ES",
+      "label": "ES",
+      "items": 2033
+    },
+    {
+      "id": "GO",
+      "label": "GO",
+      "items": 2020
+    },
+    {
+      "id": "PE",
+      "label": "PE",
+      "items": 1652
+    },
+    {
+      "id": "CE",
+      "label": "CE",
+      "items": 1336
+    },
+    {
+      "id": "PA",
+      "label": "PA",
+      "items": 975
+    },
+    {
+      "id": "MT",
+      "label": "MT",
+      "items": 907
+    },
+    {
+      "id": "MA",
+      "label": "MA",
+      "items": 747
+    },
+    {
+      "id": "MS",
+      "label": "MS",
+      "items": 715
+    },
+    {
+      "id": "PB",
+      "label": "PB",
+      "items": 536
+    },
+    {
+      "id": "PI",
+      "label": "PI",
+      "items": 495
+    },
+    {
+      "id": "RN",
+      "label": "RN",
+      "items": 485
+    },
+    {
+      "id": "AL",
+      "label": "AL",
+      "items": 413
+    },
+    {
+      "id": "SE",
+      "label": "SE",
+      "items": 350
+    },
+    {
+      "id": "TO",
+      "label": "TO",
+      "items": 280
+    },
+    {
+      "id": "RO",
+      "label": "RO",
+      "items": 253
+    },
+    {
+      "id": "AM",
+      "label": "AM",
+      "items": 148
+    },
+    {
+      "id": "AC",
+      "label": "AC",
+      "items": 81
+    },
+    {
+      "id": "AP",
+      "label": "AP",
+      "items": 68
+    },
+    {
+      "id": "RR",
+      "label": "RR",
+      "items": 46
+    }
+  ],
+  "seller_states": [
+    {
+      "id": "SP",
+      "label": "SP",
+      "items": 80342
+    },
+    {
+      "id": "MG",
+      "label": "MG",
+      "items": 8827
+    },
+    {
+      "id": "PR",
+      "label": "PR",
+      "items": 8671
+    },
+    {
+      "id": "RJ",
+      "label": "RJ",
+      "items": 4818
+    },
+    {
+      "id": "SC",
+      "label": "SC",
+      "items": 4075
+    },
+    {
+      "id": "RS",
+      "label": "RS",
+      "items": 2199
+    },
+    {
+      "id": "DF",
+      "label": "DF",
+      "items": 899
+    },
+    {
+      "id": "BA",
+      "label": "BA",
+      "items": 643
+    },
+    {
+      "id": "GO",
+      "label": "GO",
+      "items": 520
+    },
+    {
+      "id": "PE",
+      "label": "PE",
+      "items": 448
+    },
+    {
+      "id": "MA",
+      "label": "MA",
+      "items": 405
+    },
+    {
+      "id": "ES",
+      "label": "ES",
+      "items": 372
+    },
+    {
+      "id": "MT",
+      "label": "MT",
+      "items": 145
+    },
+    {
+      "id": "CE",
+      "label": "CE",
+      "items": 94
+    },
+    {
+      "id": "RN",
+      "label": "RN",
+      "items": 56
+    },
+    {
+      "id": "MS",
+      "label": "MS",
+      "items": 50
+    },
+    {
+      "id": "PB",
+      "label": "PB",
+      "items": 38
+    },
+    {
+      "id": "RO",
+      "label": "RO",
+      "items": 14
+    },
+    {
+      "id": "PI",
+      "label": "PI",
+      "items": 12
+    },
+    {
+      "id": "SE",
+      "label": "SE",
+      "items": 10
+    },
+    {
+      "id": "PA",
+      "label": "PA",
+      "items": 8
+    },
+    {
+      "id": "AM",
+      "label": "AM",
+      "items": 3
+    },
+    {
+      "id": "AC",
+      "label": "AC",
+      "items": 1
+    }
+  ],
+  "few_orders": 300
+}

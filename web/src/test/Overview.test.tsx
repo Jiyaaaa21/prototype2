@@ -13,10 +13,10 @@ async function overview() {
   await screen.findByRole("heading", { level: 1, name: "Business Overview" });
 }
 
-test("the header shows the reliable period, the comparison and when the data was updated", async () => {
+test("the header shows the reliable period, and the comparison", async () => {
   await overview();
-  expect(screen.getByText(/Jan 2017 to Aug 2018 · latest 3 months \(Jun to Aug 2018\) compared with the 3 before/)).toBeInTheDocument();
-  expect(screen.getByText(/^Updated /)).toBeInTheDocument();
+  expect(screen.getByText(/Jan 2017 to Aug 2018, latest 3 months \(Jun to Aug 2018\) compared with the 3 before/)).toBeInTheDocument();
+  expect(screen.queryByText(/^Updated /)).toBeNull();
 });
 
 test("sections appear in the agreed order, and the jump bar reaches each of them", async () => {

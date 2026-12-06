@@ -48,6 +48,12 @@ class RankedKPI:
         return asdict(self)
 
 
+
+def _share(x: float) -> str:
+    """A share of movement in words a reader can take at face value: above 95% (estimates can pass 100% when the
+    other factors partly offset each other) it is "nearly all"."""
+    return "nearly all" if x >= 0.95 else f"{x:.0%}"
+
 def _level(est: float, lo: float, hi: float, high: float, medium: float) -> str:
     if lo <= 0 <= hi:
         return NO_EFFECT
@@ -79,12 +85,10 @@ def rank_top_kpis(results: dict, graph: DependencyGraph) -> dict:
     g1 = []
     texts1 = {
         "orders": ("Order volume", f"{f['orders']:,} orders",
-                   lambda e: (f"Order volume accounts for {e.estimate:.0%} of month-to-month movement in net sales. "
+                   lambda e: (f"Order volume accounts for {_share(e.estimate)} of month-to-month movement in net sales. "
                               + (f"{dec['orders_split']['new']['share']:.0%} of the movement in orders comes from "
                                  f"first-time customers; " if dec["orders_split"] else "")
-                              + f"repeat customers place only {f['repeat_order_share']:.1%} of orders."
-                              + (" Shares can exceed 100% because the other factors partly offset each other."
-                                 if e.estimate > 1 else "")),
+                              + f"repeat customers place only {f['repeat_order_share']:.1%} of orders."),
                    "Sales follow order volume, and nearly all of it is new-customer volume. This data cannot show which "
                    "marketing, pricing or discount action would raise it."),
         "aov": ("Average order value", f"R$ {f['aov']:,.2f}",
@@ -185,7 +189,7 @@ def headline(results: dict, ranking: dict) -> list[str]:
     buckets = {b["bucket"]: b for b in sat["buckets"]}
     out = []
     if top_sales.impact_level != NO_EFFECT:
-        s = f"Sales movement follows {top_sales.name.lower()}: it accounts for {top_sales.measure['estimate']:.0%} of month-to-month movement."
+        s = f"Sales movement follows {top_sales.name.lower()}: it accounts for {_share(top_sales.measure['estimate'])} of month-to-month movement."
         if top_sales.key == "orders" and dec["orders_split"]:
             s += f" {dec['orders_split']['new']['share']:.0%} of the movement in orders comes from first-time customers."
         out.append(s)

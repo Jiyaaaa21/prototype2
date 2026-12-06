@@ -1,0 +1,1425 @@
+{
+  "meta": {
+    "version": "drivers-view-1.0"
+  },
+  "clock": {
+    "as_of": "latest",
+    "month": "2018-10",
+    "label": "Oct 2018"
+  },
+  "periods": {
+    "cur": "Jun 2018 to Aug 2018",
+    "prev": "Mar 2018 to May 2018",
+    "svc_cur": "Jun 2018 to Aug 2018",
+    "svc_prev": "Mar 2018 to May 2018"
+  },
+  "nodes": [
+    {
+      "key": "net_sales",
+      "name": "Net sales",
+      "unit": "BRL",
+      "parent": null,
+      "value": 128472.17,
+      "previous": 118352.62,
+      "change": 0.08550338809567548,
+      "change_kind": "relative",
+      "service": false,
+      "series": [
+        {
+          "month": "2017-01",
+          "value": 3204.2500000000005
+        },
+        {
+          "month": "2017-02",
+          "value": 6668.579999999998
+        },
+        {
+          "month": "2017-03",
+          "value": 9434.529999999999
+        },
+        {
+          "month": "2017-04",
+          "value": 8575.839999999998
+        },
+        {
+          "month": "2017-05",
+          "value": 11970.970000000001
+        },
+        {
+          "month": "2017-06",
+          "value": 10070.43
+        },
+        {
+          "month": "2017-07",
+          "value": 10015.199999999999
+        },
+        {
+          "month": "2017-08",
+          "value": 13397.69
+        },
+        {
+          "month": "2017-09",
+          "value": 16569.080000000005
+        },
+        {
+          "month": "2017-10",
+          "value": 12868.720000000001
+        },
+        {
+          "month": "2017-11",
+          "value": 31744.33
+        },
+        {
+          "month": "2017-12",
+          "value": 22496.91
+        },
+        {
+          "month": "2018-01",
+          "value": 28162.879999999997
+        },
+        {
+          "month": "2018-02",
+          "value": 27510.649999999998
+        },
+        {
+          "month": "2018-03",
+          "value": 35481.86
+        },
+        {
+          "month": "2018-04",
+          "value": 40047.78
+        },
+        {
+          "month": "2018-05",
+          "value": 42822.979999999996
+        },
+        {
+          "month": "2018-06",
+          "value": 41695.969999999994
+        },
+        {
+          "month": "2018-07",
+          "value": 36180.7
+        },
+        {
+          "month": "2018-08",
+          "value": 50595.5
+        }
+      ]
+    },
+    {
+      "key": "orders",
+      "name": "Orders",
+      "unit": "count",
+      "parent": "net_sales",
+      "value": 1072.0,
+      "previous": 917.0,
+      "change": 0.1690294438386042,
+      "change_kind": "relative",
+      "service": false,
+      "series": [
+        {
+          "month": "2017-01",
+          "value": 30.0
+        },
+        {
+          "month": "2017-02",
+          "value": 62.0
+        },
+        {
+          "month": "2017-03",
+          "value": 71.0
+        },
+        {
+          "month": "2017-04",
+          "value": 63.0
+        },
+        {
+          "month": "2017-05",
+          "value": 109.0
+        },
+        {
+          "month": "2017-06",
+          "value": 92.0
+        },
+        {
+          "month": "2017-07",
+          "value": 111.0
+        },
+        {
+          "month": "2017-08",
+          "value": 139.0
+        },
+        {
+          "month": "2017-09",
+          "value": 119.0
+        },
+        {
+          "month": "2017-10",
+          "value": 124.0
+        },
+        {
+          "month": "2017-11",
+          "value": 205.0
+        },
+        {
+          "month": "2017-12",
+          "value": 163.0
+        },
+        {
+          "month": "2018-01",
+          "value": 259.0
+        },
+        {
+          "month": "2018-02",
+          "value": 241.0
+        },
+        {
+          "month": "2018-03",
+          "value": 270.0
+        },
+        {
+          "month": "2018-04",
+          "value": 297.0
+        },
+        {
+          "month": "2018-05",
+          "value": 350.0
+        },
+        {
+          "month": "2018-06",
+          "value": 372.0
+        },
+        {
+          "month": "2018-07",
+          "value": 321.0
+        },
+        {
+          "month": "2018-08",
+          "value": 379.0
+        }
+      ]
+    },
+    {
+      "key": "completion",
+      "name": "Completed orders",
+      "unit": "ratio",
+      "parent": "net_sales",
+      "value": 0.9925373134328358,
+      "previous": 0.9945474372955289,
+      "change": -0.0020101238626930584,
+      "change_kind": "absolute",
+      "service": false,
+      "series": [
+        {
+          "month": "2017-01",
+          "value": 1.0
+        },
+        {
+          "month": "2017-02",
+          "value": 1.0
+        },
+        {
+          "month": "2017-03",
+          "value": 1.0
+        },
+        {
+          "month": "2017-04",
+          "value": 1.0
+        },
+        {
+          "month": "2017-05",
+          "value": 1.0
+        },
+        {
+          "month": "2017-06",
+          "value": 0.9891304347826086
+        },
+        {
+          "month": "2017-07",
+          "value": 1.0
+        },
+        {
+          "month": "2017-08",
+          "value": 1.0
+        },
+        {
+          "month": "2017-09",
+          "value": 1.0
+        },
+        {
+          "month": "2017-10",
+          "value": 1.0
+        },
+        {
+          "month": "2017-11",
+          "value": 0.9951219512195122
+        },
+        {
+          "month": "2017-12",
+          "value": 1.0
+        },
+        {
+          "month": "2018-01",
+          "value": 1.0
+        },
+        {
+          "month": "2018-02",
+          "value": 0.975103734439834
+        },
+        {
+          "month": "2018-03",
+          "value": 0.9962962962962963
+        },
+        {
+          "month": "2018-04",
+          "value": 1.0
+        },
+        {
+          "month": "2018-05",
+          "value": 0.9885714285714285
+        },
+        {
+          "month": "2018-06",
+          "value": 0.9973118279569892
+        },
+        {
+          "month": "2018-07",
+          "value": 0.9937694704049844
+        },
+        {
+          "month": "2018-08",
+          "value": 0.9868073878627969
+        }
+      ]
+    },
+    {
+      "key": "order_value",
+      "name": "Order value",
+      "unit": "BRL",
+      "parent": "net_sales",
+      "value": 120.74452067669172,
+      "previous": 129.7726096491228,
+      "change": -0.06956852448942119,
+      "change_kind": "relative",
+      "service": false,
+      "series": [
+        {
+          "month": "2017-01",
+          "value": 106.80833333333335
+        },
+        {
+          "month": "2017-02",
+          "value": 107.55774193548385
+        },
+        {
+          "month": "2017-03",
+          "value": 132.8807042253521
+        },
+        {
+          "month": "2017-04",
+          "value": 136.1244444444444
+        },
+        {
+          "month": "2017-05",
+          "value": 109.8254128440367
+        },
+        {
+          "month": "2017-06",
+          "value": 110.66406593406593
+        },
+        {
+          "month": "2017-07",
+          "value": 90.22702702702702
+        },
+        {
+          "month": "2017-08",
+          "value": 96.38625899280576
+        },
+        {
+          "month": "2017-09",
+          "value": 139.23596638655468
+        },
+        {
+          "month": "2017-10",
+          "value": 103.78000000000002
+        },
+        {
+          "month": "2017-11",
+          "value": 155.60946078431374
+        },
+        {
+          "month": "2017-12",
+          "value": 138.0178527607362
+        },
+        {
+          "month": "2018-01",
+          "value": 108.73698841698841
+        },
+        {
+          "month": "2018-02",
+          "value": 117.06659574468084
+        },
+        {
+          "month": "2018-03",
+          "value": 131.9028252788104
+        },
+        {
+          "month": "2018-04",
+          "value": 134.84101010101008
+        },
+        {
+          "month": "2018-05",
+          "value": 123.765838150289
+        },
+        {
+          "month": "2018-06",
+          "value": 112.38805929919135
+        },
+        {
+          "month": "2018-07",
+          "value": 113.41912225705329
+        },
+        {
+          "month": "2018-08",
+          "value": 135.28208556149733
+        }
+      ]
+    },
+    {
+      "key": "first_orders",
+      "name": "First-time orders",
+      "unit": "count",
+      "parent": "orders",
+      "value": 1048.0,
+      "previous": 909.0,
+      "change": 0.15291529152915295,
+      "change_kind": "relative",
+      "service": false,
+      "series": [
+        {
+          "month": "2017-01",
+          "value": 30.0
+        },
+        {
+          "month": "2017-02",
+          "value": 61.0
+        },
+        {
+          "month": "2017-03",
+          "value": 70.0
+        },
+        {
+          "month": "2017-04",
+          "value": 62.0
+        },
+        {
+          "month": "2017-05",
+          "value": 106.0
+        },
+        {
+          "month": "2017-06",
+          "value": 92.0
+        },
+        {
+          "month": "2017-07",
+          "value": 106.0
+        },
+        {
+          "month": "2017-08",
+          "value": 132.0
+        },
+        {
+          "month": "2017-09",
+          "value": 114.0
+        },
+        {
+          "month": "2017-10",
+          "value": 123.0
+        },
+        {
+          "month": "2017-11",
+          "value": 201.0
+        },
+        {
+          "month": "2017-12",
+          "value": 158.0
+        },
+        {
+          "month": "2018-01",
+          "value": 257.0
+        },
+        {
+          "month": "2018-02",
+          "value": 237.0
+        },
+        {
+          "month": "2018-03",
+          "value": 267.0
+        },
+        {
+          "month": "2018-04",
+          "value": 295.0
+        },
+        {
+          "month": "2018-05",
+          "value": 347.0
+        },
+        {
+          "month": "2018-06",
+          "value": 362.0
+        },
+        {
+          "month": "2018-07",
+          "value": 312.0
+        },
+        {
+          "month": "2018-08",
+          "value": 374.0
+        }
+      ]
+    },
+    {
+      "key": "repeat_orders",
+      "name": "Repeat orders",
+      "unit": "count",
+      "parent": "orders",
+      "value": 24.0,
+      "previous": 8.0,
+      "change": 2.0,
+      "change_kind": "relative",
+      "service": false,
+      "series": [
+        {
+          "month": "2017-01",
+          "value": 0.0
+        },
+        {
+          "month": "2017-02",
+          "value": 1.0
+        },
+        {
+          "month": "2017-03",
+          "value": 1.0
+        },
+        {
+          "month": "2017-04",
+          "value": 1.0
+        },
+        {
+          "month": "2017-05",
+          "value": 3.0
+        },
+        {
+          "month": "2017-06",
+          "value": 0.0
+        },
+        {
+          "month": "2017-07",
+          "value": 5.0
+        },
+        {
+          "month": "2017-08",
+          "value": 7.0
+        },
+        {
+          "month": "2017-09",
+          "value": 5.0
+        },
+        {
+          "month": "2017-10",
+          "value": 1.0
+        },
+        {
+          "month": "2017-11",
+          "value": 4.0
+        },
+        {
+          "month": "2017-12",
+          "value": 5.0
+        },
+        {
+          "month": "2018-01",
+          "value": 2.0
+        },
+        {
+          "month": "2018-02",
+          "value": 4.0
+        },
+        {
+          "month": "2018-03",
+          "value": 3.0
+        },
+        {
+          "month": "2018-04",
+          "value": 2.0
+        },
+        {
+          "month": "2018-05",
+          "value": 3.0
+        },
+        {
+          "month": "2018-06",
+          "value": 10.0
+        },
+        {
+          "month": "2018-07",
+          "value": 9.0
+        },
+        {
+          "month": "2018-08",
+          "value": 5.0
+        }
+      ]
+    },
+    {
+      "key": "items_per_order",
+      "name": "Items per order",
+      "unit": "number",
+      "parent": "order_value",
+      "value": 1.1278195488721805,
+      "previous": 1.1282894736842106,
+      "change": -0.0004164931278634043,
+      "change_kind": "relative",
+      "service": false,
+      "series": [
+        {
+          "month": "2017-01",
+          "value": 1.0666666666666667
+        },
+        {
+          "month": "2017-02",
+          "value": 1.096774193548387
+        },
+        {
+          "month": "2017-03",
+          "value": 1.0845070422535212
+        },
+        {
+          "month": "2017-04",
+          "value": 1.0634920634920635
+        },
+        {
+          "month": "2017-05",
+          "value": 1.055045871559633
+        },
+        {
+          "month": "2017-06",
+          "value": 1.098901098901099
+        },
+        {
+          "month": "2017-07",
+          "value": 1.2162162162162162
+        },
+        {
+          "month": "2017-08",
+          "value": 1.0359712230215827
+        },
+        {
+          "month": "2017-09",
+          "value": 1.050420168067227
+        },
+        {
+          "month": "2017-10",
+          "value": 1.1048387096774193
+        },
+        {
+          "month": "2017-11",
+          "value": 1.0735294117647058
+        },
+        {
+          "month": "2017-12",
+          "value": 1.0920245398773005
+        },
+        {
+          "month": "2018-01",
+          "value": 1.0926640926640927
+        },
+        {
+          "month": "2018-02",
+          "value": 1.1063829787234043
+        },
+        {
+          "month": "2018-03",
+          "value": 1.1226765799256506
+        },
+        {
+          "month": "2018-04",
+          "value": 1.1414141414141414
+        },
+        {
+          "month": "2018-05",
+          "value": 1.1213872832369942
+        },
+        {
+          "month": "2018-06",
+          "value": 1.150943396226415
+        },
+        {
+          "month": "2018-07",
+          "value": 1.1253918495297806
+        },
+        {
+          "month": "2018-08",
+          "value": 1.106951871657754
+        }
+      ]
+    },
+    {
+      "key": "price_per_item",
+      "name": "Price per item",
+      "unit": "BRL",
+      "parent": "order_value",
+      "value": 107.06014166666667,
+      "previous": 115.01712342079689,
+      "change": -0.06918084470795827,
+      "change_kind": "relative",
+      "service": false,
+      "series": [
+        {
+          "month": "2017-01",
+          "value": 100.13281250000001
+        },
+        {
+          "month": "2017-02",
+          "value": 98.06735294117644
+        },
+        {
+          "month": "2017-03",
+          "value": 122.52636363636363
+        },
+        {
+          "month": "2017-04",
+          "value": 127.99761194029848
+        },
+        {
+          "month": "2017-05",
+          "value": 104.09539130434784
+        },
+        {
+          "month": "2017-06",
+          "value": 100.7043
+        },
+        {
+          "month": "2017-07",
+          "value": 74.18666666666665
+        },
+        {
+          "month": "2017-08",
+          "value": 93.03951388888889
+        },
+        {
+          "month": "2017-09",
+          "value": 132.55264000000005
+        },
+        {
+          "month": "2017-10",
+          "value": 93.93226277372264
+        },
+        {
+          "month": "2017-11",
+          "value": 144.9512785388128
+        },
+        {
+          "month": "2017-12",
+          "value": 126.38713483146067
+        },
+        {
+          "month": "2018-01",
+          "value": 99.5154770318021
+        },
+        {
+          "month": "2018-02",
+          "value": 105.8101923076923
+        },
+        {
+          "month": "2018-03",
+          "value": 117.48960264900663
+        },
+        {
+          "month": "2018-04",
+          "value": 118.1350442477876
+        },
+        {
+          "month": "2018-05",
+          "value": 110.36850515463917
+        },
+        {
+          "month": "2018-06",
+          "value": 97.64864168618266
+        },
+        {
+          "month": "2018-07",
+          "value": 100.78189415041781
+        },
+        {
+          "month": "2018-08",
+          "value": 122.21135265700484
+        }
+      ]
+    },
+    {
+      "key": "delivery_days",
+      "name": "Delivery time",
+      "unit": "days",
+      "parent": null,
+      "value": 6.622203553648978,
+      "previous": 8.542793868563686,
+      "change": -0.22481992945916884,
+      "change_kind": "relative",
+      "service": true,
+      "series": [
+        {
+          "month": "2017-01",
+          "value": 9.978987681878305
+        },
+        {
+          "month": "2017-02",
+          "value": 9.820933109833971
+        },
+        {
+          "month": "2017-03",
+          "value": 8.805111339332289
+        },
+        {
+          "month": "2017-04",
+          "value": 11.072801299283153
+        },
+        {
+          "month": "2017-05",
+          "value": 7.784695071824161
+        },
+        {
+          "month": "2017-06",
+          "value": 8.901322916666667
+        },
+        {
+          "month": "2017-07",
+          "value": 7.246250530920829
+        },
+        {
+          "month": "2017-08",
+          "value": 6.893318633414436
+        },
+        {
+          "month": "2017-09",
+          "value": 8.041078056340238
+        },
+        {
+          "month": "2017-10",
+          "value": 7.182085165895061
+        },
+        {
+          "month": "2017-11",
+          "value": 9.257863518057857
+        },
+        {
+          "month": "2017-12",
+          "value": 9.432972250800182
+        },
+        {
+          "month": "2018-01",
+          "value": 9.554374367042824
+        },
+        {
+          "month": "2018-02",
+          "value": 10.18452354215918
+        },
+        {
+          "month": "2018-03",
+          "value": 10.743313999861284
+        },
+        {
+          "month": "2018-04",
+          "value": 7.143942414043736
+        },
+        {
+          "month": "2018-05",
+          "value": 8.023275158382067
+        },
+        {
+          "month": "2018-06",
+          "value": 6.043062481026108
+        },
+        {
+          "month": "2018-07",
+          "value": 7.6984600565021895
+        },
+        {
+          "month": "2018-08",
+          "value": 6.2846288163163155
+        }
+      ]
+    },
+    {
+      "key": "late_share",
+      "name": "Late deliveries",
+      "unit": "ratio",
+      "parent": "delivery_days",
+      "value": 0.09914204003813155,
+      "previous": 0.08647450110864745,
+      "change": 0.012667538929484107,
+      "change_kind": "absolute",
+      "service": true,
+      "series": [
+        {
+          "month": "2017-01",
+          "value": 0.0
+        },
+        {
+          "month": "2017-02",
+          "value": 0.034482758620689655
+        },
+        {
+          "month": "2017-03",
+          "value": 0.028169014084507043
+        },
+        {
+          "month": "2017-04",
+          "value": 0.03225806451612903
+        },
+        {
+          "month": "2017-05",
+          "value": 0.06542056074766354
+        },
+        {
+          "month": "2017-06",
+          "value": 0.05555555555555555
+        },
+        {
+          "month": "2017-07",
+          "value": 0.045871559633027525
+        },
+        {
+          "month": "2017-08",
+          "value": 0.021897810218978103
+        },
+        {
+          "month": "2017-09",
+          "value": 0.05084745762711865
+        },
+        {
+          "month": "2017-10",
+          "value": 0.016666666666666666
+        },
+        {
+          "month": "2017-11",
+          "value": 0.05970149253731343
+        },
+        {
+          "month": "2017-12",
+          "value": 0.018518518518518517
+        },
+        {
+          "month": "2018-01",
+          "value": 0.05859375
+        },
+        {
+          "month": "2018-02",
+          "value": 0.06382978723404255
+        },
+        {
+          "month": "2018-03",
+          "value": 0.18352059925093633
+        },
+        {
+          "month": "2018-04",
+          "value": 0.010238907849829351
+        },
+        {
+          "month": "2018-05",
+          "value": 0.07602339181286549
+        },
+        {
+          "month": "2018-06",
+          "value": 0.01092896174863388
+        },
+        {
+          "month": "2018-07",
+          "value": 0.10543130990415335
+        },
+        {
+          "month": "2018-08",
+          "value": 0.1810810810810811
+        }
+      ]
+    },
+    {
+      "key": "stars",
+      "name": "Review stars",
+      "unit": "score",
+      "parent": "late_share",
+      "value": 4.395593869731801,
+      "previous": 4.293986636971047,
+      "change": 0.10160723276075423,
+      "change_kind": "absolute",
+      "service": true,
+      "series": [
+        {
+          "month": "2017-01",
+          "value": 4.035714285714286
+        },
+        {
+          "month": "2017-02",
+          "value": 4.293103448275862
+        },
+        {
+          "month": "2017-03",
+          "value": 4.408450704225352
+        },
+        {
+          "month": "2017-04",
+          "value": 4.241935483870968
+        },
+        {
+          "month": "2017-05",
+          "value": 4.273584905660377
+        },
+        {
+          "month": "2017-06",
+          "value": 4.303370786516854
+        },
+        {
+          "month": "2017-07",
+          "value": 4.163608562691132
+        },
+        {
+          "month": "2017-08",
+          "value": 4.477941176470588
+        },
+        {
+          "month": "2017-09",
+          "value": 4.333333333333333
+        },
+        {
+          "month": "2017-10",
+          "value": 4.319327731092437
+        },
+        {
+          "month": "2017-11",
+          "value": 4.323383084577115
+        },
+        {
+          "month": "2017-12",
+          "value": 4.4
+        },
+        {
+          "month": "2018-01",
+          "value": 4.2362204724409445
+        },
+        {
+          "month": "2018-02",
+          "value": 4.247863247863248
+        },
+        {
+          "month": "2018-03",
+          "value": 4.06015037593985
+        },
+        {
+          "month": "2018-04",
+          "value": 4.384879725085911
+        },
+        {
+          "month": "2018-05",
+          "value": 4.39882697947214
+        },
+        {
+          "month": "2018-06",
+          "value": 4.438356164383562
+        },
+        {
+          "month": "2018-07",
+          "value": 4.360128617363344
+        },
+        {
+          "month": "2018-08",
+          "value": 4.383152173913044
+        }
+      ]
+    },
+    {
+      "key": "issue_rate",
+      "name": "Low reviews, on-time orders",
+      "unit": "ratio",
+      "parent": "stars",
+      "value": 0.05832449628844114,
+      "previous": 0.0730816077953715,
+      "change": -0.014757111506930355,
+      "change_kind": "absolute",
+      "service": true,
+      "series": [
+        {
+          "month": "2017-01",
+          "value": 0.10714285714285714
+        },
+        {
+          "month": "2017-02",
+          "value": 0.10714285714285714
+        },
+        {
+          "month": "2017-03",
+          "value": 0.07246376811594203
+        },
+        {
+          "month": "2017-04",
+          "value": 0.05
+        },
+        {
+          "month": "2017-05",
+          "value": 0.06060606060606061
+        },
+        {
+          "month": "2017-06",
+          "value": 0.05952380952380952
+        },
+        {
+          "month": "2017-07",
+          "value": 0.08653846153846154
+        },
+        {
+          "month": "2017-08",
+          "value": 0.05263157894736842
+        },
+        {
+          "month": "2017-09",
+          "value": 0.0625
+        },
+        {
+          "month": "2017-10",
+          "value": 0.1111111111111111
+        },
+        {
+          "month": "2017-11",
+          "value": 0.07407407407407407
+        },
+        {
+          "month": "2017-12",
+          "value": 0.08280254777070063
+        },
+        {
+          "month": "2018-01",
+          "value": 0.0794979079497908
+        },
+        {
+          "month": "2018-02",
+          "value": 0.06363636363636363
+        },
+        {
+          "month": "2018-03",
+          "value": 0.0967741935483871
+        },
+        {
+          "month": "2018-04",
+          "value": 0.0763888888888889
+        },
+        {
+          "month": "2018-05",
+          "value": 0.05379746835443038
+        },
+        {
+          "month": "2018-06",
+          "value": 0.06925207756232687
+        },
+        {
+          "month": "2018-07",
+          "value": 0.05017921146953405
+        },
+        {
+          "month": "2018-08",
+          "value": 0.052805280528052806
+        }
+      ]
+    }
+  ],
+  "moved": {
+    "change": 0.08550338809567548,
+    "bars": [
+      {
+        "key": "orders",
+        "name": "Orders",
+        "points": 0.1627592801227556,
+        "share": 1.9035418800086998
+      },
+      {
+        "key": "completion",
+        "name": "Completed orders",
+        "points": -0.002108501733003517,
+        "share": -0.024659861789852966
+      },
+      {
+        "key": "order_value",
+        "name": "Order value",
+        "points": -0.07514739029407679,
+        "share": -0.8788820182188491
+      }
+    ]
+  },
+  "sensitivity": [
+    {
+      "key": "price_down",
+      "label": "10% lower prices",
+      "net_change": 0.10174037422950066,
+      "net_sales": 13070.806653876018,
+      "stars_change": 0.0,
+      "evidence": "Published research"
+    },
+    {
+      "key": "items",
+      "label": "10% more items per order",
+      "net_change": 0.10000000000000009,
+      "net_sales": 12847.217000000019,
+      "stars_change": 0.0,
+      "evidence": "Arithmetic"
+    },
+    {
+      "key": "new",
+      "label": "10% more new customers",
+      "net_change": 0.09776119402985062,
+      "net_sales": 12559.592738805964,
+      "stars_change": 0.0,
+      "evidence": "Arithmetic"
+    },
+    {
+      "key": "price_up",
+      "label": "10% higher prices",
+      "net_change": -0.0859152485027096,
+      "net_sales": -11037.71841123236,
+      "stars_change": 0.0,
+      "evidence": "Published research"
+    },
+    {
+      "key": "cancel",
+      "label": "Half of cancellations avoided",
+      "net_change": 0.003759398496240518,
+      "net_sales": 482.97808270675887,
+      "stars_change": 0.0,
+      "evidence": "Arithmetic"
+    },
+    {
+      "key": "repeat",
+      "label": "10% more repeat orders",
+      "net_change": 0.002238805970149249,
+      "net_sales": 287.62426119402517,
+      "stars_change": 0.0,
+      "evidence": "Arithmetic"
+    },
+    {
+      "key": "faster",
+      "label": "Deliver 3 days faster",
+      "net_change": 0.0,
+      "net_sales": 0.0,
+      "stars_change": 0.05634427065607017,
+      "evidence": "Measured"
+    }
+  ],
+  "advice": [
+    {
+      "id": "freight",
+      "tone": "watch",
+      "title": "Delivery charge up to 13.4% of price",
+      "finding": "From 12.0% three months earlier, while orders changed +16.9%. Shoppers are very sensitive to delivery charges.",
+      "action": "Test a lower delivery charge or free delivery above an order size.",
+      "evidence": "Published research",
+      "source": "Lewis, Singh and Fay (2006), Marketing Science 25(1): shoppers are very sensitive to delivery charges, which affect both whether they order and how much; free delivery above an order-size threshold raised sales.",
+      "link": {
+        "label": "Try it in What-If",
+        "path": "/what-if"
+      }
+    },
+    {
+      "id": "sellers",
+      "tone": "watch",
+      "title": "Top 10% of sellers make 62% of sales",
+      "finding": "A problem at a few large sellers would show quickly in total sales.",
+      "action": "Watch the largest sellers' delivery and stock closely.",
+      "evidence": "Measured",
+      "source": null,
+      "link": null
+    },
+    {
+      "id": "sales",
+      "tone": "good",
+      "title": "Net sales up 8.6%",
+      "finding": "Of the +8.6%: orders +16.3 pts, order value -7.5 pts, completed orders -0.2 pts.",
+      "action": "Keep doing what drives it: more orders.",
+      "evidence": "Arithmetic",
+      "source": null,
+      "link": null
+    },
+    {
+      "id": "repeat",
+      "tone": "info",
+      "title": "Only 2.2% of orders from returning customers",
+      "finding": "Growth depends on new customers; 10% more repeat orders would add +0.22% to net sales.",
+      "action": "Retention is untapped: a simple re-purchase offer after delivery is a low-cost test.",
+      "evidence": "Measured",
+      "source": null,
+      "link": null
+    },
+    {
+      "id": "quality",
+      "tone": "watch",
+      "title": "Most low reviews are not about delivery",
+      "finding": "66% of 1-2 star reviews came from orders that arrived on time. 1 sellers with 2% of on-time orders gave 8% of those reviews.",
+      "action": "Review the flagged sellers and the top complaint reasons first.",
+      "evidence": "Measured",
+      "source": null,
+      "link": null
+    }
+  ],
+  "quality": {
+    "period": "Mar 2018 to Aug 2018",
+    "split": {
+      "reviewed": 1942,
+      "on_time": 1764,
+      "late": 178,
+      "low_late": 59,
+      "low_on_time": 115,
+      "share_on_time": 0.6609195402298851,
+      "issue_rate": 0.06519274376417233,
+      "late_low_rate": 0.33146067415730335
+    },
+    "reasons": {
+      "low_on_time": 115,
+      "with_comment": 94,
+      "other": 48,
+      "no_comment": 21,
+      "reasons": [
+        {
+          "key": "wrong_item",
+          "label": "Wrong or different item",
+          "orders": 15
+        },
+        {
+          "key": "missing",
+          "label": "Missing items",
+          "orders": 14
+        },
+        {
+          "key": "not_received",
+          "label": "Not received",
+          "orders": 12
+        },
+        {
+          "key": "defect",
+          "label": "Defective or damaged",
+          "orders": 6
+        },
+        {
+          "key": "poor_quality",
+          "label": "Poor quality",
+          "orders": 5
+        }
+      ]
+    },
+    "typical_rate": 0.06519274376417233,
+    "sellers": {
+      "flagged": 1,
+      "order_share": 0.01927437641723356,
+      "low_share": 0.0782608695652174,
+      "excess": 6.78344671201814,
+      "rows": [
+        {
+          "id": "f46490624488d3ff7ce78613913a7711",
+          "name": "Seller f46490 (SP)",
+          "orders": 34,
+          "low": 9,
+          "rate": 0.2647058823529412,
+          "excess": 6.78344671201814
+        }
+      ]
+    },
+    "categories": {
+      "flagged": 0,
+      "order_share": 0.0,
+      "low_share": 0.0,
+      "excess": 0.0,
+      "rows": []
+    }
+  },
+  "slice": {
+    "label": "Health beauty, customers in SP",
+    "orders_recent": 1072,
+    "few": false
+  },
+  "levers": [
+    {
+      "key": "new_customers_pct",
+      "label": "New customers",
+      "help": "Change in first-time orders.",
+      "unit": "%",
+      "min": -30.0,
+      "max": 30.0,
+      "step": 1.0,
+      "default": 0.0,
+      "assumption": false
+    },
+    {
+      "key": "repeat_pct",
+      "label": "Repeat orders",
+      "help": "Change in orders from returning customers.",
+      "unit": "%",
+      "min": -50.0,
+      "max": 100.0,
+      "step": 5.0,
+      "default": 0.0,
+      "assumption": false
+    },
+    {
+      "key": "items_pct",
+      "label": "Items per order",
+      "help": "Change in items per order.",
+      "unit": "%",
+      "min": -20.0,
+      "max": 20.0,
+      "step": 1.0,
+      "default": 0.0,
+      "assumption": false
+    },
+    {
+      "key": "price_pct",
+      "label": "Price per item",
+      "help": "Change in item prices; customers react.",
+      "unit": "%",
+      "min": -20.0,
+      "max": 20.0,
+      "step": 1.0,
+      "default": 0.0,
+      "assumption": false
+    },
+    {
+      "key": "completion_pts",
+      "label": "Completed orders",
+      "help": "Points of orders completed instead of canceled.",
+      "unit": "pts",
+      "min": -2.0,
+      "max": 0.7,
+      "step": 0.1,
+      "default": 0.0,
+      "assumption": false
+    },
+    {
+      "key": "faster_days",
+      "label": "Deliver faster",
+      "help": "Deliver every order this many days sooner.",
+      "unit": "days",
+      "min": 0.0,
+      "max": 10.0,
+      "step": 1.0,
+      "default": 0.0,
+      "assumption": false
+    },
+    {
+      "key": "fix_sellers_pct",
+      "label": "Fix problem sellers",
+      "help": "Share of the flagged sellers' extra low reviews that a fix removes.",
+      "unit": "%",
+      "min": 0.0,
+      "max": 100.0,
+      "step": 10.0,
+      "default": 0.0,
+      "assumption": true
+    }
+  ],
+  "elasticity": -2.19
+}

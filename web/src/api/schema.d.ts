@@ -39,6 +39,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/control/autopilot": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Control Autopilot */
+        post: operations["control_autopilot_api_control_autopilot_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/control/compare": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Control Compare */
+        post: operations["control_compare_api_control_compare_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/control/setup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Control Setup */
+        get: operations["control_setup_api_control_setup_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/dynamic/advice": {
         parameters: {
             query?: never;
@@ -158,6 +209,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/explore/filters": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Explore Filters */
+        get: operations["explore_filters_api_explore_filters_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/explore/month": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Explore Month */
+        get: operations["explore_month_api_explore_month_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/explore/period": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Explore Period */
+        get: operations["explore_period_api_explore_period_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/optimization/late": {
         parameters: {
             query?: never;
@@ -260,6 +362,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/performance/drivers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Performance Drivers */
+        get: operations["performance_drivers_api_performance_drivers_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/performance/drivers-sim": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Performance Drivers Sim */
+        post: operations["performance_drivers_sim_api_performance_drivers_sim_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/predictive": {
         parameters: {
             query?: never;
@@ -311,6 +447,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/predictive/outlook": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Predictive Outlook */
+        get: operations["predictive_outlook_api_predictive_outlook_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/status": {
         parameters: {
             query?: never;
@@ -322,6 +475,57 @@ export interface paths {
         get: operations["status_api_status_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/twin": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Twin State */
+        get: operations["twin_state_api_twin_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/twin/action-check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Twin Action Check */
+        post: operations["twin_action_check_api_twin_action_check_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/twin/forward": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Twin Forward */
+        post: operations["twin_forward_api_twin_forward_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -462,6 +666,73 @@ export interface components {
             /** Trade Off */
             trade_off: string;
         };
+        /** ActionCheck */
+        ActionCheck: {
+            /** Clock */
+            clock: string;
+            /** Goal */
+            goal: string;
+            /** Goal Name */
+            goal_name: string;
+            /** Made At */
+            made_at: string;
+            /** Made Label */
+            made_label: string;
+            /** Now */
+            now: string;
+            /** Rows */
+            rows: components["schemas"]["src__api__schemas__ActionRow__1"][];
+            /**
+             * Unit
+             * @enum {string}
+             */
+            unit: "count" | "BRL" | "ratio" | "score";
+            verdict: components["schemas"]["ActionVerdict"];
+        };
+        /** ActionCheckRequest */
+        ActionCheckRequest: {
+            /** As Of */
+            as_of?: string | null;
+            /**
+             * Discount Pct
+             * @default 0
+             */
+            discount_pct: number;
+            /**
+             * Faster Days
+             * @default 0
+             */
+            faster_days: number;
+            /**
+             * Fix Sellers Pct
+             * @default 0
+             */
+            fix_sellers_pct: number;
+            /**
+             * Freight Change Pct
+             * @default 0
+             */
+            freight_change_pct: number;
+            /**
+             * Goal
+             * @default orders
+             * @enum {string}
+             */
+            goal: "orders" | "net_gmv" | "on_time_rate" | "satisfaction";
+            /** Made At */
+            made_at: string;
+            /**
+             * Price Change Pct
+             * @default 0
+             */
+            price_change_pct: number;
+            /**
+             * Repeat Link
+             * @default measured
+             * @enum {string}
+             */
+            repeat_link: "measured" | "olist" | "literature";
+        };
         /** ActionGroup */
         ActionGroup: {
             /** Caption */
@@ -474,34 +745,11 @@ export interface components {
              */
             id: "routes" | "sellers";
             /** Rows */
-            rows: components["schemas"]["ActionRow"][];
+            rows: components["schemas"]["src__api__schemas__ActionRow__2"][];
             /** Summary */
             summary: string;
             /** Title */
             title: string;
-        };
-        /** ActionRow */
-        ActionRow: {
-            /** Detail */
-            detail: string | null;
-            /** Excess */
-            excess: number;
-            /** Excess Text */
-            excess_text: string;
-            /** Label */
-            label: string;
-            /** Late */
-            late: number;
-            /** Orders */
-            orders: number;
-            /** Range Text */
-            range_text: string;
-            /** Rate */
-            rate: number;
-            /** Rate Text */
-            rate_text: string;
-            /** Whole Text */
-            whole_text: string;
         };
         /** ActionStep */
         ActionStep: {
@@ -517,6 +765,22 @@ export interface components {
             label: string;
             /** Rank */
             rank: number;
+        };
+        /** ActionVerdict */
+        ActionVerdict: {
+            /** Actual */
+            actual: number | null;
+            /** High */
+            high: number | null;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "worked" | "no_effect" | "other_way" | "too_early" | "not_started";
+            /** Low */
+            low: number | null;
+            /** Months */
+            months: number;
         };
         /** ActionsRequest */
         ActionsRequest: {
@@ -666,6 +930,49 @@ export interface components {
             /** Tuning */
             tuning: components["schemas"]["TuningRow"][];
         };
+        /** ApClock */
+        ApClock: {
+            /** As Of */
+            as_of: string;
+            /** Now */
+            now: string;
+            /** Now Label */
+            now_label: string;
+        };
+        /** ApRow */
+        ApRow: {
+            /** At Limit */
+            at_limit: boolean;
+            /** Baseline */
+            baseline: number;
+            /** Lever */
+            lever: number;
+            /** Month */
+            month: string;
+            /** Value */
+            value: number;
+        };
+        /** ApSummary */
+        ApSummary: {
+            /** Avg Gap */
+            avg_gap: number;
+            /** Lever Avg */
+            lever_avg: number;
+            /** Lever Last */
+            lever_last: number;
+            /** Months At Limit */
+            months_at_limit: number;
+            /** Net Sales Change */
+            net_sales_change?: number | null;
+            /** On Time Avg */
+            on_time_avg?: number | null;
+            /** Settle Label */
+            settle_label: string | null;
+            /** Settle Month */
+            settle_month: string | null;
+            /** Stars Avg */
+            stars_avg?: number | null;
+        };
         /** AskAnswer */
         AskAnswer: {
             /** Answer */
@@ -734,6 +1041,64 @@ export interface components {
             /** Insights */
             insights: components["schemas"]["Insight"][];
         };
+        /** Autopilot */
+        Autopilot: {
+            clock: components["schemas"]["ApClock"];
+            /** Goal */
+            goal: string;
+            /** Goal Label */
+            goal_label: string;
+            /** Kind */
+            kind: string;
+            /** Lever Name */
+            lever_name: string;
+            /** Lever Unit */
+            lever_unit: string;
+            model: components["schemas"]["CtlModel"];
+            /** Rows */
+            rows: components["schemas"]["ApRow"][];
+            summary: components["schemas"]["ApSummary"];
+            /** Target */
+            target: number;
+            /**
+             * Unit
+             * @enum {string}
+             */
+            unit: "count" | "ratio" | "score";
+        };
+        /** AutopilotRequest */
+        AutopilotRequest: {
+            /** As Of */
+            as_of?: string | null;
+            /**
+             * Goal
+             * @default orders
+             * @enum {string}
+             */
+            goal: "orders" | "on_time" | "satisfaction";
+            /**
+             * Kind
+             * @default PI-AW
+             */
+            kind: string;
+            /**
+             * Max Days
+             * @default 10
+             */
+            max_days: number;
+            /**
+             * Max Discount
+             * @default 20
+             */
+            max_discount: number;
+            /**
+             * Rule
+             * @default SIMC
+             */
+            rule: string;
+            /** Target */
+            target?: number | null;
+        };
         /** Bucket */
         Bucket: {
             /** Label */
@@ -761,6 +1126,40 @@ export interface components {
             name: string;
             /** Not Measured */
             not_measured: components["schemas"]["NotMeasured"][];
+        };
+        /** CalFixed */
+        CalFixed: {
+            /** Key */
+            key: string;
+            /** Name */
+            name: string;
+            /** Value Text */
+            value_text: string;
+        };
+        /** CalLearned */
+        CalLearned: {
+            /** Key */
+            key: string;
+            /** Name */
+            name: string;
+            /** Series */
+            series: components["schemas"]["CalPoint"][];
+            /** Shifted Month */
+            shifted_month: string | null;
+            /**
+             * Unit
+             * @enum {string}
+             */
+            unit: "score" | "ratio" | "number";
+            /** Value */
+            value: number | null;
+        };
+        /** CalPoint */
+        CalPoint: {
+            /** Month */
+            month: string;
+            /** Value */
+            value: number;
         };
         /** CategoryBlock */
         CategoryBlock: {
@@ -1055,6 +1454,148 @@ export interface components {
             generated_at: string;
             window: components["schemas"]["Window"];
         };
+        /** ControlCompare */
+        ControlCompare: {
+            /** Months */
+            months: string[];
+            /** Shock Month */
+            shock_month: string;
+            /** Target */
+            target: number[];
+            /** Target Month */
+            target_month: string;
+            /** Variants */
+            variants: components["schemas"]["CtlRun"][];
+        };
+        /** ControlCompareRequest */
+        ControlCompareRequest: {
+            /**
+             * Rule
+             * @default SIMC
+             */
+            rule: string;
+            /**
+             * Shock Pct
+             * @default -10
+             */
+            shock_pct: number;
+            /**
+             * Target Pct
+             * @default 10
+             */
+            target_pct: number;
+        };
+        /** ControlSetup */
+        ControlSetup: {
+            /** Default Kind */
+            default_kind: string;
+            /** Family */
+            family: components["schemas"]["CtlVariant"][];
+            /** Goals */
+            goals: components["schemas"]["CtlGoal"][];
+            meta: components["schemas"]["CtlMeta"];
+            model: components["schemas"]["CtlModel"];
+            /** Rule */
+            rule: string;
+            /** Rules */
+            rules: components["schemas"]["CtlRule"][];
+        };
+        /** CtlGoal */
+        CtlGoal: {
+            /**
+             * Id
+             * @enum {string}
+             */
+            id: "orders" | "on_time" | "satisfaction";
+            /** Label */
+            label: string;
+            /** Lever */
+            lever: string;
+            /** Max */
+            max: number;
+            /** Min */
+            min: number;
+            /** Step */
+            step: number;
+            /**
+             * Unit
+             * @enum {string}
+             */
+            unit: "count" | "ratio" | "score";
+        };
+        /** CtlMeta */
+        CtlMeta: {
+            /** Version */
+            version: string;
+        };
+        /** CtlModel */
+        CtlModel: {
+            /** Dead Time */
+            dead_time: number;
+            /** Gain */
+            gain: number;
+            /** Tau */
+            tau: number;
+        };
+        /** CtlRule */
+        CtlRule: {
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+            /** Plain */
+            plain: string;
+            /** Technical */
+            technical: string;
+        };
+        /** CtlRun */
+        CtlRun: {
+            /** Discount */
+            discount: number[];
+            /** Effort */
+            effort: number;
+            /** Final Error */
+            final_error: number;
+            /** Itae */
+            itae: number;
+            /** Kind */
+            kind: string;
+            /** Name */
+            name: string;
+            /** Orders Index */
+            orders_index: number[];
+            /** Overshoot */
+            overshoot: number;
+            /** Rank */
+            rank: number;
+            /** Recovery */
+            recovery: number | null;
+            /** Saturated */
+            saturated: number;
+            /** Settling */
+            settling: number | null;
+            /** Stable */
+            stable: boolean;
+        };
+        /** CtlVariant */
+        CtlVariant: {
+            /** Goals */
+            goals: string[];
+            /** Kd */
+            kd: number | null;
+            /** Ki */
+            ki: number | null;
+            /** Kind */
+            kind: string;
+            /** Kp */
+            kp: number | null;
+            /** Name */
+            name: string;
+            /** Plain */
+            plain: string;
+            /** Technical */
+            technical: string;
+        };
         /** DeliveryBlock */
         DeliveryBlock: {
             /** Buckets */
@@ -1084,6 +1625,229 @@ export interface components {
             p90_days: number;
             /** Sparse */
             sparse: boolean;
+        };
+        /** Drivers */
+        Drivers: {
+            /** Advice */
+            advice: components["schemas"]["DrvAdvice"][];
+            clock: components["schemas"]["DrvClock"];
+            /** Elasticity */
+            elasticity: number;
+            /** Levers */
+            levers: components["schemas"]["ForwardLever"][];
+            meta: components["schemas"]["DrvMeta"];
+            moved: components["schemas"]["DrvMoved"];
+            /** Nodes */
+            nodes: components["schemas"]["DrvNode"][];
+            periods: components["schemas"]["DrvPeriods"];
+            quality: components["schemas"]["DrvQuality"];
+            /** Sensitivity */
+            sensitivity: components["schemas"]["DrvSensitivity"][];
+            slice?: components["schemas"]["Slice"] | null;
+        };
+        /** DriversSim */
+        DriversSim: {
+            /** Completion */
+            completion: number[];
+            /** Issue Rate */
+            issue_rate?: number[] | null;
+            /** Late Share */
+            late_share: number[];
+            /** Net Change */
+            net_change: number;
+            /** Net Sales */
+            net_sales: number[];
+            /** Order Value */
+            order_value: number[];
+            /** Orders */
+            orders: number[];
+            /** Stars */
+            stars: number[];
+        };
+        /** DriversSimRequest */
+        DriversSimRequest: {
+            /** As Of */
+            as_of?: string | null;
+            /** Category */
+            category?: string | null;
+            /**
+             * Completion Pts
+             * @default 0
+             */
+            completion_pts: number;
+            /** Customer State */
+            customer_state?: string | null;
+            /**
+             * Faster Days
+             * @default 0
+             */
+            faster_days: number;
+            /**
+             * Fix Sellers Pct
+             * @default 0
+             */
+            fix_sellers_pct: number;
+            /**
+             * Items Pct
+             * @default 0
+             */
+            items_pct: number;
+            /**
+             * New Customers Pct
+             * @default 0
+             */
+            new_customers_pct: number;
+            /**
+             * Price Pct
+             * @default 0
+             */
+            price_pct: number;
+            /**
+             * Repeat Pct
+             * @default 0
+             */
+            repeat_pct: number;
+            /** Seller State */
+            seller_state?: string | null;
+        };
+        /** DrvAdvice */
+        DrvAdvice: {
+            /** Action */
+            action: string;
+            /**
+             * Evidence
+             * @enum {string}
+             */
+            evidence: "Arithmetic" | "Measured" | "Published research";
+            /** Finding */
+            finding: string;
+            /** Id */
+            id: string;
+            link: components["schemas"]["DrvLink"] | null;
+            /** Source */
+            source: string | null;
+            /** Title */
+            title: string;
+            /**
+             * Tone
+             * @enum {string}
+             */
+            tone: "bad" | "watch" | "good" | "info";
+        };
+        /** DrvBar */
+        DrvBar: {
+            /** Key */
+            key: string;
+            /** Name */
+            name: string;
+            /** Points */
+            points: number;
+            /** Share */
+            share: number;
+        };
+        /** DrvClock */
+        DrvClock: {
+            /** As Of */
+            as_of: string;
+            /** Label */
+            label: string;
+            /** Month */
+            month: string;
+        };
+        /** DrvLink */
+        DrvLink: {
+            /** Label */
+            label: string;
+            /** Path */
+            path: string;
+        };
+        /** DrvMeta */
+        DrvMeta: {
+            /** Version */
+            version: string;
+        };
+        /** DrvMoved */
+        DrvMoved: {
+            /** Bars */
+            bars: components["schemas"]["DrvBar"][];
+            /** Change */
+            change: number;
+        };
+        /** DrvNode */
+        DrvNode: {
+            /** Change */
+            change: number;
+            /**
+             * Change Kind
+             * @enum {string}
+             */
+            change_kind: "relative" | "absolute";
+            /** Key */
+            key: string;
+            /** Name */
+            name: string;
+            /** Parent */
+            parent: string | null;
+            /** Previous */
+            previous: number;
+            /** Series */
+            series: components["schemas"]["DrvPoint"][];
+            /** Service */
+            service: boolean;
+            /**
+             * Unit
+             * @enum {string}
+             */
+            unit: "BRL" | "count" | "ratio" | "number" | "days" | "score";
+            /** Value */
+            value: number;
+        };
+        /** DrvPeriods */
+        DrvPeriods: {
+            /** Cur */
+            cur: string;
+            /** Prev */
+            prev: string;
+            /** Svc Cur */
+            svc_cur: string;
+            /** Svc Prev */
+            svc_prev: string;
+        };
+        /** DrvPoint */
+        DrvPoint: {
+            /** Month */
+            month: string;
+            /** Value */
+            value: number;
+        };
+        /** DrvQuality */
+        DrvQuality: {
+            categories: components["schemas"]["QSpots"];
+            /** Period */
+            period: string;
+            reasons: components["schemas"]["QReasons"];
+            sellers: components["schemas"]["QSpots"];
+            split: components["schemas"]["QSplit"];
+            /** Typical Rate */
+            typical_rate: number;
+        };
+        /** DrvSensitivity */
+        DrvSensitivity: {
+            /**
+             * Evidence
+             * @enum {string}
+             */
+            evidence: "Arithmetic" | "Measured" | "Published research";
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Net Change */
+            net_change: number;
+            /** Net Sales */
+            net_sales: number;
+            /** Stars Change */
+            stars_change: number;
         };
         /** DynCard */
         DynCard: {
@@ -1308,6 +2072,136 @@ export interface components {
             /** Warnings */
             warnings: string[];
         };
+        /** ExFilters */
+        ExFilters: {
+            /** Categories */
+            categories: components["schemas"]["ExOption"][];
+            /** Customer States */
+            customer_states: components["schemas"]["ExOption"][];
+            /** Few Orders */
+            few_orders: number;
+            /** Seller States */
+            seller_states: components["schemas"]["ExOption"][];
+        };
+        /** ExKpi */
+        ExKpi: {
+            /** Change */
+            change: number | null;
+            /**
+             * Change Kind
+             * @enum {string}
+             */
+            change_kind: "relative" | "absolute";
+            /** Current */
+            current: number | null;
+            /** Higher Is Better */
+            higher_is_better: boolean;
+            /** Key */
+            key: string;
+            /** Name */
+            name: string;
+            /** Previous */
+            previous: number | null;
+            /**
+             * Unit
+             * @enum {string}
+             */
+            unit: "BRL" | "count" | "ratio" | "score";
+        };
+        /** ExMonth */
+        ExMonth: {
+            /** As Of */
+            as_of: string;
+            /** Categories */
+            categories: components["schemas"]["ExShare"][];
+            /** Delivery Days */
+            delivery_days: number | null;
+            /** Kpis */
+            kpis: components["schemas"]["ExMonthKpi"][];
+            /** Label */
+            label: string;
+            /** Month */
+            month: string;
+            /** Sellers */
+            sellers: components["schemas"]["ExShare"][];
+            /** States */
+            states: components["schemas"]["ExState"][];
+        };
+        /** ExMonthKpi */
+        ExMonthKpi: {
+            /**
+             * Change Kind
+             * @enum {string}
+             */
+            change_kind: "relative" | "absolute";
+            /** Higher Is Better */
+            higher_is_better: boolean;
+            /** Key */
+            key: string;
+            /** Name */
+            name: string;
+            /**
+             * Unit
+             * @enum {string}
+             */
+            unit: "BRL" | "count" | "ratio" | "score";
+            /** Value */
+            value: number | null;
+            /** Vs Last Year */
+            vs_last_year: number | null;
+            /** Vs Previous */
+            vs_previous: number | null;
+        };
+        /** ExOption */
+        ExOption: {
+            /** Id */
+            id: string;
+            /** Items */
+            items: number;
+            /** Label */
+            label: string;
+        };
+        /** ExPeriod */
+        ExPeriod: {
+            /** As Of */
+            as_of: string;
+            /** End */
+            end: string;
+            /** Kpis */
+            kpis: components["schemas"]["ExKpi"][];
+            /** Label */
+            label: string;
+            /** Months */
+            months: number;
+            /** Previous Label */
+            previous_label: string | null;
+            /** Previous Reason */
+            previous_reason: string | null;
+            /** Start */
+            start: string;
+        };
+        /** ExShare */
+        ExShare: {
+            /** Items */
+            items: number;
+            /** Name */
+            name: string;
+            /** Sales */
+            sales: number;
+            /** Share */
+            share: number;
+        };
+        /** ExState */
+        ExState: {
+            /** Name */
+            name: string;
+            /** Orders */
+            orders: number;
+            /** Sales */
+            sales: number;
+            /** Share */
+            share: number;
+        };
         /** ExpertIn */
         ExpertIn: {
             /** Confidence */
@@ -1353,6 +2247,118 @@ export interface components {
             sentence: string;
             /** Suggested Value */
             suggested_value: number;
+        };
+        /** ForwardChain */
+        ForwardChain: {
+            /** Extra Orders */
+            extra_orders: number;
+            /** Faster Days */
+            faster_days: number;
+            /** Late Share */
+            late_share: number[];
+            /** On Time */
+            on_time: number[];
+            /** Repeat Link */
+            repeat_link: string;
+            /** Repeat Rate */
+            repeat_rate: number[];
+            /** Satisfaction */
+            satisfaction: number[];
+        };
+        /** ForwardClock */
+        ForwardClock: {
+            /** As Of */
+            as_of: string;
+            /** Now */
+            now: string;
+            /** Now Label */
+            now_label: string;
+        };
+        /** ForwardKpi */
+        ForwardKpi: {
+            /** Baseline */
+            baseline: number;
+            /** Change */
+            change: number;
+            /**
+             * Change Kind
+             * @enum {string}
+             */
+            change_kind: "relative" | "absolute";
+            /** Changed */
+            changed: number;
+            /** Key */
+            key: string;
+            /** Name */
+            name: string;
+            /** Rows */
+            rows: components["schemas"]["ForwardRow"][];
+            /**
+             * Summary
+             * @enum {string}
+             */
+            summary: "total" | "average";
+            /**
+             * Unit
+             * @enum {string}
+             */
+            unit: "count" | "BRL" | "ratio" | "score";
+        };
+        /** ForwardLever */
+        ForwardLever: {
+            /**
+             * Assumption
+             * @default false
+             */
+            assumption: boolean;
+            /** Default */
+            default: number;
+            /** Help */
+            help: string;
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Max */
+            max: number;
+            /** Min */
+            min: number;
+            /** Step */
+            step: number;
+            /** Unit */
+            unit: string;
+        };
+        /** ForwardLink */
+        ForwardLink: {
+            /** Effect */
+            effect: number;
+            /**
+             * Id
+             * @enum {string}
+             */
+            id: "measured" | "olist" | "literature";
+            /** Label */
+            label: string;
+        };
+        /** ForwardMeta */
+        ForwardMeta: {
+            /** Version */
+            version: string;
+        };
+        /** ForwardRow */
+        ForwardRow: {
+            /** Actual */
+            actual: number | null;
+            /** Baseline */
+            baseline: number | null;
+            /** Changed */
+            changed: number | null;
+            /** High */
+            high: number | null;
+            /** Low */
+            low: number | null;
+            /** Month */
+            month: string;
         };
         /** GlossaryItem */
         GlossaryItem: {
@@ -1705,10 +2711,14 @@ export interface components {
         LateRankRow: {
             /** Detail */
             detail: string | null;
+            /** High */
+            high?: number | null;
             /** Label */
             label: string;
             /** Late */
             late: number;
+            /** Low */
+            low?: number | null;
             /** Orders */
             orders: number;
             /** Range Text */
@@ -1806,6 +2816,8 @@ export interface components {
         Meta: {
             /** Api Version */
             api_version: string;
+            /** As Of */
+            as_of?: string | null;
             /** Comparison Months */
             comparison_months: number;
             /** Dataset Fingerprint */
@@ -1867,6 +2879,197 @@ export interface components {
             /** Name */
             name: string;
         };
+        /** OdBehind */
+        OdBehind: {
+            /** Completed */
+            completed?: number[] | null;
+            /** First */
+            first: number[];
+            /** Months */
+            months: string[];
+            /** Net Direct */
+            net_direct?: number[] | null;
+            /** Net From Parts */
+            net_from_parts?: number[] | null;
+            /** Order Value */
+            order_value?: number[] | null;
+            /** Orders */
+            orders: number[];
+            /** Repeat */
+            repeat: number[];
+            /** Repeat Share */
+            repeat_share: number[];
+            /** Repeat Share Recent */
+            repeat_share_recent: number;
+        };
+        /** OdClock */
+        OdClock: {
+            /** As Of */
+            as_of: string;
+            /** Now */
+            now: string;
+            /** Now Label */
+            now_label: string;
+        };
+        /** OdMeasure */
+        OdMeasure: {
+            /**
+             * Group
+             * @enum {string}
+             */
+            group: "core" | "more" | "behind";
+            /** History */
+            history: components["schemas"]["OdPoint"][];
+            /** Key */
+            key: string;
+            /** Last Month */
+            last_month: string;
+            /** Last Value */
+            last_value: number;
+            /** Lower Is Better */
+            lower_is_better: boolean;
+            /** Name */
+            name: string;
+            record: components["schemas"]["OdRecord"];
+            /** Rows */
+            rows: components["schemas"]["OdRow"][];
+            /** Scenario */
+            scenario: number[] | null;
+            /**
+             * Summary
+             * @enum {string}
+             */
+            summary: "total" | "average";
+            totals: components["schemas"]["OdTotals"];
+            /**
+             * Unit
+             * @enum {string}
+             */
+            unit: "count" | "BRL" | "ratio" | "score";
+        };
+        /** OdMeta */
+        OdMeta: {
+            /** Version */
+            version: string;
+        };
+        /** OdMix */
+        OdMix: {
+            /** Categories */
+            categories: components["schemas"]["OdMixRow"][];
+            /** Months */
+            months: string;
+            /** States */
+            states: components["schemas"]["OdMixRow"][];
+        };
+        /** OdMixRow */
+        OdMixRow: {
+            /** Name */
+            name: string;
+            /** Orders */
+            orders: number;
+            /** Share */
+            share: number;
+        };
+        /** OdMonth */
+        OdMonth: {
+            /** First */
+            first: number;
+            /** Headline */
+            headline: string | null;
+            /** Label */
+            label: string;
+            /** Month */
+            month: string;
+            /** Notes */
+            notes: components["schemas"]["OdNote"][];
+            /** Repeat */
+            repeat: number;
+            /** Summary */
+            summary: string;
+        };
+        /** OdNote */
+        OdNote: {
+            /** Key */
+            key: string;
+            /**
+             * Kind
+             * @constant
+             */
+            kind: "adjusted";
+            /** Text */
+            text: string;
+        };
+        /** OdPoint */
+        OdPoint: {
+            /** Month */
+            month: string;
+            /** Value */
+            value: number;
+        };
+        /** OdRecord */
+        OdRecord: {
+            /** Avg Miss */
+            avg_miss: number;
+            /** Beats Naive */
+            beats_naive: boolean;
+            /** In Range */
+            in_range: number | null;
+            /** Method */
+            method: string;
+            /** Method Label */
+            method_label: string;
+            /**
+             * Miss Kind
+             * @enum {string}
+             */
+            miss_kind: "relative" | "absolute";
+            /** Scored */
+            scored: number | null;
+            /** Tests */
+            tests: number;
+        };
+        /** OdRow */
+        OdRow: {
+            /** Adjust Label */
+            adjust_label: string | null;
+            /** Adjusted */
+            adjusted: boolean;
+            /** Expected */
+            expected: number;
+            /** High */
+            high: number;
+            /** Last Year */
+            last_year: number | null;
+            /** Low */
+            low: number;
+            /** Ly Step */
+            ly_step: number | null;
+            /** Month */
+            month: string;
+            /** Seasonal Flag */
+            seasonal_flag: boolean;
+            /** Trend */
+            trend: number;
+            /** Vs Last Year */
+            vs_last_year: number | null;
+        };
+        /** OdTotals */
+        OdTotals: {
+            /** Expected */
+            expected: number;
+            /** High */
+            high: number;
+            /** Low */
+            low: number;
+            /** Recent */
+            recent: number;
+            /** Recent Months */
+            recent_months: number;
+            /** Scenario */
+            scenario: number | null;
+            /** Trend */
+            trend: number;
+        };
         /** OrdersOperations */
         OrdersOperations: {
             delivery: components["schemas"]["DeliveryBlock"];
@@ -1897,6 +3100,21 @@ export interface components {
              * @enum {string}
              */
             status: "beats_naive" | "no_better_than_naive" | "insufficient_history" | "insufficient_evidence";
+        };
+        /** OutlookDetail */
+        OutlookDetail: {
+            behind: components["schemas"]["OdBehind"];
+            clock: components["schemas"]["OdClock"];
+            /** Measures */
+            measures: components["schemas"]["OdMeasure"][];
+            meta: components["schemas"]["OdMeta"];
+            mix: components["schemas"]["OdMix"];
+            /** Months */
+            months: components["schemas"]["OdMonth"][];
+            /** Now */
+            now: string;
+            /** Skipped */
+            skipped: string[];
         };
         /** OutlookMethod */
         OutlookMethod: {
@@ -2013,6 +3231,7 @@ export interface components {
             meta: components["schemas"]["PerformanceMeta"];
             orders_operations: components["schemas"]["OrdersOperations"];
             sales_customers: components["schemas"]["SalesCustomers"];
+            slice?: components["schemas"]["Slice"] | null;
         };
         /** PerformanceMeta */
         PerformanceMeta: {
@@ -2116,6 +3335,75 @@ export interface components {
             /** Ideas */
             ideas: components["schemas"]["PricingIdea"][];
             meta: components["schemas"]["PredictiveMeta"];
+        };
+        /** QReason */
+        QReason: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Orders */
+            orders: number;
+        };
+        /** QReasons */
+        QReasons: {
+            /** Low On Time */
+            low_on_time: number;
+            /** No Comment */
+            no_comment: number;
+            /** Other */
+            other: number;
+            /** Reasons */
+            reasons: components["schemas"]["QReason"][];
+            /** With Comment */
+            with_comment: number;
+        };
+        /** QSplit */
+        QSplit: {
+            /** Issue Rate */
+            issue_rate: number | null;
+            /** Late */
+            late: number;
+            /** Late Low Rate */
+            late_low_rate: number | null;
+            /** Low Late */
+            low_late: number;
+            /** Low On Time */
+            low_on_time: number;
+            /** On Time */
+            on_time: number;
+            /** Reviewed */
+            reviewed: number;
+            /** Share On Time */
+            share_on_time: number;
+        };
+        /** QSpot */
+        QSpot: {
+            /** Excess */
+            excess: number;
+            /** Id */
+            id: string;
+            /** Low */
+            low: number;
+            /** Name */
+            name: string;
+            /** Orders */
+            orders: number;
+            /** Rate */
+            rate: number;
+        };
+        /** QSpots */
+        QSpots: {
+            /** Excess */
+            excess: number;
+            /** Flagged */
+            flagged: number;
+            /** Low Share */
+            low_share: number;
+            /** Order Share */
+            order_share: number;
+            /** Rows */
+            rows: components["schemas"]["QSpot"][];
         };
         /** RankedKPI */
         RankedKPI: {
@@ -2304,6 +3592,15 @@ export interface components {
             /** Share */
             share: number;
         };
+        /** Slice */
+        Slice: {
+            /** Few */
+            few: boolean;
+            /** Label */
+            label: string;
+            /** Orders Recent */
+            orders_recent: number;
+        };
         /** Status */
         Status: {
             /** Api Version */
@@ -2367,6 +3664,196 @@ export interface components {
             reference: string;
             /** Rule */
             rule: string;
+        };
+        /** Twin */
+        Twin: {
+            /** Alerts */
+            alerts: components["schemas"]["TwinAlert"][];
+            calibration?: components["schemas"]["TwinCalibration"] | null;
+            clock: components["schemas"]["TwinClock"];
+            inflow: components["schemas"]["TwinInflow"];
+            /** Kpis */
+            kpis: components["schemas"]["TwinKpi"][];
+            meta: components["schemas"]["TwinMeta"];
+            summary: components["schemas"]["TwinSummary"];
+        };
+        /** TwinAlert */
+        TwinAlert: {
+            /** Kpi */
+            kpi: string;
+            /** Name */
+            name: string;
+            /** Text */
+            text: string;
+        };
+        /** TwinCalibration */
+        TwinCalibration: {
+            /** Fixed */
+            fixed: components["schemas"]["CalFixed"][];
+            /** Learned */
+            learned: components["schemas"]["CalLearned"][];
+        };
+        /** TwinClock */
+        TwinClock: {
+            /** As Of */
+            as_of: string;
+            /** Label */
+            label: string;
+            /** Month */
+            month: string;
+            /** Stops */
+            stops: components["schemas"]["TwinStop"][];
+        };
+        /** TwinForward */
+        TwinForward: {
+            chain: components["schemas"]["ForwardChain"];
+            clock: components["schemas"]["ForwardClock"];
+            /** Kpis */
+            kpis: components["schemas"]["ForwardKpi"][];
+            /** Levers */
+            levers: components["schemas"]["ForwardLever"][];
+            /** Links */
+            links: components["schemas"]["ForwardLink"][];
+            meta: components["schemas"]["ForwardMeta"];
+            /** Months */
+            months: string[];
+        };
+        /** TwinForwardRequest */
+        TwinForwardRequest: {
+            /** As Of */
+            as_of?: string | null;
+            /**
+             * Discount Pct
+             * @default 0
+             */
+            discount_pct: number;
+            /**
+             * Faster Days
+             * @default 0
+             */
+            faster_days: number;
+            /**
+             * Fix Sellers Pct
+             * @default 0
+             */
+            fix_sellers_pct: number;
+            /**
+             * Freight Change Pct
+             * @default 0
+             */
+            freight_change_pct: number;
+            /**
+             * Price Change Pct
+             * @default 0
+             */
+            price_change_pct: number;
+            /**
+             * Repeat Link
+             * @default measured
+             * @enum {string}
+             */
+            repeat_link: "measured" | "olist" | "literature";
+        };
+        /** TwinInflow */
+        TwinInflow: {
+            /** Deliveries */
+            deliveries: number;
+            /** Month */
+            month: string;
+            /** Orders */
+            orders: number;
+            /** Reviews */
+            reviews: number;
+        };
+        /** TwinKpi */
+        TwinKpi: {
+            /** Alert */
+            alert: boolean;
+            /** In Range */
+            in_range: number;
+            /** Key */
+            key: string;
+            last: components["schemas"]["TwinLast"] | null;
+            /** Name */
+            name: string;
+            next: components["schemas"]["TwinNext"] | null;
+            /** Recent */
+            recent: number;
+            /** Rows */
+            rows: components["schemas"]["TwinRow"][];
+            /** Typical Miss */
+            typical_miss: number | null;
+            /** Typical Miss Text */
+            typical_miss_text: string | null;
+            /**
+             * Unit
+             * @enum {string}
+             */
+            unit: "count" | "BRL" | "ratio" | "score";
+        };
+        /** TwinLast */
+        TwinLast: {
+            /** Actual */
+            actual: number;
+            /** Forecast */
+            forecast: number;
+            /** Miss Text */
+            miss_text: string;
+            /** Month */
+            month: string;
+            /** Outside */
+            outside: boolean;
+        };
+        /** TwinMeta */
+        TwinMeta: {
+            /** Dataset Fingerprint */
+            dataset_fingerprint: string;
+            /** Version */
+            version: string;
+        };
+        /** TwinNext */
+        TwinNext: {
+            /** Forecast */
+            forecast: number;
+            /** High */
+            high: number;
+            /** Low */
+            low: number;
+            /** Month */
+            month: string;
+        };
+        /** TwinRow */
+        TwinRow: {
+            /** Actual */
+            actual: number | null;
+            /** Forecast */
+            forecast: number | null;
+            /** High */
+            high: number | null;
+            /** Low */
+            low: number | null;
+            /** Month */
+            month: string;
+            /** Outside */
+            outside: ("above" | "below") | null;
+        };
+        /** TwinStop */
+        TwinStop: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+        };
+        /** TwinSummary */
+        TwinSummary: {
+            /** In Range */
+            in_range: number;
+            /** Months */
+            months: number;
+            /** Text */
+            text: string | null;
+            /** Total */
+            total: number;
         };
         /** ValidationError */
         ValidationError: {
@@ -2959,6 +4446,44 @@ export interface components {
             /** Verdict */
             verdict: components["schemas"]["VerdictLine"][];
         };
+        /** ActionRow */
+        src__api__schemas__ActionRow__1: {
+            /** Actual */
+            actual: number | null;
+            /** Baseline */
+            baseline: number;
+            /** Changed */
+            changed: number;
+            /** High */
+            high: number;
+            /** Low */
+            low: number;
+            /** Month */
+            month: string;
+        };
+        /** ActionRow */
+        src__api__schemas__ActionRow__2: {
+            /** Detail */
+            detail: string | null;
+            /** Excess */
+            excess: number;
+            /** Excess Text */
+            excess_text: string;
+            /** Label */
+            label: string;
+            /** Late */
+            late: number;
+            /** Orders */
+            orders: number;
+            /** Range Text */
+            range_text: string;
+            /** Rate */
+            rate: number;
+            /** Rate Text */
+            rate_text: string;
+            /** Whole Text */
+            whole_text: string;
+        };
     };
     responses: never;
     parameters: never;
@@ -3065,6 +4590,178 @@ export interface operations {
                 };
             };
             /** @description Preparation failed */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+            /** @description Still preparing */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+        };
+    };
+    control_autopilot_api_control_autopilot_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AutopilotRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Autopilot"];
+                };
+            };
+            /** @description Unknown month, rule or controller */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Failed */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+            /** @description Still preparing */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+        };
+    };
+    control_compare_api_control_compare_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ControlCompareRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ControlCompare"];
+                };
+            };
+            /** @description Unknown rule */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Failed */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+            /** @description Still preparing */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+        };
+    };
+    control_setup_api_control_setup_get: {
+        parameters: {
+            query?: {
+                rule?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ControlSetup"];
+                };
+            };
+            /** @description Unknown rule */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Failed */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -3428,6 +5125,159 @@ export interface operations {
             };
         };
     };
+    explore_filters_api_explore_filters_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExFilters"];
+                };
+            };
+            /** @description Failed */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+            /** @description Still preparing */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+        };
+    };
+    explore_month_api_explore_month_get: {
+        parameters: {
+            query: {
+                month: string;
+                as_of?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExMonth"];
+                };
+            };
+            /** @description Not a clock month */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Failed */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+            /** @description Still preparing */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+        };
+    };
+    explore_period_api_explore_period_get: {
+        parameters: {
+            query: {
+                start: string;
+                end: string;
+                as_of?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExPeriod"];
+                };
+            };
+            /** @description Not a clock month */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Failed */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+            /** @description Still preparing */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+        };
+    };
     optimization_late_api_optimization_late_get: {
         parameters: {
             query?: never;
@@ -3608,7 +5458,10 @@ export interface operations {
     };
     overview_api_overview_get: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Twin clock month (YYYY-MM). Omit, or 'latest', for everything known. */
+                as_of?: string | null;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -3622,6 +5475,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Overview"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
             /** @description Preparation failed */
@@ -3646,7 +5508,11 @@ export interface operations {
     };
     performance_api_performance_get: {
         parameters: {
-            query?: never;
+            query?: {
+                category?: string | null;
+                customer_state?: string | null;
+                seller_state?: string | null;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -3662,7 +5528,133 @@ export interface operations {
                     "application/json": components["schemas"]["Performance"];
                 };
             };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
             /** @description Preparation failed */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+            /** @description Still preparing */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+        };
+    };
+    performance_drivers_api_performance_drivers_get: {
+        parameters: {
+            query?: {
+                as_of?: string | null;
+                category?: string | null;
+                customer_state?: string | null;
+                seller_state?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Drivers"];
+                };
+            };
+            /** @description Not a clock month */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Failed */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+            /** @description Still preparing */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+        };
+    };
+    performance_drivers_sim_api_performance_drivers_sim_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DriversSimRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DriversSim"];
+                };
+            };
+            /** @description Not a clock month */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Failed */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -3809,6 +5801,62 @@ export interface operations {
             };
         };
     };
+    predictive_outlook_api_predictive_outlook_get: {
+        parameters: {
+            query?: {
+                as_of?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OutlookDetail"];
+                };
+            };
+            /** @description Not a clock month */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Failed */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+            /** @description Still preparing */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+        };
+    };
     status_api_status_get: {
         parameters: {
             query?: never;
@@ -3820,6 +5868,179 @@ export interface operations {
         responses: {
             /** @description Successful Response */
             200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+        };
+    };
+    twin_state_api_twin_get: {
+        parameters: {
+            query?: {
+                /** @description Twin clock month (YYYY-MM). Omit, or 'latest', for everything known. */
+                as_of?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Twin"];
+                };
+            };
+            /** @description Not a clock month */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Failed */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+            /** @description Still preparing */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+        };
+    };
+    twin_action_check_api_twin_action_check_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ActionCheckRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ActionCheck"];
+                };
+            };
+            /** @description Not a clock month */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Failed */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+            /** @description Still preparing */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+        };
+    };
+    twin_forward_api_twin_forward_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TwinForwardRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TwinForward"];
+                };
+            };
+            /** @description Not a clock month */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Failed */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+            /** @description Still preparing */
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };

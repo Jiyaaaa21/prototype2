@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { fullRun } from "../components/Product";
+import { useEffect, useState } from "react";
 import { useOverview } from "../api/hooks";
 import { ChangeGlance } from "../components/ChangeGlance";
 import { ExplainProvider, HelpButton } from "../components/PageGuide";
@@ -8,18 +9,24 @@ import { KpiCards } from "../components/KpiCards";
 import { SectionNav } from "../components/SectionNav";
 import { ErrorState, LoadingState } from "../components/StateViews";
 import { TopKpis } from "../components/TopKpis";
+import { TwinAccuracy } from "../components/TwinAccuracy";
+import { useTwinClock } from "../components/TwinClock";
 import { MetricChart, RemovedChart } from "../components/TrendCharts";
-import { KpiDrawer, PeriodDrawer, rowForMonth, YearsView } from "../components/YearsView";
-import { formatDateTime, monthLabel, prettySpan } from "../format";
+import { KpiDrawer, PeriodDrawer, YearsView } from "../components/YearsView";
+import { PeriodStrip } from "../components/Explore";
+import { monthLabel, prettySpan } from "../format";
 
-const NAV = [["health-label", "Status"], ["kpis", "Key numbers"], ["trends-title", "Trends"], ["insights-title", "Insights"], ["years-title", "Year on year"], ["top-title", "What drives it"], ["actions-title", "Actions"]] as const;
+const NAV = [["health-label", "Status"], ["kpis", "Key numbers"], ["trends-title", "Trends"], ["twin-title", "Twin accuracy"], ["insights-title", "Insights"], ["years-title", "Year on year"], ["top-title", "What drives it"], ["actions-title", "Actions"]] as const;
 
 export function OverviewPage() {
-  const { data, error, isPending, refetch } = useOverview();
+  const { asOf } = useTwinClock();
+  const { data, error, isPending, refetch } = useOverview(asOf);
   const [metric, setMetric] = useState("gmv");
   const [year, setYear] = useState<number | null>(null);
   const [period, setPeriod] = useState<string | null>(null);
   const [detail, setDetail] = useState<string | null>(null);
+  const [range, setRange] = useState<[string, string] | null>(null);
+  useEffect(() => { setYear(null); setPeriod(null); setRange(null); }, [asOf]);      // a chosen year or month may not exist at another clock month
 
   if (error) {
     return error.kind === "preparing" ? <LoadingState preparing /> : <ErrorState error={error} onRetry={() => void refetch()} />;
@@ -32,7 +39,7 @@ export function OverviewPage() {
   const cmp = gmv.vs_previous;
   const subtitle =
     `${monthLabel(meta.window.start)} to ${monthLabel(meta.window.end)}` +
-    (cmp.valid && cmp.period ? ` · latest ${n} months (${prettySpan(cmp.period)}) compared with the ${n} before` : "");
+    (cmp.valid && cmp.period ? `, latest ${n} months (${prettySpan(cmp.period)}) compared with the ${n} before` : "");
 
   const ranked = [...top_kpis.lenses.overall, ...top_kpis.lenses.satisfaction];
   const labels = [
@@ -47,7 +54,7 @@ export function OverviewPage() {
         <div>
           <h1>Business Overview</h1>
           <p className="page-sub">{subtitle}</p>
-          <p className="page-updated">Updated {formatDateTime(meta.generated_at)}</p>
+          {meta.as_of && <p className="page-updated">Twin as of {monthLabel(meta.as_of)}</p>}
         </div>
         <HelpButton guide={guide} labels={labels} />
       </header>
@@ -57,17 +64,17 @@ export function OverviewPage() {
         {years && (
           <div className="seg yearpick" role="group" aria-label="Year shown">
             <button type="button" aria-pressed={year === null} onClick={() => setYear(null)}>All years</button>
-            {years.totals.map((t) => <button key={t.year} type="button" aria-pressed={year === t.year} onClick={() => setYear(t.year)}>{t.year}</button>)}
+            {years.totals.filter((t) => fullRun(monthly).some((m) => m.month.startsWith(String(t.year)))).map((t) => <button key={t.year} type="button" aria-pressed={year === t.year} onClick={() => setYear(t.year)}>{t.year}</button>)}
           </div>
         )}
-        <KpiCards kpis={kpis} months={n} monthly={monthly} selected={metric} onSelect={setMetric} onDetails={setDetail} year={year} totals={years?.totals} />
+        {range ? <PeriodStrip range={range} onClear={() => setRange(null)} />
+          : <KpiCards kpis={kpis} months={n} monthly={monthly} selected={metric} onSelect={setMetric} onDetails={setDetail} year={year} totals={years?.totals} />}
       </section>
       <section className="section" aria-labelledby="trends-title">
         <h2 id="trends-title">Trends</h2>
         <div className="row2">
-          <MetricChart monthly={monthly} metric={metric} onMetric={setMetric} year={year}
-            canOpen={years ? (month) => rowForMonth(years, month) !== undefined : undefined}
-            onOpen={years ? (month) => setPeriod(rowForMonth(years, month) ?? null) : undefined} />
+          <MetricChart monthly={monthly} metric={metric} onMetric={setMetric} year={year} range={range}
+            onRange={(a, b) => { setRange([a, b]); document.getElementById("kpis")?.scrollIntoView({ behavior: "smooth", block: "start" }); }} />
           <NeedsAttention items={assessment.insights} kpis={kpis} months={n} />
         </div>
         <div className="row2 even">
@@ -75,6 +82,7 @@ export function OverviewPage() {
           <RemovedChart monthly={monthly} note={gmv.net_gmv_text} />
         </div>
       </section>
+      <TwinAccuracy asOf={asOf} />
       {years && <YearsView years={years} metric={metric} onMetric={setMetric} onOpen={setPeriod} />}
       <TopKpis data={top_kpis} monthly={monthly} latest={n} />
       <Actions items={assessment.actions} />

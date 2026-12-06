@@ -9,7 +9,7 @@ from __future__ import annotations
 
 # Part of the cache fingerprint: change it whenever the wording tables or their fields change, so a cached page from
 # before the change is rebuilt instead of being served without the new fields.
-PLAIN_VERSION = "plain-1.1"
+PLAIN_VERSION = "plain-1.2"
 
 # What each KPI tells you. One entry per KPI key shown on any of the three pages (a test checks none is missing).
 KPI_PLAIN: dict[str, str] = {
@@ -158,8 +158,10 @@ def measure_plain(name: str, measure: dict) -> str | None:
         if _spans_zero(measure["ci"]):
             return (f"Over {n} months, no clear link was found between {name.lower()} and the ups and downs in net sales. "
                     f"The measured figure ({_PCT(est)}) could easily be zero (likely range {_PCT(lo)} to {_PCT(hi)}).")
+        if est >= 0.95:
+            return (f"Over {n} months, nearly all of the ups and downs in net sales line up with {name.lower()}.")
         return (f"Over {n} months, about {_P(est)} of the ups and downs in net sales line up with {name.lower()}. "
-                f"The real figure is probably between {_P(lo)} and {_P(hi)}.")
+                f"The real figure is probably between {_P(lo)} and {_P(min(hi, 1.0))}.")
     if q == "difference in 180-day repeat rate":
         gap = f"{est * 100:+.2f} percentage points (likely range {lo * 100:+.2f} to {hi * 100:+.2f})"
         if _spans_zero(measure["ci"]):

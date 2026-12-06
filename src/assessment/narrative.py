@@ -47,7 +47,8 @@ def _facts(drivers: dict) -> dict:
 def _matters(key: str, f: dict) -> tuple[str, str]:
     """(sentence, evidence label of that sentence)."""
     if key in ("gmv", "orders"):
-        s = f"Sales follow order volume, which accounts for {f['orders_share']:.0%} of month-to-month movement."
+        share = "nearly all" if f["orders_share"] >= 0.95 else f"{f['orders_share']:.0%}"       # estimates can pass 100%
+        s = f"Sales follow order volume, which accounts for {share} of month-to-month movement."
         if f["new_share"] is not None:
             s += f" {f['new_share']:.0%} of the movement in orders comes from first-time customers."
         return s, EV_OBSERVED
@@ -137,7 +138,7 @@ def build_insights(kpis: dict, health: dict, drivers: dict, lateness: dict | Non
         g, o = by_kpi["gmv"], by_kpi["orders"]
         g["id"], g["title"], g["kpis"] = f"sales_and_orders_{g['kind']}", "Sales and orders", ["gmv", "orders"]
         g["happened"] = g["happened"] + " " + o["happened"]
-        g["summary"] = g["summary"] + " · " + o["summary"].replace(" against the previous 3 months", "")
+        g["summary"] = g["summary"] + "; " + o["summary"].replace(" against the previous 3 months", "")
         out.remove(o)
     out.append({"id": "first_time_dependence", "kind": "structural", "kpi": "orders", "kpis": ["orders"],
                 "title": "Sales depend on first-time customers",

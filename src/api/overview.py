@@ -14,6 +14,7 @@ import numpy as np
 import pandas as pd
 
 from src.analysis.drivers import build_order_frame
+from src.data_governance import schema as sc
 from src.analysis.ranking import analyse
 from src.assessment.lateness import lateness_summary
 from src.assessment.narrative import assess
@@ -24,7 +25,7 @@ from src.api.schemas import Overview
 
 API_VERSION = "api-1.2"
 YEARS_VERSION = "years-1.1"
-DRIVERS_VERSION = "drivers-1.1"
+DRIVERS_VERSION = "drivers-1.4"
 N_BOOT = 1000
 DIRECTION = {"improving": "good", "declining": "bad", "stable": "flat", "unavailable": "none"}
 
@@ -136,9 +137,11 @@ def years_payload(engine, kpis) -> dict | None:
             "verdict": verdict}
 
 
-def build_overview_payload(data: dict, fingerprint: str) -> dict:
-    """data: the dict returned by src.data_pipeline.load_datasets()."""
-    engine = KPIEngine(data["orders"], data["items"], data["reviews"])
+def build_overview_payload(data: dict, fingerprint: str, window_end: str | None = None, as_of: str | None = None) -> dict:
+    """data: the dict returned by src.data_pipeline.load_datasets(), or src.twin.feed.known_at() of it.
+    window_end and as_of are set only for a twin-clock position; without them this is the latest Overview."""
+    engine = KPIEngine(data["orders"], data["items"], data["reviews"],
+                       window=(sc.RELIABLE_WINDOW_START, window_end) if window_end else None)
     kpis = engine.compute()
     frame = build_order_frame(data["orders"], data["items"], data["reviews"], data["customers"])
     drivers = analyse(frame, data["items"], n_boot=N_BOOT,
@@ -152,7 +155,7 @@ def build_overview_payload(data: dict, fingerprint: str) -> dict:
                  "window": {"start": kpis["gmv"].window["start"], "end": kpis["gmv"].window["end"]},
                  "comparison_months": engine.comparison_months,
                  "formula_versions": {"kpi": FORMULA_VERSION, "health": RULES_VERSION, "drivers": DRIVERS_VERSION, "years": YEARS_VERSION},
-                 "dataset_fingerprint": fingerprint},
+                 "dataset_fingerprint": fingerprint, **({"as_of": as_of} if as_of else {})},
         "kpis": [kpi_payload(kpis[k]) for k in ("gmv", "orders", "aov", "cancellation_rate", "on_time_rate", "satisfaction")],
         "monthly": monthly.to_dict("records"),
         "years": years_payload(engine, kpis),

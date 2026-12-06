@@ -1,7 +1,7 @@
 {
   "meta": {
     "api_version": "api-1.2",
-    "generated_at": "2026-12-05T09:48:10+00:00",
+    "generated_at": "2026-12-05T14:18:31+00:00",
     "window": {
       "start": "2017-01",
       "end": "2018-08"
@@ -16,7 +16,7 @@
   "evidence_observed": "Empirically validated",
   "definition": "Late means delivered more than 3 days after the date promised to the customer. Only delivered orders are counted, so orders that were canceled or are still on the way are left out.",
   "headline": [
-    "The model sorts orders into four risk groups. From Jun 2018 to Aug 2018, months it had never seen, 3.8% of orders in the highest-risk group arrived late, against 0.7% in the lowest-risk group.",
+    "Highest-risk orders were about 5\u00d7 as likely to arrive late: 3.8% against 0.7% for the lowest-risk group.",
     "Pick one late and one on-time order at random: the model rated the late one riskier 67% of the time. A simple route table did so 51% of the time (50% is no better than guessing)."
   ],
   "how": "The model was built on 64,053 orders placed from Jan 2017 to Mar 2018. The next two months (Apr 2018 to May 2018) set where the risk groups start and stop, so they reflect recent conditions. Everything shown was then measured on orders from Jun 2018 to Aug 2018: 18,603 orders, 447 of them late, none seen before. It uses only what is known when an order is placed: the seller's state, the customer's state, the product category and the days promised for delivery.",
@@ -100,7 +100,9 @@
           "rate": 0.2235294117647059,
           "rate_text": "22.4%",
           "range_text": "between 17.7% and 27.9%",
-          "recent_text": "2.9% of 35 orders"
+          "recent_text": "2.9% of 35 orders",
+          "low": 0.17671400028379536,
+          "high": 0.2785510077160468
         },
         {
           "label": "MA \u2192 SP",
@@ -110,7 +112,9 @@
           "rate": 0.18699186991869918,
           "rate_text": "18.7%",
           "range_text": "between 12.8% and 26.5%",
-          "recent_text": "11.6% of 69 orders"
+          "recent_text": "11.6% of 69 orders",
+          "low": 0.12795837432731733,
+          "high": 0.2649845899376325
         },
         {
           "label": "SP \u2192 MA",
@@ -120,7 +124,9 @@
           "rate": 0.1557377049180328,
           "rate_text": "15.6%",
           "range_text": "between 12.6% and 19.1%",
-          "recent_text": "13.2% of 68 orders"
+          "recent_text": "13.2% of 68 orders",
+          "low": 0.12626811324685555,
+          "high": 0.19058492145737777
         },
         {
           "label": "SP \u2192 RJ",
@@ -130,7 +136,9 @@
           "rate": 0.12283503255128363,
           "rate_text": "12.3%",
           "range_text": "between 11.6% and 13.0%",
-          "recent_text": "2.1% of 1,296 orders"
+          "recent_text": "2.1% of 1,296 orders",
+          "low": 0.11588203029533116,
+          "high": 0.13014380936672576
         },
         {
           "label": "SP \u2192 PI",
@@ -140,7 +148,9 @@
           "rate": 0.13719512195121952,
           "rate_text": "13.7%",
           "range_text": "between 10.4% and 17.9%",
-          "recent_text": "10.6% of 47 orders"
+          "recent_text": "10.6% of 47 orders",
+          "low": 0.10413991556085446,
+          "high": 0.17865012265254443
         },
         {
           "label": "SP \u2192 SE",
@@ -150,7 +160,9 @@
           "rate": 0.14009661835748793,
           "rate_text": "14.0%",
           "range_text": "between 9.9% and 19.4%",
-          "recent_text": "0.0% of 49 orders"
+          "recent_text": "0.0% of 49 orders",
+          "low": 0.09934735698452568,
+          "high": 0.19396051124306968
         },
         {
           "label": "SP \u2192 CE",
@@ -160,7 +172,9 @@
           "rate": 0.11490683229813664,
           "rate_text": "11.5%",
           "range_text": "between 9.6% and 13.7%",
-          "recent_text": "0.6% of 155 orders"
+          "recent_text": "0.6% of 155 orders",
+          "low": 0.09630345583905503,
+          "high": 0.13656085076144064
         },
         {
           "label": "SP \u2192 BA",
@@ -170,7 +184,9 @@
           "rate": 0.10546875,
           "rate_text": "10.5%",
           "range_text": "between 9.4% and 11.9%",
-          "recent_text": "3.1% of 426 orders"
+          "recent_text": "3.1% of 426 orders",
+          "low": 0.09357671242701694,
+          "high": 0.11867420149451514
         },
         {
           "label": "PR \u2192 BA",
@@ -180,7 +196,9 @@
           "rate": 0.13986013986013987,
           "rate_text": "14.0%",
           "range_text": "between 9.2% and 20.6%",
-          "recent_text": "5.0% of 20 orders"
+          "recent_text": "5.0% of 20 orders",
+          "low": 0.09239695525122124,
+          "high": 0.20616626505993266
         },
         {
           "label": "SP \u2192 PA",
@@ -190,7 +208,9 @@
           "rate": 0.11061946902654868,
           "rate_text": "11.1%",
           "range_text": "between 8.9% and 13.6%",
-          "recent_text": "2.8% of 109 orders"
+          "recent_text": "2.8% of 109 orders",
+          "low": 0.08916800631002629,
+          "high": 0.13645843049652506
         }
       ]
     },
@@ -207,7 +227,9 @@
           "rate": 0.3013698630136986,
           "rate_text": "30.1%",
           "range_text": "between 20.8% and 41.4%",
-          "recent_text": "0.0% of 20 orders"
+          "recent_text": "0.0% of 20 orders",
+          "low": 0.20822590579126068,
+          "high": 0.41437365901307077
         },
         {
           "label": "ede0c036\u2026",
@@ -217,7 +239,9 @@
           "rate": 0.3023255813953488,
           "rate_text": "30.2%",
           "range_text": "between 18.6% and 45.1%",
-          "recent_text": "too few orders"
+          "recent_text": "too few orders",
+          "low": 0.1860200013584818,
+          "high": 0.45105364177729607
         },
         {
           "label": "ad781527\u2026",
@@ -227,7 +251,9 @@
           "rate": 0.2894736842105263,
           "rate_text": "28.9%",
           "range_text": "between 17.0% and 44.8%",
-          "recent_text": "too few orders"
+          "recent_text": "too few orders",
+          "low": 0.17003277828483065,
+          "high": 0.44757137675752057
         },
         {
           "label": "2a1348e9\u2026",
@@ -237,7 +263,9 @@
           "rate": 0.22916666666666666,
           "rate_text": "22.9%",
           "range_text": "between 13.3% and 36.5%",
-          "recent_text": "too few orders"
+          "recent_text": "too few orders",
+          "low": 0.13307826266911232,
+          "high": 0.3653926409000346
         },
         {
           "label": "712e6ed8\u2026",
@@ -247,7 +275,9 @@
           "rate": 0.2077922077922078,
           "rate_text": "20.8%",
           "range_text": "between 13.2% and 31.1%",
-          "recent_text": "too few orders"
+          "recent_text": "too few orders",
+          "low": 0.13215077794236726,
+          "high": 0.31120414592399037
         },
         {
           "label": "a49928bc\u2026",
@@ -257,7 +287,9 @@
           "rate": 0.19791666666666666,
           "rate_text": "19.8%",
           "range_text": "between 13.1% and 28.9%",
-          "recent_text": "too few orders"
+          "recent_text": "too few orders",
+          "low": 0.13052733153747123,
+          "high": 0.28855166945987454
         },
         {
           "label": "06a2c3af\u2026",
@@ -267,7 +299,9 @@
           "rate": 0.16195372750642673,
           "rate_text": "16.2%",
           "range_text": "between 12.9% and 20.2%",
-          "recent_text": "8.5% of 223 orders"
+          "recent_text": "8.5% of 223 orders",
+          "low": 0.1286788818533241,
+          "high": 0.20183984499001062
         },
         {
           "label": "beadbee3\u2026",
@@ -277,7 +311,9 @@
           "rate": 0.203125,
           "rate_text": "20.3%",
           "range_text": "between 12.3% and 31.7%",
-          "recent_text": "20.6% of 63 orders"
+          "recent_text": "20.6% of 63 orders",
+          "low": 0.12273417819183653,
+          "high": 0.3171363573101416
         },
         {
           "label": "835f0f78\u2026",
@@ -287,7 +323,9 @@
           "rate": 0.21428571428571427,
           "rate_text": "21.4%",
           "range_text": "between 11.7% and 35.9%",
-          "recent_text": "too few orders"
+          "recent_text": "too few orders",
+          "low": 0.11705799876003031,
+          "high": 0.35939845316322905
         },
         {
           "label": "88460e8e\u2026",
@@ -297,7 +335,9 @@
           "rate": 0.14227642276422764,
           "rate_text": "14.2%",
           "range_text": "between 10.4% and 19.1%",
-          "recent_text": "4.8% of 83 orders"
+          "recent_text": "4.8% of 83 orders",
+          "low": 0.1041120685313657,
+          "high": 0.19144119620396619
         }
       ]
     },
@@ -314,7 +354,9 @@
           "rate": 0.1111111111111111,
           "rate_text": "11.1%",
           "range_text": "between 8.2% and 14.9%",
-          "recent_text": "0.0% of 63 orders"
+          "recent_text": "0.0% of 63 orders",
+          "low": 0.08202857922306783,
+          "high": 0.14883286547749058
         },
         {
           "label": "baby",
@@ -324,7 +366,9 @@
           "rate": 0.06681190994916485,
           "rate_text": "6.7%",
           "range_text": "between 5.8% and 7.7%",
-          "recent_text": "3.8% of 604 orders"
+          "recent_text": "3.8% of 604 orders",
+          "low": 0.05807667161135242,
+          "high": 0.07675394297361383
         },
         {
           "label": "home confort",
@@ -334,7 +378,9 @@
           "rate": 0.08108108108108109,
           "rate_text": "8.1%",
           "range_text": "between 5.7% and 11.3%",
-          "recent_text": "1.9% of 54 orders"
+          "recent_text": "1.9% of 54 orders",
+          "low": 0.057383305909191926,
+          "high": 0.11338817305433967
         },
         {
           "label": "health beauty",
@@ -344,7 +390,9 @@
           "rate": 0.06136973515342434,
           "rate_text": "6.1%",
           "range_text": "between 5.6% and 6.7%",
-          "recent_text": "3.7% of 2,236 orders"
+          "recent_text": "3.7% of 2,236 orders",
+          "low": 0.05648248872326046,
+          "high": 0.0666499871238096
         },
         {
           "label": "bed bath table",
@@ -354,7 +402,9 @@
           "rate": 0.05981226806374154,
           "rate_text": "6.0%",
           "range_text": "between 5.5% and 6.5%",
-          "recent_text": "1.6% of 1,689 orders"
+          "recent_text": "1.6% of 1,689 orders",
+          "low": 0.055138527518230555,
+          "high": 0.0648549792167423
         },
         {
           "label": "fashion underwear beach",
@@ -364,7 +414,9 @@
           "rate": 0.09401709401709402,
           "rate_text": "9.4%",
           "range_text": "between 5.3% and 16.1%",
-          "recent_text": "too few orders"
+          "recent_text": "too few orders",
+          "low": 0.05331046193970683,
+          "high": 0.1605355067608032
         },
         {
           "label": "office furniture",
@@ -374,7 +426,9 @@
           "rate": 0.06532258064516129,
           "rate_text": "6.5%",
           "range_text": "between 5.3% and 8.0%",
-          "recent_text": "3.4% of 145 orders"
+          "recent_text": "3.4% of 145 orders",
+          "low": 0.052867746180200785,
+          "high": 0.08046231581815956
         },
         {
           "label": "watches gifts",
@@ -384,7 +438,9 @@
           "rate": 0.05872667398463227,
           "rate_text": "5.9%",
           "range_text": "between 5.3% and 6.5%",
-          "recent_text": "2.3% of 1,332 orders"
+          "recent_text": "2.3% of 1,332 orders",
+          "low": 0.05279818477238653,
+          "high": 0.06527497396226142
         },
         {
           "label": "auto",
@@ -394,7 +450,9 @@
           "rate": 0.05866807610993657,
           "rate_text": "5.9%",
           "range_text": "between 5.2% and 6.7%",
-          "recent_text": "2.2% of 930 orders"
+          "recent_text": "2.2% of 930 orders",
+          "low": 0.05161844281614663,
+          "high": 0.06661286746686744
         },
         {
           "label": "furniture decor",
@@ -404,7 +462,9 @@
           "rate": 0.055465455724943234,
           "rate_text": "5.5%",
           "range_text": "between 5.0% and 6.1%",
-          "recent_text": "2.3% of 980 orders"
+          "recent_text": "2.3% of 980 orders",
+          "low": 0.05002427696170092,
+          "high": 0.06146018555026911
         }
       ]
     }

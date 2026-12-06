@@ -2,6 +2,7 @@ import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, vi } from "vitest";
 import { App } from "../App";
+import { splitDriver } from "../components/dynamic/ImpactTab";
 import type { AdviceRequest, AdviceResult, DynamicResult, DynSetup, ExpertsRequest, ExpertsResult, ImpactRequest, ImpactResult, CompareRequest, CompareResult, RobustResult } from "../api/types";
 import { parseExperts } from "../components/dynamic/storedExperts";
 import compareJson from "./dynamic.compare.fixture.json";
@@ -12,6 +13,8 @@ import impactJson from "./dynamic.impact.fixture.json";
 import resultJson from "./dynamic.result.fixture.json";
 import setupJson from "./dynamic.setup.fixture.json";
 import { jsonResponse, renderApp, status } from "./helpers";
+import twinFixture from "./twin.fixture.json";
+import forwardFixture from "./forward.fixture.json";
 
 const setup = setupJson as unknown as DynSetup;
 const result = resultJson as unknown as DynamicResult;
@@ -28,11 +31,13 @@ function api(over: Record<string, (b: Body) => Response | Promise<Response>> = {
   const handlers: Record<string, (b: Body) => Response | Promise<Response>> = {
     "GET /api/dynamic/setup": () => jsonResponse(setup),
     "POST /api/dynamic/run": () => jsonResponse(result),
-    "POST /api/dynamic/impact": (b) => jsonResponse({ ...impact, headline: [...impact.headline, `rank_by=${(b as ImpactRequest).rank_by}`] }),
+    "POST /api/dynamic/impact": (b) => jsonResponse({ ...impact, rank_label: `rank_by=${(b as ImpactRequest).rank_by}` }),
     "POST /api/dynamic/experts": () => jsonResponse(experts),
     "POST /api/dynamic/advice": () => jsonResponse(advice),
     "POST /api/dynamic/compare": () => jsonResponse(compare),
     "POST /api/dynamic/robust": () => jsonResponse(robust),
+    "GET /api/twin": () => jsonResponse(twinFixture),
+    "POST /api/twin/forward": () => jsonResponse(forwardFixture),
     ...over,
   };
   vi.stubGlobal("fetch", vi.fn(async (url: string, init?: RequestInit) => {
@@ -49,7 +54,7 @@ const last = (calls: Call[], path: string) => [...calls].reverse().find((c) => c
 async function open() {
   const calls = api();
   renderApp(<App />, "/what-if/over-time");
-  await screen.findByRole("heading", { name: /See how your business would behave over time/ });
+  await screen.findByRole("heading", { name: /What do you want to test\?/ });
   return calls;
 }
 const tab = (name: string) => userEvent.click(screen.getByRole("tab", { name }));
@@ -81,14 +86,34 @@ test("what matters most: asks with the adjuster's assumed reaction, lists driver
   await tab("What matters most");
   const results = await screen.findByLabelText("Driver ranking results");
   expect(last(calls, "/api/dynamic/impact").body).toEqual({ rank_by: "combined", assumed_elasticity: -1.5 });
-  expect(screen.getByText(/Using a customer reaction of -1.5/)).toBeInTheDocument();
+  expect(screen.getByLabelText("Customer reaction to price")).toHaveValue(-1.5);
   const items = within(within(results).getByRole("region", { name: "Which drivers move the business most" })).getAllByRole("listitem");
-  expect(items.map((li) => li.querySelector(".rank-name")!.textContent)).toEqual(impact.rows.map((r) => r.driver));
+  expect(items.map((li) => li.querySelector(".ip-name b")!.textContent)).toEqual(impact.rows.map((r) => splitDriver(r.driver).name));
   items.forEach((li, i) => {
-    expect(li.querySelector(".rank-bar > div")).toHaveStyle({ width: `${impact.rows[i].bar_pct}%` });
-    expect(li).toHaveTextContent(`Where the range comes from: ${impact.rows[i].basis}`);
-    expect(li).toHaveTextContent(impact.rows[i].score_text);
+    expect(li.querySelector(".ip-bar > i")).toHaveStyle({ width: `${impact.rows[i].bar_pct}%` });
+    expect(li).toHaveTextContent(String(Math.round(impact.rows[i].score)));
   });
+  expect(items[0]).toHaveTextContent("Your limits");
+  expect(items[0]).not.toHaveTextContent("(your limits)");
+});
+
+test("a driver opens to show how far it moves each result, and the reaction can be changed right on the tab", async () => {
+  const calls = await open();
+  await tab("What matters most");
+  await screen.findByLabelText("Driver ranking results");
+  const price = impact.rows[1];
+  const { name } = splitDriver(price.driver);
+  await userEvent.click(screen.getByRole("button", { name: new RegExp(`^${name}:`) }));
+  const swings = screen.getByRole("group", { name: `How far ${name} moves each result` });
+  expect(within(swings).getByText("Orders").parentElement).toHaveTextContent(`${price.swings.orders.toFixed(0)}%`);
+  expect(within(swings).getByText("Estimate")).toBeInTheDocument();
+  const input = screen.getByLabelText("Customer reaction to price");
+  await userEvent.clear(input);
+  await userEvent.type(input, "-1.2{Enter}");
+  await waitFor(() => expect(last(calls, "/api/dynamic/impact").body).toEqual({ rank_by: "combined", assumed_elasticity: -1.2 }));
+  await userEvent.clear(input);
+  await userEvent.type(input, "-9");
+  expect(screen.getByRole("alert")).toHaveTextContent("Between -4 and -0.3");
 });
 
 test("ranking by one result sends that choice and shows the answer", async () => {
@@ -100,25 +125,26 @@ test("ranking by one result sends that choice and shows the answer", async () =>
   expect(await screen.findByText("rank_by=orders")).toBeInTheDocument();
 });
 
-test("the safe-to-automate table says in words, not only colour, which pairs are safe, unsafe or unlinked", async () => {
+test("the safe-to-automate grid says in words, not only colour, which pairs are safe, unsafe or unlinked, and why", async () => {
   await open();
   await tab("What matters most");
   const sec = await screen.findByRole("region", { name: impact.safe_title });
-  for (const c of impact.safe) expect(within(sec).getAllByText(c.text, { exact: false }).length).toBeGreaterThan(0);
-  const unsafe = impact.safe.find((c) => c.verdict === "unsafe")!;
-  const cell = within(sec).getAllByText(unsafe.text, { exact: false })[0].closest("td")!;
-  expect(cell).toHaveClass("safe-unsafe");
-  expect(cell).toHaveTextContent(/Unsafe to automate/);
   expect(within(sec).getAllByRole("row")).toHaveLength(1 + impact.results.length);
+  for (const c of impact.safe) expect(within(sec).getByRole("button", { name: `${c.result} with ${c.lever}: ${c.text}` })).toBeInTheDocument();
+  const unsafe = impact.safe.find((c) => c.verdict === "unsafe")!;
+  expect(within(sec).getByRole("button", { name: `${unsafe.result} with ${unsafe.lever}: ${unsafe.text}` })).toHaveTextContent("Unsafe");
+  const safe = impact.safe.find((c) => c.verdict === "safe")!;
+  await userEvent.click(within(sec).getByRole("button", { name: `${safe.result} with ${safe.lever}: ${safe.text}` }));
+  expect(sec).toHaveTextContent(safe.text);
   const hist = screen.getByRole("region", { name: impact.history_title });
-  expect(within(hist).getByText(impact.history_summary)).toBeInTheDocument();
-  for (const h of impact.history) expect(within(hist).getByText(h.label)).toBeInTheDocument();
+  expect(within(hist).getByText(impact.history_summary.split(/(?<=\.)\s/)[0])).toBeInTheDocument();
+  for (const h of impact.history) expect(within(hist).getByRole("img", { name: `${h.label}: ${h.text}` })).toBeInTheDocument();
 });
 
 test("a failed ranking says why and offers a retry", async () => {
   const calls = api({ "POST /api/dynamic/impact": () => jsonResponse(status("failed", "The driver ranking broke: test"), 500) });
   renderApp(<App />, "/what-if/over-time");
-  await screen.findByRole("heading", { name: /See how your business would behave over time/ });
+  await screen.findByRole("heading", { name: /What do you want to test\?/ });
   await tab("What matters most");
   expect(await screen.findByText("The ranking could not be prepared")).toBeInTheDocument();
   expect(screen.getByText("The driver ranking broke: test")).toBeInTheDocument();
@@ -181,7 +207,7 @@ test("views saved earlier are used on the next visit; damaged or blocked storage
   document.body.innerHTML = "";
   calls = api();
   renderApp(<App />, "/what-if/over-time");
-  await screen.findByRole("heading", { name: /See how your business would behave over time/ });
+  await screen.findByRole("heading", { name: /What do you want to test\?/ });
   await tab("Experts and advice");
   await waitFor(() => expect(last(calls, "/api/dynamic/experts").body).toEqual({ experts: [], spread: 0.5 }));
   await userEvent.click(screen.getByText("Add your own view"));
@@ -250,7 +276,7 @@ test("the tuning styles are tucked away with plain descriptions, and a failed ad
 test("a rejected advice request is explained", async () => {
   api({ "POST /api/dynamic/advice": () => jsonResponse({ detail: "Choose months inside the 20-month window (month 0 to 19)." }, 422) });
   renderApp(<App />, "/what-if/over-time");
-  await screen.findByRole("heading", { name: /See how your business would behave over time/ });
+  await screen.findByRole("heading", { name: /What do you want to test\?/ });
   await tab("Experts and advice");
   await screen.findByText(experts.sentence);
   await userEvent.click(screen.getByRole("button", { name: "Give me advice" }));
@@ -290,7 +316,7 @@ test("compare: sends the live settings, shows headline, badges, unstable marker,
   expect(within(bestRow as HTMLElement).getByText(best.cells[col.key])).toBeInTheDocument();
   expect(within(res).getByRole("region", { name: compare.styles_title })).toBeInTheDocument();
   expect(screen.getByText("Orders month by month, adjuster by adjuster")).toBeInTheDocument();
-  for (const c of compare.caveats) expect(within(res).getByText(c)).toBeInTheDocument();
+  for (const c of compare.caveats) expect(within(res).queryByText(c)).toBeNull();
 });
 
 test("compare: 'show all' asks again with show_all and the button reads the counts from the API", async () => {
@@ -306,7 +332,7 @@ test("compare: a failed comparison says so politely and can be retried", async (
   let n = 0;
   api({ "POST /api/dynamic/compare": () => (++n === 1 ? jsonResponse(status("failed", "The comparison broke: test"), 500) : jsonResponse(compare)) });
   renderApp(<App />, "/what-if/over-time");
-  await screen.findByRole("heading", { name: /See how your business would behave over time/ });
+  await screen.findByRole("heading", { name: /What do you want to test\?/ });
   await tab("Compare adjusters");
   await userEvent.click(await screen.findByRole("button", { name: /try again/i }));
   expect(await screen.findByLabelText("Adjuster comparison")).toBeInTheDocument();
@@ -347,7 +373,7 @@ test("robust: carries the owner's own experts, and flags the answer as out of da
 test("robust: a failure is reported in words", async () => {
   api({ "POST /api/dynamic/robust": () => jsonResponse(status("failed", "The search broke: test"), 500) });
   renderApp(<App />, "/what-if/over-time");
-  await screen.findByRole("heading", { name: /See how your business would behave over time/ });
+  await screen.findByRole("heading", { name: /What do you want to test\?/ });
   await tab("Compare adjusters");
   await screen.findByLabelText("Adjuster comparison");
   await userEvent.click(screen.getByRole("button", { name: "Find the most robust design" }));
@@ -358,7 +384,7 @@ test("compare: an adjuster that never steadies is marked Unstable", async () => 
   const flipped = { ...compare, adjusters: compare.adjusters.map((r, i) => (i === 0 ? { ...r, stable: false } : r)) };
   api({ "POST /api/dynamic/compare": () => jsonResponse(flipped) });
   renderApp(<App />, "/what-if/over-time");
-  await screen.findByRole("heading", { name: /See how your business would behave over time/ });
+  await screen.findByRole("heading", { name: /What do you want to test\?/ });
   await tab("Compare adjusters");
   const t1 = await screen.findByRole("region", { name: compare.adjusters_title });
   const row = within(t1).getByRole("rowheader", { name: new RegExp(compare.adjusters[0].label) }).closest("tr") as HTMLElement;
@@ -370,7 +396,7 @@ test("robust: the button is disabled and says it is working while the search run
   let release: (r: Response) => void = () => {};
   const calls = api({ "POST /api/dynamic/robust": () => new Promise<Response>((res) => { release = res; }) });
   renderApp(<App />, "/what-if/over-time");
-  await screen.findByRole("heading", { name: /See how your business would behave over time/ });
+  await screen.findByRole("heading", { name: /What do you want to test\?/ });
   await tab("Compare adjusters");
   await screen.findByLabelText("Adjuster comparison");
   await userEvent.click(screen.getByRole("button", { name: "Find the most robust design" }));

@@ -137,9 +137,10 @@ def test_openapi_documents_endpoints_and_error_states():
         spec = c.get("/openapi.json").json()
     assert set(spec["paths"]) == {"/api/status", "/api/overview", "/api/performance", "/api/components", "/api/predictive", "/api/predictive/late", "/api/predictive/late-check", "/api/optimization/late", "/api/optimization/late-scenario", "/api/ask", "/api/optimization/pricing", "/api/optimization/pricing-check", "/api/whatif/setup",
                                   "/api/whatif/product/{product_id}", "/api/whatif/run", "/api/whatif/portfolio",
-                                  "/api/whatif/report", "/api/whatif/report/{name}", "/api/dynamic/setup", "/api/dynamic/run", "/api/dynamic/impact", "/api/dynamic/experts", "/api/dynamic/advice", "/api/dynamic/compare", "/api/dynamic/robust"}
+                                  "/api/whatif/report", "/api/whatif/report/{name}", "/api/dynamic/setup", "/api/dynamic/run", "/api/dynamic/impact", "/api/dynamic/experts", "/api/dynamic/advice", "/api/dynamic/compare", "/api/dynamic/robust", "/api/twin", "/api/twin/forward", "/api/twin/action-check", "/api/performance/drivers", "/api/performance/drivers-sim", "/api/control/setup", "/api/control/compare", "/api/control/autopilot", "/api/predictive/outlook", "/api/explore/month", "/api/explore/period", "/api/explore/filters"}
     assert {"200", "500", "503"} <= set(spec["paths"]["/api/performance"]["get"]["responses"])
     assert {"200", "500", "503"} <= set(spec["paths"]["/api/overview"]["get"]["responses"])
+    assert {"200", "404", "500", "503"} <= set(spec["paths"]["/api/twin"]["get"]["responses"])
     assert {"meta", "kpis", "monthly", "top_kpis", "assessment"} <= set(spec["components"]["schemas"]["Overview"]["required"])
 
 

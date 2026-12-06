@@ -15,8 +15,15 @@ Variants (Astrom & Hagglund, "Advanced PID Control", 2006, unless noted):
   PI-FF        PI + feedforward from the model (setpoint/known shock, or a decoupler)
   PI-GS        gain-scheduled PI: gains follow the plant gain at the operating point
   PI-Deadband  PI ignoring small errors, with rate limit: fewer, bigger moves
+Extended family (the PI Control page; Astrom & Hagglund 2006, Smith 1957):
+  PID          PI-AW plus a filtered derivative on the measurement (no kick on target changes)
+  PI-Smith     PI-AW around a Smith predictor: the loop sees a model's undelayed response,
+               so it can be tuned as if there were no dead time
+  PI-Cascade   an outer PI sets the target of an inner PI (src/control/autopilot.py)
 """
 from __future__ import annotations
+
+from collections import deque
 
 from dataclasses import dataclass
 
@@ -198,6 +205,62 @@ class PIDeadband(PIAntiWindup):
         return self._pi_step(e_eff, e_eff, self.u_bias, rate_limit=self.rate_limit)
 
 
+class PIDController(PIAntiWindup):
+    """PI-AW plus derivative on the measurement, low-pass filtered (Tf = Td / filter_n)."""
+    kind = "PID"
+
+    def __init__(self, *a, kd: float = 0.0, filter_n: float = 5.0, **kw):
+        if kd < 0:
+            raise ValueError("kd must be >= 0")
+        self.kd, self.filter_n = float(kd), float(filter_n)
+        super().__init__(*a, **kw)
+
+    def reset(self):
+        super().reset()
+        self.y_prev = None
+        self.d_f = 0.0
+
+    def update(self, r, y, ctx=None):
+        dy = 0.0 if self.y_prev is None else (y - self.y_prev) / self.ts
+        self.y_prev = y
+        td = self.kd / self.kp if self.kp > 0 else 0.0
+        tf = td / self.filter_n
+        a = tf / (tf + self.ts) if tf > 0 else 0.0
+        self.d_f = a * self.d_f + (1 - a) * dy
+        e = r - y
+        return self._pi_step(e, e, self.u_bias + self.dir * (-self.kd * self.d_f))
+
+
+class PISmithPredictor(PIAntiWindup):
+    """
+    Smith predictor: a first-order model (gain model_k in measurement units per lever unit, lag model_tau) runs
+    alongside the plant. The PI acts on y + (model now - model delay_samples ago), i.e. on an estimate of the
+    response without the dead time.
+    """
+    kind = "PI-Smith"
+
+    def __init__(self, *a, model_k: float = 0.0, model_tau: float = 1.0, delay_samples: int = 1, **kw):
+        if model_tau <= 0 or delay_samples < 0:
+            raise ValueError("model_tau must be > 0 and delay_samples >= 0")
+        self.model_k, self.model_tau, self.delay = float(model_k), float(model_tau), int(delay_samples)
+        super().__init__(*a, **kw)
+
+    def reset(self):
+        super().reset()
+        self.x = 0.0
+        self.hist: deque = deque(maxlen=self.delay + 1)
+
+    def update(self, r, y, ctx=None):
+        self.hist.append(self.x)
+        x_delayed = self.hist[0] if len(self.hist) > self.delay else 0.0
+        y_s = y + self.x - x_delayed
+        e = r - y_s
+        u = self._pi_step(e, e, self.u_bias)
+        phi = float(np.exp(-self.ts / self.model_tau))
+        self.x = phi * self.x + self.model_k * (1 - phi) * (u - self.u_bias)
+        return u
+
+
 CONTROLLERS = {c.kind: c for c in (PController, PIController, PIAntiWindup, PIVelocity,
                                    PITwoDOF, PIFeedforward, PIGainScheduled, PIDeadband)}
 
@@ -213,8 +276,18 @@ DESCRIPTIONS = {
 }
 
 
+EXTENDED = {**CONTROLLERS, "PID": PIDController, "PI-Smith": PISmithPredictor}
+
+DESCRIPTIONS_EXTENDED = {
+    **DESCRIPTIONS,
+    "PID": "PI-AW plus a filtered derivative on the measurement: damps the response by reacting to the trend.",
+    "PI-Smith": "PI around a Smith predictor: a model removes the dead time from what the controller sees.",
+    "PI-Cascade": "Two PIs in series: the outer one sets the target of a faster inner one.",
+}
+
+
 def make_controller(kind: str, kp: float, ki: float, u_bias: float, u_min: float,
                     u_max: float, direction: int = +1, ts: float = 1.0, **kw) -> Controller:
-    if kind not in CONTROLLERS:
-        raise KeyError(f"Unknown controller '{kind}'. Choose from {sorted(CONTROLLERS)}")
-    return CONTROLLERS[kind](kp, ki, u_bias, u_min, u_max, direction=direction, ts=ts, **kw)
+    if kind not in EXTENDED:
+        raise KeyError(f"Unknown controller '{kind}'. Choose from {sorted(EXTENDED)}")
+    return EXTENDED[kind](kp, ki, u_bias, u_min, u_max, direction=direction, ts=ts, **kw)

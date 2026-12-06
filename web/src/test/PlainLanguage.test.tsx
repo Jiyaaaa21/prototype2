@@ -1,14 +1,12 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { App } from "../App";
-import type { Components, Performance } from "../api/types";
+import type { Performance } from "../api/types";
 import { ExplainProvider, PageHelp } from "../components/PageGuide";
-import compJson from "./components.fixture.json";
 import perfJson from "./performance.fixture.json";
 import { fixture, jsonResponse, mockApi, renderApp } from "./helpers";
 
 const perf = perfJson as unknown as Performance;
-const comp = compJson as unknown as Components;
 
 async function page(path: string, body: unknown, heading: string) {
   mockApi({ [path === "/" ? "/api/overview" : `/api${path}`]: [() => jsonResponse(body)] });
@@ -81,37 +79,11 @@ test("each label is listed once, in the order it first appears, and unknown labe
 });
 
 // ------------------------------------------------------------------ Performance
-test("performance: no how-to-read card; every number opens its plain sentence and its label's hover meaning; the help panel lists the labels", async () => {
+test("performance: no how-to-read card; the help panel lists the page's words", async () => {
   await page("/performance", perf, "Business Performance");
   expect(screen.queryByText(perf.guide.intro)).toBeNull();
-  const first = perf.sales_customers.kpis[0];
-  await userEvent.click(within(screen.getByRole("article", { name: first.name })).getByRole("button", { name: `Open ${first.name}` }));
-  const d = within(screen.getByRole("dialog", { name: first.name }));
-  expect(d.getByText(first.plain)).toBeVisible();
-  expect(d.getByText(first.availability)).toHaveAttribute("title", perf.guide.explain[first.availability]);
-  await userEvent.keyboard("{Escape}");
-  await userEvent.click(screen.getByRole("tab", { name: "Orders & Operations" }));
-  for (const k of perf.orders_operations.kpis) {
-    await userEvent.click(within(screen.getByRole("article", { name: k.name })).getByRole("button", { name: `Open ${k.name}` }));
-    expect(within(screen.getByRole("dialog", { name: k.name })).getByText(k.plain)).toBeVisible();
-    await userEvent.keyboard("{Escape}");
-  }
   await userEvent.click(screen.getByRole("button", { name: "Help" }));
   const panel = within(screen.getByRole("dialog", { name: "Words used on this page" }));
   for (const g of perf.guide.glossary) expect(panel.getByText(g.term)).toBeVisible();
-  expect(panel.getByText(first.availability)).toBeVisible();
 });
 
-// ------------------------------------------------------------------ Components
-test("components: no how-to-read card, the plain sentence is in each component's details, and the help covers relationship labels", async () => {
-  await page("/components", comp, "Business Components");
-  expect(screen.queryByText(comp.guide.intro)).toBeNull();
-  const c = comp.components.find((x) => x.kpis.length)!;
-  await userEvent.click(screen.getByRole("button", { name: `Details of ${c.name}` }));
-  expect(within(screen.getByRole("dialog", { name: c.name })).getByText(c.kpis[0].plain)).toBeVisible();
-  await userEvent.keyboard("{Escape}");
-  const kinds = [...new Set(comp.relationships.flatMap((r) => r.links.map((l) => l.kind_label)))];
-  await userEvent.click(screen.getByRole("button", { name: "Help" }));
-  const panel = within(screen.getByRole("dialog", { name: "Words used on this page" }));
-  for (const k of kinds) expect(panel.getByText(k)).toBeVisible();
-});

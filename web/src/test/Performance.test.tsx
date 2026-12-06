@@ -1,11 +1,19 @@
-import { screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { App } from "../App";
-import type { Performance } from "../api/types";
+import type { Drivers, DriversSim, Performance } from "../api/types";
+import { fmt } from "../components/drivers/DriversView";
 import perfJson from "./performance.fixture.json";
+import drvJson from "./drivers.fixture.json";
+import drvJanJson from "./drivers.jan2018.fixture.json";
+import simJson from "./drivers.sim.fixture.json";
+import twinJson from "./twin.fixture.json";
 import { jsonResponse, mockFetch, renderApp, status } from "./helpers";
 
 const perf = perfJson as unknown as Performance;
+const drv = drvJson as unknown as Drivers;
+const drvJan = drvJanJson as unknown as Drivers;
+const sim = simJson as unknown as DriversSim;
 const S = perf.sales_customers;
 const O = perf.orders_operations;
 
@@ -13,54 +21,108 @@ import { fixture, mockApi } from "./helpers";
 import { inYearOf, yearsOf } from "../components/Product";
 
 const rowsOf = (list: HTMLElement) => within(list).getAllByRole("listitem");
+const ROUTES = {
+  "/api/performance": [() => jsonResponse(perf)], "/api/overview": [() => jsonResponse(fixture)], "/api/twin": [() => jsonResponse(twinJson)],
+  "/api/performance/drivers": [() => jsonResponse(drv)], "/api/performance/drivers?as_of=2018-01": [() => jsonResponse(drvJan)],
+  "/api/performance/drivers-sim": [() => jsonResponse(sim)],
+};
 
 async function open(route = "/performance") {
-  mockApi({ "/api/performance": [() => jsonResponse(perf)], "/api/overview": [() => jsonResponse(fixture)] });
+  mockApi(ROUTES);
   renderApp(<App />, route);
   await screen.findByRole("heading", { level: 1, name: "Business Performance" });
 }
-
-test("the page names the reliable period and has the two agreed tabs, Sales & Customers first", async () => {
+async function details() {
   await open();
-  expect(screen.getByText(/Jan 2017 to Aug 2018 · the period with reliable data/)).toBeInTheDocument();
+  await userEvent.click(screen.getByRole("tab", { name: "Details" }));
+}
+
+test("the page names the reliable period and has the two agreed tabs, What drives sales first", async () => {
+  await open();
+  expect(screen.getByText("Jan 2017 to Aug 2018")).toBeInTheDocument();
+  expect(screen.queryByText(/Updated/)).toBeNull();
   const tabs = screen.getAllByRole("tab");
-  expect(tabs.map((t) => t.textContent)).toEqual(["Sales & Customers", "Orders & Operations"]);
+  expect(tabs.map((t) => t.textContent)).toEqual(["What drives sales", "Details"]);
   expect(tabs[0]).toHaveAttribute("aria-selected", "true");
 });
 
-test("every Sales & Customers key number shows the API's value, and opens its definition, limit and data", async () => {
+test("the driver tree shows every driver with the API's value and the period compared", async () => {
   await open();
-  const user = userEvent.setup();
-  for (const k of S.kpis) {
-    const card = screen.getByRole("article", { name: k.name });
-    expect(within(card).getByText(k.value_text)).toBeInTheDocument();
-    await user.click(within(card).getByRole("button", { name: `Open ${k.name}` }));
-    const d = within(screen.getByRole("dialog", { name: k.name }));
-    expect(d.getByText(k.definition)).toBeInTheDocument();
-    expect(d.getByText(k.limitation)).toBeInTheDocument();
-    expect(d.getByText(k.plain)).toBeInTheDocument();
-    expect(d.getByText(k.availability)).toBeInTheDocument();
-    expect(d.getByText(k.evidence)).toBeInTheDocument();
-    expect(d.getByText(new RegExp(k.sample_size.toLocaleString("en-US") + " records"))).toBeInTheDocument();
-    await user.keyboard("{Escape}");
+  const tree = within(await screen.findByRole("region", { name: "Driver tree" }));
+  expect(tree.getByText(`${drv.periods.cur} vs ${drv.periods.prev}`)).toBeInTheDocument();
+  for (const n of drv.nodes) {
+    const card = within(tree.getByRole("article", { name: n.name }));
+    expect(card.getByText(fmt(n.unit, n.value))).toBeInTheDocument();
+  }
+  expect(within(tree.getByRole("group", { name: "Service and quality" })).getAllByRole("article")).toHaveLength(4);
+});
+
+test("current condition shows every card the API wrote, worst first, with evidence, action, source and link", async () => {
+  await open();
+  const sec = within(await screen.findByRole("region", { name: "Current condition" }));
+  const cards = sec.getAllByRole("article");
+  expect(cards.map((c) => c.getAttribute("aria-label"))).toEqual(drv.advice.map((a) => a.title));
+  for (const a of drv.advice) {
+    const c = within(sec.getByRole("article", { name: a.title }));
+    expect(c.getByText(a.finding)).toBeInTheDocument();
+    expect(c.getByText(a.action)).toBeInTheDocument();
+    expect(c.getByText(a.evidence)).toBeInTheDocument();
+    if (a.source) expect(c.getByText(a.source)).toBeInTheDocument();
+    if (a.link) expect(c.getByRole("link", { name: a.link.label })).toHaveAttribute("href", a.link.path);
   }
 });
 
-test("categories and sellers are ranked bars with the API's shares, and each opens its figures and limit", async () => {
+test("what moved and what a typical change is worth come from the API", async () => {
   await open();
+  expect(await screen.findByRole("group", { name: "What moved net sales" })).toBeInTheDocument();
+  const worth = within(screen.getByRole("group", { name: "What a typical change is worth" }));
+  const rows = worth.getAllByRole("listitem");
+  expect(rows.map((r) => within(r).getByText(/./, { selector: ".drv-sens-label" }).textContent)).toEqual(drv.sensitivity.map((x) => x.label));
+  const top = drv.sensitivity[0];
+  expect(within(rows[0]).getByText(`${top.net_change >= 0 ? "+" : ""}${(top.net_change * 100).toFixed(1)}%`)).toBeInTheDocument();
+});
+
+test("moving the driver sliders asks the API and shows its result", async () => {
+  await open();
+  await screen.findByRole("region", { name: "Change a driver" });
+  fireEvent.change(screen.getByRole("slider", { name: "Price per item" }), { target: { value: "-10" } });
+  fireEvent.change(screen.getByRole("slider", { name: "Deliver faster" }), { target: { value: "3" } });
+  const res = within(screen.getByRole("group", { name: "With your changes" }));
+  expect(await res.findByText(fmt("BRL", sim.net_sales[1]))).toBeInTheDocument();
+  expect(res.getByText(fmt("score", sim.stars[1]))).toBeInTheDocument();
+});
+
+test("the header clock is on this page and moving it shows that month's drivers and advice", async () => {
+  await open();
+  const slider = within(await screen.findByRole("group", { name: "Twin clock" })).getByRole("slider");
+  fireEvent.change(slider, { target: { value: "7" } });                               // Jan 2018
+  const sec = within(await screen.findByRole("region", { name: "Current condition" }));
+  expect(await sec.findByRole("article", { name: drvJan.advice[0].title })).toBeInTheDocument();
+  expect(drvJan.advice[0].title).toBe("Late deliveries rising");
+});
+
+test("Details has no key-number tiles or insight list: those live on the Overview", async () => {
+  await details();
+  for (const k of [...S.kpis, ...O.kpis]) expect(screen.queryByRole("article", { name: k.name })).toBeNull();
+  expect(screen.queryByRole("region", { name: "Needs attention" })).toBeNull();
+});
+
+test("categories and sellers are ranked bars with the API's shares, and each opens its figures and limit", async () => {
+  await details();
   const user = userEvent.setup();
   expect(screen.getByText(S.category.summary)).toBeInTheDocument();
   expect(screen.getByText(S.sellers.summary)).toBeInTheDocument();
   const cats = rowsOf(screen.getByRole("list", { name: "Largest categories by sales" }));
   expect(cats).toHaveLength(S.category.top.length);
   const c = S.category.top[0];
-  expect(within(cats[0]).getByText(c.category.replace(/_/g, " "))).toBeInTheDocument();
+  const nice = (t: string) => { const x = t.replace(/_/g, " "); return x.charAt(0).toUpperCase() + x.slice(1); };
+  expect(within(cats[0]).getByText(nice(c.category))).toBeInTheDocument();
   expect(within(cats[0]).getByText(`${(c.share * 100).toFixed(1)}%`)).toBeInTheDocument();
   const widths = cats.map((r) => parseFloat((r.querySelector(".bl-fill") as HTMLElement).style.width));
   expect(widths[0]).toBe(100);                                                                  // the largest fills the track; the others are in proportion
   expect(widths[1]).toBeCloseTo((S.category.top[1].share / c.share) * 100, 6);
   await user.click(within(cats[0]).getByRole("button"));
-  const dc = within(screen.getByRole("dialog", { name: c.category.replace(/_/g, " ") }));
+  const dc = within(screen.getByRole("dialog", { name: nice(c.category) }));
   expect(dc.getByText(`R$ ${Math.round(c.gmv).toLocaleString("en-US")}`)).toBeInTheDocument();
   expect(dc.getByText(c.orders.toLocaleString("en-US"))).toBeInTheDocument();
   expect(dc.getByText(S.category.limitation)).toBeInTheDocument();
@@ -76,11 +138,11 @@ test("categories and sellers are ranked bars with the API's shares, and each ope
 });
 
 test("the sales charts are present, with a year switch because the period spans two years", async () => {
-  await open();
+  await details();
   expect(screen.getByRole("group", { name: "Sales and average order value" })).toBeInTheDocument();
   expect(screen.getByRole("group", { name: "First-time and repeat customers' orders" })).toBeInTheDocument();
-  const pick = within(screen.getByRole("group", { name: "Year shown" }));
-  expect(pick.getAllByRole("button").map((b) => b.textContent)).toEqual(["All years", "2016", "2017", "2018"]);
+  const pick = within(screen.getAllByRole("group", { name: "Year shown" })[0]);
+  expect(pick.getAllByRole("button").map((b) => b.textContent)).toEqual(["All years", "2017", "2018"]);
   await userEvent.click(pick.getByRole("button", { name: "2018" }));
   expect(pick.getByRole("button", { name: "2018" })).toHaveAttribute("aria-pressed", "true");
   expect(pick.getByRole("button", { name: "All years" })).toHaveAttribute("aria-pressed", "false");
@@ -88,44 +150,17 @@ test("the sales charts are present, with a year switch because the period spans 
 
 test("narrowing to a year keeps that year's months only, and the years come from the data", () => {
   const m = S.monthly;
-  expect(yearsOf(m)).toEqual([2016, 2017, 2018]);
+  expect(yearsOf(m)).toEqual([2017, 2018]);                                                       // start-up months of 2016 left out
   expect(m).toHaveLength(25);
-  expect(inYearOf(m, null)).toHaveLength(m.length);
+  expect(inYearOf(m, null)).toHaveLength(20);
   expect(inYearOf(m, 2017).map((r) => r.month)).toEqual(m.filter((r) => r.month.startsWith("2017")).map((r) => r.month));
-  expect(inYearOf(m, 2018)).toHaveLength(m.filter((r) => r.month.startsWith("2018")).length);
+  expect(inYearOf(m, 2018)).toHaveLength(8);
   expect(yearsOf([{ month: "2018-01" }, { month: "2018-02" }])).toEqual([2018]);               // one year: no switch is drawn
 });
 
-test("the insights shown are only the Overview's that concern the numbers on the tab", async () => {
-  await open();
-  const sales = fixture.assessment.insights.filter((i) => i.kpis.some((k) => ["gmv", "orders", "aov"].includes(k)));
-  const ops = fixture.assessment.insights.filter((i) => i.kpis.some((k) => ["cancellation_rate", "on_time_rate", "satisfaction"].includes(k)));
-  expect(sales.length).toBeGreaterThan(0);
-  const list = within(await screen.findByRole("region", { name: "Needs attention" }));
-  expect(list.getAllByRole("button").map((b) => b.getAttribute("aria-label"))).toEqual(sales.map((i) => `Insight: ${i.title}`));
-  await userEvent.click(screen.getByRole("tab", { name: "Orders & Operations" }));
-  const list2 = within(screen.getByRole("region", { name: "Needs attention" }));
-  expect(list2.getAllByRole("button").map((b) => b.getAttribute("aria-label"))).toEqual(ops.map((i) => `Insight: ${i.title}`));
-});
-
-test("without the Overview ready the page still works and shows no insights", async () => {
-  mockApi({ "/api/performance": [() => jsonResponse(perf)] });
-  renderApp(<App />, "/performance");
-  await screen.findByRole("heading", { level: 1, name: "Business Performance" });
-  expect(screen.queryByRole("region", { name: "Needs attention" })).toBeNull();
-  expect(screen.getAllByRole("article")).toHaveLength(S.kpis.length);
-});
-
-test("switching to Orders & Operations shows its numbers, charts and payments, and hides the sales view", async () => {
-  await open();
+test("Details also shows the order and delivery charts and payments", async () => {
+  await details();
   const user = userEvent.setup();
-  await user.click(screen.getByRole("tab", { name: "Orders & Operations" }));
-  expect(screen.getByRole("tab", { name: "Orders & Operations" })).toHaveAttribute("aria-selected", "true");
-  for (const k of O.kpis) {
-    const card = screen.getByRole("article", { name: k.name });
-    expect(within(card).getByText(k.value_text)).toBeInTheDocument();
-  }
-  expect(screen.queryByRole("article", { name: S.kpis[0].name })).not.toBeInTheDocument();
   for (const t of ["Order outcomes by month", "Late deliveries by month", "Delivery against the estimated date", "Sellers by late-delivery rate"]) {
     expect(screen.getByRole("group", { name: t })).toBeInTheDocument();
   }
@@ -133,11 +168,11 @@ test("switching to Orders & Operations shows its numbers, charts and payments, a
   expect(screen.getByText(O.payments.summary)).toBeInTheDocument();
   expect(screen.getByText(`${O.delivery.n.toLocaleString("en-US")} delivered orders`)).toBeInTheDocument();
   const legend = within(screen.getByRole("list", { name: "Payment methods by value" }));
-  expect(legend.getAllByRole("listitem")).toHaveLength(O.payments.methods.length);
+  expect(legend.getAllByRole("listitem")).toHaveLength(O.payments.methods.filter((m) => (m.share ?? 0) >= 0.001).length);
   const card = O.payments.methods[0];
-  expect(legend.getByRole("button", { name: `credit card: ${(card.share! * 100).toFixed(1)}%` })).toBeInTheDocument();
-  await user.click(legend.getByRole("button", { name: /^credit card/ }));
-  const d = within(screen.getByRole("dialog", { name: "credit card" }));
+  expect(legend.getByRole("button", { name: `Credit card: ${(card.share! * 100).toFixed(1)}%` })).toBeInTheDocument();
+  await user.click(legend.getByRole("button", { name: /^Credit card/ }));
+  const d = within(screen.getByRole("dialog", { name: "Credit card" }));
   expect(d.getByText(card.payments.toLocaleString("en-US"))).toBeInTheDocument();
   expect(d.getByText(O.payments.limitation)).toBeInTheDocument();
 });
@@ -145,13 +180,11 @@ test("switching to Orders & Operations shows its numbers, charts and payments, a
 test("tabs move with the arrow keys", async () => {
   await open();
   const user = userEvent.setup();
-  screen.getByRole("tab", { name: "Sales & Customers" }).focus();
+  screen.getByRole("tab", { name: "What drives sales" }).focus();
   await user.keyboard("{ArrowRight}");
-  expect(screen.getByRole("tab", { name: "Orders & Operations" })).toHaveAttribute("aria-selected", "true");
+  expect(screen.getByRole("tab", { name: "Details" })).toHaveAttribute("aria-selected", "true");
   await user.keyboard("{ArrowRight}");
-  expect(screen.getByRole("tab", { name: "Sales & Customers" })).toHaveAttribute("aria-selected", "true");
-  await user.keyboard("{End}");
-  expect(screen.getByRole("tab", { name: "Orders & Operations" })).toHaveFocus();
+  expect(screen.getByRole("tab", { name: "What drives sales" })).toHaveAttribute("aria-selected", "true");
 });
 
 test("while the API prepares the data the page says so, then shows it", async () => {
@@ -174,4 +207,29 @@ test("an unreachable API shows how to start it", async () => {
   mockFetch(() => { throw new TypeError("Failed to fetch"); });
   renderApp(<App />, "/performance");
   expect(await screen.findByText("Cannot reach the BizTwin API")).toBeInTheDocument();
+});
+
+test("quality shows where low reviews come from, why, and the sellers and categories that stand out", async () => {
+  await open();
+  const q = drv.quality;
+  const sec = within((await screen.findByRole("heading", { name: "Product and seller quality" })).closest("section")!);
+  const split = sec.getByRole("group", { name: "Where 1-2 star reviews come from" });
+  expect(split).toHaveTextContent(`On-time orders ${(q.split.share_on_time * 100).toFixed(1)}%`);
+  expect(sec.getByRole("group", { name: "Complaint reasons" })).toHaveTextContent(`${q.reasons.low_on_time.toLocaleString("en-US")} reviews`);
+  const sellers = sec.getByRole("table", { name: "Sellers with more low reviews" });
+  expect(within(sellers).getAllByRole("row")).toHaveLength(q.sellers.rows.length + 1);
+  expect(sellers).toHaveTextContent(q.sellers.rows[0].name);
+  expect(screen.getByRole("article", { name: "Low reviews, on-time orders" })).toBeInTheDocument();
+  expect(screen.getByText("Most low reviews are not about delivery")).toBeInTheDocument();
+});
+
+test("the fix-problem-sellers lever is marked as an assumption and is sent to the simulator", async () => {
+  const calls: string[] = [];
+  const orig = globalThis.fetch;
+  await open();
+  const lever = await screen.findByRole("slider", { name: /^Fix problem sellers/ });
+  expect(lever.closest(".lever")!).toHaveTextContent("Assumption");
+  vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => { if (init?.body) calls.push(String(init.body)); return orig(url, init); });
+  fireEvent.change(lever, { target: { value: "50" } });
+  await waitFor(() => expect(calls.some((b) => JSON.parse(b).fix_sellers_pct === 50)).toBe(true));
 });

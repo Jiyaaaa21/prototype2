@@ -4,8 +4,8 @@ import { App } from "../App";
 import catalogJson from "./ask.catalog.fixture.json";
 import { fixture, jsonResponse, mockFetch, mockRoutes, renderApp } from "./helpers";
 
-const ORDER = ["Overview", "Business Performance", "Business Components", "What-If Simulation", "Predictive Insights", "Optimization", "Ask Your Business Twin"];
-const HREF = ["/", "/performance", "/components", "/what-if", "/predictive", "/optimization", "/ask"];
+const ORDER = ["Overview", "Business Performance", "What-If Simulation", "Predictive Insights", "PI Control", "Ask Your Business Twin"];
+const HREF = ["/", "/performance", "/what-if", "/predictive", "/control", "/ask"];
 
 beforeEach(() => { mockFetch(() => jsonResponse(fixture)); });
 

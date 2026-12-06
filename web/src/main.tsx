@@ -9,7 +9,9 @@ import "./styles/layout.css";
 import "./styles/components.css";
 import "./styles/modern.css";
 import "./styles/product.css";
+import "./styles/twin.css";
 import "./styles/light.css";
+import "./styles/theme.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

@@ -1,0 +1,116 @@
+{
+  "clock": {
+    "as_of": "latest",
+    "now": "2018-08",
+    "now_label": "Aug 2018"
+  },
+  "goal": "orders",
+  "goal_label": "Orders per month",
+  "unit": "count",
+  "target": 6900.0,
+  "kind": "PI-AW",
+  "lever_name": "Discount",
+  "lever_unit": "%",
+  "rows": [
+    {
+      "month": "2018-09",
+      "value": 6377.6623187930045,
+      "baseline": 6323.666666666667,
+      "lever": 3.9846366730684855,
+      "at_limit": false
+    },
+    {
+      "month": "2018-10",
+      "value": 6646.830373401024,
+      "baseline": 6375.88888888889,
+      "lever": 4.814072583277733,
+      "at_limit": false
+    },
+    {
+      "month": "2018-11",
+      "value": 6832.743387157415,
+      "baseline": 6403.851851851853,
+      "lever": 4.410834448082833,
+      "at_limit": false
+    },
+    {
+      "month": "2018-12",
+      "value": 6854.927035874102,
+      "baseline": 6367.802469135803,
+      "lever": 4.21890028052124,
+      "at_limit": false
+    },
+    {
+      "month": "2019-01",
+      "value": 6888.231367503846,
+      "baseline": 6382.514403292182,
+      "lever": 3.983580637992559,
+      "at_limit": false
+    },
+    {
+      "month": "2019-02",
+      "value": 6887.125821933391,
+      "baseline": 6384.722908093278,
+      "lever": 3.9276693208806965,
+      "at_limit": false
+    },
+    {
+      "month": "2019-03",
+      "value": 6876.515792219127,
+      "baseline": 6378.346593507088,
+      "lever": 4.024495292238445,
+      "at_limit": false
+    },
+    {
+      "month": "2019-04",
+      "value": 6883.524010947055,
+      "baseline": 6381.861301630849,
+      "lever": 4.078172556855731,
+      "at_limit": false
+    },
+    {
+      "month": "2019-05",
+      "value": 6888.242560936535,
+      "baseline": 6381.643601077071,
+      "lever": 4.111689958982434,
+      "at_limit": false
+    },
+    {
+      "month": "2019-06",
+      "value": 6891.6983218054675,
+      "baseline": 6380.617165405002,
+      "lever": 4.131142430110625,
+      "at_limit": false
+    },
+    {
+      "month": "2019-07",
+      "value": 6895.8530463109355,
+      "baseline": 6381.374022704308,
+      "lever": 4.129517735675062,
+      "at_limit": false
+    },
+    {
+      "month": "2019-08",
+      "value": 6897.357862327225,
+      "baseline": 6381.21159639546,
+      "lever": 4.1283623772983145,
+      "at_limit": false
+    }
+  ],
+  "summary": {
+    "avg_gap": 11.134734242275803,
+    "settle_month": "2018-11",
+    "settle_label": "Nov 2018",
+    "months_at_limit": 0,
+    "lever_avg": 4.161922857915346,
+    "lever_last": 4.1283623772983145,
+    "net_sales_change": 0.026528172212283208,
+    "on_time_avg": null,
+    "stars_avg": null
+  },
+  "model": {
+    "gain": 1.9079167389175478,
+    "tau": 1.500585901505357,
+    "dead_time": 0.49888531891742804
+  }
+}

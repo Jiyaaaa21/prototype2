@@ -15,6 +15,7 @@ export function Lever({ slider, value, onChange, min, max, hint, ends, format }:
       </div>
       <input id={id} type="range" min={min ?? slider.min} max={max ?? slider.max} step={slider.step} value={value}
         aria-describedby={`${id}-help`} onChange={(e) => onChange(Number(e.target.value))} />
+      {"assumption" in slider && slider.assumption ? <span className="tag asm lever-tag">Assumption</span> : null}
       {ends && <div className="lever-ends" aria-hidden="true"><span>{ends[0]}</span><span>{ends[1]}</span></div>}
       <p id={`${id}-help`} className={hint ? "lever-help" : "sr-only"}>{slider.help}{hint ? ` ${hint}` : ""}</p>      {/* the explanation is a hover hint on the label; screen readers still get it */}
     </div>

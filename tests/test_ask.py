@@ -128,7 +128,7 @@ def test_categories_components_and_forward_looking_answers(svc):
     l = fx("late")
     assert svc.ask(None, "late_risk")["answer"] == l["headline"] + [l["probability_note"]]
     a = svc.ask(None, "late_where")
-    assert a["answer"] == fx("actions")["headline"] and a["source_path"] == "/optimization" and a["evidence"] == "Empirically validated"
+    assert a["answer"] == fx("actions")["headline"] and a["source_path"] == "/predictive" and a["evidence"] == "Empirically validated"
 
 
 def test_pricing_answers_carry_the_assumption_label_and_every_reference(svc):

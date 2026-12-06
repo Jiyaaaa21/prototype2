@@ -56,15 +56,9 @@ const set = (label: string, v: number) => fireEvent.change(slider(label), { targ
 const run = () => userEvent.click(screen.getByRole("button", { name: "Show me what happens" }));
 const sl = (key: string) => setup.sliders.find((s) => s.key === key)!;
 
-test("the page explains itself in plain words: what it is, that it is not a forecast, and a glossary", async () => {
+test("the page carries no 'How this works' panel", async () => {
   await open();
-  await userEvent.click(screen.getByRole("button", { name: "How this works" }));
-  const guide = within(screen.getByRole("dialog", { name: "Try a decision before you make it" }));
-  expect(guide.getAllByText(/not a forecast/).length).toBeGreaterThan(0);
-  for (const g of setup.glossary) {
-    expect(guide.getByText(g.term)).toBeInTheDocument();
-    expect(guide.getByText(g.meaning)).toBeInTheDocument();
-  }
+  expect(screen.queryByRole("button", { name: "How this works" })).toBeNull();
 });
 
 test("the steps are numbered in the order an owner works through them", async () => {
@@ -141,13 +135,8 @@ test("running sends exactly what was chosen and shows the answer in plain senten
     commission_pct: sl("commission_pct").default, seller_cost_pct: sl("seller_cost_pct").default, elasticity: 0 });
   const r = { ...businessResult, name: "Autumn sale" };
   const head = screen.getByRole("region", { name: /Results: Autumn sale/ });
-  expect(within(head).getByText(r.headline[0])).toBeInTheDocument();                     // one sentence on the page
-  expect(within(head).queryByText(r.headline[1])).toBeNull();                              // the rest lives in the panel
-  await userEvent.click(within(head).getByRole("button", { name: "About this scenario" }));
-  const about = within(screen.getByRole("dialog", { name: "About this scenario" }));
-  for (const h of r.headline.slice(1)) expect(about.getByText(h)).toBeInTheDocument();
-  for (const c of r.changes) expect(about.getByText(c)).toBeInTheDocument();
-  await userEvent.click(screen.getByRole("button", { name: "Close" }));
+  expect(within(head).queryByText(r.headline[0])).toBeNull();                              // no restated sentence: the cards carry the answer
+  expect(within(head).queryByRole("button", { name: "About this scenario" })).toBeNull();
   const cards = within(screen.getByRole("group", { name: "What would change" })).getAllByRole("article");
   expect(cards.map((c) => c.getAttribute("aria-label"))).toEqual(r.cards.map((c) => c.label));
   for (const c of r.cards) {
@@ -156,39 +145,24 @@ test("running sends exactly what was chosen and shows the answer in plain senten
     expect(within(card).getByText(c.change_text)).toBeInTheDocument();
     expect(within(card).getByText(c.sentence)).toBeInTheDocument();
     expect(within(card).getByText(c.baseline_text)).toBeInTheDocument();
-    const bars = [...card.querySelectorAll<HTMLElement>(".minibars i")].map((b) => b.style.width);
-    const top = Math.max(Math.abs(c.baseline), Math.abs(c.scenario));
-    expect(bars).toEqual([`${(Math.abs(c.baseline) / top) * 100}%`, `${(Math.abs(c.scenario) / top) * 100}%`]);   // the longer of the two fills the bar
-    expect(bars).toContain("100%");
+    expect(card.querySelector(".minibars")).toBeNull();
   }
 });
 
-test("the answer comes before the evidence: headline, cards, trust, then the explanations", async () => {
+test("the answer comes before the evidence: title, cards, then the actions", async () => {
   await open();
   await run();
-  await screen.findByText(businessResult.headline[0]);
-  const order = [document.getElementById("results-title")!, document.getElementById("trust-title")!, document.getElementById("flow-title")!, screen.getByRole("region", { name: "Keep this result" })];
+  await screen.findByRole("group", { name: "What would change" });
+  const order = [document.getElementById("results-title")!, screen.getByRole("group", { name: "What would change" }), screen.getByRole("region", { name: "Keep this result" })];
   order.forEach((el, i) => { if (i) expect(order[i - 1].compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING, `block ${i}`).toBeTruthy(); });
 });
 
-test("'Can you trust this?' shows the basis and the check at a glance, and the caveats and every assumption's source in a panel", async () => {
+test("when every check agrees there is no trust card: the result stands on its own", async () => {
   await open();
   await run();
-  const trust = await screen.findByRole("region", { name: "Can you trust this?" });
-  expect(within(trust).getByText(businessResult.basis.label)).toBeInTheDocument();
-  expect(within(trust).getByText(`${businessResult.reconciliation.passed} of ${businessResult.reconciliation.total} checks agree`)).toBeInTheDocument();
-  expect(within(trust).getByText(`Reaction ${businessResult.basis.elasticity.toFixed(2)}`)).toBeInTheDocument();
-  expect(within(trust).queryByText(businessResult.basis.explanation)).toBeNull();
-  await userEvent.click(within(trust).getByRole("button", { name: "Details" }));
-  const d = within(screen.getByRole("dialog", { name: "Can you trust this?" }));
-  expect(d.getByText(businessResult.basis.explanation)).toBeInTheDocument();
-  expect(d.getByText(businessResult.reconciliation.text)).toBeInTheDocument();
-  for (const c of businessResult.caveats) expect(d.getByText(c)).toBeInTheDocument();
-  for (const a of setup.assumptions) {
-    expect(d.getByText(a.label)).toBeInTheDocument();
-    expect(d.getAllByText(a.basis).length).toBeGreaterThan(0);
-  }
-  for (const e of setup.evidence) expect(d.getByText(e.used_for)).toBeInTheDocument();
+  await screen.findByRole("group", { name: "What would change" });
+  expect(screen.queryByRole("region", { name: "Can you trust this?" })).toBeNull();
+  expect(screen.queryByRole("alert", { name: "Result check" })).toBeNull();
 });
 
 test("failed internal checks are shown as an alert, never hidden", async () => {
@@ -202,18 +176,11 @@ test("failed internal checks are shown as an alert, never hidden", async () => {
   expect(screen.getByText("Order value baseline = NMV + freight")).toBeInTheDocument();
 });
 
-test("the flow picture names every part of the business, its note, and says what is reached", async () => {
+test("no flow diagram is shown", async () => {
   await open();
   await run();
-  const img = await screen.findByRole("img", { name: /How the change travels/ });
-  const reached = businessResult.flow_nodes.filter((n) => n.active).length;
-  expect(img.getAttribute("aria-label")).toContain(`reaches ${reached} of ${businessResult.flow_nodes.length}`);
-  for (const n of businessResult.flow_nodes) {
-    const box = within(img as unknown as HTMLElement).getByText(n.name).closest(".flow-node")!;
-    expect(box).toHaveTextContent(n.note);
-    expect(box.classList.contains("active")).toBe(n.active);
-  }
-  expect(businessResult.flow_nodes.some((n) => !n.active)).toBe(true);        // delivery is never reached
+  await screen.findByRole("group", { name: "What would change" });
+  expect(screen.queryByText(/How the change travels/)).toBeNull();
 });
 
 test("choosing one product loads its profile, limits the price lever to observed prices and uses the product in the run", async () => {
@@ -238,30 +205,30 @@ test("choosing one product loads its profile, limits the price lever to observed
 test("the business view offers no product comparison", async () => {
   await open();
   await run();
-  await screen.findByRole("region", { name: "Can you trust this?" });
+  await screen.findByRole("region", { name: /^Results: / });
   expect(screen.queryByRole("region", { name: "Same change across your products" })).toBeNull();
 });
 
 test("changing a lever after a result tells you the result is out of date, and running again clears the note", async () => {
   await open();
   await run();
-  await screen.findByRole("region", { name: "Can you trust this?" });
-  expect(screen.queryByText(/You have changed the levers since this result/)).toBeNull();
+  await screen.findByRole("region", { name: /^Results: / });
+  expect(screen.queryByText(/The levers have changed since this result/)).toBeNull();
   set("Change the price", 5);
-  expect(screen.getByText(/You have changed the levers since this result/)).toBeInTheDocument();
+  expect(screen.getByText(/The levers have changed since this result/)).toBeInTheDocument();
   await run();
-  await waitFor(() => expect(screen.queryByText(/You have changed the levers since this result/)).toBeNull());
+  await waitFor(() => expect(screen.queryByText(/The levers have changed since this result/)).toBeNull());
   await userEvent.type(screen.getByLabelText("Give this scenario a name"), "x");               // a new name alone is not a new scenario
-  expect(screen.queryByText(/You have changed the levers since this result/)).toBeNull();
+  expect(screen.queryByText(/The levers have changed since this result/)).toBeNull();
 });
 
 test("switching between whole business and one product clears the old result", async () => {
   await open();
   await run();
-  await screen.findByRole("region", { name: "Can you trust this?" });
+  await screen.findByRole("region", { name: /^Results: / });
   await userEvent.click(screen.getByRole("radio", { name: "One product" }));
   await screen.findByText(product.scope.scope_text);
-  expect(screen.queryByRole("region", { name: "Can you trust this?" })).toBeNull();
+  expect(screen.queryByRole("region", { name: /^Results: / })).toBeNull();
 });
 
 test("the customer-reaction analysis draws the three reactions and the curve, with the words and table in a panel", async () => {
@@ -310,14 +277,14 @@ test("when the API has no reaction analysis for a result, the section is simply 
   renderApp(<App />, "/what-if");
   await screen.findByRole("heading", { level: 1, name: "What-If Simulation" });
   await run();
-  await screen.findByRole("region", { name: "Can you trust this?" });
+  await screen.findByRole("region", { name: /^Results: / });
   expect(screen.queryByText("What if customers react differently?")).toBeNull();
 });
 
 test("saved scenarios are compared side by side with today and can be cleared", async () => {
   await open();
   const save = () => userEvent.click(screen.getByRole("button", { name: "Save to comparison" }));
-  await run(); await screen.findByRole("region", { name: "Can you trust this?" });
+  await run(); await screen.findByRole("region", { name: /^Results: / });
   await save();
   const cmp = screen.getByRole("region", { name: "Compare your scenarios" });
   const numbers = async () => { await userEvent.click(within(cmp).getByRole("button", { name: "Show the numbers" })); return within(screen.getByRole("dialog", { name: "Your scenarios side by side" })); };
@@ -399,7 +366,7 @@ test("a run the API rejects is explained in the API's own words", async () => {
   await screen.findByRole("heading", { level: 1, name: "What-If Simulation" });
   await run();
   expect(await screen.findByRole("alert")).toHaveTextContent("Could not run this scenario: price_change_pct: Input should be less than or equal to 50");
-  expect(screen.queryByRole("region", { name: "Can you trust this?" })).toBeNull();
+  expect(screen.queryByRole("region", { name: /^Results: / })).toBeNull();
 });
 
 test("while the API loads the data the page says so, then shows the simulator", async () => {

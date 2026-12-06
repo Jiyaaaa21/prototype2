@@ -1,0 +1,1381 @@
+{
+  "meta": {
+    "version": "outlook-detail-1.1"
+  },
+  "clock": {
+    "as_of": "2018-02",
+    "now": "2018-02",
+    "now_label": "Feb 2018"
+  },
+  "now": "2018-02",
+  "measures": [
+    {
+      "key": "orders",
+      "name": "Orders",
+      "unit": "count",
+      "group": "core",
+      "summary": "total",
+      "lower_is_better": false,
+      "last_month": "2018-02",
+      "last_value": 6728.0,
+      "history": [
+        {
+          "month": "2017-03",
+          "value": 2682.0
+        },
+        {
+          "month": "2017-04",
+          "value": 2404.0
+        },
+        {
+          "month": "2017-05",
+          "value": 3700.0
+        },
+        {
+          "month": "2017-06",
+          "value": 3245.0
+        },
+        {
+          "month": "2017-07",
+          "value": 4026.0
+        },
+        {
+          "month": "2017-08",
+          "value": 4331.0
+        },
+        {
+          "month": "2017-09",
+          "value": 4285.0
+        },
+        {
+          "month": "2017-10",
+          "value": 4631.0
+        },
+        {
+          "month": "2017-11",
+          "value": 7544.0
+        },
+        {
+          "month": "2017-12",
+          "value": 5673.0
+        },
+        {
+          "month": "2018-01",
+          "value": 7269.0
+        },
+        {
+          "month": "2018-02",
+          "value": 6728.0
+        }
+      ],
+      "rows": [
+        {
+          "month": "2018-03",
+          "expected": 6556.666666666667,
+          "low": 6460.009762764815,
+          "high": 11201.817770061147,
+          "last_year": 2682.0,
+          "vs_last_year": 1.4446930151628141,
+          "ly_step": 1.3487038777216345,
+          "seasonal_flag": false,
+          "trend": 6556.666666666667,
+          "adjusted": false,
+          "adjust_label": null
+        },
+        {
+          "month": "2018-04",
+          "expected": 6851.222222222223,
+          "low": 6708.387818316111,
+          "high": 13715.578125664842,
+          "last_year": 2404.0,
+          "vs_last_year": 1.8499260491772973,
+          "ly_step": 0.8023309117479693,
+          "seasonal_flag": true,
+          "trend": 6851.222222222223,
+          "adjusted": false,
+          "adjust_label": null
+        },
+        {
+          "month": "2018-05",
+          "expected": 6711.9629629629635,
+          "low": 6540.58303604446,
+          "high": 14948.163632431138,
+          "last_year": 3700.0,
+          "vs_last_year": 0.8140440440440442,
+          "ly_step": 1.3776696648195532,
+          "seasonal_flag": false,
+          "trend": 6711.9629629629635,
+          "adjusted": false,
+          "adjust_label": null
+        },
+        {
+          "month": "2018-06",
+          "expected": 6706.617283950618,
+          "low": 6508.882399663486,
+          "high": 16209.38820715988,
+          "last_year": 3245.0,
+          "vs_last_year": 1.0667541707089732,
+          "ly_step": 0.7850382397271028,
+          "seasonal_flag": true,
+          "trend": 6706.617283950618,
+          "adjusted": false,
+          "adjust_label": null
+        },
+        {
+          "month": "2018-07",
+          "expected": 6756.600823045268,
+          "low": 6533.878863725615,
+          "high": 17460.20411799876,
+          "last_year": 4026.0,
+          "vs_last_year": 0.6782416351329528,
+          "ly_step": 1.1105469005650859,
+          "seasonal_flag": false,
+          "trend": 6756.600823045268,
+          "adjusted": false,
+          "adjust_label": null
+        },
+        {
+          "month": "2018-08",
+          "expected": 6725.06035665295,
+          "low": 6482.219595074691,
+          "high": 18395.535884607354,
+          "last_year": 4331.0,
+          "vs_last_year": 0.5527731139812861,
+          "ly_step": 0.9629245252664234,
+          "seasonal_flag": true,
+          "trend": 6725.06035665295,
+          "adjusted": false,
+          "adjust_label": null
+        }
+      ],
+      "scenario": [
+        8843.001758261516,
+        7413.754236441692,
+        10006.098597661188,
+        7848.913854245073,
+        8781.550533084559,
+        8416.497090271516
+      ],
+      "totals": {
+        "low": 39233.96147558918,
+        "expected": 40308.13031550069,
+        "trend": 40308.13031550069,
+        "high": 91930.68773792312,
+        "scenario": 51309.81606996554,
+        "recent": 36130.0,
+        "recent_months": 6
+      },
+      "record": {
+        "method": "avg3",
+        "method_label": "Average of last 3 months",
+        "beats_naive": true,
+        "avg_miss": 0.13859177968806563,
+        "miss_kind": "relative",
+        "tests": 6,
+        "in_range": 2,
+        "scored": 5
+      }
+    },
+    {
+      "key": "net_gmv",
+      "name": "Net sales",
+      "unit": "BRL",
+      "group": "core",
+      "summary": "total",
+      "lower_is_better": false,
+      "last_month": "2018-02",
+      "last_value": 837895.43,
+      "history": [
+        {
+          "month": "2017-03",
+          "value": 368341.32
+        },
+        {
+          "month": "2017-04",
+          "value": 353842.98
+        },
+        {
+          "month": "2017-05",
+          "value": 503159.19000000006
+        },
+        {
+          "month": "2017-06",
+          "value": 429916.61000000004
+        },
+        {
+          "month": "2017-07",
+          "value": 492287.30000000005
+        },
+        {
+          "month": "2017-08",
+          "value": 568245.79
+        },
+        {
+          "month": "2017-09",
+          "value": 621415.91
+        },
+        {
+          "month": "2017-10",
+          "value": 660179.62
+        },
+        {
+          "month": "2017-11",
+          "value": 1003862.14
+        },
+        {
+          "month": "2017-12",
+          "value": 742183.79
+        },
+        {
+          "month": "2018-01",
+          "value": 945456.29
+        },
+        {
+          "month": "2018-02",
+          "value": 837895.43
+        }
+      ],
+      "rows": [
+        {
+          "month": "2018-03",
+          "expected": 893110.5961538462,
+          "low": 606874.9552016316,
+          "high": 1244895.9078235049,
+          "last_year": 368341.32,
+          "vs_last_year": 1.4246820751846312,
+          "ly_step": 1.3572143278692506,
+          "seasonal_flag": false,
+          "trend": 893110.5961538462,
+          "adjusted": false,
+          "adjust_label": null
+        },
+        {
+          "month": "2018-04",
+          "expected": 948325.7623076924,
+          "low": 518501.4133025348,
+          "high": 1476582.4534554956,
+          "last_year": 353842.98,
+          "vs_last_year": 1.68007510649976,
+          "ly_step": 0.8670660074090324,
+          "seasonal_flag": false,
+          "trend": 948325.7623076924,
+          "adjusted": false,
+          "adjust_label": null
+        },
+        {
+          "month": "2018-05",
+          "expected": 1003540.9284615386,
+          "low": 446465.2674412266,
+          "high": 1688190.2418163624,
+          "last_year": 503159.19000000006,
+          "vs_last_year": 0.9944799745415334,
+          "ly_step": 1.2834733102981344,
+          "seasonal_flag": false,
+          "trend": 1003540.9284615386,
+          "adjusted": false,
+          "adjust_label": null
+        },
+        {
+          "month": "2018-06",
+          "expected": 1058756.0946153847,
+          "low": 380108.38702040166,
+          "high": 1892818.179043426,
+          "last_year": 429916.61000000004,
+          "vs_last_year": 1.462701068040578,
+          "ly_step": 0.7712067673870837,
+          "seasonal_flag": false,
+          "trend": 1058756.0946153847,
+          "adjusted": false,
+          "adjust_label": null
+        },
+        {
+          "month": "2018-07",
+          "expected": 1113971.2607692308,
+          "low": 315650.4397155007,
+          "high": 2095112.3161336412,
+          "last_year": 492287.30000000005,
+          "vs_last_year": 1.262847854838487,
+          "ly_step": 1.0335379407659837,
+          "seasonal_flag": false,
+          "trend": 1113971.2607692308,
+          "adjusted": false,
+          "adjust_label": null
+        },
+        {
+          "month": "2018-08",
+          "expected": 1169186.4269230769,
+          "low": 251323.43901299874,
+          "high": 2297245.5190677047,
+          "last_year": 568245.79,
+          "vs_last_year": 1.05753645253241,
+          "ly_step": 1.0418605922476794,
+          "seasonal_flag": false,
+          "trend": 1169186.4269230769,
+          "adjusted": false,
+          "adjust_label": null
+        }
+      ],
+      "scenario": [
+        1212142.497471848,
+        1115984.4544859813,
+        1515732.3774261794,
+        1233258.7155781053,
+        1341092.336301328,
+        1466486.503769004
+      ],
+      "totals": {
+        "low": 2518923.901694294,
+        "expected": 6186891.06923077,
+        "trend": 6186891.06923077,
+        "high": 10694844.617340134,
+        "scenario": 7884696.885032445,
+        "recent": 4810993.18,
+        "recent_months": 6
+      },
+      "record": {
+        "method": "trend",
+        "method_label": "Recent trend",
+        "beats_naive": true,
+        "avg_miss": 0.19559047436502677,
+        "miss_kind": "relative",
+        "tests": 6,
+        "in_range": 2,
+        "scored": 5
+      }
+    },
+    {
+      "key": "on_time_rate",
+      "name": "On-time delivery",
+      "unit": "ratio",
+      "group": "core",
+      "summary": "average",
+      "lower_is_better": false,
+      "last_month": "2018-01",
+      "last_value": 0.9539912917271408,
+      "history": [
+        {
+          "month": "2017-02",
+          "value": 0.9679370840895342
+        },
+        {
+          "month": "2017-03",
+          "value": 0.9442262372348782
+        },
+        {
+          "month": "2017-04",
+          "value": 0.921406860616587
+        },
+        {
+          "month": "2017-05",
+          "value": 0.9638928067700987
+        },
+        {
+          "month": "2017-06",
+          "value": 0.9614035087719298
+        },
+        {
+          "month": "2017-07",
+          "value": 0.965650826446281
+        },
+        {
+          "month": "2017-08",
+          "value": 0.9668495110899118
+        },
+        {
+          "month": "2017-09",
+          "value": 0.9479518072289157
+        },
+        {
+          "month": "2017-10",
+          "value": 0.947074586869138
+        },
+        {
+          "month": "2017-11",
+          "value": 0.8578296703296703
+        },
+        {
+          "month": "2017-12",
+          "value": 0.9180298073427844
+        },
+        {
+          "month": "2018-01",
+          "value": 0.9539912917271408
+        }
+      ],
+      "rows": [
+        {
+          "month": "2018-03",
+          "expected": 0.9273237851788191,
+          "low": 0.7951725828498729,
+          "high": 0.9942888725240897,
+          "last_year": 0.9442262372348782,
+          "vs_last_year": -0.016902452056059114,
+          "ly_step": -0.022432343387473252,
+          "seasonal_flag": false,
+          "trend": 0.9273237851788191,
+          "adjusted": false,
+          "adjust_label": null
+        },
+        {
+          "month": "2018-04",
+          "expected": 0.9304217777908307,
+          "low": 0.7680295588403382,
+          "high": 1.0,
+          "last_year": 0.921406860616587,
+          "vs_last_year": 0.00901491717424363,
+          "ly_step": -0.02154087315110843,
+          "seasonal_flag": false,
+          "trend": 0.9304217777908307,
+          "adjusted": false,
+          "adjust_label": null
+        },
+        {
+          "month": "2018-05",
+          "expected": 0.9225652731453939,
+          "low": 0.7366342666081025,
+          "high": 1.0,
+          "last_year": 0.9638928067700987,
+          "vs_last_year": -0.04132753362470476,
+          "ly_step": 0.04376444962069436,
+          "seasonal_flag": false,
+          "trend": 0.9225652731453939,
+          "adjusted": false,
+          "adjust_label": null
+        },
+        {
+          "month": "2018-06",
+          "expected": 0.9267702787050146,
+          "low": 0.7179456002054296,
+          "high": 1.0,
+          "last_year": 0.9614035087719298,
+          "vs_last_year": -0.03463323006691521,
+          "ly_step": -0.0012107945309861683,
+          "seasonal_flag": false,
+          "trend": 0.9267702787050146,
+          "adjusted": false,
+          "adjust_label": null
+        },
+        {
+          "month": "2018-07",
+          "expected": 0.9265857765470797,
+          "low": 0.6978753435107982,
+          "high": 1.0,
+          "last_year": 0.965650826446281,
+          "vs_last_year": -0.03906504989920123,
+          "ly_step": 0.0055258211415338725,
+          "seasonal_flag": false,
+          "trend": 0.9265857765470797,
+          "adjusted": false,
+          "adjust_label": null
+        },
+        {
+          "month": "2018-08",
+          "expected": 0.9253071094658294,
+          "low": 0.6786125108608341,
+          "high": 1.0,
+          "last_year": 0.9668495110899118,
+          "vs_last_year": -0.0415424016240824,
+          "ly_step": 0.0024771881108135345,
+          "seasonal_flag": false,
+          "trend": 0.9253071094658294,
+          "adjusted": false,
+          "adjust_label": null
+        }
+      ],
+      "scenario": [
+        0.9048914417913458,
+        0.886448561252249,
+        0.9223565062275066,
+        0.9253507172561412,
+        0.9306920362397402,
+        0.9318905572693033
+      ],
+      "totals": {
+        "low": 0.7323783104792292,
+        "expected": 0.9264956668054946,
+        "trend": 0.9264956668054946,
+        "high": 0.9990481454206815,
+        "scenario": 0.9169383033393809,
+        "recent": 0.9319544457645934,
+        "recent_months": 6
+      },
+      "record": {
+        "method": "avg3",
+        "method_label": "Average of last 3 months",
+        "beats_naive": true,
+        "avg_miss": 0.029307681249994944,
+        "miss_kind": "absolute",
+        "tests": 6,
+        "in_range": 1,
+        "scored": 4
+      }
+    },
+    {
+      "key": "satisfaction",
+      "name": "Customer satisfaction",
+      "unit": "score",
+      "group": "core",
+      "summary": "average",
+      "lower_is_better": false,
+      "last_month": "2018-01",
+      "last_value": 4.1656908665105385,
+      "history": [
+        {
+          "month": "2017-02",
+          "value": 4.202678027997566
+        },
+        {
+          "month": "2017-03",
+          "value": 4.187376335575782
+        },
+        {
+          "month": "2017-04",
+          "value": 4.137554585152839
+        },
+        {
+          "month": "2017-05",
+          "value": 4.238487777146106
+        },
+        {
+          "month": "2017-06",
+          "value": 4.222918675666988
+        },
+        {
+          "month": "2017-07",
+          "value": 4.258415755682805
+        },
+        {
+          "month": "2017-08",
+          "value": 4.3115246098439375
+        },
+        {
+          "month": "2017-09",
+          "value": 4.267484215638659
+        },
+        {
+          "month": "2017-10",
+          "value": 4.205240665766982
+        },
+        {
+          "month": "2017-11",
+          "value": 3.989972337482711
+        },
+        {
+          "month": "2017-12",
+          "value": 4.093010456796918
+        },
+        {
+          "month": "2018-01",
+          "value": 4.1656908665105385
+        }
+      ],
+      "rows": [
+        {
+          "month": "2018-03",
+          "expected": 4.1656908665105385,
+          "low": 3.8641186565232775,
+          "high": 4.317826194235466,
+          "last_year": 4.187376335575782,
+          "vs_last_year": -0.021685469065243268,
+          "ly_step": -0.012521320411472322,
+          "seasonal_flag": false,
+          "trend": 4.1656908665105385,
+          "adjusted": false,
+          "adjust_label": null
+        },
+        {
+          "month": "2018-04",
+          "expected": 4.1656908665105385,
+          "low": 3.7963418489744134,
+          "high": 4.352017828899122,
+          "last_year": 4.137554585152839,
+          "vs_last_year": 0.028136281357699744,
+          "ly_step": -0.04704137841263142,
+          "seasonal_flag": false,
+          "trend": 4.1656908665105385,
+          "adjusted": false,
+          "adjust_label": null
+        },
+        {
+          "month": "2018-05",
+          "expected": 4.1656908665105385,
+          "low": 3.7392033571117276,
+          "high": 4.380842710295207,
+          "last_year": 4.238487777146106,
+          "vs_last_year": -0.07279691063556726,
+          "ly_step": 0.1037135640035786,
+          "seasonal_flag": false,
+          "trend": 4.1656908665105385,
+          "adjusted": false,
+          "adjust_label": null
+        },
+        {
+          "month": "2018-06",
+          "expected": 4.1656908665105385,
+          "low": 3.6888633352253772,
+          "high": 4.406237940604005,
+          "last_year": 4.222918675666988,
+          "vs_last_year": -0.05722780915644954,
+          "ly_step": -0.012788729468806123,
+          "seasonal_flag": false,
+          "trend": 4.1656908665105385,
+          "adjusted": false,
+          "adjust_label": null
+        },
+        {
+          "month": "2018-07",
+          "expected": 4.1656908665105385,
+          "low": 3.6433524766617724,
+          "high": 4.429196983756255,
+          "last_year": 4.258415755682805,
+          "vs_last_year": -0.09272488917226607,
+          "ly_step": 0.038277452026128124,
+          "seasonal_flag": false,
+          "trend": 4.1656908665105385,
+          "adjusted": false,
+          "adjust_label": null
+        },
+        {
+          "month": "2018-08",
+          "expected": 4.1656908665105385,
+          "low": 3.6015009229382504,
+          "high": 4.450310002896164,
+          "last_year": 4.3115246098439375,
+          "vs_last_year": -0.14583374333339894,
+          "ly_step": 0.05588922617144446,
+          "seasonal_flag": false,
+          "trend": 4.1656908665105385,
+          "adjusted": false,
+          "adjust_label": null
+        }
+      ],
+      "scenario": [
+        4.1531695460990665,
+        4.1061281676864345,
+        4.209841731690013,
+        4.197053002221208,
+        4.235330454247335,
+        4.29121968041878
+      ],
+      "totals": {
+        "low": 3.7222300995724695,
+        "expected": 4.1656908665105385,
+        "trend": 4.1656908665105385,
+        "high": 4.389405276781036,
+        "scenario": 4.198790430393806,
+        "recent": 4.172153858673291,
+        "recent_months": 6
+      },
+      "record": {
+        "method": "last",
+        "method_label": "Same as last month",
+        "beats_naive": false,
+        "avg_miss": 0.09172994259169782,
+        "miss_kind": "absolute",
+        "tests": 6,
+        "in_range": 2,
+        "scored": 4
+      }
+    },
+    {
+      "key": "aov",
+      "name": "Order value",
+      "unit": "BRL",
+      "group": "more",
+      "summary": "average",
+      "lower_is_better": false,
+      "last_month": "2018-02",
+      "last_value": 126.49387530193238,
+      "history": [
+        {
+          "month": "2017-03",
+          "value": 140.74945357279327
+        },
+        {
+          "month": "2017-04",
+          "value": 148.8611611274716
+        },
+        {
+          "month": "2017-05",
+          "value": 138.2305467032967
+        },
+        {
+          "month": "2017-06",
+          "value": 134.13934789391578
+        },
+        {
+          "month": "2017-07",
+          "value": 124.75603142422707
+        },
+        {
+          "month": "2017-08",
+          "value": 133.0163366104869
+        },
+        {
+          "month": "2017-09",
+          "value": 147.0110977052283
+        },
+        {
+          "month": "2017-10",
+          "value": 145.19015174840555
+        },
+        {
+          "month": "2017-11",
+          "value": 135.2731626465436
+        },
+        {
+          "month": "2017-12",
+          "value": 132.10818618725526
+        },
+        {
+          "month": "2018-01",
+          "value": 131.55089606233477
+        },
+        {
+          "month": "2018-02",
+          "value": 126.49387530193238
+        }
+      ],
+      "rows": [
+        {
+          "month": "2018-03",
+          "expected": 124.48550953735617,
+          "low": 116.64439852688028,
+          "high": 140.53901913562527,
+          "last_year": 140.74945357279327,
+          "vs_last_year": -0.11555244885569427,
+          "ly_step": 0.9970324721203778,
+          "seasonal_flag": false,
+          "trend": 124.48550953735617,
+          "adjusted": false,
+          "adjust_label": null
+        },
+        {
+          "month": "2018-04",
+          "expected": 122.47714377277995,
+          "low": 111.56704081970841,
+          "high": 144.813958318734,
+          "last_year": 148.8611611274716,
+          "vs_last_year": -0.1772390941657287,
+          "ly_step": 1.0682382675831341,
+          "seasonal_flag": false,
+          "trend": 122.47714377277995,
+          "adjusted": false,
+          "adjust_label": null
+        },
+        {
+          "month": "2018-05",
+          "expected": 120.46877800820374,
+          "low": 107.32579538987851,
+          "high": 147.37708186097151,
+          "last_year": 138.2305467032967,
+          "vs_last_year": -0.12849380342260752,
+          "ly_step": 0.9378989948529887,
+          "seasonal_flag": false,
+          "trend": 120.46877800820374,
+          "adjusted": false,
+          "adjust_label": null
+        },
+        {
+          "month": "2018-06",
+          "expected": 118.46041224362753,
+          "low": 103.53720959616948,
+          "high": 149.0134520638536,
+          "last_year": 134.13934789391578,
+          "vs_last_year": -0.1168854321752626,
+          "ly_step": 0.9801343549277759,
+          "seasonal_flag": false,
+          "trend": 118.46041224362753,
+          "adjusted": false,
+          "adjust_label": null
+        },
+        {
+          "month": "2018-07",
+          "expected": 116.45204647905132,
+          "low": 100.05026851741933,
+          "high": 150.0322495375153,
+          "last_year": 124.75603142422707,
+          "vs_last_year": -0.06656179144508412,
+          "ly_step": 0.9393745877292795,
+          "seasonal_flag": false,
+          "trend": 116.45204647905132,
+          "adjusted": false,
+          "adjust_label": null
+        },
+        {
+          "month": "2018-08",
+          "expected": 114.44368071447511,
+          "low": 96.78630153057897,
+          "high": 150.59454069212896,
+          "last_year": 133.0163366104869,
+          "vs_last_year": -0.13962687869233903,
+          "ly_step": 1.0769037237120311,
+          "seasonal_flag": false,
+          "trend": 114.44368071447511,
+          "adjusted": false,
+          "adjust_label": null
+        }
+      ],
+      "scenario": [
+        124.11609531719509,
+        130.44651604917996,
+        120.33944663635384,
+        115.98247090185443,
+        107.10384187033017,
+        113.35132997165725
+      ],
+      "totals": {
+        "low": 105.98516906343916,
+        "expected": 119.46459512591564,
+        "trend": 119.46459512591564,
+        "high": 147.06171693480476,
+        "scenario": 118.55661679109512,
+        "recent": 136.2712282752833,
+        "recent_months": 6
+      },
+      "record": {
+        "method": "trend",
+        "method_label": "Recent trend",
+        "beats_naive": true,
+        "avg_miss": 0.039342381234177916,
+        "miss_kind": "relative",
+        "tests": 6,
+        "in_range": null,
+        "scored": null
+      }
+    },
+    {
+      "key": "cancellation_rate",
+      "name": "Cancellations",
+      "unit": "ratio",
+      "group": "more",
+      "summary": "average",
+      "lower_is_better": true,
+      "last_month": "2018-02",
+      "last_value": 0.010850178359096314,
+      "history": [
+        {
+          "month": "2017-03",
+          "value": 0.012304250559284116
+        },
+        {
+          "month": "2017-04",
+          "value": 0.0074875207986688855
+        },
+        {
+          "month": "2017-05",
+          "value": 0.007837837837837838
+        },
+        {
+          "month": "2017-06",
+          "value": 0.004930662557781202
+        },
+        {
+          "month": "2017-07",
+          "value": 0.006954793840039742
+        },
+        {
+          "month": "2017-08",
+          "value": 0.006234126067882706
+        },
+        {
+          "month": "2017-09",
+          "value": 0.004667444574095682
+        },
+        {
+          "month": "2017-10",
+          "value": 0.0056143381559058516
+        },
+        {
+          "month": "2017-11",
+          "value": 0.004904559915164369
+        },
+        {
+          "month": "2017-12",
+          "value": 0.0019390093424995593
+        },
+        {
+          "month": "2018-01",
+          "value": 0.004677397166047599
+        },
+        {
+          "month": "2018-02",
+          "value": 0.010850178359096314
+        }
+      ],
+      "rows": [
+        {
+          "month": "2018-03",
+          "expected": 0.005822194955881157,
+          "low": 0.0022301532390817547,
+          "high": 0.01644962359652213,
+          "last_year": 0.012304250559284116,
+          "vs_last_year": -0.006482055603402959,
+          "ly_step": 0.0026453873814193487,
+          "seasonal_flag": false,
+          "trend": 0.005822194955881157,
+          "adjusted": false,
+          "adjust_label": null
+        },
+        {
+          "month": "2018-04",
+          "expected": 0.00711659016034169,
+          "low": 0.0009073053352200128,
+          "high": 0.025487404474601124,
+          "last_year": 0.0074875207986688855,
+          "vs_last_year": -0.00037093063832719514,
+          "ly_step": -0.00492503114072719,
+          "seasonal_flag": false,
+          "trend": 0.00711659016034169,
+          "adjusted": false,
+          "adjust_label": null
+        },
+        {
+          "month": "2018-05",
+          "expected": 0.007929654491773054,
+          "low": 0.0,
+          "high": 0.032999770638875,
+          "last_year": 0.007837837837837838,
+          "vs_last_year": 9.181665393521651e-05,
+          "ly_step": 0.00024201565905699338,
+          "seasonal_flag": false,
+          "trend": 0.007929654491773054,
+          "adjusted": false,
+          "adjust_label": null
+        },
+        {
+          "month": "2018-06",
+          "expected": 0.006956146535998634,
+          "low": 0.0,
+          "high": 0.03235067608554344,
+          "last_year": 0.004930662557781202,
+          "vs_last_year": 0.002025483978217432,
+          "ly_step": -0.0030154766601685943,
+          "seasonal_flag": false,
+          "trend": 0.006956146535998634,
+          "adjusted": false,
+          "adjust_label": null
+        },
+        {
+          "month": "2018-07",
+          "expected": 0.007334130396037793,
+          "low": 0.0,
+          "high": 0.0372688423268102,
+          "last_year": 0.006954793840039742,
+          "vs_last_year": 0.0003793365559980515,
+          "ly_step": 0.001915829902146581,
+          "seasonal_flag": false,
+          "trend": 0.007334130396037793,
+          "adjusted": false,
+          "adjust_label": null
+        },
+        {
+          "month": "2018-08",
+          "expected": 0.007406643807936494,
+          "low": 0.0,
+          "high": 0.04052269449010769,
+          "last_year": 0.006234126067882706,
+          "vs_last_year": 0.0011725177400537879,
+          "ly_step": -0.0008289691522689944,
+          "seasonal_flag": false,
+          "trend": 0.007406643807936494,
+          "adjusted": false,
+          "adjust_label": null
+        }
+      ],
+      "scenario": [
+        0.008467582337300507,
+        0.0048369464010338484,
+        0.005892026391522206,
+        0.0019030417755791923,
+        0.004196855537764933,
+        0.0034403997973946384
+      ],
+      "totals": {
+        "low": 0.0005229097623836279,
+        "expected": 0.007094226724661471,
+        "trend": 0.007094226724661471,
+        "high": 0.030846501935409932,
+        "scenario": 0.004789475373432554,
+        "recent": 0.00544215458546823,
+        "recent_months": 6
+      },
+      "record": {
+        "method": "avg3",
+        "method_label": "Average of last 3 months",
+        "beats_naive": true,
+        "avg_miss": 0.002161444175884776,
+        "miss_kind": "absolute",
+        "tests": 6,
+        "in_range": null,
+        "scored": null
+      }
+    },
+    {
+      "key": "issue_rate",
+      "name": "Low reviews, on-time orders",
+      "unit": "ratio",
+      "group": "more",
+      "summary": "average",
+      "lower_is_better": true,
+      "last_month": "2018-01",
+      "last_value": 0.100920245398773,
+      "history": [
+        {
+          "month": "2017-02",
+          "value": 0.09580463368816532
+        },
+        {
+          "month": "2017-03",
+          "value": 0.08961474036850921
+        },
+        {
+          "month": "2017-04",
+          "value": 0.09607193563653574
+        },
+        {
+          "month": "2017-05",
+          "value": 0.08804475853945819
+        },
+        {
+          "month": "2017-06",
+          "value": 0.09121282993651854
+        },
+        {
+          "month": "2017-07",
+          "value": 0.08349043899811473
+        },
+        {
+          "month": "2017-08",
+          "value": 0.08070523963248076
+        },
+        {
+          "month": "2017-09",
+          "value": 0.08190427437931917
+        },
+        {
+          "month": "2017-10",
+          "value": 0.09200853687455537
+        },
+        {
+          "month": "2017-11",
+          "value": 0.09689361017221954
+        },
+        {
+          "month": "2017-12",
+          "value": 0.10099800399201597
+        },
+        {
+          "month": "2018-01",
+          "value": 0.100920245398773
+        }
+      ],
+      "rows": [
+        {
+          "month": "2018-03",
+          "expected": 0.100920245398773,
+          "low": 0.08883684548785085,
+          "high": 0.11852748802051723,
+          "last_year": 0.08961474036850921,
+          "vs_last_year": 0.011305505030263799,
+          "ly_step": -0.006139088549340601,
+          "seasonal_flag": false,
+          "trend": 0.100920245398773,
+          "adjusted": false,
+          "adjust_label": null
+        },
+        {
+          "month": "2018-04",
+          "expected": 0.100920245398773,
+          "low": 0.08612116332889751,
+          "high": 0.12248462549910166,
+          "last_year": 0.09607193563653574,
+          "vs_last_year": 0.004848309762237268,
+          "ly_step": 0.006508000038342039,
+          "seasonal_flag": false,
+          "trend": 0.100920245398773,
+          "adjusted": false,
+          "adjust_label": null
+        },
+        {
+          "month": "2018-05",
+          "expected": 0.100920245398773,
+          "low": 0.08383173736516904,
+          "high": 0.1258206467104373,
+          "last_year": 0.08804475853945819,
+          "vs_last_year": 0.01287548685931482,
+          "ly_step": -0.007976372326762042,
+          "seasonal_flag": false,
+          "trend": 0.100920245398773,
+          "adjusted": false,
+          "adjust_label": null
+        },
+        {
+          "month": "2018-06",
+          "expected": 0.100920245398773,
+          "low": 0.08181471260017814,
+          "high": 0.12875974039872617,
+          "last_year": 0.09121282993651854,
+          "vs_last_year": 0.009707415462254468,
+          "ly_step": 0.00321887616737586,
+          "seasonal_flag": false,
+          "trend": 0.100920245398773,
+          "adjusted": false,
+          "adjust_label": null
+        },
+        {
+          "month": "2018-07",
+          "expected": 0.100920245398773,
+          "low": 0.07999118282488257,
+          "high": 0.13141688420082626,
+          "last_year": 0.08349043899811473,
+          "vs_last_year": 0.017429806400658276,
+          "ly_step": -0.0076715861680883,
+          "seasonal_flag": false,
+          "trend": 0.100920245398773,
+          "adjusted": false,
+          "adjust_label": null
+        },
+        {
+          "month": "2018-08",
+          "expected": 0.100920245398773,
+          "low": 0.07831427413175027,
+          "high": 0.13386038010695814,
+          "last_year": 0.08070523963248076,
+          "vs_last_year": 0.020215005766292246,
+          "ly_step": -0.002734394595318461,
+          "seasonal_flag": false,
+          "trend": 0.100920245398773,
+          "adjusted": false,
+          "adjust_label": null
+        }
+      ],
+      "scenario": [
+        0.0947811568494324,
+        0.10128915688777444,
+        0.0933127845610124,
+        0.09653166072838826,
+        0.08886007456029996,
+        0.08612567996498151
+      ],
+      "totals": {
+        "low": 0.08315165262312141,
+        "expected": 0.10092024539877299,
+        "trend": 0.10092024539877299,
+        "high": 0.1268116274894278,
+        "scenario": 0.09348341892531482,
+        "recent": 0.09223831840822731,
+        "recent_months": 6
+      },
+      "record": {
+        "method": "last",
+        "method_label": "Same as last month",
+        "beats_naive": false,
+        "avg_miss": 0.0038592870530686912,
+        "miss_kind": "absolute",
+        "tests": 6,
+        "in_range": null,
+        "scored": null
+      }
+    }
+  ],
+  "skipped": [],
+  "behind": {
+    "months": [
+      "2018-03",
+      "2018-04",
+      "2018-05",
+      "2018-06",
+      "2018-07",
+      "2018-08"
+    ],
+    "orders": [
+      6556.666666666667,
+      6851.222222222223,
+      6711.9629629629635,
+      6706.617283950618,
+      6756.600823045268,
+      6725.06035665295
+    ],
+    "repeat_share": [
+      0.041171224732461355,
+      0.041171224732461355,
+      0.041171224732461355,
+      0.041171224732461355,
+      0.041171224732461355,
+      0.041171224732461355
+    ],
+    "first": [
+      6286.720669837495,
+      6569.149012419078,
+      6435.623227418858,
+      6430.497636558477,
+      6478.423292132138,
+      6448.181385369824
+    ],
+    "repeat": [
+      269.94599682917163,
+      282.07320980314444,
+      276.33973554410534,
+      276.1196473921405,
+      278.1775309131301,
+      276.8789712831253
+    ],
+    "repeat_share_recent": 0.03504617993019161,
+    "completed": [
+      0.9941778050441188,
+      0.9928834098396583,
+      0.9920703455082269,
+      0.9930438534640014,
+      0.9926658696039622,
+      0.9925933561920635
+    ],
+    "order_value": [
+      124.48550953735617,
+      122.47714377277995,
+      120.46877800820374,
+      118.46041224362753,
+      116.45204647905132,
+      114.44368071447511
+    ],
+    "net_from_parts": [
+      811457.8571748353,
+      833146.4693092426,
+      802170.2004850527,
+      788942.2078817734,
+      781049.3526581642,
+      763940.206011844
+    ],
+    "net_direct": [
+      893110.5961538462,
+      948325.7623076924,
+      1003540.9284615386,
+      1058756.0946153847,
+      1113971.2607692308,
+      1169186.4269230769
+    ]
+  },
+  "months": [
+    {
+      "month": "2018-03",
+      "label": "Mar 2018",
+      "headline": null,
+      "summary": "Mar 2018. Orders 6,557 (6,460 to 11,202); net sales R$ 893k; on time 92.7%; stars 4.17; +144% orders vs Mar 2017.",
+      "first": 6286.720669837495,
+      "repeat": 269.94599682917163,
+      "notes": []
+    },
+    {
+      "month": "2018-04",
+      "label": "Apr 2018",
+      "headline": null,
+      "summary": "Apr 2018. Orders 6,851 (6,708 to 13,716); net sales R$ 948k; on time 93.0%; stars 4.17; +185% orders vs Apr 2017.",
+      "first": 6569.149012419078,
+      "repeat": 282.07320980314444,
+      "notes": []
+    },
+    {
+      "month": "2018-05",
+      "label": "May 2018",
+      "headline": null,
+      "summary": "May 2018. Orders 6,712 (6,541 to 14,948); net sales R$ 1.00M; on time 92.3%; stars 4.17; +81% orders vs May 2017.",
+      "first": 6435.623227418858,
+      "repeat": 276.33973554410534,
+      "notes": []
+    },
+    {
+      "month": "2018-06",
+      "label": "Jun 2018",
+      "headline": null,
+      "summary": "Jun 2018. Orders 6,707 (6,509 to 16,209); net sales R$ 1.06M; on time 92.7%; stars 4.17; +107% orders vs Jun 2017.",
+      "first": 6430.497636558477,
+      "repeat": 276.1196473921405,
+      "notes": []
+    },
+    {
+      "month": "2018-07",
+      "label": "Jul 2018",
+      "headline": null,
+      "summary": "Jul 2018. Orders 6,757 (6,534 to 17,460); net sales R$ 1.11M; on time 92.7%; stars 4.17; +68% orders vs Jul 2017.",
+      "first": 6478.423292132138,
+      "repeat": 278.1775309131301,
+      "notes": []
+    },
+    {
+      "month": "2018-08",
+      "label": "Aug 2018",
+      "headline": null,
+      "summary": "Aug 2018. Orders 6,725 (6,482 to 18,396); net sales R$ 1.17M; on time 92.5%; stars 4.17; +55% orders vs Aug 2017.",
+      "first": 6448.181385369824,
+      "repeat": 276.8789712831253,
+      "notes": []
+    }
+  ],
+  "mix": {
+    "months": "Dec 2017 to Feb 2018",
+    "categories": [
+      {
+        "name": "Bed bath table",
+        "share": 0.0893238434163701,
+        "orders": 3600.4771207084245
+      },
+      {
+        "name": "Computers accessories",
+        "share": 0.08337569903406203,
+        "orders": 3360.718541810937
+      },
+      {
+        "name": "Sports leisure",
+        "share": 0.08174885612608032,
+        "orders": 3295.1435458731626
+      },
+      {
+        "name": "Health beauty",
+        "share": 0.08159633960345704,
+        "orders": 3288.995890003996
+      },
+      {
+        "name": "Furniture decor",
+        "share": 0.056888662938485005,
+        "orders": 2293.075639199048
+      },
+      {
+        "name": "Everything else",
+        "share": 0.6070665988815456,
+        "orders": 24469.719577905125
+      }
+    ],
+    "states": [
+      {
+        "name": "SP",
+        "share": 0.41240467717336043,
+        "orders": 16623.261470225803
+      },
+      {
+        "name": "RJ",
+        "share": 0.13207930859176412,
+        "orders": 5323.869982698058
+      },
+      {
+        "name": "MG",
+        "share": 0.11987798678190137,
+        "orders": 4832.057513164749
+      },
+      {
+        "name": "RS",
+        "share": 0.052058973055414334,
+        "orders": 2098.39987000878
+      },
+      {
+        "name": "PR",
+        "share": 0.05033045246568378,
+        "orders": 2028.7264368248948
+      },
+      {
+        "name": "Everything else",
+        "share": 0.23324860193187594,
+        "orders": 9401.8150425784
+      }
+    ]
+  }
+}

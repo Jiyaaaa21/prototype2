@@ -8,57 +8,28 @@ import { Drawer } from "../Drawer";
 import { Chart } from "../TrendCharts";
 import { ReactionChart, SensitivityChart } from "./Charts";
 
-const ARROW = { up: "▲", down: "▼", flat: "▬" };
 const WORD = { up: "Up", down: "Down", flat: "No change" };
 const tip = { background: "#FFFFFF", border: "1px solid #E5E7EB" };
 
 export function ResultCard({ c }: { c: WhatIfCard }) {
-  const top = Math.max(Math.abs(c.baseline), Math.abs(c.scenario)) || 1;             // bar length only: both bars share one scale
   return (
-    <article className="card result-card" aria-label={c.label}>
-      <h3>{c.label}</h3>
-      <div className="kpi-value">{c.value_text}</div>
-      <div className="kpi-line">
-        <span className={`move ${c.direction}`}><span aria-hidden="true">{ARROW[c.direction]}</span> <span className="sr-only">{WORD[c.direction]}: </span>{c.change_text}</span>
-      </div>
-      <div className="minibars" aria-hidden="true">
-        <span className="mb"><i className="base" style={{ width: `${(Math.abs(c.baseline) / top) * 100}%` }} /></span>
-        <span className="mb"><i className={`now ${c.direction}`} style={{ width: `${(Math.abs(c.scenario) / top) * 100}%` }} /></span>
-      </div>
-      <p className="result-today">{c.baseline_text}</p>
+    <article className="card result-card rc" aria-label={c.label}>
+      <h3 className="rc-label">{c.label}</h3>
+      <div className="rc-value">{c.value_text}</div>
+      <div className={`rc-change ${c.direction}`}><span className="sr-only">{WORD[c.direction]}: </span>{c.change_text}</div>
+      <p className="rc-base">{c.baseline_text}</p>
       <p className="sr-only">{c.sentence}</p>
     </article>
   );
 }
 
-export function Trust({ r, setup }: { r: WhatIfResult; setup: WhatIfSetup }) {
-  const [open, setOpen] = useState(false);
-  const ok = r.reconciliation.failed.length === 0;
+/** Shown only if the arithmetic checks disagree: a real problem with the result, not an explanation. */
+export function Trust({ r }: { r: WhatIfResult; setup?: WhatIfSetup }) {
+  if (r.reconciliation.failed.length === 0) return null;
   return (
-    <section className="card trust" aria-labelledby="trust-title">
-      <div className="trust-row">
-        <h3 id="trust-title">Can you trust this?</h3>
-        <span className={`tag ${r.basis.kind === "assumption" ? "asm" : "obs"}`}>{r.basis.label}</span>
-        <span className="chip none">Reaction {r.basis.elasticity.toFixed(2)}</span>
-        <span className={`chip ${ok ? "good" : "bad"}`} role={ok ? undefined : "alert"}>{ok ? `${r.reconciliation.passed} of ${r.reconciliation.total} checks agree` : r.reconciliation.text}</span>
-        <button type="button" className="ghost-btn push" onClick={() => setOpen(true)}>Details</button>
-      </div>
-      {!ok && <ul>{r.reconciliation.failed.map((f) => <li key={f}>{f}</li>)}</ul>}
-      {open && (
-        <Drawer title="Can you trust this?" kicker={<span className={`tag ${r.basis.kind === "assumption" ? "asm" : "obs"}`}>{r.basis.label}</span>} onClose={() => setOpen(false)}>
-          <p className="row">{r.basis.explanation}</p>
-          <p className={`row ${ok ? "check-ok" : "check-bad"}`}><b>Arithmetic</b> {r.reconciliation.text}</p>
-          <ul className="caveats">{r.caveats.map((c) => <li key={c}>{c}</li>)}</ul>
-          <h3 className="dsub">Where each assumption comes from</h3>
-          <table className="data-table">
-            <caption className="sr-only">Assumptions and where they come from</caption>
-            <thead><tr><th scope="col">Assumption</th><th scope="col">Value</th><th scope="col">Basis</th><th scope="col">Source</th></tr></thead>
-            <tbody>{setup.assumptions.map((a) => <tr key={a.label}><th scope="row">{a.label}</th><td>{a.value_text}</td><td>{a.basis}</td><td>{a.source}</td></tr>)}</tbody>
-          </table>
-          <h3 className="dsub">Published research behind the reaction values</h3>
-          <ul className="comp-list">{setup.evidence.map((e) => <li key={e.used_for}><b>{e.used_for}</b><p className="row">{e.source}. {e.finding}</p><p className="caption">Limit: {e.limit}</p></li>)}</ul>
-        </Drawer>
-      )}
+    <section className="card trust" role="alert" aria-label="Result check">
+      <p className="row check-bad">{r.reconciliation.text}</p>
+      <ul>{r.reconciliation.failed.map((f) => <li key={f}>{f}</li>)}</ul>
     </section>
   );
 }

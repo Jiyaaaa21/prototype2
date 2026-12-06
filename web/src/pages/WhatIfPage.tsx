@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from "react";
 import { useRunWhatIf, usePortfolio, useWhatIfProduct, useWhatIfReport, useWhatIfSetup } from "../api/hooks";
 import type { WhatIfRequest, WhatIfResult } from "../api/types";
 import { Charts } from "../components/whatif/ResultView";
-import { Guide } from "../components/whatif/Guide";
 import { Lever } from "../components/whatif/Lever";
 import { Comparison, type Saved } from "../components/whatif/ResultParts";
 import { WhatIfTabs } from "../components/WhatIfTabs";
@@ -78,9 +77,8 @@ export function WhatIfPage() {
       <header className="page-head">
         <div>
           <h1>What-If Simulation</h1>
-          <p className="page-sub">Test a business decision on your past sales before you make it</p>
+          <p className="page-sub">Test a decision on your past sales</p>
         </div>
-        <Guide glossary={setup.glossary} />
       </header>
       <WhatIfTabs />
       <div className={`whatif-grid${ran ? " has-results" : ""}`}>

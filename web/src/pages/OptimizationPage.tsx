@@ -36,7 +36,6 @@ function Group({ g, evidence }: { g: ActionsSetup["groups"][number]; evidence: s
 
 export function OptimizationPage() {
   const { data, error, isPending, refetch } = useActions();
-  const [why, setWhy] = useState(false);
   if (error) {
     return error.kind === "preparing"
       ? <LoadingState preparing subject="optimization" />
@@ -59,18 +58,11 @@ export function OptimizationPage() {
         <h2 id="late-actions-title">Where to act on late deliveries</h2>
         <div className="card hero">
           <p className="pred-main">{data.headline[0]}</p>
-          <button type="button" className="ghost-btn" onClick={() => setWhy(true)}>What to keep in mind</button>
         </div>
         <div className="grid2">{data.groups.map((g) => <Group key={g.id} g={g} evidence={data.evidence_observed} />)}</div>
         <ActionScenario setup={data} />
       </section>
       <PricingIdeas />
-      {why && (
-        <Drawer title="What to keep in mind" onClose={() => setWhy(false)}>
-          {data.headline.slice(1).map((t, i) => <p key={i}>{t}</p>)}
-          <ul>{data.caveats.map((c, i) => <li key={i}>{c}</li>)}</ul>
-        </Drawer>
-      )}
     </ExplainProvider>
   );
 }

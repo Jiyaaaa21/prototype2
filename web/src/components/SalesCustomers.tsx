@@ -1,3 +1,4 @@
+import { useLinkedChart } from "./Explore";
 import { useState } from "react";
 import { Bar, CartesianGrid, ComposedChart, Legend, Line, ResponsiveContainer, Tooltip, XAxis, YAxis, BarChart } from "recharts";
 import type { SalesCustomers } from "../api/types";
@@ -10,7 +11,10 @@ const C = { blue: "#5b8cff", cyan: "#5ad1e6", amber: "#f2c14e", green: "#4fd1a1"
 const tip = { background: "#FFFFFF", border: "1px solid #E5E7EB", borderRadius: 8 };
 const margin = { top: 8, right: 8, left: 8, bottom: 8 };
 
-export function SalesCustomersTab({ data }: { data: SalesCustomers }) {
+const cap = (t: string) => { const s = t.replace(/_/g, " "); return s.charAt(0).toUpperCase() + s.slice(1); };
+
+export function SalesCustomersTab({ data, details = false }: { data: SalesCustomers; details?: boolean }) {
+  const link = useLinkedChart();
   const { category, sellers } = data;
   const [year, setYear] = useState<number | null>(null);
   const [kpi, setKpi] = useState<string | null>(null);
@@ -21,15 +25,20 @@ export function SalesCustomersTab({ data }: { data: SalesCustomers }) {
   const sel = pick?.kind === "seller" ? sellers.top.find((s) => s.seller_id === pick.id) : undefined;
   return (
     <div className="stack">
-      <div className="kpi-grid" role="group" aria-label="Sales and customer indicators">
-        {data.kpis.map((x) => <Stat key={x.key} name={x.name} value={x.value_text} onOpen={() => setKpi(x.key)} />)}
-      </div>
-      <PageInsights keys={["gmv", "orders", "aov"]} />
+      {!details && (
+        <>
+          <div className="kpi-grid" role="group" aria-label="Sales and customer indicators">
+            {data.kpis.map((x) => <Stat key={x.key} name={x.name} value={x.value_text} onOpen={() => setKpi(x.key)} />)}
+          </div>
+          <PageInsights keys={["gmv", "orders", "aov"]} />
+        </>
+      )}
       <YearSwitch years={yearsOf(data.monthly)} value={year} onChange={setYear} />
       <div className="grid2">
-        <Panel title="Sales and average order value" caption="Months with very few orders have sales bars but no order-value point." height={290}>
+        <Panel title="Sales and average order value" caption="" height={290}>
           <ResponsiveContainer>
-            <ComposedChart data={monthly} margin={margin}>
+            <ComposedChart data={monthly} margin={margin} {...link.chart}>
+              {link.marks("g")}
               <CartesianGrid vertical={false} stroke={C.grid} />
               <XAxis dataKey="month" tickFormatter={monthShort} stroke={C.axis} />
               <YAxis yAxisId="g" tickFormatter={compactMoney} stroke={C.axis} width={70} />
@@ -43,7 +52,8 @@ export function SalesCustomersTab({ data }: { data: SalesCustomers }) {
         </Panel>
         <Panel title="First-time and repeat customers' orders" height={290}>
           <ResponsiveContainer>
-            <BarChart data={monthly} margin={margin}>
+            <BarChart data={monthly} margin={margin} {...link.chart}>
+              {link.marks()}
               <CartesianGrid vertical={false} stroke={C.grid} />
               <XAxis dataKey="month" tickFormatter={monthShort} stroke={C.axis} />
               <YAxis tickFormatter={integer} stroke={C.axis} width={60} />
@@ -60,7 +70,7 @@ export function SalesCustomersTab({ data }: { data: SalesCustomers }) {
           <h3 id="cat-title">Sales by product category</h3>
           <p className="caption">{category.summary}</p>
           <BarList label="Largest categories by sales" tone="blue" onOpen={(id) => setPick({ kind: "category", id })}
-            rows={category.top.map((c) => ({ id: c.category, label: c.category.replace(/_/g, " "), value: c.share, text: percent(c.share) }))} />
+            rows={category.top.map((c) => ({ id: c.category, label: cap(c.category), value: c.share, text: percent(c.share) }))} />
         </section>
         <section className="card" aria-labelledby="seller-title">
           <h3 id="seller-title">Sales by seller</h3>
@@ -71,7 +81,7 @@ export function SalesCustomersTab({ data }: { data: SalesCustomers }) {
       </div>
       {k && <StatDrawer name={k.name} value={k.value_text} plain={k.plain} definition={k.definition} limitation={k.limitation} availability={k.availability} evidence={k.evidence} sample={k.sample_size} onClose={() => setKpi(null)} />}
       {cat && (
-        <Drawer title={cat.category.replace(/_/g, " ")} onClose={() => setPick(null)}>
+        <Drawer title={cap(cat.category)} onClose={() => setPick(null)}>
           <Facts rows={[["Sales", money(cat.gmv)], ["Share of all sales", percent(cat.share)], ["Orders", integer(cat.orders)]]} />
           <div className="dpart"><h3>Keep in mind</h3><p>{category.limitation}</p></div>
         </Drawer>

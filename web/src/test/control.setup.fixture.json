@@ -1,0 +1,227 @@
+{
+  "meta": {
+    "version": "control-1.0"
+  },
+  "rule": "SIMC",
+  "rules": [
+    {
+      "id": "Ziegler-Nichols",
+      "label": "Ziegler-Nichols",
+      "plain": "Aggressive: acts fast, may swing.",
+      "technical": "Ziegler & Nichols (1942). Aggressive: designed for quarter-amplitude decay."
+    },
+    {
+      "id": "Cohen-Coon",
+      "label": "Cohen-Coon",
+      "plain": "Strong against shocks, but fragile when the delay is long.",
+      "technical": "Cohen & Coon (1953). Strong disturbance rejection; low margin when dead time is large."
+    },
+    {
+      "id": "SIMC",
+      "label": "SIMC",
+      "plain": "Tight but robust. A sensible default.",
+      "technical": "Skogestad (2003). Tight but robust (tau_c = effective dead time)."
+    },
+    {
+      "id": "SIMC (detuned)",
+      "label": "SIMC (detuned)",
+      "plain": "Slower and safer.",
+      "technical": "Skogestad (2003) with tau_c = 2 x dead time: slower, more robust."
+    },
+    {
+      "id": "IMC",
+      "label": "IMC",
+      "plain": "Smooth and steady.",
+      "technical": "Rivera, Morari & Skogestad (1986). Smooth, lambda-tuned."
+    }
+  ],
+  "family": [
+    {
+      "kind": "P",
+      "name": "Simple reaction only",
+      "plain": "Reacts to the gap but never fully closes it. Shown as the baseline for comparison.",
+      "technical": "Proportional only. Leaves a permanent offset; the baseline for comparison.",
+      "kp": 0.2592753678348303,
+      "ki": 0.0,
+      "kd": null,
+      "goals": [
+        "orders",
+        "on_time",
+        "satisfaction"
+      ]
+    },
+    {
+      "kind": "PI",
+      "name": "Steady corrector",
+      "plain": "Keeps correcting until the gap closes, but can overshoot after hitting a limit.",
+      "technical": "Classic PI. Removes the offset but winds up when the lever hits its bounds.",
+      "kp": 0.2592753678348303,
+      "ki": 0.17278275610528734,
+      "kd": null,
+      "goals": [
+        "orders",
+        "on_time",
+        "satisfaction"
+      ]
+    },
+    {
+      "kind": "PI-AW",
+      "name": "Steady corrector that recovers quickly",
+      "plain": "Closes the gap and bounces back fast after a limit is hit. A sensible default.",
+      "technical": "PI with back-calculation anti-windup: recovers quickly after saturation.",
+      "kp": 0.2592753678348303,
+      "ki": 0.17278275610528734,
+      "kd": null,
+      "goals": [
+        "orders",
+        "on_time",
+        "satisfaction"
+      ]
+    },
+    {
+      "kind": "PI-Velocity",
+      "name": "Small-steps corrector",
+      "plain": "Changes the lever in small steps. Smooth, never jumps.",
+      "technical": "Incremental PI with rate limit: bumpless, no integrator to wind up.",
+      "kp": 0.2592753678348303,
+      "ki": 0.17278275610528734,
+      "kd": null,
+      "goals": [
+        "orders",
+        "on_time",
+        "satisfaction"
+      ]
+    },
+    {
+      "kind": "PI-2DOF",
+      "name": "Gentle on new targets",
+      "plain": "Overshoots less when the target changes, and still handles sudden shocks.",
+      "technical": "Setpoint-weighted PI: less overshoot on target changes, same disturbance rejection.",
+      "kp": 0.2592753678348303,
+      "ki": 0.17278275610528734,
+      "kd": null,
+      "goals": [
+        "orders",
+        "on_time",
+        "satisfaction"
+      ]
+    },
+    {
+      "kind": "PI-FF",
+      "name": "Looks ahead",
+      "plain": "Uses what it knows about coming targets and announced events to act before the gap appears.",
+      "technical": "PI plus model feedforward: acts before the error appears (targets, known events, decoupling).",
+      "kp": 0.2592753678348303,
+      "ki": 0.17278275610528734,
+      "kd": null,
+      "goals": [
+        "orders",
+        "on_time",
+        "satisfaction"
+      ]
+    },
+    {
+      "kind": "PI-GS",
+      "name": "Self-adjusting",
+      "plain": "Re-scales how hard it pushes as delivery charges and discount depth change.",
+      "technical": "Gain-scheduled PI: re-scales gains as freight share and discount depth change the plant gain.",
+      "kp": 0.2592753678348303,
+      "ki": 0.17278275610528734,
+      "kd": null,
+      "goals": [
+        "orders",
+        "on_time",
+        "satisfaction"
+      ]
+    },
+    {
+      "kind": "PI-Deadband",
+      "name": "Ignores small wobbles",
+      "plain": "Leaves prices alone for small gaps: fewer, bigger moves and less chasing of noise.",
+      "technical": "PI that ignores small errors and limits move size: fewer price moves, less noise chasing.",
+      "kp": 0.2592753678348303,
+      "ki": 0.17278275610528734,
+      "kd": null,
+      "goals": [
+        "orders",
+        "on_time",
+        "satisfaction"
+      ]
+    },
+    {
+      "kind": "PID",
+      "name": "Corrector that watches the trend",
+      "plain": "Also reacts to how fast the gap is changing, to damp the swing.",
+      "technical": "PI-AW plus a filtered derivative on the measurement: damps the response by reacting to the trend.",
+      "kp": 0.2592753678348303,
+      "ki": 0.17278275610528734,
+      "kd": 0.12959030146008643,
+      "goals": [
+        "orders",
+        "on_time",
+        "satisfaction"
+      ]
+    },
+    {
+      "kind": "PI-Smith",
+      "name": "Corrector that allows for the delay",
+      "plain": "Uses a model of how slowly customers respond, so it does not over-push while waiting.",
+      "technical": "PI around a Smith predictor: a model removes the dead time from what the controller sees.",
+      "kp": 0.38862404240454446,
+      "ki": 0.25898153648830674,
+      "kd": null,
+      "goals": [
+        "orders",
+        "on_time",
+        "satisfaction"
+      ]
+    },
+    {
+      "kind": "PI-Cascade",
+      "name": "Two correctors in a chain",
+      "plain": "One sets a target for the other: review stars set the on-time target, on-time sets delivery speed.",
+      "technical": "Two PIs in series: the outer one sets the target of a faster inner one.",
+      "kp": null,
+      "ki": null,
+      "kd": null,
+      "goals": [
+        "satisfaction"
+      ]
+    }
+  ],
+  "model": {
+    "gain": 1.9306395613363558,
+    "tau": 1.5005859015053422,
+    "dead_time": 0.4988853189174334
+  },
+  "goals": [
+    {
+      "id": "orders",
+      "label": "Orders per month",
+      "unit": "count",
+      "lever": "Discount",
+      "min": 1000.0,
+      "max": 20000.0,
+      "step": 100.0
+    },
+    {
+      "id": "on_time",
+      "label": "On-time delivery",
+      "unit": "ratio",
+      "lever": "Days faster",
+      "min": 0.5,
+      "max": 1.0,
+      "step": 0.005
+    },
+    {
+      "id": "satisfaction",
+      "label": "Review stars",
+      "unit": "score",
+      "lever": "Days faster",
+      "min": 3.0,
+      "max": 5.0,
+      "step": 0.01
+    }
+  ],
+  "default_kind": "PI-AW"
+}

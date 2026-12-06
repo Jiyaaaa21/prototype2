@@ -5,6 +5,8 @@ import type { Late, LateCheckResult, Predictive } from "../api/types";
 import checkJson from "./late.check.fixture.json";
 import lateJson from "./late.fixture.json";
 import predJson from "./predictive.fixture.json";
+import fwdJson from "./forward.fixture.json";
+import twinJson from "./twin.fixture.json";
 import { jsonResponse, mockRoutes, renderApp, status } from "./helpers";
 
 const data = lateJson as unknown as Late;
@@ -13,7 +15,8 @@ const check = checkJson as unknown as LateCheckResult;
 const clone = (): Late => JSON.parse(JSON.stringify(data)) as Late;
 
 function open(late: Late = data, extra: Record<string, (body?: unknown) => Response> = {}) {
-  const calls = mockRoutes({ "GET /api/predictive": () => jsonResponse(pred), "GET /api/predictive/late": () => jsonResponse(late), ...extra });
+  const calls = mockRoutes({ "GET /api/predictive": () => jsonResponse(pred), "GET /api/predictive/late": () => jsonResponse(late),
+    "GET /api/twin": () => jsonResponse(twinJson), "POST /api/twin/forward": () => jsonResponse(fwdJson), ...extra });
   renderApp(<App />, "/predictive");
   return calls;
 }
@@ -28,42 +31,22 @@ test("the lead sentence and evidence label are the API's own; the rest sits behi
   expect(s.getAllByText(data.evidence_model)[0]).toHaveAttribute("title", pred.guide.explain[data.evidence_model]);
 });
 
-test("every risk group is a bar with its rate, sized against the highest, and opens its orders, late count and likely range", async () => {
+test("the risk groups are one chart, not a chart and a list of the same numbers", async () => {
   open();
   const s = await section();
-  const user = userEvent.setup();
-  const list = s.getByRole("list", { name: "Risk groups by late rate" });
-  const rows = within(list).getAllByRole("listitem");
-  expect(rows).toHaveLength(data.bands.length);
-  const top = Math.max(...data.bands.map((b) => b.rate));
-  data.bands.forEach((b, i) => {
-    expect(within(rows[i]).getByText(b.label)).toBeInTheDocument();
-    expect(within(rows[i]).getByText(b.rate_text)).toBeInTheDocument();
-    expect(parseFloat((rows[i].querySelector(".bl-fill") as HTMLElement).style.width)).toBeCloseTo((b.rate / top) * 100, 6);
-  });
+  expect(s.getByRole("group", { name: "Orders that were late, by risk group" })).toBeInTheDocument();
+  expect(s.queryByRole("list", { name: "Risk groups by late rate" })).toBeNull();
   expect(data.bands.map((b) => b.label)).toEqual(["Lowest", "Lower", "Higher", "Highest"]);
-  const b = data.bands[3];
-  await user.click(within(rows[3]).getByRole("button"));
-  const d = within(screen.getByRole("dialog", { name: `${b.label} risk group` }));
-  for (const v of [b.orders.toLocaleString("en-US"), b.late.toLocaleString("en-US"), b.rate_text, b.range_text]) expect(d.getByText(v)).toBeInTheDocument();
 });
 
-test("the definition, scores, probability note, how it was tested, periods and caveats open from 'How reliable is this?'", async () => {
+test("there is no 'How reliable is this?' panel", async () => {
   open();
   const s = await section();
-  await userEvent.click(s.getByRole("button", { name: "How reliable is this?" }));
-  const d = within(screen.getByRole("dialog", { name: "How reliable is this?" }));
-  expect(d.getByText(data.headline[1])).toBeInTheDocument();
-  expect(d.getByText(data.definition)).toBeInTheDocument();
-  expect(d.getByText(new RegExp(`riskier ${data.scores!.model} of the time; the route table ${data.scores!.baseline}`))).toBeInTheDocument();
-  expect(d.getByText(new RegExp(data.scores!.gain))).toBeInTheDocument();
-  expect(d.getByText(data.probability_note!)).toBeInTheDocument();
-  expect(d.getByText(data.how)).toBeInTheDocument();
-  for (const p of data.periods) expect(d.getByText(p.name)).toBeInTheDocument();
-  for (const c of data.caveats) expect(d.getByText(c)).toBeInTheDocument();
+  expect(s.queryByRole("button", { name: "How reliable is this?" })).toBeNull();
+  for (const c of data.caveats) expect(screen.queryByText(c)).toBeNull();
 });
 
-test("the three rankings are bars by late rate, one shown at a time, each saying it is not a prediction and opening its row", async () => {
+test("each ranking shows every row's late rate on its likely range, with its order count, and opens its figures", async () => {
   open();
   const s = await section();
   const user = userEvent.setup();
@@ -73,14 +56,16 @@ test("the three rankings are bars by late rate, one shown at a time, each saying
   for (const [i, r] of data.rankings.entries()) {
     await user.click(pick.getByRole("button", { name: ["Routes", "Sellers", "Categories"][i] }));
     const g = within(s.getByRole("group", { name: r.title }));
-    expect(g.getByText(/not predictions/)).toBeInTheDocument();
+    expect(g.queryByText(r.caption)).toBeNull();
     const rows = g.getAllByRole("listitem");
     expect(rows).toHaveLength(r.rows.length);
-    const top = Math.max(...r.rows.map((x) => x.rate));
+    const top = Math.max(...r.rows.map((x) => x.high ?? x.rate));
     r.rows.forEach((x, k) => {
       expect(within(rows[k]).getByText(x.label)).toBeInTheDocument();
       expect(within(rows[k]).getByText(x.rate_text)).toBeInTheDocument();
-      expect(parseFloat((rows[k].querySelector(".bl-fill") as HTMLElement).style.width)).toBeCloseTo((x.rate / top) * 100, 6);
+      expect(within(rows[k]).getByText(`${x.orders.toLocaleString("en-US")} orders`)).toBeInTheDocument();
+      expect(parseFloat((rows[k].querySelector(".range-dot") as HTMLElement).style.left)).toBeCloseTo((x.rate / top) * 100, 6);
+      expect(parseFloat((rows[k].querySelector(".range-band") as HTMLElement).style.left)).toBeCloseTo((x.low! / top) * 100, 6);
     });
     const x = r.rows[0];
     await user.click(within(rows[0]).getByRole("button"));
@@ -90,24 +75,26 @@ test("the three rankings are bars by late rate, one shown at a time, each saying
   }
 });
 
-test("the calculator has no preset choices, and the button waits for all four answers", async () => {
+test("the calculator has no preset choices, and checking without an answer says what is missing", async () => {
   open();
   const s = await section();
   const user = userEvent.setup();
   const btn = s.getByRole("button", { name: "Check this order" });
-  expect(btn).toBeDisabled();
+  expect(btn).toBeEnabled();
   const calc = data.calculator!;
   expect(s.getByLabelText("Days promised for delivery")).toHaveValue(calc.default_days);
   for (const l of ["Seller's state", "Customer's state", "Product category"]) expect(s.getByLabelText(l)).toHaveValue("");
   expect(s.getByLabelText("Seller's state").querySelectorAll("option")).toHaveLength(calc.seller_states.length + 1);
-  expect(s.getByLabelText("Product category").querySelectorAll("option")).toHaveLength(calc.categories.length + 1);
+  await user.click(btn);
+  expect(s.getByRole("alert")).toHaveTextContent("Choose the seller's state.");
   await user.selectOptions(s.getByLabelText("Seller's state"), "SP");
   await user.selectOptions(s.getByLabelText("Customer's state"), "BA");
-  expect(btn).toBeDisabled();
+  await user.click(btn);
+  expect(s.getByRole("alert")).toHaveTextContent("Choose a product category.");
   await user.selectOptions(s.getByLabelText("Product category"), "bed_bath_table");
-  expect(btn).toBeEnabled();
   await user.clear(s.getByLabelText("Days promised for delivery"));
-  expect(btn).toBeDisabled();
+  await user.click(btn);
+  expect(s.getByRole("alert")).toHaveTextContent(`Enter between ${calc.min_days} and ${calc.max_days} days.`);
 });
 
 test("checking an order sends exactly what was chosen and shows the API's answer", async () => {
@@ -121,7 +108,7 @@ test("checking an order sends exactly what was chosen and shows the API's answer
   await user.type(s.getByLabelText("Days promised for delivery"), "12");
   await user.click(s.getByRole("button", { name: "Check this order" }));
   const result = within(await s.findByRole("region", { name: "Result for this order" }));
-  expect(calls.find((c) => c.method === "POST")!.body).toEqual({ seller_state: "SP", customer_state: "BA", category: "bed_bath_table", promised_days: 12 });
+  expect(calls.find((c) => c.path === "/api/predictive/late-check")!.body).toEqual({ seller_state: "SP", customer_state: "BA", category: "bed_bath_table", promised_days: 12 });
   expect(result.getByText(check.headline)).toBeInTheDocument();
   expect(result.getByText(new RegExp(check.observed.slice(0, 40)))).toBeInTheDocument();
   for (const r of check.reasons) expect(result.getByText(r.text)).toBeInTheDocument();

@@ -1,0 +1,611 @@
+{
+  "meta": {
+    "version": "forward-1.0"
+  },
+  "clock": {
+    "as_of": "2018-02",
+    "now": "2018-02",
+    "now_label": "Feb 2018"
+  },
+  "months": [
+    "2018-03",
+    "2018-04",
+    "2018-05",
+    "2018-06",
+    "2018-07",
+    "2018-08"
+  ],
+  "levers": [
+    {
+      "key": "price_change_pct",
+      "label": "Price",
+      "help": "Change every item price by this much.",
+      "unit": "%",
+      "min": -30.0,
+      "max": 30.0,
+      "step": 1.0,
+      "default": 0.0,
+      "assumption": false
+    },
+    {
+      "key": "discount_pct",
+      "label": "Discount",
+      "help": "A discount on every order.",
+      "unit": "%",
+      "min": 0.0,
+      "max": 30.0,
+      "step": 1.0,
+      "default": 0.0,
+      "assumption": false
+    },
+    {
+      "key": "freight_change_pct",
+      "label": "Delivery charge",
+      "help": "Change what customers pay for delivery.",
+      "unit": "%",
+      "min": -100.0,
+      "max": 100.0,
+      "step": 5.0,
+      "default": 0.0,
+      "assumption": false
+    },
+    {
+      "key": "faster_days",
+      "label": "Deliver faster",
+      "help": "Deliver every order this many days sooner.",
+      "unit": "days",
+      "min": 0.0,
+      "max": 10.0,
+      "step": 1.0,
+      "default": 0.0,
+      "assumption": false
+    },
+    {
+      "key": "fix_sellers_pct",
+      "label": "Fix problem sellers",
+      "help": "Share of the flagged sellers' extra low reviews that a fix removes.",
+      "unit": "%",
+      "min": 0.0,
+      "max": 100.0,
+      "step": 10.0,
+      "default": 0.0,
+      "assumption": true
+    }
+  ],
+  "links": [
+    {
+      "id": "measured",
+      "label": "No effect (measured on your data)",
+      "effect": 0.0
+    },
+    {
+      "id": "olist",
+      "label": "Your data's point estimate (not significant)",
+      "effect": -0.16469378214118746
+    },
+    {
+      "id": "literature",
+      "label": "Published research (Amorim et al. 2025)",
+      "effect": -0.06733818317478091
+    }
+  ],
+  "kpis": [
+    {
+      "key": "orders",
+      "name": "Orders",
+      "unit": "count",
+      "summary": "total",
+      "baseline": 40308.13031550069,
+      "changed": 40309.415079995524,
+      "change": 3.187358194933765e-05,
+      "change_kind": "relative",
+      "rows": [
+        {
+          "month": "2017-07",
+          "actual": 4026.0,
+          "baseline": null,
+          "low": null,
+          "high": null,
+          "changed": null
+        },
+        {
+          "month": "2017-08",
+          "actual": 4331.0,
+          "baseline": null,
+          "low": null,
+          "high": null,
+          "changed": null
+        },
+        {
+          "month": "2017-09",
+          "actual": 4285.0,
+          "baseline": null,
+          "low": null,
+          "high": null,
+          "changed": null
+        },
+        {
+          "month": "2017-10",
+          "actual": 4631.0,
+          "baseline": null,
+          "low": null,
+          "high": null,
+          "changed": null
+        },
+        {
+          "month": "2017-11",
+          "actual": 7544.0,
+          "baseline": null,
+          "low": null,
+          "high": null,
+          "changed": null
+        },
+        {
+          "month": "2017-12",
+          "actual": 5673.0,
+          "baseline": null,
+          "low": null,
+          "high": null,
+          "changed": null
+        },
+        {
+          "month": "2018-01",
+          "actual": 7269.0,
+          "baseline": null,
+          "low": null,
+          "high": null,
+          "changed": null
+        },
+        {
+          "month": "2018-02",
+          "actual": 6728.0,
+          "baseline": null,
+          "low": null,
+          "high": null,
+          "changed": null
+        },
+        {
+          "month": "2018-03",
+          "actual": 7211.0,
+          "baseline": 6556.666666666667,
+          "low": 6460.009762764815,
+          "high": 11201.817770061147,
+          "changed": 6556.666666666667
+        },
+        {
+          "month": "2018-04",
+          "actual": 6939.0,
+          "baseline": 6851.222222222223,
+          "low": 6708.387818316111,
+          "high": 13715.578125664842,
+          "changed": 6851.30604590346
+        },
+        {
+          "month": "2018-05",
+          "actual": 6873.0,
+          "baseline": 6711.9629629629635,
+          "low": 6540.58303604446,
+          "high": 14948.163632431138,
+          "changed": 6712.134376069869
+        },
+        {
+          "month": "2018-06",
+          "actual": 6167.0,
+          "baseline": 6706.617283950618,
+          "low": 6508.882399663486,
+          "high": 16209.38820715988,
+          "changed": 6706.874506123698
+        },
+        {
+          "month": "2018-07",
+          "actual": 6292.0,
+          "baseline": 6756.600823045268,
+          "low": 6533.878863725615,
+          "high": 17460.20411799876,
+          "changed": 6756.943785942708
+        },
+        {
+          "month": "2018-08",
+          "actual": 6512.0,
+          "baseline": 6725.06035665295,
+          "low": 6482.219595074691,
+          "high": 18395.535884607354,
+          "changed": 6725.489699289124
+        }
+      ]
+    },
+    {
+      "key": "net_gmv",
+      "name": "Net sales",
+      "unit": "BRL",
+      "summary": "total",
+      "baseline": 6186891.06923077,
+      "changed": 6187100.095978188,
+      "change": 3.378542551968344e-05,
+      "change_kind": "relative",
+      "rows": [
+        {
+          "month": "2017-07",
+          "actual": 492287.30000000005,
+          "baseline": null,
+          "low": null,
+          "high": null,
+          "changed": null
+        },
+        {
+          "month": "2017-08",
+          "actual": 568245.79,
+          "baseline": null,
+          "low": null,
+          "high": null,
+          "changed": null
+        },
+        {
+          "month": "2017-09",
+          "actual": 621415.91,
+          "baseline": null,
+          "low": null,
+          "high": null,
+          "changed": null
+        },
+        {
+          "month": "2017-10",
+          "actual": 660179.62,
+          "baseline": null,
+          "low": null,
+          "high": null,
+          "changed": null
+        },
+        {
+          "month": "2017-11",
+          "actual": 1003862.14,
+          "baseline": null,
+          "low": null,
+          "high": null,
+          "changed": null
+        },
+        {
+          "month": "2017-12",
+          "actual": 742183.79,
+          "baseline": null,
+          "low": null,
+          "high": null,
+          "changed": null
+        },
+        {
+          "month": "2018-01",
+          "actual": 945456.29,
+          "baseline": null,
+          "low": null,
+          "high": null,
+          "changed": null
+        },
+        {
+          "month": "2018-02",
+          "actual": 837895.43,
+          "baseline": null,
+          "low": null,
+          "high": null,
+          "changed": null
+        },
+        {
+          "month": "2018-03",
+          "actual": 981051.06,
+          "baseline": 893110.5961538462,
+          "low": 606874.9552016316,
+          "high": 1244895.9078235049,
+          "changed": 893110.5961538462
+        },
+        {
+          "month": "2018-04",
+          "actual": 993592.98,
+          "baseline": 948325.7623076924,
+          "low": 518501.4133025348,
+          "high": 1476582.4534554956,
+          "changed": 948337.3649318418
+        },
+        {
+          "month": "2018-05",
+          "actual": 992871.75,
+          "baseline": 1003540.9284615386,
+          "low": 446465.2674412266,
+          "high": 1688190.2418163624,
+          "changed": 1003566.5573378307
+        },
+        {
+          "month": "2018-06",
+          "actual": 863265.53,
+          "baseline": 1058756.0946153847,
+          "low": 380108.38702040166,
+          "high": 1892818.179043426,
+          "changed": 1058796.701605748
+        },
+        {
+          "month": "2018-07",
+          "actual": 878044.27,
+          "baseline": 1113971.2607692308,
+          "low": 315650.4397155007,
+          "high": 2095112.3161336412,
+          "changed": 1114027.8055942492
+        },
+        {
+          "month": "2018-08",
+          "actual": 848860.1000000001,
+          "baseline": 1169186.4269230769,
+          "low": 251323.43901299874,
+          "high": 2297245.5190677047,
+          "changed": 1169261.0703546733
+        }
+      ]
+    },
+    {
+      "key": "on_time_rate",
+      "name": "On-time delivery",
+      "unit": "ratio",
+      "summary": "average",
+      "baseline": 0.9264956668054946,
+      "changed": 0.960626094897699,
+      "change": 0.03413042809220446,
+      "change_kind": "absolute",
+      "rows": [
+        {
+          "month": "2017-07",
+          "actual": 0.965650826446281,
+          "baseline": null,
+          "low": null,
+          "high": null,
+          "changed": null
+        },
+        {
+          "month": "2017-08",
+          "actual": 0.9668495110899118,
+          "baseline": null,
+          "low": null,
+          "high": null,
+          "changed": null
+        },
+        {
+          "month": "2017-09",
+          "actual": 0.9479518072289157,
+          "baseline": null,
+          "low": null,
+          "high": null,
+          "changed": null
+        },
+        {
+          "month": "2017-10",
+          "actual": 0.947074586869138,
+          "baseline": null,
+          "low": null,
+          "high": null,
+          "changed": null
+        },
+        {
+          "month": "2017-11",
+          "actual": 0.8578296703296703,
+          "baseline": null,
+          "low": null,
+          "high": null,
+          "changed": null
+        },
+        {
+          "month": "2017-12",
+          "actual": 0.9180298073427844,
+          "baseline": null,
+          "low": null,
+          "high": null,
+          "changed": null
+        },
+        {
+          "month": "2018-01",
+          "actual": 0.9539912917271408,
+          "baseline": null,
+          "low": null,
+          "high": null,
+          "changed": null
+        },
+        {
+          "month": "2018-02",
+          "actual": null,
+          "baseline": null,
+          "low": null,
+          "high": null,
+          "changed": null
+        },
+        {
+          "month": "2018-03",
+          "actual": 0.7863772668856205,
+          "baseline": 0.9273237851788191,
+          "low": 0.7951725828498729,
+          "high": 0.9942888725240897,
+          "changed": 0.9614542132710235
+        },
+        {
+          "month": "2018-04",
+          "actual": 0.9468961459252722,
+          "baseline": 0.9304217777908307,
+          "low": 0.7680295588403382,
+          "high": 1.0,
+          "changed": 0.9645522058830351
+        },
+        {
+          "month": "2018-05",
+          "actual": 0.9176174248036746,
+          "baseline": 0.9225652731453939,
+          "low": 0.7366342666081025,
+          "high": 1.0,
+          "changed": 0.9566957012375984
+        },
+        {
+          "month": "2018-06",
+          "actual": 0.9863845144356955,
+          "baseline": 0.9267702787050146,
+          "low": 0.7179456002054296,
+          "high": 1.0,
+          "changed": 0.9609007067972191
+        },
+        {
+          "month": "2018-07",
+          "actual": 0.9551656920077972,
+          "baseline": 0.9265857765470797,
+          "low": 0.6978753435107982,
+          "high": 1.0,
+          "changed": 0.9607162046392842
+        },
+        {
+          "month": "2018-08",
+          "actual": 0.8960793575814833,
+          "baseline": 0.9253071094658294,
+          "low": 0.6786125108608341,
+          "high": 1.0,
+          "changed": 0.9594375375580338
+        }
+      ]
+    },
+    {
+      "key": "satisfaction",
+      "name": "Customer satisfaction",
+      "unit": "score",
+      "summary": "average",
+      "baseline": 4.1656908665105385,
+      "changed": 4.224170376923168,
+      "change": 0.058479510412629665,
+      "change_kind": "absolute",
+      "rows": [
+        {
+          "month": "2017-07",
+          "actual": 4.258415755682805,
+          "baseline": null,
+          "low": null,
+          "high": null,
+          "changed": null
+        },
+        {
+          "month": "2017-08",
+          "actual": 4.3115246098439375,
+          "baseline": null,
+          "low": null,
+          "high": null,
+          "changed": null
+        },
+        {
+          "month": "2017-09",
+          "actual": 4.267484215638659,
+          "baseline": null,
+          "low": null,
+          "high": null,
+          "changed": null
+        },
+        {
+          "month": "2017-10",
+          "actual": 4.205240665766982,
+          "baseline": null,
+          "low": null,
+          "high": null,
+          "changed": null
+        },
+        {
+          "month": "2017-11",
+          "actual": 3.989972337482711,
+          "baseline": null,
+          "low": null,
+          "high": null,
+          "changed": null
+        },
+        {
+          "month": "2017-12",
+          "actual": 4.093010456796918,
+          "baseline": null,
+          "low": null,
+          "high": null,
+          "changed": null
+        },
+        {
+          "month": "2018-01",
+          "actual": 4.1656908665105385,
+          "baseline": null,
+          "low": null,
+          "high": null,
+          "changed": null
+        },
+        {
+          "month": "2018-02",
+          "actual": null,
+          "baseline": null,
+          "low": null,
+          "high": null,
+          "changed": null
+        },
+        {
+          "month": "2018-03",
+          "actual": 3.8132556131260795,
+          "baseline": 4.1656908665105385,
+          "low": 3.8641186565232775,
+          "high": 4.317826194235466,
+          "changed": 4.224170376923167
+        },
+        {
+          "month": "2018-04",
+          "actual": 4.2062351895734595,
+          "baseline": 4.1656908665105385,
+          "low": 3.7963418489744134,
+          "high": 4.352017828899122,
+          "changed": 4.224170376923167
+        },
+        {
+          "month": "2018-05",
+          "actual": 4.236239214519488,
+          "baseline": 4.1656908665105385,
+          "low": 3.7392033571117276,
+          "high": 4.380842710295207,
+          "changed": 4.224170376923167
+        },
+        {
+          "month": "2018-06",
+          "actual": 4.306995884773663,
+          "baseline": 4.1656908665105385,
+          "low": 3.6888633352253772,
+          "high": 4.406237940604005,
+          "changed": 4.224170376923167
+        },
+        {
+          "month": "2018-07",
+          "actual": 4.318085280182976,
+          "baseline": 4.1656908665105385,
+          "low": 3.6433524766617724,
+          "high": 4.429196983756255,
+          "changed": 4.224170376923167
+        },
+        {
+          "month": "2018-08",
+          "actual": 4.3103475513428124,
+          "baseline": 4.1656908665105385,
+          "low": 3.6015009229382504,
+          "high": 4.450310002896164,
+          "changed": 4.224170376923167
+        }
+      ]
+    }
+  ],
+  "chain": {
+    "faster_days": 5.0,
+    "repeat_link": "literature",
+    "on_time": [
+      0.9262918166989813,
+      0.9604222447911858
+    ],
+    "satisfaction": [
+      4.1656908665105385,
+      4.224170376923168
+    ],
+    "late_share": [
+      0.07370818330101868,
+      0.03957775520881421
+    ],
+    "repeat_rate": [
+      0.034413131233946695,
+      0.034492616796923885
+    ],
+    "extra_orders": 1.28476449483603
+  }
+}

@@ -19,16 +19,13 @@ async function open(setup: ActionsSetup = data, extra: Record<string, (body?: un
   return calls;
 }
 
-test("the lead sentence and the observed evidence label are the API's; the rest and the caveats sit behind 'What to keep in mind'", async () => {
+test("the lead sentence and the observed evidence label are the API's; no caveats panel", async () => {
   await open();
   const s = within(screen.getByRole("region", { name: "Where to act on late deliveries" }));
   expect(s.getByText(data.headline[0])).toBeInTheDocument();
   expect(s.getAllByText(data.evidence_observed)[0]).toHaveAttribute("title", data.guide.explain[data.evidence_observed]);
   for (const c of data.caveats) expect(s.queryByText(c)).toBeNull();
-  await userEvent.click(s.getByRole("button", { name: "What to keep in mind" }));
-  const d = within(screen.getByRole("dialog", { name: "What to keep in mind" }));
-  for (const t of data.headline.slice(1)) expect(d.getByText(t)).toBeInTheDocument();
-  for (const c of data.caveats) expect(d.getByText(c)).toBeInTheDocument();
+  expect(s.queryByRole("button", { name: "What to keep in mind" })).toBeNull();
   expect(screen.queryByText(/will be added once the evidence/)).toBeNull();
 });
 

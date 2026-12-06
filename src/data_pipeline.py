@@ -4,6 +4,7 @@ Data pipeline: load the Olist CSVs and build the monthly component states.
 Moved verbatim from scripts/test_monthly_state_alignment_integration.py so that
 production code no longer imports from a test script. No logic changed.
 """
+import threading
 import pandas as pd
 
 from config.settings import DATA_DIR
@@ -34,6 +35,21 @@ def load_datasets():
         name: pd.read_csv(DATA_DIR / filename)
         for name, filename in files.items()
     }
+
+
+_SHARED = None
+_SHARED_LOCK = threading.Lock()
+
+
+def load_shared():
+    """The Olist tables read once per process and handed out as copies. The API's services all start at once;
+    reading the CSV files once instead of once per service saves minutes on a laptop. Each caller gets its own
+    copy, so no service can change another's data."""
+    global _SHARED
+    with _SHARED_LOCK:
+        if _SHARED is None:
+            _SHARED = load_datasets()
+        return {k: v.copy() for k, v in _SHARED.items()}
 
 
 def existing_columns(frame, candidates):

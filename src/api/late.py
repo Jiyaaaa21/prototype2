@@ -62,7 +62,8 @@ def _rank_rows(rows: list[dict], label) -> list[dict]:
         recent = (f"{_pct(r['recent_rate'])} of {r['recent_orders']:,} orders" if r["recent_rate"] is not None and r["recent_orders"] >= 10
                   else "too few orders")
         out.append({"label": label(r), "detail": r.get("state") if "state" in r else None, "orders": r["orders"], "late": r["late"],
-                    "rate": float(r["rate"]), "rate_text": _pct(r["rate"]), "range_text": f"between {_pct(r['low'])} and {_pct(r['high'])}", "recent_text": recent})
+                    "rate": float(r["rate"]), "rate_text": _pct(r["rate"]), "range_text": f"between {_pct(r['low'])} and {_pct(r['high'])}", "recent_text": recent,
+                    "low": float(r["low"]), "high": float(r["high"])})
     return out
 
 
@@ -114,9 +115,11 @@ def build_late_payload(res: L.LateResult, rankings: dict, window: tuple[str, str
     tr, ca, te = p["train"], p["calibrate"], p["test"]
     hi, lo = res.bands[-1], res.bands[0]
     late_te = round(te[3] * te[2])
+    ratio = hi.rate / lo.rate if lo.rate > 0 else None
     base["headline"] = [
-        f"The model sorts orders into four risk groups. From {span(te[0], te[1])}, months it had never seen, {_pct(hi.rate)} of orders in the "
-        f"highest-risk group arrived late, against {_pct(lo.rate)} in the lowest-risk group.",
+        (f"Highest-risk orders were about {ratio:.0f}× as likely to arrive late: {_pct(hi.rate)} against {_pct(lo.rate)} for the lowest-risk group."
+         if ratio is not None and ratio >= 1.5 else
+         f"Highest-risk orders arrived late {_pct(hi.rate)} of the time, against {_pct(lo.rate)} for the lowest-risk group."),
         f"Pick one late and one on-time order at random: the model rated the late one riskier {res.auc_model * 100:.0f}% of the time. "
         f"A simple route table did so {res.auc_baseline * 100:.0f}% of the time (50% is no better than guessing)."]
     base["how"] = (f"The model was built on {tr[2]:,} orders placed from {span(tr[0], tr[1])}. The next two months ({span(ca[0], ca[1])}) set where the "
@@ -262,8 +265,8 @@ class LateService:
 
 
 def default_loader():
-    from src.data_pipeline import load_datasets
-    d = load_datasets()
+    from src.data_pipeline import load_shared
+    d = load_shared()
     table = L.build_table(d["orders"], d["items"], d["products"], d["sellers"], d["customers"], d["translation"],
                           (sc.RELIABLE_WINDOW_START, sc.RELIABLE_WINDOW_END))
     return table, d["items"], d["sellers"]

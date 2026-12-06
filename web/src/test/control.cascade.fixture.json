@@ -1,0 +1,116 @@
+{
+  "clock": {
+    "as_of": "2018-06",
+    "now": "2018-06",
+    "now_label": "Jun 2018"
+  },
+  "goal": "satisfaction",
+  "goal_label": "Review stars",
+  "unit": "score",
+  "target": 4.4,
+  "kind": "PI-Cascade",
+  "lever_name": "Days faster",
+  "lever_unit": "days",
+  "rows": [
+    {
+      "month": "2018-07",
+      "value": 4.312918038749367,
+      "baseline": 4.240256831417052,
+      "lever": 6.64083907394168,
+      "at_limit": false
+    },
+    {
+      "month": "2018-08",
+      "value": 4.323647966654507,
+      "baseline": 4.240256831417052,
+      "lever": 5.334307314250772,
+      "at_limit": false
+    },
+    {
+      "month": "2018-09",
+      "value": 4.34800480950765,
+      "baseline": 4.240256831417052,
+      "lever": 8.105099699713374,
+      "at_limit": false
+    },
+    {
+      "month": "2018-10",
+      "value": 4.36148424942465,
+      "baseline": 4.240256831417052,
+      "lever": 9.353298818716953,
+      "at_limit": false
+    },
+    {
+      "month": "2018-11",
+      "value": 4.369575116682284,
+      "baseline": 4.240256831417052,
+      "lever": 9.755926858560676,
+      "at_limit": false
+    },
+    {
+      "month": "2018-12",
+      "value": 4.371883151003552,
+      "baseline": 4.240256831417052,
+      "lever": 10.0,
+      "at_limit": true
+    },
+    {
+      "month": "2019-01",
+      "value": 4.374013634796145,
+      "baseline": 4.240256831417052,
+      "lever": 10.0,
+      "at_limit": true
+    },
+    {
+      "month": "2019-02",
+      "value": 4.37482063010782,
+      "baseline": 4.240256831417052,
+      "lever": 10.0,
+      "at_limit": true
+    },
+    {
+      "month": "2019-03",
+      "value": 4.3751175070921065,
+      "baseline": 4.240256831417052,
+      "lever": 10.0,
+      "at_limit": true
+    },
+    {
+      "month": "2019-04",
+      "value": 4.375226722031183,
+      "baseline": 4.240256831417052,
+      "lever": 10.0,
+      "at_limit": true
+    },
+    {
+      "month": "2019-05",
+      "value": 4.375266899961938,
+      "baseline": 4.240256831417052,
+      "lever": 10.0,
+      "at_limit": true
+    },
+    {
+      "month": "2019-06",
+      "value": 4.375281680596651,
+      "baseline": 4.240256831417052,
+      "lever": 10.0,
+      "at_limit": true
+    }
+  ],
+  "summary": {
+    "avg_gap": 0.02504548756902647,
+    "settle_month": null,
+    "settle_label": null,
+    "months_at_limit": 7,
+    "lever_avg": 9.099122647098621,
+    "lever_last": 10.0,
+    "net_sales_change": null,
+    "on_time_avg": 0.9741619536651189,
+    "stars_avg": 4.361436700550654
+  },
+  "model": {
+    "gain": 0.012444836716681396,
+    "tau": 1.0,
+    "dead_time": 0.0
+  }
+}

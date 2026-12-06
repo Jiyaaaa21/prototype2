@@ -87,15 +87,27 @@ class Design:
     b: float = 0.5
     deadband1: float = 0.02
     deadband2: float = 0.003
+    d_max: float = D_BOUNDS[1]     # the largest discount the owner allows, within D_BOUNDS
     ff_tau1: float | None = None   # None -> tau + theta_eff of the identified orders loop
     ff_tau2: float | None = None   # None -> same for the margin loop
     loop1: bool = True
     loop2: bool = True
 
 
+def tuning_model(kind: str, m: FOPDT) -> FOPDT:
+    """The model a variant is tuned on. A Smith predictor removes the plant's dead time from the loop."""
+    return replace(m, theta=0.0) if kind == "PI-Smith" else m
+
+
+def derivative_time(m: FOPDT) -> float:
+    """IMC-PID derivative time (Rivera, Morari & Skogestad 1986): tau * theta / (2 tau + theta)."""
+    th = m.theta_eff
+    return m.tau * th / (2 * m.tau + th)
+
+
 def _gains(design: Design, nm: NominalModel):
-    g1 = gains_for(design.rule, nm.orders_loop)
-    g2 = gains_for(design.rule, nm.margin_loop)
+    g1 = gains_for(design.rule, tuning_model(design.kind1, nm.orders_loop))
+    g2 = gains_for(design.rule, tuning_model(design.kind2, nm.margin_loop))
     return (design.kp1 if design.kp1 is not None else g1[0],
             design.ki1 if design.ki1 is not None else g1[1],
             design.kp2 if design.kp2 is not None else g2[0],
@@ -109,6 +121,12 @@ def _extra(kind: str, design: Design, loop: int, nm: "NominalModel") -> dict:
         m = nm.orders_loop if loop == 1 else nm.margin_loop
         given = design.ff_tau1 if loop == 1 else design.ff_tau2
         return {"ff_tau": m.tau + m.theta_eff if given is None else given}
+    if kind in ("PID", "PI-Smith"):
+        m = nm.orders_loop if loop == 1 else nm.margin_loop
+        if kind == "PID":
+            kp = gains_for(design.rule, m)[0] if (design.kp1 if loop == 1 else design.kp2) is None else (design.kp1 if loop == 1 else design.kp2)
+            return {"kd": kp * derivative_time(m)}
+        return {"model_k": m.K, "model_tau": m.tau, "delay_samples": max(1, int(round(m.theta_eff)))}
     if kind == "PI-Velocity":
         return {"rate_limit": RATE_D if loop == 1 else RATE_K}
     if kind == "PI-Deadband":
@@ -120,18 +138,18 @@ def _extra(kind: str, design: Design, loop: int, nm: "NominalModel") -> dict:
 def build_controllers(design: Design, nm: NominalModel):
     b = Levers.baseline()
     kp1, ki1, kp2, ki2 = _gains(design, nm)
-    c1 = make_controller(design.kind1, kp1, ki1, b.discount, *D_BOUNDS, direction=+1,
+    c1 = make_controller(design.kind1, kp1, ki1, b.discount, D_BOUNDS[0], min(design.d_max, D_BOUNDS[1]), direction=+1,
                          **_extra(design.kind1, design, 1, nm)) if design.loop1 else None
     c2 = make_controller(design.kind2, kp2, ki2, b.commission, *K_BOUNDS, direction=-1,
                          **_extra(design.kind2, design, 2, nm)) if design.loop2 else None
     return c1, c2
 
 
-def _ff_discount(P, F, r, shock_hat, e_nom) -> float:
+def _ff_discount(P, F, r, shock_hat, e_nom, d_max: float = D_BOUNDS[1]) -> float:
     """Lever that would deliver orders index r if the plant were exactly the nominal model."""
     m_needed = max(r / max(shock_hat, 1e-6), 1e-6)
     f = m_needed ** (1.0 / e_nom)
-    return float(np.clip(1.0 - (f * (P + F) - F) / P, *D_BOUNDS))
+    return float(np.clip(1.0 - (f * (P + F) - F) / P, D_BOUNDS[0], d_max))
 
 
 def _ff_commission(d, margin_target, cost_rate) -> float:
@@ -158,7 +176,7 @@ def run_closed_loop(base: pd.DataFrame, params: PlantParams, scn: Scenario,
         if c1 is not None:
             f_op = (1 - d_prev) * (1 - s_t) + s_t
             k_op = -nm.elasticity * (1 - s_t) * f_op ** (nm.elasticity - 1)
-            ctx = {"u_ff": _ff_discount(P, F, scn.target[t], scn.shock_forecast[t], nm.elasticity),
+            ctx = {"u_ff": _ff_discount(P, F, scn.target[t], scn.shock_forecast[t], nm.elasticity, design.d_max),
                    "gain_ratio": nm.orders_loop.gain / max(k_op, 1e-9)}
             d = c1.update(scn.target[t], y1, ctx)
             sat1 = c1.saturated

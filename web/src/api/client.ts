@@ -1,4 +1,4 @@
-import type { AskAnswer, AskCatalog, AskRequest, PricingIdea, PricingRequest, PricingSetup, ActionsRequest, ActionsResult, ActionsSetup, AdviceRequest, AdviceResult, CompareRequest, CompareResult, RobustResult, Components, DynamicRequest, DynamicResult, DynSetup, ExpertsRequest, ExpertsResult, ImpactRequest, ImpactResult, Late, LateCheckRequest, LateCheckResult, Overview, Performance, Predictive, Status, WhatIfPortfolio, WhatIfProduct, WhatIfReport, WhatIfRequest, WhatIfResult, WhatIfSetup } from "./types";
+import type { ExFilters, ExMonth, ExPeriod, OutlookDetail, Autopilot, AutopilotRequest, ControlCompare, ControlCompareRequest, ControlSetup, Drivers, DriversSim, DriversSimRequest, Twin, TwinForward, TwinForwardRequest, ActionCheck, ActionCheckRequest, AskAnswer, AskCatalog, AskRequest, AdviceRequest, AdviceResult, CompareRequest, CompareResult, RobustResult, DynamicRequest, DynamicResult, DynSetup, ExpertsRequest, ExpertsResult, ImpactRequest, ImpactResult, Late, LateCheckRequest, LateCheckResult, Overview, Performance, Predictive, Status, WhatIfPortfolio, WhatIfProduct, WhatIfReport, WhatIfRequest, WhatIfResult, WhatIfSetup } from "./types";
 
 export type ApiErrorKind = "network" | "preparing" | "failed" | "http";
 
@@ -59,18 +59,36 @@ async function request<T>(url: string, init?: { method: "POST"; body: unknown })
 const getJson = <T,>(url: string) => request<T>(url);
 const postJson = <T,>(url: string, body: unknown) => request<T>(url, { method: "POST", body });
 
-export const fetchOverview = () => getJson<Overview>("/api/overview");
-export const fetchPerformance = () => getJson<Performance>("/api/performance");
-export const fetchComponents = () => getJson<Components>("/api/components");
+/** "?as_of=YYYY-MM" for a twin-clock month; nothing for the latest view. */
+const asOfQuery = (asOf?: string | null) => (asOf ? `?as_of=${encodeURIComponent(asOf)}` : "");
+export const fetchOverview = (asOf?: string | null) => getJson<Overview>(`/api/overview${asOfQuery(asOf)}`);
+export const fetchTwin = (asOf?: string | null) => getJson<Twin>(`/api/twin${asOfQuery(asOf)}`);
+export const runForward = (req: TwinForwardRequest) => postJson<TwinForward>("/api/twin/forward", req);
+/** A Business Performance slice; empty fields mean everything. */
+export type SliceSel = { category?: string | null; customer_state?: string | null; seller_state?: string | null };
+export const sliceQuery = (s: SliceSel | undefined, first: boolean) => {
+  const q = Object.entries(s ?? {}).filter(([, v]) => v).map(([k, v]) => `${k}=${encodeURIComponent(String(v))}`).join("&");
+  return q ? `${first ? "?" : "&"}${q}` : "";
+};
+export const fetchDrivers = (asOf?: string | null, slice?: SliceSel) =>
+  getJson<Drivers>(`/api/performance/drivers${asOfQuery(asOf)}${sliceQuery(slice, !asOf)}`);
+export const fetchExploreMonth = (month: string, asOf?: string | null) =>
+  getJson<ExMonth>(`/api/explore/month?month=${month}${asOf ? `&as_of=${encodeURIComponent(asOf)}` : ""}`);
+export const fetchExplorePeriod = (start: string, end: string, asOf?: string | null) =>
+  getJson<ExPeriod>(`/api/explore/period?start=${start}&end=${end}${asOf ? `&as_of=${encodeURIComponent(asOf)}` : ""}`);
+export const fetchExploreFilters = () => getJson<ExFilters>("/api/explore/filters");
+export const runDriversSim = (req: DriversSimRequest) => postJson<DriversSim>("/api/performance/drivers-sim", req);
+export const fetchOutlookDetail = (asOf?: string | null) => getJson<OutlookDetail>(`/api/predictive/outlook${asOfQuery(asOf)}`);
+export const fetchControlSetup = (rule: string) => getJson<ControlSetup>(`/api/control/setup?rule=${encodeURIComponent(rule)}`);
+export const runControlCompare = (req: ControlCompareRequest) => postJson<ControlCompare>("/api/control/compare", req);
+export const runAutopilot = (req: AutopilotRequest) => postJson<Autopilot>("/api/control/autopilot", req);
+export const checkAction = (req: ActionCheckRequest) => postJson<ActionCheck>("/api/twin/action-check", req);
+export const fetchPerformance = (slice?: SliceSel) => getJson<Performance>(`/api/performance${sliceQuery(slice, true)}`);
 export const fetchPredictive = () => getJson<Predictive>("/api/predictive");
 export const fetchLate = () => getJson<Late>("/api/predictive/late");
 export const runLateCheck = (req: LateCheckRequest) => postJson<LateCheckResult>("/api/predictive/late-check", req);
-export const fetchActions = () => getJson<ActionsSetup>("/api/optimization/late");
-export const runActions = (req: ActionsRequest) => postJson<ActionsResult>("/api/optimization/late-scenario", req);
 export const fetchAskCatalog = () => getJson<AskCatalog>("/api/ask");
 export const askTwin = (req: AskRequest) => postJson<AskAnswer>("/api/ask", req);
-export const fetchPricing = () => getJson<PricingSetup>("/api/optimization/pricing");
-export const runPricing = (req: PricingRequest) => postJson<PricingIdea>("/api/optimization/pricing-check", req);
 export const fetchWhatIfSetup = () => getJson<WhatIfSetup>("/api/whatif/setup");
 export const fetchWhatIfProduct = (id: string) => getJson<WhatIfProduct>(`/api/whatif/product/${encodeURIComponent(id)}`);
 export const runWhatIf = (req: WhatIfRequest) => postJson<WhatIfResult>("/api/whatif/run", req);

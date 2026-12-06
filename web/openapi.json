@@ -81,6 +81,151 @@
         "title": "Action",
         "type": "object"
       },
+      "ActionCheck": {
+        "additionalProperties": false,
+        "properties": {
+          "clock": {
+            "title": "Clock",
+            "type": "string"
+          },
+          "goal": {
+            "title": "Goal",
+            "type": "string"
+          },
+          "goal_name": {
+            "title": "Goal Name",
+            "type": "string"
+          },
+          "made_at": {
+            "title": "Made At",
+            "type": "string"
+          },
+          "made_label": {
+            "title": "Made Label",
+            "type": "string"
+          },
+          "now": {
+            "title": "Now",
+            "type": "string"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/src__api__schemas__ActionRow__1"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "unit": {
+            "enum": [
+              "count",
+              "BRL",
+              "ratio",
+              "score"
+            ],
+            "title": "Unit",
+            "type": "string"
+          },
+          "verdict": {
+            "$ref": "#/components/schemas/ActionVerdict"
+          }
+        },
+        "required": [
+          "made_at",
+          "made_label",
+          "now",
+          "clock",
+          "goal",
+          "goal_name",
+          "unit",
+          "rows",
+          "verdict"
+        ],
+        "title": "ActionCheck",
+        "type": "object"
+      },
+      "ActionCheckRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "as_of": {
+            "anyOf": [
+              {
+                "pattern": "^(\\d{4}-\\d{2}|latest)$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "As Of"
+          },
+          "discount_pct": {
+            "default": 0.0,
+            "maximum": 30.0,
+            "minimum": 0.0,
+            "title": "Discount Pct",
+            "type": "number"
+          },
+          "faster_days": {
+            "default": 0.0,
+            "maximum": 10.0,
+            "minimum": 0.0,
+            "title": "Faster Days",
+            "type": "number"
+          },
+          "fix_sellers_pct": {
+            "default": 0.0,
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Fix Sellers Pct",
+            "type": "number"
+          },
+          "freight_change_pct": {
+            "default": 0.0,
+            "maximum": 100.0,
+            "minimum": -100.0,
+            "title": "Freight Change Pct",
+            "type": "number"
+          },
+          "goal": {
+            "default": "orders",
+            "enum": [
+              "orders",
+              "net_gmv",
+              "on_time_rate",
+              "satisfaction"
+            ],
+            "title": "Goal",
+            "type": "string"
+          },
+          "made_at": {
+            "pattern": "^(\\d{4}-\\d{2}|latest)$",
+            "title": "Made At",
+            "type": "string"
+          },
+          "price_change_pct": {
+            "default": 0.0,
+            "maximum": 30.0,
+            "minimum": -30.0,
+            "title": "Price Change Pct",
+            "type": "number"
+          },
+          "repeat_link": {
+            "default": "measured",
+            "enum": [
+              "measured",
+              "olist",
+              "literature"
+            ],
+            "title": "Repeat Link",
+            "type": "string"
+          }
+        },
+        "required": [
+          "made_at"
+        ],
+        "title": "ActionCheckRequest",
+        "type": "object"
+      },
       "ActionGroup": {
         "additionalProperties": false,
         "properties": {
@@ -102,7 +247,7 @@
           },
           "rows": {
             "items": {
-              "$ref": "#/components/schemas/ActionRow"
+              "$ref": "#/components/schemas/src__api__schemas__ActionRow__2"
             },
             "title": "Rows",
             "type": "array"
@@ -125,72 +270,6 @@
           "clear_count"
         ],
         "title": "ActionGroup",
-        "type": "object"
-      },
-      "ActionRow": {
-        "additionalProperties": false,
-        "properties": {
-          "detail": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Detail"
-          },
-          "excess": {
-            "title": "Excess",
-            "type": "number"
-          },
-          "excess_text": {
-            "title": "Excess Text",
-            "type": "string"
-          },
-          "label": {
-            "title": "Label",
-            "type": "string"
-          },
-          "late": {
-            "title": "Late",
-            "type": "integer"
-          },
-          "orders": {
-            "title": "Orders",
-            "type": "integer"
-          },
-          "range_text": {
-            "title": "Range Text",
-            "type": "string"
-          },
-          "rate": {
-            "title": "Rate",
-            "type": "number"
-          },
-          "rate_text": {
-            "title": "Rate Text",
-            "type": "string"
-          },
-          "whole_text": {
-            "title": "Whole Text",
-            "type": "string"
-          }
-        },
-        "required": [
-          "label",
-          "detail",
-          "orders",
-          "late",
-          "rate",
-          "rate_text",
-          "range_text",
-          "excess",
-          "excess_text",
-          "whole_text"
-        ],
-        "title": "ActionRow",
         "type": "object"
       },
       "ActionStep": {
@@ -230,6 +309,68 @@
           "cumulative_text"
         ],
         "title": "ActionStep",
+        "type": "object"
+      },
+      "ActionVerdict": {
+        "additionalProperties": false,
+        "properties": {
+          "actual": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual"
+          },
+          "high": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "High"
+          },
+          "kind": {
+            "enum": [
+              "worked",
+              "no_effect",
+              "other_way",
+              "too_early",
+              "not_started"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "low": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Low"
+          },
+          "months": {
+            "title": "Months",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "kind",
+          "months",
+          "actual",
+          "low",
+          "high"
+        ],
+        "title": "ActionVerdict",
         "type": "object"
       },
       "ActionsRequest": {
@@ -550,6 +691,150 @@
         "title": "AdviceResult",
         "type": "object"
       },
+      "ApClock": {
+        "additionalProperties": false,
+        "properties": {
+          "as_of": {
+            "title": "As Of",
+            "type": "string"
+          },
+          "now": {
+            "title": "Now",
+            "type": "string"
+          },
+          "now_label": {
+            "title": "Now Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "as_of",
+          "now",
+          "now_label"
+        ],
+        "title": "ApClock",
+        "type": "object"
+      },
+      "ApRow": {
+        "additionalProperties": false,
+        "properties": {
+          "at_limit": {
+            "title": "At Limit",
+            "type": "boolean"
+          },
+          "baseline": {
+            "title": "Baseline",
+            "type": "number"
+          },
+          "lever": {
+            "title": "Lever",
+            "type": "number"
+          },
+          "month": {
+            "title": "Month",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "number"
+          }
+        },
+        "required": [
+          "month",
+          "value",
+          "baseline",
+          "lever",
+          "at_limit"
+        ],
+        "title": "ApRow",
+        "type": "object"
+      },
+      "ApSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "avg_gap": {
+            "title": "Avg Gap",
+            "type": "number"
+          },
+          "lever_avg": {
+            "title": "Lever Avg",
+            "type": "number"
+          },
+          "lever_last": {
+            "title": "Lever Last",
+            "type": "number"
+          },
+          "months_at_limit": {
+            "title": "Months At Limit",
+            "type": "integer"
+          },
+          "net_sales_change": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Net Sales Change"
+          },
+          "on_time_avg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "On Time Avg"
+          },
+          "settle_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Settle Label"
+          },
+          "settle_month": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Settle Month"
+          },
+          "stars_avg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stars Avg"
+          }
+        },
+        "required": [
+          "avg_gap",
+          "settle_month",
+          "settle_label",
+          "months_at_limit",
+          "lever_avg",
+          "lever_last"
+        ],
+        "title": "ApSummary",
+        "type": "object"
+      },
       "AskAnswer": {
         "additionalProperties": false,
         "properties": {
@@ -802,6 +1087,139 @@
         "title": "Assessment",
         "type": "object"
       },
+      "Autopilot": {
+        "additionalProperties": false,
+        "properties": {
+          "clock": {
+            "$ref": "#/components/schemas/ApClock"
+          },
+          "goal": {
+            "title": "Goal",
+            "type": "string"
+          },
+          "goal_label": {
+            "title": "Goal Label",
+            "type": "string"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "lever_name": {
+            "title": "Lever Name",
+            "type": "string"
+          },
+          "lever_unit": {
+            "title": "Lever Unit",
+            "type": "string"
+          },
+          "model": {
+            "$ref": "#/components/schemas/CtlModel"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/ApRow"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/ApSummary"
+          },
+          "target": {
+            "title": "Target",
+            "type": "number"
+          },
+          "unit": {
+            "enum": [
+              "count",
+              "ratio",
+              "score"
+            ],
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "clock",
+          "goal",
+          "goal_label",
+          "unit",
+          "target",
+          "kind",
+          "lever_name",
+          "lever_unit",
+          "rows",
+          "summary",
+          "model"
+        ],
+        "title": "Autopilot",
+        "type": "object"
+      },
+      "AutopilotRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "as_of": {
+            "anyOf": [
+              {
+                "pattern": "^(\\d{4}-\\d{2}|latest)$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "As Of"
+          },
+          "goal": {
+            "default": "orders",
+            "enum": [
+              "orders",
+              "on_time",
+              "satisfaction"
+            ],
+            "title": "Goal",
+            "type": "string"
+          },
+          "kind": {
+            "default": "PI-AW",
+            "title": "Kind",
+            "type": "string"
+          },
+          "max_days": {
+            "default": 10.0,
+            "maximum": 10.0,
+            "minimum": 1.0,
+            "title": "Max Days",
+            "type": "number"
+          },
+          "max_discount": {
+            "default": 20.0,
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Max Discount",
+            "type": "number"
+          },
+          "rule": {
+            "default": "SIMC",
+            "title": "Rule",
+            "type": "string"
+          },
+          "target": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target"
+          }
+        },
+        "title": "AutopilotRequest",
+        "type": "object"
+      },
       "Bucket": {
         "additionalProperties": false,
         "properties": {
@@ -895,6 +1313,110 @@
           "influenced_by"
         ],
         "title": "BusinessComponent",
+        "type": "object"
+      },
+      "CalFixed": {
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "value_text": {
+            "title": "Value Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "name",
+          "value_text"
+        ],
+        "title": "CalFixed",
+        "type": "object"
+      },
+      "CalLearned": {
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "series": {
+            "items": {
+              "$ref": "#/components/schemas/CalPoint"
+            },
+            "title": "Series",
+            "type": "array"
+          },
+          "shifted_month": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shifted Month"
+          },
+          "unit": {
+            "enum": [
+              "score",
+              "ratio",
+              "number"
+            ],
+            "title": "Unit",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "key",
+          "name",
+          "unit",
+          "value",
+          "shifted_month",
+          "series"
+        ],
+        "title": "CalLearned",
+        "type": "object"
+      },
+      "CalPoint": {
+        "additionalProperties": false,
+        "properties": {
+          "month": {
+            "title": "Month",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "number"
+          }
+        },
+        "required": [
+          "month",
+          "value"
+        ],
+        "title": "CalPoint",
         "type": "object"
       },
       "CategoryBlock": {
@@ -1684,6 +2206,414 @@
         "title": "ComponentsMeta",
         "type": "object"
       },
+      "ControlCompare": {
+        "additionalProperties": false,
+        "properties": {
+          "months": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Months",
+            "type": "array"
+          },
+          "shock_month": {
+            "title": "Shock Month",
+            "type": "string"
+          },
+          "target": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Target",
+            "type": "array"
+          },
+          "target_month": {
+            "title": "Target Month",
+            "type": "string"
+          },
+          "variants": {
+            "items": {
+              "$ref": "#/components/schemas/CtlRun"
+            },
+            "title": "Variants",
+            "type": "array"
+          }
+        },
+        "required": [
+          "months",
+          "target",
+          "target_month",
+          "shock_month",
+          "variants"
+        ],
+        "title": "ControlCompare",
+        "type": "object"
+      },
+      "ControlCompareRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "rule": {
+            "default": "SIMC",
+            "title": "Rule",
+            "type": "string"
+          },
+          "shock_pct": {
+            "default": -10.0,
+            "maximum": 30.0,
+            "minimum": -30.0,
+            "title": "Shock Pct",
+            "type": "number"
+          },
+          "target_pct": {
+            "default": 10.0,
+            "maximum": 30.0,
+            "minimum": 0.0,
+            "title": "Target Pct",
+            "type": "number"
+          }
+        },
+        "title": "ControlCompareRequest",
+        "type": "object"
+      },
+      "ControlSetup": {
+        "additionalProperties": false,
+        "properties": {
+          "default_kind": {
+            "title": "Default Kind",
+            "type": "string"
+          },
+          "family": {
+            "items": {
+              "$ref": "#/components/schemas/CtlVariant"
+            },
+            "title": "Family",
+            "type": "array"
+          },
+          "goals": {
+            "items": {
+              "$ref": "#/components/schemas/CtlGoal"
+            },
+            "title": "Goals",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/CtlMeta"
+          },
+          "model": {
+            "$ref": "#/components/schemas/CtlModel"
+          },
+          "rule": {
+            "title": "Rule",
+            "type": "string"
+          },
+          "rules": {
+            "items": {
+              "$ref": "#/components/schemas/CtlRule"
+            },
+            "title": "Rules",
+            "type": "array"
+          }
+        },
+        "required": [
+          "meta",
+          "rule",
+          "rules",
+          "family",
+          "model",
+          "goals",
+          "default_kind"
+        ],
+        "title": "ControlSetup",
+        "type": "object"
+      },
+      "CtlGoal": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "enum": [
+              "orders",
+              "on_time",
+              "satisfaction"
+            ],
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "lever": {
+            "title": "Lever",
+            "type": "string"
+          },
+          "max": {
+            "title": "Max",
+            "type": "number"
+          },
+          "min": {
+            "title": "Min",
+            "type": "number"
+          },
+          "step": {
+            "title": "Step",
+            "type": "number"
+          },
+          "unit": {
+            "enum": [
+              "count",
+              "ratio",
+              "score"
+            ],
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "unit",
+          "lever",
+          "min",
+          "max",
+          "step"
+        ],
+        "title": "CtlGoal",
+        "type": "object"
+      },
+      "CtlMeta": {
+        "additionalProperties": false,
+        "properties": {
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "title": "CtlMeta",
+        "type": "object"
+      },
+      "CtlModel": {
+        "additionalProperties": false,
+        "properties": {
+          "dead_time": {
+            "title": "Dead Time",
+            "type": "number"
+          },
+          "gain": {
+            "title": "Gain",
+            "type": "number"
+          },
+          "tau": {
+            "title": "Tau",
+            "type": "number"
+          }
+        },
+        "required": [
+          "gain",
+          "tau",
+          "dead_time"
+        ],
+        "title": "CtlModel",
+        "type": "object"
+      },
+      "CtlRule": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "plain": {
+            "title": "Plain",
+            "type": "string"
+          },
+          "technical": {
+            "title": "Technical",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "plain",
+          "technical"
+        ],
+        "title": "CtlRule",
+        "type": "object"
+      },
+      "CtlRun": {
+        "additionalProperties": false,
+        "properties": {
+          "discount": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Discount",
+            "type": "array"
+          },
+          "effort": {
+            "title": "Effort",
+            "type": "number"
+          },
+          "final_error": {
+            "title": "Final Error",
+            "type": "number"
+          },
+          "itae": {
+            "title": "Itae",
+            "type": "number"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "orders_index": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Orders Index",
+            "type": "array"
+          },
+          "overshoot": {
+            "title": "Overshoot",
+            "type": "number"
+          },
+          "rank": {
+            "title": "Rank",
+            "type": "integer"
+          },
+          "recovery": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recovery"
+          },
+          "saturated": {
+            "title": "Saturated",
+            "type": "number"
+          },
+          "settling": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Settling"
+          },
+          "stable": {
+            "title": "Stable",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "kind",
+          "name",
+          "stable",
+          "rank",
+          "orders_index",
+          "discount",
+          "itae",
+          "overshoot",
+          "settling",
+          "recovery",
+          "saturated",
+          "effort",
+          "final_error"
+        ],
+        "title": "CtlRun",
+        "type": "object"
+      },
+      "CtlVariant": {
+        "additionalProperties": false,
+        "properties": {
+          "goals": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Goals",
+            "type": "array"
+          },
+          "kd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kd"
+          },
+          "ki": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ki"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "kp": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kp"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "plain": {
+            "title": "Plain",
+            "type": "string"
+          },
+          "technical": {
+            "title": "Technical",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "name",
+          "plain",
+          "technical",
+          "kp",
+          "ki",
+          "kd",
+          "goals"
+        ],
+        "title": "CtlVariant",
+        "type": "object"
+      },
       "DeliveryBlock": {
         "additionalProperties": false,
         "properties": {
@@ -1766,6 +2696,650 @@
           "late_3d_share"
         ],
         "title": "DeliveryMonth",
+        "type": "object"
+      },
+      "Drivers": {
+        "additionalProperties": false,
+        "properties": {
+          "advice": {
+            "items": {
+              "$ref": "#/components/schemas/DrvAdvice"
+            },
+            "title": "Advice",
+            "type": "array"
+          },
+          "clock": {
+            "$ref": "#/components/schemas/DrvClock"
+          },
+          "elasticity": {
+            "title": "Elasticity",
+            "type": "number"
+          },
+          "levers": {
+            "items": {
+              "$ref": "#/components/schemas/ForwardLever"
+            },
+            "title": "Levers",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/DrvMeta"
+          },
+          "moved": {
+            "$ref": "#/components/schemas/DrvMoved"
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/DrvNode"
+            },
+            "title": "Nodes",
+            "type": "array"
+          },
+          "periods": {
+            "$ref": "#/components/schemas/DrvPeriods"
+          },
+          "quality": {
+            "$ref": "#/components/schemas/DrvQuality"
+          },
+          "sensitivity": {
+            "items": {
+              "$ref": "#/components/schemas/DrvSensitivity"
+            },
+            "title": "Sensitivity",
+            "type": "array"
+          },
+          "slice": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Slice"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "meta",
+          "clock",
+          "periods",
+          "nodes",
+          "moved",
+          "sensitivity",
+          "advice",
+          "quality",
+          "levers",
+          "elasticity"
+        ],
+        "title": "Drivers",
+        "type": "object"
+      },
+      "DriversSim": {
+        "additionalProperties": false,
+        "properties": {
+          "completion": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Completion",
+            "type": "array"
+          },
+          "issue_rate": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issue Rate"
+          },
+          "late_share": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Late Share",
+            "type": "array"
+          },
+          "net_change": {
+            "title": "Net Change",
+            "type": "number"
+          },
+          "net_sales": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Net Sales",
+            "type": "array"
+          },
+          "order_value": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Order Value",
+            "type": "array"
+          },
+          "orders": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Orders",
+            "type": "array"
+          },
+          "stars": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Stars",
+            "type": "array"
+          }
+        },
+        "required": [
+          "orders",
+          "completion",
+          "order_value",
+          "net_sales",
+          "net_change",
+          "late_share",
+          "stars"
+        ],
+        "title": "DriversSim",
+        "type": "object"
+      },
+      "DriversSimRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "as_of": {
+            "anyOf": [
+              {
+                "pattern": "^(\\d{4}-\\d{2}|latest)$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "As Of"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "completion_pts": {
+            "default": 0.0,
+            "maximum": 5.0,
+            "minimum": -2.0,
+            "title": "Completion Pts",
+            "type": "number"
+          },
+          "customer_state": {
+            "anyOf": [
+              {
+                "maxLength": 2,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer State"
+          },
+          "faster_days": {
+            "default": 0.0,
+            "maximum": 10.0,
+            "minimum": 0.0,
+            "title": "Faster Days",
+            "type": "number"
+          },
+          "fix_sellers_pct": {
+            "default": 0.0,
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Fix Sellers Pct",
+            "type": "number"
+          },
+          "items_pct": {
+            "default": 0.0,
+            "maximum": 20.0,
+            "minimum": -20.0,
+            "title": "Items Pct",
+            "type": "number"
+          },
+          "new_customers_pct": {
+            "default": 0.0,
+            "maximum": 30.0,
+            "minimum": -30.0,
+            "title": "New Customers Pct",
+            "type": "number"
+          },
+          "price_pct": {
+            "default": 0.0,
+            "maximum": 20.0,
+            "minimum": -20.0,
+            "title": "Price Pct",
+            "type": "number"
+          },
+          "repeat_pct": {
+            "default": 0.0,
+            "maximum": 100.0,
+            "minimum": -50.0,
+            "title": "Repeat Pct",
+            "type": "number"
+          },
+          "seller_state": {
+            "anyOf": [
+              {
+                "maxLength": 2,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seller State"
+          }
+        },
+        "title": "DriversSimRequest",
+        "type": "object"
+      },
+      "DrvAdvice": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "title": "Action",
+            "type": "string"
+          },
+          "evidence": {
+            "enum": [
+              "Arithmetic",
+              "Measured",
+              "Published research"
+            ],
+            "title": "Evidence",
+            "type": "string"
+          },
+          "finding": {
+            "title": "Finding",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "link": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DrvLink"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "tone": {
+            "enum": [
+              "bad",
+              "watch",
+              "good",
+              "info"
+            ],
+            "title": "Tone",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "tone",
+          "title",
+          "finding",
+          "action",
+          "evidence",
+          "source",
+          "link"
+        ],
+        "title": "DrvAdvice",
+        "type": "object"
+      },
+      "DrvBar": {
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "points": {
+            "title": "Points",
+            "type": "number"
+          },
+          "share": {
+            "title": "Share",
+            "type": "number"
+          }
+        },
+        "required": [
+          "key",
+          "name",
+          "points",
+          "share"
+        ],
+        "title": "DrvBar",
+        "type": "object"
+      },
+      "DrvClock": {
+        "additionalProperties": false,
+        "properties": {
+          "as_of": {
+            "title": "As Of",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "month": {
+            "title": "Month",
+            "type": "string"
+          }
+        },
+        "required": [
+          "as_of",
+          "month",
+          "label"
+        ],
+        "title": "DrvClock",
+        "type": "object"
+      },
+      "DrvLink": {
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "path": {
+            "title": "Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "path"
+        ],
+        "title": "DrvLink",
+        "type": "object"
+      },
+      "DrvMeta": {
+        "additionalProperties": false,
+        "properties": {
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "title": "DrvMeta",
+        "type": "object"
+      },
+      "DrvMoved": {
+        "additionalProperties": false,
+        "properties": {
+          "bars": {
+            "items": {
+              "$ref": "#/components/schemas/DrvBar"
+            },
+            "title": "Bars",
+            "type": "array"
+          },
+          "change": {
+            "title": "Change",
+            "type": "number"
+          }
+        },
+        "required": [
+          "change",
+          "bars"
+        ],
+        "title": "DrvMoved",
+        "type": "object"
+      },
+      "DrvNode": {
+        "additionalProperties": false,
+        "properties": {
+          "change": {
+            "title": "Change",
+            "type": "number"
+          },
+          "change_kind": {
+            "enum": [
+              "relative",
+              "absolute"
+            ],
+            "title": "Change Kind",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "parent": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent"
+          },
+          "previous": {
+            "title": "Previous",
+            "type": "number"
+          },
+          "series": {
+            "items": {
+              "$ref": "#/components/schemas/DrvPoint"
+            },
+            "title": "Series",
+            "type": "array"
+          },
+          "service": {
+            "title": "Service",
+            "type": "boolean"
+          },
+          "unit": {
+            "enum": [
+              "BRL",
+              "count",
+              "ratio",
+              "number",
+              "days",
+              "score"
+            ],
+            "title": "Unit",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "number"
+          }
+        },
+        "required": [
+          "key",
+          "name",
+          "unit",
+          "parent",
+          "value",
+          "previous",
+          "change",
+          "change_kind",
+          "service",
+          "series"
+        ],
+        "title": "DrvNode",
+        "type": "object"
+      },
+      "DrvPeriods": {
+        "additionalProperties": false,
+        "properties": {
+          "cur": {
+            "title": "Cur",
+            "type": "string"
+          },
+          "prev": {
+            "title": "Prev",
+            "type": "string"
+          },
+          "svc_cur": {
+            "title": "Svc Cur",
+            "type": "string"
+          },
+          "svc_prev": {
+            "title": "Svc Prev",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cur",
+          "prev",
+          "svc_cur",
+          "svc_prev"
+        ],
+        "title": "DrvPeriods",
+        "type": "object"
+      },
+      "DrvPoint": {
+        "additionalProperties": false,
+        "properties": {
+          "month": {
+            "title": "Month",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "number"
+          }
+        },
+        "required": [
+          "month",
+          "value"
+        ],
+        "title": "DrvPoint",
+        "type": "object"
+      },
+      "DrvQuality": {
+        "additionalProperties": false,
+        "properties": {
+          "categories": {
+            "$ref": "#/components/schemas/QSpots"
+          },
+          "period": {
+            "title": "Period",
+            "type": "string"
+          },
+          "reasons": {
+            "$ref": "#/components/schemas/QReasons"
+          },
+          "sellers": {
+            "$ref": "#/components/schemas/QSpots"
+          },
+          "split": {
+            "$ref": "#/components/schemas/QSplit"
+          },
+          "typical_rate": {
+            "title": "Typical Rate",
+            "type": "number"
+          }
+        },
+        "required": [
+          "period",
+          "split",
+          "reasons",
+          "typical_rate",
+          "sellers",
+          "categories"
+        ],
+        "title": "DrvQuality",
+        "type": "object"
+      },
+      "DrvSensitivity": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence": {
+            "enum": [
+              "Arithmetic",
+              "Measured",
+              "Published research"
+            ],
+            "title": "Evidence",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "net_change": {
+            "title": "Net Change",
+            "type": "number"
+          },
+          "net_sales": {
+            "title": "Net Sales",
+            "type": "number"
+          },
+          "stars_change": {
+            "title": "Stars Change",
+            "type": "number"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "net_change",
+          "net_sales",
+          "stars_change",
+          "evidence"
+        ],
+        "title": "DrvSensitivity",
         "type": "object"
       },
       "DynCard": {
@@ -2291,6 +3865,420 @@
         "title": "DynamicResult",
         "type": "object"
       },
+      "ExFilters": {
+        "additionalProperties": false,
+        "properties": {
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/ExOption"
+            },
+            "title": "Categories",
+            "type": "array"
+          },
+          "customer_states": {
+            "items": {
+              "$ref": "#/components/schemas/ExOption"
+            },
+            "title": "Customer States",
+            "type": "array"
+          },
+          "few_orders": {
+            "title": "Few Orders",
+            "type": "integer"
+          },
+          "seller_states": {
+            "items": {
+              "$ref": "#/components/schemas/ExOption"
+            },
+            "title": "Seller States",
+            "type": "array"
+          }
+        },
+        "required": [
+          "categories",
+          "customer_states",
+          "seller_states",
+          "few_orders"
+        ],
+        "title": "ExFilters",
+        "type": "object"
+      },
+      "ExKpi": {
+        "additionalProperties": false,
+        "properties": {
+          "change": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change"
+          },
+          "change_kind": {
+            "enum": [
+              "relative",
+              "absolute"
+            ],
+            "title": "Change Kind",
+            "type": "string"
+          },
+          "current": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current"
+          },
+          "higher_is_better": {
+            "title": "Higher Is Better",
+            "type": "boolean"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "previous": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous"
+          },
+          "unit": {
+            "enum": [
+              "BRL",
+              "count",
+              "ratio",
+              "score"
+            ],
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "name",
+          "unit",
+          "change_kind",
+          "higher_is_better",
+          "current",
+          "previous",
+          "change"
+        ],
+        "title": "ExKpi",
+        "type": "object"
+      },
+      "ExMonth": {
+        "additionalProperties": false,
+        "properties": {
+          "as_of": {
+            "title": "As Of",
+            "type": "string"
+          },
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/ExShare"
+            },
+            "title": "Categories",
+            "type": "array"
+          },
+          "delivery_days": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delivery Days"
+          },
+          "kpis": {
+            "items": {
+              "$ref": "#/components/schemas/ExMonthKpi"
+            },
+            "title": "Kpis",
+            "type": "array"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "month": {
+            "title": "Month",
+            "type": "string"
+          },
+          "sellers": {
+            "items": {
+              "$ref": "#/components/schemas/ExShare"
+            },
+            "title": "Sellers",
+            "type": "array"
+          },
+          "states": {
+            "items": {
+              "$ref": "#/components/schemas/ExState"
+            },
+            "title": "States",
+            "type": "array"
+          }
+        },
+        "required": [
+          "as_of",
+          "month",
+          "label",
+          "kpis",
+          "delivery_days",
+          "categories",
+          "states",
+          "sellers"
+        ],
+        "title": "ExMonth",
+        "type": "object"
+      },
+      "ExMonthKpi": {
+        "additionalProperties": false,
+        "properties": {
+          "change_kind": {
+            "enum": [
+              "relative",
+              "absolute"
+            ],
+            "title": "Change Kind",
+            "type": "string"
+          },
+          "higher_is_better": {
+            "title": "Higher Is Better",
+            "type": "boolean"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "unit": {
+            "enum": [
+              "BRL",
+              "count",
+              "ratio",
+              "score"
+            ],
+            "title": "Unit",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          },
+          "vs_last_year": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vs Last Year"
+          },
+          "vs_previous": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vs Previous"
+          }
+        },
+        "required": [
+          "key",
+          "name",
+          "unit",
+          "change_kind",
+          "higher_is_better",
+          "value",
+          "vs_previous",
+          "vs_last_year"
+        ],
+        "title": "ExMonthKpi",
+        "type": "object"
+      },
+      "ExOption": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "items": {
+            "title": "Items",
+            "type": "integer"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "items"
+        ],
+        "title": "ExOption",
+        "type": "object"
+      },
+      "ExPeriod": {
+        "additionalProperties": false,
+        "properties": {
+          "as_of": {
+            "title": "As Of",
+            "type": "string"
+          },
+          "end": {
+            "title": "End",
+            "type": "string"
+          },
+          "kpis": {
+            "items": {
+              "$ref": "#/components/schemas/ExKpi"
+            },
+            "title": "Kpis",
+            "type": "array"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "months": {
+            "title": "Months",
+            "type": "integer"
+          },
+          "previous_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous Label"
+          },
+          "previous_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous Reason"
+          },
+          "start": {
+            "title": "Start",
+            "type": "string"
+          }
+        },
+        "required": [
+          "as_of",
+          "start",
+          "end",
+          "months",
+          "label",
+          "previous_label",
+          "previous_reason",
+          "kpis"
+        ],
+        "title": "ExPeriod",
+        "type": "object"
+      },
+      "ExShare": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "title": "Items",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "sales": {
+            "title": "Sales",
+            "type": "number"
+          },
+          "share": {
+            "title": "Share",
+            "type": "number"
+          }
+        },
+        "required": [
+          "name",
+          "sales",
+          "share",
+          "items"
+        ],
+        "title": "ExShare",
+        "type": "object"
+      },
+      "ExState": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "orders": {
+            "title": "Orders",
+            "type": "integer"
+          },
+          "sales": {
+            "title": "Sales",
+            "type": "number"
+          },
+          "share": {
+            "title": "Share",
+            "type": "number"
+          }
+        },
+        "required": [
+          "name",
+          "orders",
+          "sales",
+          "share"
+        ],
+        "title": "ExState",
+        "type": "object"
+      },
       "ExpertIn": {
         "additionalProperties": false,
         "properties": {
@@ -2422,6 +4410,328 @@
           "caveats"
         ],
         "title": "ExpertsResult",
+        "type": "object"
+      },
+      "ForwardChain": {
+        "additionalProperties": false,
+        "properties": {
+          "extra_orders": {
+            "title": "Extra Orders",
+            "type": "number"
+          },
+          "faster_days": {
+            "title": "Faster Days",
+            "type": "number"
+          },
+          "late_share": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Late Share",
+            "type": "array"
+          },
+          "on_time": {
+            "items": {
+              "type": "number"
+            },
+            "title": "On Time",
+            "type": "array"
+          },
+          "repeat_link": {
+            "title": "Repeat Link",
+            "type": "string"
+          },
+          "repeat_rate": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Repeat Rate",
+            "type": "array"
+          },
+          "satisfaction": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Satisfaction",
+            "type": "array"
+          }
+        },
+        "required": [
+          "faster_days",
+          "repeat_link",
+          "on_time",
+          "satisfaction",
+          "late_share",
+          "repeat_rate",
+          "extra_orders"
+        ],
+        "title": "ForwardChain",
+        "type": "object"
+      },
+      "ForwardClock": {
+        "additionalProperties": false,
+        "properties": {
+          "as_of": {
+            "title": "As Of",
+            "type": "string"
+          },
+          "now": {
+            "title": "Now",
+            "type": "string"
+          },
+          "now_label": {
+            "title": "Now Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "as_of",
+          "now",
+          "now_label"
+        ],
+        "title": "ForwardClock",
+        "type": "object"
+      },
+      "ForwardKpi": {
+        "additionalProperties": false,
+        "properties": {
+          "baseline": {
+            "title": "Baseline",
+            "type": "number"
+          },
+          "change": {
+            "title": "Change",
+            "type": "number"
+          },
+          "change_kind": {
+            "enum": [
+              "relative",
+              "absolute"
+            ],
+            "title": "Change Kind",
+            "type": "string"
+          },
+          "changed": {
+            "title": "Changed",
+            "type": "number"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/ForwardRow"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "summary": {
+            "enum": [
+              "total",
+              "average"
+            ],
+            "title": "Summary",
+            "type": "string"
+          },
+          "unit": {
+            "enum": [
+              "count",
+              "BRL",
+              "ratio",
+              "score"
+            ],
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "name",
+          "unit",
+          "summary",
+          "baseline",
+          "changed",
+          "change",
+          "change_kind",
+          "rows"
+        ],
+        "title": "ForwardKpi",
+        "type": "object"
+      },
+      "ForwardLever": {
+        "additionalProperties": false,
+        "properties": {
+          "assumption": {
+            "default": false,
+            "title": "Assumption",
+            "type": "boolean"
+          },
+          "default": {
+            "title": "Default",
+            "type": "number"
+          },
+          "help": {
+            "title": "Help",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "max": {
+            "title": "Max",
+            "type": "number"
+          },
+          "min": {
+            "title": "Min",
+            "type": "number"
+          },
+          "step": {
+            "title": "Step",
+            "type": "number"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "help",
+          "unit",
+          "min",
+          "max",
+          "step",
+          "default"
+        ],
+        "title": "ForwardLever",
+        "type": "object"
+      },
+      "ForwardLink": {
+        "additionalProperties": false,
+        "properties": {
+          "effect": {
+            "title": "Effect",
+            "type": "number"
+          },
+          "id": {
+            "enum": [
+              "measured",
+              "olist",
+              "literature"
+            ],
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "effect"
+        ],
+        "title": "ForwardLink",
+        "type": "object"
+      },
+      "ForwardMeta": {
+        "additionalProperties": false,
+        "properties": {
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "title": "ForwardMeta",
+        "type": "object"
+      },
+      "ForwardRow": {
+        "additionalProperties": false,
+        "properties": {
+          "actual": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual"
+          },
+          "baseline": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline"
+          },
+          "changed": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Changed"
+          },
+          "high": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "High"
+          },
+          "low": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Low"
+          },
+          "month": {
+            "title": "Month",
+            "type": "string"
+          }
+        },
+        "required": [
+          "month",
+          "actual",
+          "baseline",
+          "low",
+          "high",
+          "changed"
+        ],
+        "title": "ForwardRow",
         "type": "object"
       },
       "GlossaryItem": {
@@ -3441,6 +5751,17 @@
             ],
             "title": "Detail"
           },
+          "high": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "High"
+          },
           "label": {
             "title": "Label",
             "type": "string"
@@ -3448,6 +5769,17 @@
           "late": {
             "title": "Late",
             "type": "integer"
+          },
+          "low": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Low"
           },
           "orders": {
             "title": "Orders",
@@ -3706,6 +6038,17 @@
             "title": "Api Version",
             "type": "string"
           },
+          "as_of": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "As Of"
+          },
           "comparison_months": {
             "title": "Comparison Months",
             "type": "integer"
@@ -3916,6 +6259,619 @@
         "title": "NotMeasured",
         "type": "object"
       },
+      "OdBehind": {
+        "additionalProperties": false,
+        "properties": {
+          "completed": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed"
+          },
+          "first": {
+            "items": {
+              "type": "number"
+            },
+            "title": "First",
+            "type": "array"
+          },
+          "months": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Months",
+            "type": "array"
+          },
+          "net_direct": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Net Direct"
+          },
+          "net_from_parts": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Net From Parts"
+          },
+          "order_value": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Order Value"
+          },
+          "orders": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Orders",
+            "type": "array"
+          },
+          "repeat": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Repeat",
+            "type": "array"
+          },
+          "repeat_share": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Repeat Share",
+            "type": "array"
+          },
+          "repeat_share_recent": {
+            "title": "Repeat Share Recent",
+            "type": "number"
+          }
+        },
+        "required": [
+          "months",
+          "orders",
+          "repeat_share",
+          "first",
+          "repeat",
+          "repeat_share_recent"
+        ],
+        "title": "OdBehind",
+        "type": "object"
+      },
+      "OdClock": {
+        "additionalProperties": false,
+        "properties": {
+          "as_of": {
+            "title": "As Of",
+            "type": "string"
+          },
+          "now": {
+            "title": "Now",
+            "type": "string"
+          },
+          "now_label": {
+            "title": "Now Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "as_of",
+          "now",
+          "now_label"
+        ],
+        "title": "OdClock",
+        "type": "object"
+      },
+      "OdMeasure": {
+        "additionalProperties": false,
+        "properties": {
+          "group": {
+            "enum": [
+              "core",
+              "more",
+              "behind"
+            ],
+            "title": "Group",
+            "type": "string"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/OdPoint"
+            },
+            "title": "History",
+            "type": "array"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "last_month": {
+            "title": "Last Month",
+            "type": "string"
+          },
+          "last_value": {
+            "title": "Last Value",
+            "type": "number"
+          },
+          "lower_is_better": {
+            "title": "Lower Is Better",
+            "type": "boolean"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "record": {
+            "$ref": "#/components/schemas/OdRecord"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/OdRow"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "scenario": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scenario"
+          },
+          "summary": {
+            "enum": [
+              "total",
+              "average"
+            ],
+            "title": "Summary",
+            "type": "string"
+          },
+          "totals": {
+            "$ref": "#/components/schemas/OdTotals"
+          },
+          "unit": {
+            "enum": [
+              "count",
+              "BRL",
+              "ratio",
+              "score"
+            ],
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "name",
+          "unit",
+          "group",
+          "summary",
+          "lower_is_better",
+          "last_month",
+          "last_value",
+          "history",
+          "rows",
+          "scenario",
+          "totals",
+          "record"
+        ],
+        "title": "OdMeasure",
+        "type": "object"
+      },
+      "OdMeta": {
+        "additionalProperties": false,
+        "properties": {
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "title": "OdMeta",
+        "type": "object"
+      },
+      "OdMix": {
+        "additionalProperties": false,
+        "properties": {
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/OdMixRow"
+            },
+            "title": "Categories",
+            "type": "array"
+          },
+          "months": {
+            "title": "Months",
+            "type": "string"
+          },
+          "states": {
+            "items": {
+              "$ref": "#/components/schemas/OdMixRow"
+            },
+            "title": "States",
+            "type": "array"
+          }
+        },
+        "required": [
+          "months",
+          "categories",
+          "states"
+        ],
+        "title": "OdMix",
+        "type": "object"
+      },
+      "OdMixRow": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "orders": {
+            "title": "Orders",
+            "type": "number"
+          },
+          "share": {
+            "title": "Share",
+            "type": "number"
+          }
+        },
+        "required": [
+          "name",
+          "share",
+          "orders"
+        ],
+        "title": "OdMixRow",
+        "type": "object"
+      },
+      "OdMonth": {
+        "additionalProperties": false,
+        "properties": {
+          "first": {
+            "title": "First",
+            "type": "number"
+          },
+          "headline": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Headline"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "month": {
+            "title": "Month",
+            "type": "string"
+          },
+          "notes": {
+            "items": {
+              "$ref": "#/components/schemas/OdNote"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
+          "repeat": {
+            "title": "Repeat",
+            "type": "number"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "month",
+          "label",
+          "headline",
+          "summary",
+          "first",
+          "repeat",
+          "notes"
+        ],
+        "title": "OdMonth",
+        "type": "object"
+      },
+      "OdNote": {
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "kind": {
+            "const": "adjusted",
+            "title": "Kind",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "kind",
+          "text"
+        ],
+        "title": "OdNote",
+        "type": "object"
+      },
+      "OdPoint": {
+        "additionalProperties": false,
+        "properties": {
+          "month": {
+            "title": "Month",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "number"
+          }
+        },
+        "required": [
+          "month",
+          "value"
+        ],
+        "title": "OdPoint",
+        "type": "object"
+      },
+      "OdRecord": {
+        "additionalProperties": false,
+        "properties": {
+          "avg_miss": {
+            "title": "Avg Miss",
+            "type": "number"
+          },
+          "beats_naive": {
+            "title": "Beats Naive",
+            "type": "boolean"
+          },
+          "in_range": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "In Range"
+          },
+          "method": {
+            "title": "Method",
+            "type": "string"
+          },
+          "method_label": {
+            "title": "Method Label",
+            "type": "string"
+          },
+          "miss_kind": {
+            "enum": [
+              "relative",
+              "absolute"
+            ],
+            "title": "Miss Kind",
+            "type": "string"
+          },
+          "scored": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scored"
+          },
+          "tests": {
+            "title": "Tests",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "method",
+          "method_label",
+          "beats_naive",
+          "avg_miss",
+          "miss_kind",
+          "tests",
+          "in_range",
+          "scored"
+        ],
+        "title": "OdRecord",
+        "type": "object"
+      },
+      "OdRow": {
+        "additionalProperties": false,
+        "properties": {
+          "adjust_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Adjust Label"
+          },
+          "adjusted": {
+            "title": "Adjusted",
+            "type": "boolean"
+          },
+          "expected": {
+            "title": "Expected",
+            "type": "number"
+          },
+          "high": {
+            "title": "High",
+            "type": "number"
+          },
+          "last_year": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Year"
+          },
+          "low": {
+            "title": "Low",
+            "type": "number"
+          },
+          "ly_step": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ly Step"
+          },
+          "month": {
+            "title": "Month",
+            "type": "string"
+          },
+          "seasonal_flag": {
+            "title": "Seasonal Flag",
+            "type": "boolean"
+          },
+          "trend": {
+            "title": "Trend",
+            "type": "number"
+          },
+          "vs_last_year": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vs Last Year"
+          }
+        },
+        "required": [
+          "month",
+          "expected",
+          "low",
+          "high",
+          "last_year",
+          "vs_last_year",
+          "ly_step",
+          "seasonal_flag",
+          "trend",
+          "adjusted",
+          "adjust_label"
+        ],
+        "title": "OdRow",
+        "type": "object"
+      },
+      "OdTotals": {
+        "additionalProperties": false,
+        "properties": {
+          "expected": {
+            "title": "Expected",
+            "type": "number"
+          },
+          "high": {
+            "title": "High",
+            "type": "number"
+          },
+          "low": {
+            "title": "Low",
+            "type": "number"
+          },
+          "recent": {
+            "title": "Recent",
+            "type": "number"
+          },
+          "recent_months": {
+            "title": "Recent Months",
+            "type": "integer"
+          },
+          "scenario": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scenario"
+          },
+          "trend": {
+            "title": "Trend",
+            "type": "number"
+          }
+        },
+        "required": [
+          "low",
+          "expected",
+          "trend",
+          "high",
+          "scenario",
+          "recent",
+          "recent_months"
+        ],
+        "title": "OdTotals",
+        "type": "object"
+      },
       "OrdersOperations": {
         "additionalProperties": false,
         "properties": {
@@ -4021,6 +6977,60 @@
           "caveats"
         ],
         "title": "OrdersOutlook",
+        "type": "object"
+      },
+      "OutlookDetail": {
+        "additionalProperties": false,
+        "properties": {
+          "behind": {
+            "$ref": "#/components/schemas/OdBehind"
+          },
+          "clock": {
+            "$ref": "#/components/schemas/OdClock"
+          },
+          "measures": {
+            "items": {
+              "$ref": "#/components/schemas/OdMeasure"
+            },
+            "title": "Measures",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/OdMeta"
+          },
+          "mix": {
+            "$ref": "#/components/schemas/OdMix"
+          },
+          "months": {
+            "items": {
+              "$ref": "#/components/schemas/OdMonth"
+            },
+            "title": "Months",
+            "type": "array"
+          },
+          "now": {
+            "title": "Now",
+            "type": "string"
+          },
+          "skipped": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Skipped",
+            "type": "array"
+          }
+        },
+        "required": [
+          "meta",
+          "clock",
+          "now",
+          "measures",
+          "skipped",
+          "behind",
+          "months",
+          "mix"
+        ],
+        "title": "OutlookDetail",
         "type": "object"
       },
       "OutlookMethod": {
@@ -4395,6 +7405,16 @@
           },
           "sales_customers": {
             "$ref": "#/components/schemas/SalesCustomers"
+          },
+          "slice": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Slice"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -4669,6 +7689,206 @@
           "caveats"
         ],
         "title": "PricingSetup",
+        "type": "object"
+      },
+      "QReason": {
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "orders": {
+            "title": "Orders",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "orders"
+        ],
+        "title": "QReason",
+        "type": "object"
+      },
+      "QReasons": {
+        "additionalProperties": false,
+        "properties": {
+          "low_on_time": {
+            "title": "Low On Time",
+            "type": "integer"
+          },
+          "no_comment": {
+            "title": "No Comment",
+            "type": "integer"
+          },
+          "other": {
+            "title": "Other",
+            "type": "integer"
+          },
+          "reasons": {
+            "items": {
+              "$ref": "#/components/schemas/QReason"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "with_comment": {
+            "title": "With Comment",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "low_on_time",
+          "with_comment",
+          "other",
+          "no_comment",
+          "reasons"
+        ],
+        "title": "QReasons",
+        "type": "object"
+      },
+      "QSplit": {
+        "additionalProperties": false,
+        "properties": {
+          "issue_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issue Rate"
+          },
+          "late": {
+            "title": "Late",
+            "type": "integer"
+          },
+          "late_low_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Late Low Rate"
+          },
+          "low_late": {
+            "title": "Low Late",
+            "type": "integer"
+          },
+          "low_on_time": {
+            "title": "Low On Time",
+            "type": "integer"
+          },
+          "on_time": {
+            "title": "On Time",
+            "type": "integer"
+          },
+          "reviewed": {
+            "title": "Reviewed",
+            "type": "integer"
+          },
+          "share_on_time": {
+            "title": "Share On Time",
+            "type": "number"
+          }
+        },
+        "required": [
+          "reviewed",
+          "on_time",
+          "late",
+          "low_late",
+          "low_on_time",
+          "share_on_time",
+          "issue_rate",
+          "late_low_rate"
+        ],
+        "title": "QSplit",
+        "type": "object"
+      },
+      "QSpot": {
+        "additionalProperties": false,
+        "properties": {
+          "excess": {
+            "title": "Excess",
+            "type": "number"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "low": {
+            "title": "Low",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "orders": {
+            "title": "Orders",
+            "type": "integer"
+          },
+          "rate": {
+            "title": "Rate",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "orders",
+          "low",
+          "rate",
+          "excess"
+        ],
+        "title": "QSpot",
+        "type": "object"
+      },
+      "QSpots": {
+        "additionalProperties": false,
+        "properties": {
+          "excess": {
+            "title": "Excess",
+            "type": "number"
+          },
+          "flagged": {
+            "title": "Flagged",
+            "type": "integer"
+          },
+          "low_share": {
+            "title": "Low Share",
+            "type": "number"
+          },
+          "order_share": {
+            "title": "Order Share",
+            "type": "number"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/QSpot"
+            },
+            "title": "Rows",
+            "type": "array"
+          }
+        },
+        "required": [
+          "flagged",
+          "order_share",
+          "low_share",
+          "excess",
+          "rows"
+        ],
+        "title": "QSpots",
         "type": "object"
       },
       "RankedKPI": {
@@ -5211,6 +8431,30 @@
         "title": "SellerRow",
         "type": "object"
       },
+      "Slice": {
+        "additionalProperties": false,
+        "properties": {
+          "few": {
+            "title": "Few",
+            "type": "boolean"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "orders_recent": {
+            "title": "Orders Recent",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "label",
+          "orders_recent",
+          "few"
+        ],
+        "title": "Slice",
+        "type": "object"
+      },
       "Status": {
         "additionalProperties": false,
         "properties": {
@@ -5395,6 +8639,598 @@
           "reference"
         ],
         "title": "TuningRow",
+        "type": "object"
+      },
+      "Twin": {
+        "additionalProperties": false,
+        "properties": {
+          "alerts": {
+            "items": {
+              "$ref": "#/components/schemas/TwinAlert"
+            },
+            "title": "Alerts",
+            "type": "array"
+          },
+          "calibration": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TwinCalibration"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "clock": {
+            "$ref": "#/components/schemas/TwinClock"
+          },
+          "inflow": {
+            "$ref": "#/components/schemas/TwinInflow"
+          },
+          "kpis": {
+            "items": {
+              "$ref": "#/components/schemas/TwinKpi"
+            },
+            "title": "Kpis",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/TwinMeta"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/TwinSummary"
+          }
+        },
+        "required": [
+          "meta",
+          "clock",
+          "inflow",
+          "summary",
+          "alerts",
+          "kpis"
+        ],
+        "title": "Twin",
+        "type": "object"
+      },
+      "TwinAlert": {
+        "additionalProperties": false,
+        "properties": {
+          "kpi": {
+            "title": "Kpi",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kpi",
+          "name",
+          "text"
+        ],
+        "title": "TwinAlert",
+        "type": "object"
+      },
+      "TwinCalibration": {
+        "additionalProperties": false,
+        "properties": {
+          "fixed": {
+            "items": {
+              "$ref": "#/components/schemas/CalFixed"
+            },
+            "title": "Fixed",
+            "type": "array"
+          },
+          "learned": {
+            "items": {
+              "$ref": "#/components/schemas/CalLearned"
+            },
+            "title": "Learned",
+            "type": "array"
+          }
+        },
+        "required": [
+          "learned",
+          "fixed"
+        ],
+        "title": "TwinCalibration",
+        "type": "object"
+      },
+      "TwinClock": {
+        "additionalProperties": false,
+        "properties": {
+          "as_of": {
+            "title": "As Of",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "month": {
+            "title": "Month",
+            "type": "string"
+          },
+          "stops": {
+            "items": {
+              "$ref": "#/components/schemas/TwinStop"
+            },
+            "title": "Stops",
+            "type": "array"
+          }
+        },
+        "required": [
+          "stops",
+          "as_of",
+          "month",
+          "label"
+        ],
+        "title": "TwinClock",
+        "type": "object"
+      },
+      "TwinForward": {
+        "additionalProperties": false,
+        "properties": {
+          "chain": {
+            "$ref": "#/components/schemas/ForwardChain"
+          },
+          "clock": {
+            "$ref": "#/components/schemas/ForwardClock"
+          },
+          "kpis": {
+            "items": {
+              "$ref": "#/components/schemas/ForwardKpi"
+            },
+            "title": "Kpis",
+            "type": "array"
+          },
+          "levers": {
+            "items": {
+              "$ref": "#/components/schemas/ForwardLever"
+            },
+            "title": "Levers",
+            "type": "array"
+          },
+          "links": {
+            "items": {
+              "$ref": "#/components/schemas/ForwardLink"
+            },
+            "title": "Links",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ForwardMeta"
+          },
+          "months": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Months",
+            "type": "array"
+          }
+        },
+        "required": [
+          "meta",
+          "clock",
+          "months",
+          "levers",
+          "links",
+          "kpis",
+          "chain"
+        ],
+        "title": "TwinForward",
+        "type": "object"
+      },
+      "TwinForwardRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "as_of": {
+            "anyOf": [
+              {
+                "pattern": "^(\\d{4}-\\d{2}|latest)$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "As Of"
+          },
+          "discount_pct": {
+            "default": 0.0,
+            "maximum": 30.0,
+            "minimum": 0.0,
+            "title": "Discount Pct",
+            "type": "number"
+          },
+          "faster_days": {
+            "default": 0.0,
+            "maximum": 10.0,
+            "minimum": 0.0,
+            "title": "Faster Days",
+            "type": "number"
+          },
+          "fix_sellers_pct": {
+            "default": 0.0,
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Fix Sellers Pct",
+            "type": "number"
+          },
+          "freight_change_pct": {
+            "default": 0.0,
+            "maximum": 100.0,
+            "minimum": -100.0,
+            "title": "Freight Change Pct",
+            "type": "number"
+          },
+          "price_change_pct": {
+            "default": 0.0,
+            "maximum": 30.0,
+            "minimum": -30.0,
+            "title": "Price Change Pct",
+            "type": "number"
+          },
+          "repeat_link": {
+            "default": "measured",
+            "enum": [
+              "measured",
+              "olist",
+              "literature"
+            ],
+            "title": "Repeat Link",
+            "type": "string"
+          }
+        },
+        "title": "TwinForwardRequest",
+        "type": "object"
+      },
+      "TwinInflow": {
+        "additionalProperties": false,
+        "properties": {
+          "deliveries": {
+            "title": "Deliveries",
+            "type": "integer"
+          },
+          "month": {
+            "title": "Month",
+            "type": "string"
+          },
+          "orders": {
+            "title": "Orders",
+            "type": "integer"
+          },
+          "reviews": {
+            "title": "Reviews",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "month",
+          "orders",
+          "deliveries",
+          "reviews"
+        ],
+        "title": "TwinInflow",
+        "type": "object"
+      },
+      "TwinKpi": {
+        "additionalProperties": false,
+        "properties": {
+          "alert": {
+            "title": "Alert",
+            "type": "boolean"
+          },
+          "in_range": {
+            "title": "In Range",
+            "type": "integer"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "last": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TwinLast"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "next": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TwinNext"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "recent": {
+            "title": "Recent",
+            "type": "integer"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/TwinRow"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "typical_miss": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Typical Miss"
+          },
+          "typical_miss_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Typical Miss Text"
+          },
+          "unit": {
+            "enum": [
+              "count",
+              "BRL",
+              "ratio",
+              "score"
+            ],
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "name",
+          "unit",
+          "typical_miss",
+          "typical_miss_text",
+          "in_range",
+          "recent",
+          "alert",
+          "next",
+          "last",
+          "rows"
+        ],
+        "title": "TwinKpi",
+        "type": "object"
+      },
+      "TwinLast": {
+        "additionalProperties": false,
+        "properties": {
+          "actual": {
+            "title": "Actual",
+            "type": "number"
+          },
+          "forecast": {
+            "title": "Forecast",
+            "type": "number"
+          },
+          "miss_text": {
+            "title": "Miss Text",
+            "type": "string"
+          },
+          "month": {
+            "title": "Month",
+            "type": "string"
+          },
+          "outside": {
+            "title": "Outside",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "month",
+          "forecast",
+          "actual",
+          "miss_text",
+          "outside"
+        ],
+        "title": "TwinLast",
+        "type": "object"
+      },
+      "TwinMeta": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset_fingerprint": {
+            "title": "Dataset Fingerprint",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "dataset_fingerprint"
+        ],
+        "title": "TwinMeta",
+        "type": "object"
+      },
+      "TwinNext": {
+        "additionalProperties": false,
+        "properties": {
+          "forecast": {
+            "title": "Forecast",
+            "type": "number"
+          },
+          "high": {
+            "title": "High",
+            "type": "number"
+          },
+          "low": {
+            "title": "Low",
+            "type": "number"
+          },
+          "month": {
+            "title": "Month",
+            "type": "string"
+          }
+        },
+        "required": [
+          "month",
+          "forecast",
+          "low",
+          "high"
+        ],
+        "title": "TwinNext",
+        "type": "object"
+      },
+      "TwinRow": {
+        "additionalProperties": false,
+        "properties": {
+          "actual": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual"
+          },
+          "forecast": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Forecast"
+          },
+          "high": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "High"
+          },
+          "low": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Low"
+          },
+          "month": {
+            "title": "Month",
+            "type": "string"
+          },
+          "outside": {
+            "anyOf": [
+              {
+                "enum": [
+                  "above",
+                  "below"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outside"
+          }
+        },
+        "required": [
+          "month",
+          "actual",
+          "forecast",
+          "low",
+          "high",
+          "outside"
+        ],
+        "title": "TwinRow",
+        "type": "object"
+      },
+      "TwinStop": {
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label"
+        ],
+        "title": "TwinStop",
+        "type": "object"
+      },
+      "TwinSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "in_range": {
+            "title": "In Range",
+            "type": "integer"
+          },
+          "months": {
+            "title": "Months",
+            "type": "integer"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "in_range",
+          "total",
+          "months",
+          "text"
+        ],
+        "title": "TwinSummary",
         "type": "object"
       },
       "ValidationError": {
@@ -7046,6 +10882,118 @@
         ],
         "title": "Years",
         "type": "object"
+      },
+      "src__api__schemas__ActionRow__1": {
+        "additionalProperties": false,
+        "properties": {
+          "actual": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual"
+          },
+          "baseline": {
+            "title": "Baseline",
+            "type": "number"
+          },
+          "changed": {
+            "title": "Changed",
+            "type": "number"
+          },
+          "high": {
+            "title": "High",
+            "type": "number"
+          },
+          "low": {
+            "title": "Low",
+            "type": "number"
+          },
+          "month": {
+            "title": "Month",
+            "type": "string"
+          }
+        },
+        "required": [
+          "month",
+          "baseline",
+          "low",
+          "high",
+          "changed",
+          "actual"
+        ],
+        "title": "ActionRow",
+        "type": "object"
+      },
+      "src__api__schemas__ActionRow__2": {
+        "additionalProperties": false,
+        "properties": {
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail"
+          },
+          "excess": {
+            "title": "Excess",
+            "type": "number"
+          },
+          "excess_text": {
+            "title": "Excess Text",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "late": {
+            "title": "Late",
+            "type": "integer"
+          },
+          "orders": {
+            "title": "Orders",
+            "type": "integer"
+          },
+          "range_text": {
+            "title": "Range Text",
+            "type": "string"
+          },
+          "rate": {
+            "title": "Rate",
+            "type": "number"
+          },
+          "rate_text": {
+            "title": "Rate Text",
+            "type": "string"
+          },
+          "whole_text": {
+            "title": "Whole Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "detail",
+          "orders",
+          "late",
+          "rate",
+          "rate_text",
+          "range_text",
+          "excess",
+          "excess_text",
+          "whole_text"
+        ],
+        "title": "ActionRow",
+        "type": "object"
       }
     }
   },
@@ -7176,6 +11124,200 @@
         "summary": "Components",
         "tags": [
           "components"
+        ]
+      }
+    },
+    "/api/control/autopilot": {
+      "post": {
+        "operationId": "control_autopilot_api_control_autopilot_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AutopilotRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Autopilot"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "Unknown month, rule or controller"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Failed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Still preparing"
+          }
+        },
+        "summary": "Control Autopilot",
+        "tags": [
+          "control"
+        ]
+      }
+    },
+    "/api/control/compare": {
+      "post": {
+        "operationId": "control_compare_api_control_compare_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ControlCompareRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ControlCompare"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "Unknown rule"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Failed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Still preparing"
+          }
+        },
+        "summary": "Control Compare",
+        "tags": [
+          "control"
+        ]
+      }
+    },
+    "/api/control/setup": {
+      "get": {
+        "operationId": "control_setup_api_control_setup_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "rule",
+            "required": false,
+            "schema": {
+              "default": "SIMC",
+              "title": "Rule",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ControlSetup"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "Unknown rule"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Failed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Still preparing"
+          }
+        },
+        "summary": "Control Setup",
+        "tags": [
+          "control"
         ]
       }
     },
@@ -7586,6 +11728,223 @@
         ]
       }
     },
+    "/api/explore/filters": {
+      "get": {
+        "operationId": "explore_filters_api_explore_filters_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExFilters"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Failed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Still preparing"
+          }
+        },
+        "summary": "Explore Filters",
+        "tags": [
+          "explore"
+        ]
+      }
+    },
+    "/api/explore/month": {
+      "get": {
+        "operationId": "explore_month_api_explore_month_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "month",
+            "required": true,
+            "schema": {
+              "pattern": "^\\d{4}-\\d{2}$",
+              "title": "Month",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "as_of",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^(\\d{4}-\\d{2}|latest)$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "As Of"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExMonth"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "Not a clock month"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Failed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Still preparing"
+          }
+        },
+        "summary": "Explore Month",
+        "tags": [
+          "explore"
+        ]
+      }
+    },
+    "/api/explore/period": {
+      "get": {
+        "operationId": "explore_period_api_explore_period_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "start",
+            "required": true,
+            "schema": {
+              "pattern": "^\\d{4}-\\d{2}$",
+              "title": "Start",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "end",
+            "required": true,
+            "schema": {
+              "pattern": "^\\d{4}-\\d{2}$",
+              "title": "End",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "as_of",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^(\\d{4}-\\d{2}|latest)$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "As Of"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExPeriod"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "Not a clock month"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Failed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Still preparing"
+          }
+        },
+        "summary": "Explore Period",
+        "tags": [
+          "explore"
+        ]
+      }
+    },
     "/api/optimization/late": {
       "get": {
         "operationId": "optimization_late_api_optimization_late_get",
@@ -7793,6 +12152,27 @@
     "/api/overview": {
       "get": {
         "operationId": "overview_api_overview_get",
+        "parameters": [
+          {
+            "description": "Twin clock month (YYYY-MM). Omit, or 'latest', for everything known.",
+            "in": "query",
+            "name": "as_of",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^(\\d{4}-\\d{2}|latest)$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Twin clock month (YYYY-MM). Omit, or 'latest', for everything known.",
+              "title": "As Of"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "content": {
@@ -7803,6 +12183,16 @@
               }
             },
             "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
           },
           "500": {
             "content": {
@@ -7834,6 +12224,59 @@
     "/api/performance": {
       "get": {
         "operationId": "performance_api_performance_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "category",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 80,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category"
+            }
+          },
+          {
+            "in": "query",
+            "name": "customer_state",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 2,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Customer State"
+            }
+          },
+          {
+            "in": "query",
+            "name": "seller_state",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 2,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Seller State"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "content": {
@@ -7844,6 +12287,16 @@
               }
             },
             "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
           },
           "500": {
             "content": {
@@ -7867,6 +12320,194 @@
           }
         },
         "summary": "Performance",
+        "tags": [
+          "performance"
+        ]
+      }
+    },
+    "/api/performance/drivers": {
+      "get": {
+        "operationId": "performance_drivers_api_performance_drivers_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "as_of",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^(\\d{4}-\\d{2}|latest)$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "As Of"
+            }
+          },
+          {
+            "in": "query",
+            "name": "category",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 80,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category"
+            }
+          },
+          {
+            "in": "query",
+            "name": "customer_state",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 2,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Customer State"
+            }
+          },
+          {
+            "in": "query",
+            "name": "seller_state",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 2,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Seller State"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Drivers"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "Not a clock month"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Failed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Still preparing"
+          }
+        },
+        "summary": "Performance Drivers",
+        "tags": [
+          "performance"
+        ]
+      }
+    },
+    "/api/performance/drivers-sim": {
+      "post": {
+        "operationId": "performance_drivers_sim_api_performance_drivers_sim_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DriversSimRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DriversSim"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "Not a clock month"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Failed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Still preparing"
+          }
+        },
+        "summary": "Performance Drivers Sim",
         "tags": [
           "performance"
         ]
@@ -8015,6 +12656,79 @@
         ]
       }
     },
+    "/api/predictive/outlook": {
+      "get": {
+        "operationId": "predictive_outlook_api_predictive_outlook_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "as_of",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^(\\d{4}-\\d{2}|latest)$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "As Of"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutlookDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "Not a clock month"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Failed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Still preparing"
+          }
+        },
+        "summary": "Predictive Outlook",
+        "tags": [
+          "predictive"
+        ]
+      }
+    },
     "/api/status": {
       "get": {
         "operationId": "status_api_status_get",
@@ -8033,6 +12747,209 @@
         "summary": "Status",
         "tags": [
           "system"
+        ]
+      }
+    },
+    "/api/twin": {
+      "get": {
+        "operationId": "twin_state_api_twin_get",
+        "parameters": [
+          {
+            "description": "Twin clock month (YYYY-MM). Omit, or 'latest', for everything known.",
+            "in": "query",
+            "name": "as_of",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^(\\d{4}-\\d{2}|latest)$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Twin clock month (YYYY-MM). Omit, or 'latest', for everything known.",
+              "title": "As Of"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Twin"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "Not a clock month"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Failed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Still preparing"
+          }
+        },
+        "summary": "Twin State",
+        "tags": [
+          "twin"
+        ]
+      }
+    },
+    "/api/twin/action-check": {
+      "post": {
+        "operationId": "twin_action_check_api_twin_action_check_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActionCheckRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActionCheck"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "Not a clock month"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Failed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Still preparing"
+          }
+        },
+        "summary": "Twin Action Check",
+        "tags": [
+          "twin"
+        ]
+      }
+    },
+    "/api/twin/forward": {
+      "post": {
+        "operationId": "twin_forward_api_twin_forward_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TwinForwardRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TwinForward"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "Not a clock month"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Failed"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Still preparing"
+          }
+        },
+        "summary": "Twin Forward",
+        "tags": [
+          "twin"
         ]
       }
     },

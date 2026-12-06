@@ -1,0 +1,71 @@
+{
+  "as_of": "latest",
+  "start": "2018-03",
+  "end": "2018-05",
+  "months": 3,
+  "label": "Mar 2018 to May 2018",
+  "previous_label": "Dec 2017 to Feb 2018",
+  "previous_reason": null,
+  "kpis": [
+    {
+      "key": "gmv",
+      "name": "Total sales (GMV)",
+      "unit": "BRL",
+      "change_kind": "relative",
+      "higher_is_better": true,
+      "current": 2976378.87,
+      "previous": 2538123.2399999998,
+      "change": 0.1726691687358728
+    },
+    {
+      "key": "orders",
+      "name": "Orders",
+      "unit": "count",
+      "change_kind": "relative",
+      "higher_is_better": true,
+      "current": 21023.0,
+      "previous": 19670.0,
+      "change": 0.06878495170310117
+    },
+    {
+      "key": "aov",
+      "name": "Average order value",
+      "unit": "BRL",
+      "change_kind": "relative",
+      "higher_is_better": true,
+      "current": 141.85065917782026,
+      "previous": 129.98793092799426,
+      "change": 0.09126022827763336
+    },
+    {
+      "key": "cancellation_rate",
+      "name": "Cancellation rate",
+      "unit": "ratio",
+      "change_kind": "absolute",
+      "higher_is_better": false,
+      "current": 0.0030918517813822957,
+      "previous": 0.005998983223182512,
+      "change": -0.002907131441800216
+    },
+    {
+      "key": "on_time_rate",
+      "name": "On-time delivery",
+      "unit": "ratio",
+      "change_kind": "absolute",
+      "higher_is_better": true,
+      "current": 0.8825790754257907,
+      "previous": 0.8968490358990437,
+      "change": -0.014269960473253018
+    },
+    {
+      "key": "satisfaction",
+      "name": "Customer satisfaction",
+      "unit": "score",
+      "change_kind": "absolute",
+      "higher_is_better": true,
+      "current": 4.082411125257075,
+      "previous": 4.025385034156964,
+      "change": 0.05702609110011103
+    }
+  ]
+}

@@ -25,7 +25,7 @@ function StatRows({ keys, kpis, months }: { keys: string[]; kpis: KPI[]; months:
           {[[k.vs_previous, `vs previous ${months} months`], [k.vs_last_year, "vs last year"]].map(([c, label]) => {
             const cmp = c as KPI["vs_previous"];
             return cmp.valid && cmp.change_text ? (
-              <span key={String(label)} className="dchg"><span className={`chip ${cmp.direction}`}>{cmp.change_text}</span> {String(label)}{cmp.previous_text ? <> · was {cmp.previous_text}</> : null}</span>
+              <span key={String(label)} className="dchg"><span className={`chip ${cmp.direction}`}>{cmp.change_text}</span> {String(label)}{cmp.previous_text ? <>, was {cmp.previous_text}</> : null}</span>
             ) : null;
           })}
         </div>

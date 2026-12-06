@@ -72,7 +72,7 @@ export function StatDrawer({ name, value, plain, definition, limitation, availab
       {plain && <p>{plain}</p>}
       {definition && <div className="dpart"><h3>How it is measured</h3><p>{definition}</p></div>}
       {limitation && <div className="dpart"><h3>Keep in mind</h3><p>{limitation}</p></div>}
-      {availability && <p className="meta"><b>Data:</b> <span title={explain(availability)}>{availability}</span>{sample != null && <> · {sample.toLocaleString("en-US")} records</>}</p>}
+      {availability && <p className="meta"><b>Data:</b> <span title={explain(availability)}>{availability}</span>{sample != null && <>, {sample.toLocaleString("en-US")} records</>}</p>}
     </Drawer>
   );
 }
@@ -88,8 +88,21 @@ export function YearSwitch({ years, value, onChange }: { years: number[]; value:
   );
 }
 
-export const yearsOf = (months: { month: string }[]) => [...new Set(months.map((m) => Number(m.month.slice(0, 4))))].sort();
-export const inYearOf = <T extends { month: string }>(rows: T[], year: number | null) => (year === null ? rows : rows.filter((r) => r.month.startsWith(String(year))));
+/** The unbroken run of full-volume months ending at the latest one: the start-up months (late 2016) and the
+ * cut-off months have a handful of orders and would read as collapses on a chart. */
+export function fullRun<T extends { month: string; sparse?: boolean }>(rows: T[]): T[] {
+  const ok = [...rows].filter((r) => !r.sparse).sort((a, b) => a.month.localeCompare(b.month));
+  const idx = (m: string) => Number(m.slice(0, 4)) * 12 + Number(m.slice(5, 7));
+  let k = ok.length - 1;
+  while (k > 0 && idx(ok[k].month) - idx(ok[k - 1].month) === 1) k--;
+  const keep = new Set(ok.slice(Math.max(k, 0)).map((r) => r.month));
+  return rows.filter((r) => keep.has(r.month));
+}
+const full = fullRun;
+export const yearsOf = (months: { month: string; sparse?: boolean }[]) => [...new Set(full(months).map((m) => Number(m.month.slice(0, 4))))].sort();
+/** Full-volume months only (start-up and cut-off months would read as collapses), narrowed to one year when given. */
+export const inYearOf = <T extends { month: string; sparse?: boolean }>(rows: T[], year: number | null) =>
+  full(rows).filter((r) => year === null || r.month.startsWith(String(year)));
 
 export type Slice = { id: string; label: string; value: number; text: string; color: string };
 

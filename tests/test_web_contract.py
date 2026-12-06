@@ -232,3 +232,133 @@ def test_ask_fixtures_satisfy_the_models_and_equal_what_the_api_builds_today():
         (AskCatalog if "catalog" in name else AskAnswer).model_validate(stored)
         assert stored == fresh, f"{name} is stale: run python scripts/export_ask_fixture.py"
 
+
+
+TWIN_FIXTURES = {"latest": WEB / "src" / "test" / "twin.fixture.json", "2017-12": WEB / "src" / "test" / "twin.dec2017.fixture.json"}
+
+
+def test_twin_fixtures_satisfy_the_response_model():
+    from src.api.schemas import Twin
+    for path in TWIN_FIXTURES.values():
+        Twin.model_validate(json.loads(path.read_text(encoding="utf-8")))
+
+
+@pytest.mark.needs_data
+def test_twin_fixtures_equal_what_the_api_builds_today():
+    from scripts.export_twin_fixtures import build
+    fresh = build()
+    for stop, path in TWIN_FIXTURES.items():
+        assert not _same(json.loads(path.read_text(encoding="utf-8")), fresh[stop]), \
+            "a twin fixture is stale: run python scripts/export_twin_fixtures.py"
+
+
+FORWARD_FIXTURES = ["forward.fixture.json", "forward.feb2018.fixture.json"]
+
+
+def test_forward_fixtures_satisfy_the_response_model():
+    from src.api.schemas import TwinForward
+    for name in FORWARD_FIXTURES:
+        TwinForward.model_validate(json.loads((WEB / "src" / "test" / name).read_text(encoding="utf-8")))
+
+
+@pytest.mark.needs_data
+def test_forward_fixtures_equal_what_the_api_builds_today():
+    from scripts.export_forward_fixtures import build
+    fresh = build()
+    for name in FORWARD_FIXTURES:
+        assert not _same(json.loads((WEB / "src" / "test" / name).read_text(encoding="utf-8")), fresh[name]), \
+            "a forward fixture is stale: run python scripts/export_forward_fixtures.py"
+
+
+ACTION_FIXTURES = ["action.fixture.json", "action.early.fixture.json"]
+
+
+def test_action_fixtures_satisfy_the_response_model():
+    from src.api.schemas import ActionCheck
+    for name in ACTION_FIXTURES:
+        ActionCheck.model_validate(json.loads((WEB / "src" / "test" / name).read_text(encoding="utf-8")))
+
+
+@pytest.mark.needs_data
+def test_action_fixtures_equal_what_the_api_builds_today():
+    from scripts.export_action_fixtures import build
+    fresh = build()
+    for name in ACTION_FIXTURES:
+        assert not _same(json.loads((WEB / "src" / "test" / name).read_text(encoding="utf-8")), fresh[name]), \
+            "an action fixture is stale: run python scripts/export_action_fixtures.py"
+
+
+DRIVER_FIXTURES = ["drivers.fixture.json", "drivers.jan2018.fixture.json", "drivers.sim.fixture.json"]
+
+
+def test_drivers_fixtures_satisfy_the_response_models():
+    from src.api.schemas import Drivers, DriversSim
+    for name in DRIVER_FIXTURES:
+        model = DriversSim if name.endswith("sim.fixture.json") else Drivers
+        model.model_validate(json.loads((WEB / "src" / "test" / name).read_text(encoding="utf-8")))
+
+
+@pytest.mark.needs_data
+def test_drivers_fixtures_equal_what_the_api_builds_today():
+    from scripts.export_drivers_fixtures import build
+    fresh = build()
+    for name in DRIVER_FIXTURES:
+        assert not _same(json.loads((WEB / "src" / "test" / name).read_text(encoding="utf-8")), fresh[name]), \
+            "a drivers fixture is stale: run python scripts/export_drivers_fixtures.py"
+
+
+CONTROL_FIXTURES = {"control.setup.fixture.json": "ControlSetup", "control.compare.fixture.json": "ControlCompare",
+                    "control.autopilot.fixture.json": "Autopilot", "control.cascade.fixture.json": "Autopilot"}
+
+
+def test_control_fixtures_satisfy_the_response_models():
+    from src.api import schemas
+    for name, model in CONTROL_FIXTURES.items():
+        getattr(schemas, model).model_validate(json.loads((WEB / "src" / "test" / name).read_text(encoding="utf-8")))
+
+
+@pytest.mark.needs_data
+def test_control_fixtures_equal_what_the_api_builds_today():
+    from scripts.export_control_fixtures import build
+    fresh = build()
+    for name in CONTROL_FIXTURES:
+        assert not _same(json.loads((WEB / "src" / "test" / name).read_text(encoding="utf-8")), fresh[name]), \
+            "a control fixture is stale: run python scripts/export_control_fixtures.py"
+
+
+OUTLOOK_FIXTURES = ["outlook.fixture.json", "outlook.feb2018.fixture.json"]
+
+
+def test_outlook_fixtures_satisfy_the_response_model():
+    from src.api.schemas import OutlookDetail
+    for name in OUTLOOK_FIXTURES:
+        OutlookDetail.model_validate(json.loads((WEB / "src" / "test" / name).read_text(encoding="utf-8")))
+
+
+@pytest.mark.needs_data
+def test_outlook_fixtures_equal_what_the_api_builds_today():
+    from scripts.export_outlook_fixtures import build
+    fresh = build()
+    for name in OUTLOOK_FIXTURES:
+        assert not _same(json.loads((WEB / "src" / "test" / name).read_text(encoding="utf-8")), fresh[name]), \
+            "an outlook fixture is stale: run python scripts/export_outlook_fixtures.py"
+
+
+EXPLORE_FIXTURES = {"explore.month.fixture.json": "ExMonth", "explore.period.fixture.json": "ExPeriod",
+                    "explore.filters.fixture.json": "ExFilters", "performance.slice.fixture.json": "Performance",
+                    "drivers.slice.fixture.json": "Drivers"}
+
+
+def test_explore_fixtures_satisfy_the_response_models():
+    from src.api import schemas
+    for name, model in EXPLORE_FIXTURES.items():
+        getattr(schemas, model).model_validate(json.loads((WEB / "src" / "test" / name).read_text(encoding="utf-8")))
+
+
+@pytest.mark.needs_data
+def test_explore_fixtures_equal_what_the_api_builds_today():
+    from scripts.export_explore_fixtures import build
+    fresh = build()
+    for name in EXPLORE_FIXTURES:
+        old = json.loads((WEB / "src" / "test" / name).read_text(encoding="utf-8"))
+        assert not _same(old, fresh[name]), "an explore fixture is stale: run python scripts/export_explore_fixtures.py"

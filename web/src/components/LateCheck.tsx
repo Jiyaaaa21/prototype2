@@ -31,13 +31,19 @@ export function LateCheck({ calc, bands }: { calc: Calc; bands: Late["bands"] })
   const [category, setCategory] = useState("");
   const [days, setDays] = useState(String(calc.default_days));
   const check = useLateCheck();
-  const ready = seller !== "" && customer !== "" && category !== "" && days.trim() !== "" && !Number.isNaN(Number(days));
+  const [missing, setMissing] = useState<string | null>(null);
+  const daysOk = days.trim() !== "" && !Number.isNaN(Number(days)) && Number(days) >= calc.min_days && Number(days) <= calc.max_days;
+  const problem = !seller ? "Choose the seller's state." : !customer ? "Choose the customer's state." : !category ? "Choose a product category."
+    : !daysOk ? `Enter between ${calc.min_days} and ${calc.max_days} days.` : null;
 
   return (
     <section className="card late-check" aria-labelledby="late-check-title">
       <h3 id="late-check-title">Check an order</h3>
-      <p className="caption">Enter what is known when the order is placed. The answer is the risk group the order falls in, and what happened to orders in that group in the test months.</p>
-      <form onSubmit={(e) => { e.preventDefault(); if (ready) check.mutate({ seller_state: seller, customer_state: customer, category, promised_days: Number(days) }); }}>
+      <form onSubmit={(e) => {
+        e.preventDefault();
+        setMissing(problem);
+        if (!problem) check.mutate({ seller_state: seller, customer_state: customer, category, promised_days: Number(days) });
+      }}>
         <div className="late-form">
           <label>Seller's state
             <select value={seller} onChange={(e) => setSeller(e.target.value)}>
@@ -60,10 +66,11 @@ export function LateCheck({ calc, bands }: { calc: Calc; bands: Late["bands"] })
           <div className="late-field">
             <label htmlFor="late-days">Days promised for delivery</label>
             <input id="late-days" type="number" inputMode="numeric" min={calc.min_days} max={calc.max_days} step={1} value={days} aria-describedby="late-days-help" onChange={(e) => setDays(e.target.value)} />
-            <span id="late-days-help" className="caption">Between {calc.min_days} and {calc.max_days}, the range the model was built on.</span>
+            <span id="late-days-help" className="caption">{calc.min_days} to {calc.max_days} days</span>
           </div>
         </div>
-        <button type="submit" className="primary" disabled={!ready || check.isPending}>{check.isPending ? "Checking…" : "Check this order"}</button>
+        <button type="submit" className="primary" disabled={check.isPending}>{check.isPending ? "Checking…" : "Check this order"}</button>
+        {missing && <span role="alert" className="late-error">{missing}</span>}
       </form>
       {check.error && <p role="alert" className="late-error">{check.error.kind === "network" ? "Cannot reach the BizTwin API." : check.error.message}</p>}
       {check.data && !check.isPending && <Result r={check.data} bands={bands} />}

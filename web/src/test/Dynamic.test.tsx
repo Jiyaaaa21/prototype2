@@ -8,6 +8,8 @@ import whatIfSetupJson from "./whatif.setup.fixture.json";
 import resultJson from "./dynamic.result.fixture.json";
 import setupJson from "./dynamic.setup.fixture.json";
 import { jsonResponse, renderApp, status } from "./helpers";
+import twinFixture from "./twin.fixture.json";
+import forwardFixture from "./forward.fixture.json";
 
 const setup = setupJson as unknown as DynSetup;
 const result = resultJson as unknown as DynamicResult;
@@ -20,6 +22,8 @@ function api(over: Record<string, (b: DynamicRequest | null) => Response | Promi
   const handlers: Record<string, (b: DynamicRequest | null) => Response | Promise<Response>> = {
     "GET /api/dynamic/setup": () => jsonResponse(setup),
     "POST /api/dynamic/run": (b) => jsonResponse({ ...result, name: b?.name ?? result.name }),
+    "GET /api/twin": () => jsonResponse(twinFixture),
+    "POST /api/twin/forward": () => jsonResponse(forwardFixture),
     ...over,
   };
   vi.stubGlobal("fetch", vi.fn(async (url: string, init?: RequestInit) => {
@@ -35,7 +39,7 @@ function api(over: Record<string, (b: DynamicRequest | null) => Response | Promi
 async function open() {
   const calls = api();
   renderApp(<App />, "/what-if/over-time");
-  await screen.findByRole("heading", { name: /See how your business would behave over time/ });
+  await screen.findByRole("heading", { name: /What do you want to test\?/ });
   return calls;
 }
 const slider = (label: string) => screen.getByRole("slider", { name: label });
@@ -49,12 +53,8 @@ test("the page lives under What-If, offers both views, and explains itself witho
   const tabs = screen.getByRole("navigation", { name: "What-If views" });
   expect(within(tabs).getByRole("link", { name: "Month by month" })).toHaveAttribute("aria-current", "page");
   expect(within(tabs).getByRole("link", { name: "Whole period" })).not.toHaveAttribute("aria-current");
-  const section = screen.getByRole("region", { name: /See how your business would behave over time/ });
-  expect(within(section).queryByText(/not a forecast/)).toBeNull();                      // the explanation is behind a button, not on the page
-  await userEvent.click(within(section).getByRole("button", { name: "How this works" }));
-  const guide = within(screen.getByRole("dialog", { name: "How this works" }));
-  expect(guide.getAllByText(/not a forecast/).length).toBeGreaterThan(0);
-  for (const g of setup.glossary) expect(guide.getByText(g.meaning)).toBeInTheDocument();
+  expect(screen.queryByText(/not a forecast/)).toBeNull();
+  expect(screen.queryByRole("button", { name: "How this works" })).toBeNull();               // no explanation panels in the product
 });
 
 test("every lever starts at the API default and reads in plain words", async () => {
@@ -66,7 +66,9 @@ test("every lever starts at the API default and reads in plain words", async () 
   expect(readout(lab("true_elasticity"))).toHaveTextContent("-2.19");
   expect(readout(lab("lag_months"))).toHaveTextContent("1.5 months");
   expect(screen.getByLabelText("Type of adjuster (PI controller)")).toHaveValue("PI-AW");
-  expect(screen.getByRole("option", { name: "Steady corrector that recovers quickly" })).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: /Compare every controller in PI Control/ })).toHaveAttribute("href", "/control");
+  expect(within(screen.getByLabelText("Type of adjuster (PI controller)")).getByRole("option", { name: /^PI-AW, / })).toBeInTheDocument();
+  expect(screen.getByRole("option", { name: "PI-AW, steady corrector that recovers quickly" })).toBeInTheDocument();
 });
 
 test("the readout words cover each edge case", () => {
@@ -101,12 +103,7 @@ test("running sends exactly what was set, and shows the sentences and cards the 
   expect(within(results).getByRole("heading", { level: 2, name: "Test A" })).toBeInTheDocument();
   expect(within(results).getByText(result.headline[0])).toBeInTheDocument();
   expect(within(results).queryByText(result.headline[1])).toBeNull();
-  await userEvent.click(within(results).getByRole("button", { name: "About this result" }));
-  const about = within(screen.getByRole("dialog", { name: "About this result" }));
-  for (const h of result.headline.slice(1)) expect(about.getByText(h)).toBeInTheDocument();
-  expect(about.getByText(result.controller_text)).toBeInTheDocument();
-  for (const c of result.caveats) expect(about.getByText(c)).toBeInTheDocument();
-  await userEvent.click(screen.getByRole("button", { name: "Close" }));
+  expect(within(results).queryByRole("button", { name: "About this result" })).toBeNull();
   for (const c of result.cards) {
     const card = within(results).getByRole("article", { name: c.label });
     expect(within(card).getByText(c.value_text)).toBeInTheDocument();
@@ -136,7 +133,7 @@ test("stepping through the months shows that month's figures and the replay walk
 test("a limit hit by the adjuster is flagged in words in the month figures", async () => {
   api({ "POST /api/dynamic/run": () => jsonResponse({ ...result, months: result.months.map((r, i) => (i === 5 ? { ...r, discount_pinned: true } : r)) }) });
   renderApp(<App />, "/what-if/over-time");
-  await screen.findByRole("heading", { name: /See how your business would behave over time/ });
+  await screen.findByRole("heading", { name: /What do you want to test\?/ });
   await go();
   await screen.findByRole("region", { name: "Results" });
   fireEvent.change(screen.getByLabelText(/Pick a month/), { target: { value: "5" } });
@@ -159,25 +156,22 @@ test("changing a setting after a run marks the result as out of date, changing i
 test("warnings from the API are shown as alerts, and a rejected run says why", async () => {
   api({ "POST /api/dynamic/run": () => jsonResponse({ ...result, warnings: ["The demand change arrives before the target starts."] }) });
   const { unmount } = renderApp(<App />, "/what-if/over-time");
-  await screen.findByRole("heading", { name: /See how your business would behave over time/ });
+  await screen.findByRole("heading", { name: /What do you want to test\?/ });
   await go();
   expect(await screen.findByRole("alert")).toHaveTextContent("The demand change arrives before the target starts.");
   unmount();
   api({ "POST /api/dynamic/run": () => jsonResponse({ detail: "Choose months inside the 20-month window (month 0 to 19)." }, 422) });
   renderApp(<App />, "/what-if/over-time");
-  await screen.findByRole("heading", { name: /See how your business would behave over time/ });
+  await screen.findByRole("heading", { name: /What do you want to test\?/ });
   await go();
   expect(await screen.findByRole("alert")).toHaveTextContent("Could not run this scenario: Choose months inside the 20-month window");
   expect(screen.queryByRole("region", { name: "Results" })).toBeNull();
 });
 
-test("the sources table and limits are on the page, with the window in plain months", async () => {
+test("no sources table or limits list on the page: it reads as a product, not a method note", async () => {
   await open();
-  const how = screen.getByRole("region", { name: "How this works and what it cannot tell you" });
-  expect(within(how).getByText(/January 2017 to August 2018 \(20 months\)/)).toBeInTheDocument();
-  for (const s of setup.sources) expect(within(how).getByText(s.item)).toBeInTheDocument();
-  for (const l of setup.limits) expect(within(how).getByText(l)).toBeInTheDocument();
-  expect(within(how).getAllByText("Assumption").length).toBeGreaterThanOrEqual(2);
+  expect(screen.queryByRole("region", { name: "How this works and what it cannot tell you" })).toBeNull();
+  for (const l of setup.limits) expect(screen.queryByText(l)).toBeNull();
 });
 
 test("while the API loads the data the page says so, then shows the simulator; failures are handled", async () => {
@@ -185,7 +179,7 @@ test("while the API loads the data the page says so, then shows the simulator; f
   api({ "GET /api/dynamic/setup": () => (n++ === 0 ? jsonResponse(status("preparing"), 503) : jsonResponse(setup)) });
   const first = renderApp(<App />, "/what-if/over-time");
   await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Preparing your month-by-month simulator"));
-  await screen.findByRole("heading", { name: /See how your business would behave over time/ }, { timeout: 5000 });
+  await screen.findByRole("heading", { name: /What do you want to test\?/ }, { timeout: 5000 });
   first.unmount();
   api({ "GET /api/dynamic/setup": () => jsonResponse(status("failed", "FileNotFoundError: Olist file not found: x.csv"), 500) });
   renderApp(<App />, "/what-if/over-time");

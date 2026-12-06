@@ -62,7 +62,8 @@ def test_payload_meets_the_contract_and_repeats_the_engines_numbers(w):
     assert [x["orders"] for x in p["periods"]] == [r.periods[k][2] for k in ("train", "calibrate", "test")]
     assert f"{te[2]:,} orders" in p["how"] and f"{round(te[3] * te[2]):,} of them late" in p["how"]
     hi, lo = r.bands[-1], r.bands[0]
-    assert f"{hi.rate * 100:.1f}% of orders in the highest-risk group arrived late, against {lo.rate * 100:.1f}% in the lowest-risk group" in p["headline"][0]
+    assert f"{hi.rate * 100:.1f}% against {lo.rate * 100:.1f}% for the lowest-risk group" in p["headline"][0]
+    assert f"about {hi.rate / lo.rate:.0f}× as likely" in p["headline"][0]
     assert f"riskier {r.auc_model * 100:.0f}% of the time" in p["headline"][1]
     assert p["definition"].startswith("Late means delivered more than 3 days after the date promised")
 

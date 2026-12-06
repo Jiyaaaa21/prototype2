@@ -82,7 +82,6 @@ export function ExpertsTab({ experts, setExperts, spread, setSpread, adviceBase,
               </tbody>
             </table>
             <button type="button" className="secondary" onClick={() => onUseValue(q.data!.suggested_value)}>Use {q.data.suggested_value} in the simulation</button>
-            <ul className="caveats">{q.data.caveats.map((c) => <li key={c}>{c}</li>)}</ul>
           </>
         )}
         <label className="field-label" htmlFor="spread">How uncertain is each view? ({spread})</label>
@@ -126,7 +125,6 @@ export function ExpertsTab({ experts, setExperts, spread, setSpread, adviceBase,
               </li>
             ))}
           </ul>
-          <div className="card"><ul className="caveats">{advice.data.caveats.map((c) => <li key={c}>{c}</li>)}</ul></div>
         </section>
       )}
     </>

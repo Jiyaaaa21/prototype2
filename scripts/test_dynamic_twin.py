@@ -49,7 +49,7 @@ print("--- controllers ---")
 mk = lambda kind, **kw: make_controller(kind, 0.5, 0.2, 0.0, 0.0, 0.2, **kw)
 check(set(CONTROLLERS) == {"P", "PI", "PI-AW", "PI-Velocity", "PI-2DOF", "PI-FF", "PI-GS", "PI-Deadband"},
       "all eight controller variants are registered")
-check(raises(lambda: make_controller("PID", 1, 1, 0, 0, 1), KeyError), "unknown controller rejected")
+check(raises(lambda: make_controller("PIDD", 1, 1, 0, 0, 1), KeyError), "unknown controller rejected")
 check(raises(lambda: make_controller("PI", -1, 1, 0, 0, 1), ValueError), "negative gain rejected")
 check(raises(lambda: make_controller("PI", 1, 1, 0, 1, 0), ValueError), "inverted bounds rejected")
 check(raises(lambda: make_controller("PI", 1, 1, 0, 0, 1, direction=2), ValueError), "bad direction rejected")

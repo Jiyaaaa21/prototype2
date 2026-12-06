@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import type { DynamicResult, DynSetup } from "../../api/types";
-import { Drawer } from "../Drawer";
 import { integer, monthLabel } from "../../format";
 import { LeverChart, MarginChart, OrdersChart, RevenueChart } from "./DynCharts";
 
@@ -8,7 +7,6 @@ export function DynResult({ result, setup, stale }: { result: DynamicResult; set
   const rows = result.months;
   const [idx, setIdx] = useState(rows.length - 1);
   const [playing, setPlaying] = useState(false);
-  const [about, setAbout] = useState(false);
   const timer = useRef<number | null>(null);
   useEffect(() => { setIdx(rows.length - 1); setPlaying(false); }, [result, rows.length]);
   useEffect(() => {
@@ -31,15 +29,6 @@ export function DynResult({ result, setup, stale }: { result: DynamicResult; set
         <h2>{result.name}</h2>
         <p>{result.headline[0]}</p>
         {result.warnings.map((w) => <p key={w} role="alert" className="row check-bad">{w}</p>)}
-        <button type="button" className="ghost-btn" onClick={() => setAbout(true)}>About this result</button>
-        {about && (
-          <Drawer title="About this result" onClose={() => setAbout(false)}>
-            {result.headline.slice(1).map((h) => <p key={h} className="row">{h}</p>)}
-            <p className="row"><b>Controller</b> {result.controller_text}</p>
-            <p className="row"><b>Tuning style</b> {result.rule_text}</p>
-            <ul className="caveats">{result.caveats.map((c) => <li key={c}>{c}</li>)}</ul>
-          </Drawer>
-        )}
       </div>
       <div className="kpi-grid" role="group" aria-label="What happened over the whole period">
         {result.cards.map((c) => (
